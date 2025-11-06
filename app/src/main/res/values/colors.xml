@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="light1">#F5F0E6</color>
+    <color name="light2">#E7DDC8</color>
+    <color name="light3">#D8C9A9</color>
+    <color name="light4">#C6A664</color>
+    <color name="light5">#A6B28F</color>
+    <color name="light6">#8C6F4A</color>
+    <color name="dark1">#1F1F1F</color>
+    <color name="dark2">#5E503F</color>
+    <color name="dark3">#A9927D</color>
+
+</resources>
