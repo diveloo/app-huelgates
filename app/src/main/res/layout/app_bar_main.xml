@@ -6,6 +6,9 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
+    <!-- En res/layout/app_bar_main.xml -->
+
+    <!-- En res/layout/app_bar_main.xml -->
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -14,21 +17,64 @@
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
-            app:popupTheme="@style/Theme.Huelgates.PopupOverlay" />
+            android:layout_height="100dp"
+            android:background="@color/light1"
+            android:elevation="0dp"
+            app:popupTheme="@style/Theme.Huelgates.PopupOverlay"
+            android:theme="@style/ToolbarTheme"
 
-    </com.google.android.material.appbar.AppBarLayout>
+            app:contentInsetStart="0dp"
+            app:contentInsetEnd="0dp">
 
-    <include layout="@layout/content_main" />
+        <!-- Este es el lienzo que ocupará el 100% de la Toolbar -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_marginEnd="@dimen/fab_margin"
-        android:layout_marginBottom="16dp"
-        app:srcCompat="@android:drawable/ic_dialog_email" />
+                <!-- ======================================================= -->
+                <!-- ELEMENTO 1: ICONO DE HAMBURGUESA (AÑADIDO MANUALMENTE) -->
+                <!-- ======================================================= -->
+                <ImageButton
+                    android:id="@+id/toolbar_hamburger_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:src="@drawable/ic_menu"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Abrir menú de navegación"
+
+
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+
+                <!-- ======================================================= -->
+                <!-- ELEMENTO 2: ICONO DE LA DERECHA (YA FUNCIONABA BIEN)   -->
+                <!-- ======================================================= -->
+                <ImageView
+                    android:id="@+id/toolbar_icon_right"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:src="@drawable/escudo"
+                    android:layout_marginEnd="16dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="@string/action_settings"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.appcompat.widget.Toolbar>
+
+</com.google.android.material.appbar.AppBarLayout>
+
+
+
+<include layout="@layout/content_main" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

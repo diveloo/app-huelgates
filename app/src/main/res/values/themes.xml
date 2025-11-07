@@ -33,4 +33,8 @@
     <style name="Theme.Huelgates.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
 
     <style name="Theme.Huelgates.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+    <style name="ToolbarTheme" parent="ThemeOverlay.AppCompat.ActionBar">
+    <!-- Este atributo cambia el color del icono de hamburguesa, la flecha de "atrás" y otros iconos de navegación -->
+    <item name="colorControlNormal">@color/light7</item>
+</style>
 </resources>
