@@ -37,10 +37,6 @@ class MainActivity : AppCompatActivity() {
 
         // 2. Encuentra tu ImageView y asígnale el click listener
         val rightIcon = binding.appBarMain.toolbar.findViewById<ImageView>(R.id.toolbar_icon_right)
-        rightIcon.setOnClickListener {
-            // Tu lógica de click aquí
-            Toast.makeText(this, "Icono pulsado", Toast.LENGTH_SHORT).show()
-        }
 
         val hamburgerIcon = binding.appBarMain.toolbar.findViewById<ImageButton>(R.id.toolbar_hamburger_icon)
 

@@ -12,7 +12,11 @@
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:theme="@style/Theme.Huelgates.AppBarOverlay">
+        android:theme="@style/Theme.Huelgates.AppBarOverlay"
+
+        app:liftOnScroll="false"
+
+        android:background="@android:color/transparent">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
