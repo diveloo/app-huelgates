@@ -5,6 +5,7 @@
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/light1"
     android:fitsSystemWindows="true"
     tools:openDrawer="start">
 
@@ -19,7 +20,17 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
+        android:background="@color/light3"
         android:fitsSystemWindows="true"
-        app:headerLayout="@layout/nav_header_main"
+        android:paddingTop="50dp"
+        app:drawerLayoutCornerSize="21dp"
+        app:itemHorizontalPadding="20dp"
+        app:itemIconSize="40dp"
+        app:itemIconTint="@color/light7"
+        app:itemRippleColor="@color/light4"
+        app:itemTextAppearance="@style/NavigationItemTextSize"
+        app:itemTextColor="@color/light7"
+
+        app:itemVerticalPadding="20dp"
         app:menu="@menu/activity_main_drawer" />
 </androidx.drawerlayout.widget.DrawerLayout>
