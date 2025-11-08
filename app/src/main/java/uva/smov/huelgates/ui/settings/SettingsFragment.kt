@@ -1,4 +1,4 @@
-package uva.smov.huelgates.ui.gallery
+package uva.smov.huelgates.ui.settings
 
 import android.os.Bundle
 import android.view.LayoutInflater

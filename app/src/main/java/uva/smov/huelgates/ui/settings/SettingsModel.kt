@@ -1,4 +1,4 @@
-package uva.smov.huelgates.ui.gallery
+package uva.smov.huelgates.ui.settings
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
