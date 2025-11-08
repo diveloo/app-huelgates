@@ -3,21 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_navigation"
-    app:startDestination="@+id/nav_home"> <!-- CORRECCIÓN 1: El punto de inicio es nav_home -->
+    app:startDestination="@+id/nav_close">
 
-    <fragment
-        android:id="@+id/nav_home"
-        android:name="uva.smov.huelgates.ui.home.HomeFragment"
-        android:label="@string/menu_home"
-        tools:layout="@layout/fragment_home">
-
-        <!-- La acción ahora apunta al destino correcto -->
-        <action
-            android:id="@+id/action_nav_home_to_nav_narrativa"
-            app:destination="@id/nav_narrativa" /> <!-- CORRECCIÓN 2: El destino es nav_narrativa -->
-    </fragment>
-
-    <!-- Este fragmento parece un duplicado y podría ser eliminado en el futuro si no tiene un propósito específico -->
     <fragment
         android:id="@+id/nav_close"
         android:name="uva.smov.huelgates.ui.home.HomeFragment"
@@ -26,30 +13,13 @@
 
     <fragment
         android:id="@+id/nav_settings"
-        android:name="uva.smov.huelgates.ui.gallery.GalleryFragment"
+        android:name="uva.smov.huelgates.ui.settings.SettingsFragment"
         android:label="@string/menu_darkmode"
-        tools:layout="@layout/fragment_gallery" />
+        tools:layout="@layout/fragment_settings" />
 
     <fragment
         android:id="@+id/nav_credits"
-        android:name="uva.smov.huelgates.ui.slideshow.SlideshowFragment"
+        android:name="uva.smov.huelgates.ui.credits.CreditsFragment"
         android:label="@string/menu_settings"
-        tools:layout="@layout/fragment_slideshow" />
-
-    <fragment
-        android:id="@+id/nav_narrativa"
-        android:name="uva.smov.huelgates.ui.narrativa.NarrativaFragment"
-        android:label="@string/menu_narrativa"
-        tools:layout="@layout/fragment_narrativa">
-        <action
-            android:id="@+id/action_narrativa_to_crearEquipo"
-            app:destination="@id/nav_crear_equipo" />
-    </fragment>
-
-    <fragment
-        android:id="@+id/nav_crear_equipo"
-        android:name="uva.smov.huelgates.ui.crearequipo.CrearEquipoFragment"
-        android:label="Crear Equipo"
-        tools:layout="@layout/fragment_crear_equipo" />
-
+        tools:layout="@layout/fragment_credits" />
 </navigation>

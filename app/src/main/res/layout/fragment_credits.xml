@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- En res/layout/fragment_credits.xml -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    tools:context=".ui.credits.CreditsFragment"
+    android:background="@color/light1"> <!-- Asegúrate de que este color sea el de tu fondo -->
+
+    <!-- TÍTULO PRINCIPAL -->
+    <TextView
+        android:id="@+id/title_nuestro_equipo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nuestro equipo"
+        android:textSize="34sp"
+        android:textColor="@color/light7"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/divider_title"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="8dp"
+        android:background="@color/light7"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title_nuestro_equipo" />
+
+    <!-- SECCIÓN ESTUDIANTES ADE -->
+    <TextView
+        android:id="@+id/title_ade"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Estudiantes ADE"
+        android:textSize="20sp"
+        android:textColor="@color/light7"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/divider_title" />
+
+    <TextView
+        android:id="@+id/name_sergio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:text="Sergio García Murillo"
+        android:textSize="18sp"
+        android:textColor="@color/light6"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title_ade" />
+
+    <TextView
+        android:id="@+id/name_ines"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Inés Herreros Abad"
+        android:textSize="18sp"
+        android:textColor="@color/light6"
+        app:layout_constraintStart_toStartOf="@id/name_sergio"
+        app:layout_constraintTop_toBottomOf="@id/name_sergio" />
+
+    <TextView
+        android:id="@+id/name_maria"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="María Perrote Casero"
+        android:textSize="18sp"
+        android:textColor="@color/light6"
+        app:layout_constraintStart_toStartOf="@id/name_ines"
+        app:layout_constraintTop_toBottomOf="@id/name_ines" />
+
+    <!-- SECCIÓN ESTUDIANTES INGENIERÍA INFORMÁTICA -->
+    <TextView
+        android:id="@+id/title_informatica"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="Estudiantes Ingeniería Informática"
+        android:textSize="20sp"
+        android:textColor="@color/light7"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/name_maria" />
+
+    <TextView
+        android:id="@+id/name_nicolas"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:text="Nicolás Sanz Arias"
+        android:textSize="18sp"
+        android:textColor="@color/light6"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title_informatica" />
+
+    <TextView
+        android:id="@+id/name_victor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Víctor Trigueros Vega"
+        android:textSize="18sp"
+        android:textColor="@color/light6"
+        app:layout_constraintStart_toStartOf="@id/name_nicolas"
+        app:layout_constraintTop_toBottomOf="@id/name_nicolas" />
+
+    <TextView
+        android:id="@+id/name_diego"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Diego Vegas Losada"
+        android:textSize="18sp"
+        android:textColor="@color/light6"
+        app:layout_constraintStart_toStartOf="@id/name_victor"
+        app:layout_constraintTop_toBottomOf="@id/name_victor" />
+
+    <TextView
+        android:id="@+id/name_ivan"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Iván Zancajo Arenas"
+        android:textSize="18sp"
+        android:textColor="@color/light6"
+        app:layout_constraintStart_toStartOf="@id/name_diego"
+        app:layout_constraintTop_toBottomOf="@id/name_diego" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
