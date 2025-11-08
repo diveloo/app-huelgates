@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F0E1"
+    tools:context=".ui.narrativa.NarrativaFragment"> <!-- Contexto corregido -->
+
+    <!-- 1. Imagen del Monasterio -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/monastery_card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        app:cardCornerRadius="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHeight_percent="0.25">
+
+        <ImageView
+            android:id="@+id/monastery_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/monasterio"
+            tools:ignore="ContentDescription" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 2. Caja de texto -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/text_card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        app:cardBackgroundColor="#FDFBF3"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="2dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.35"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/monastery_card">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/narrative_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/narrativa_introduccion"
+                android:textColor="#3D352E"
+                android:textSize="16sp" />
+        </ScrollView>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 3. Botón Continuar -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/continue_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="24dp"
+        android:backgroundTint="#C9B585"
+        android:text="Continuar"
+        android:textColor="@color/white"
+        app:cornerRadius="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- 4. Imagen de la Reina -->
+    <ImageView
+        android:id="@+id/queen_image"
+        android:layout_width="200dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="-20dp"
+        android:scaleType="fitStart"
+        android:src="@drawable/maria3"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHeight_default="wrap"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/text_card"
+        tools:ignore="ContentDescription" />
+
+    <!-- 5. Icono de sonido (AÑADIDO) -->
+    <ImageView
+        android:id="@+id/sound_icon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="8dp"
+        android:src="@drawable/icono_sonido"
+        app:layout_constraintTop_toBottomOf="@+id/text_card"
+        app:layout_constraintEnd_toEndOf="@+id/text_card"
+        app:tint="#C9B585"
+        tools:ignore="ContentDescription" />
+
+    <!-- 6. Imagen del bocadillo de diálogo (AÑADIDO) -->
+    <ImageView
+        android:id="@+id/speech_bubble"
+        android:layout_width="69dp"
+        android:layout_height="45dp"
+        android:layout_marginStart="116dp"
+        android:layout_marginBottom="-50dp"
+        android:src="@drawable/icono_pensar"
+        app:layout_constraintBottom_toTopOf="@+id/queen_image"
+        app:layout_constraintStart_toStartOf="@+id/queen_image"
+        app:tint="@color/light3"
+        tools:ignore="ContentDescription" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
