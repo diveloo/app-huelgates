@@ -24,8 +24,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
 
-    // En MainActivity.kt, dentro de onCreate()
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -52,11 +50,7 @@ class MainActivity : AppCompatActivity() {
 
         // Conecta el NavigationView al NavController para que los clics en el menú funcionen
         navView.setupWithNavController(navController)
-        // ... tu código de NavController y AppBarConfiguration va aquí ...
-        // setupActionBarWithNavController(navController, appBarConfiguration)
-        // navView.setupWithNavController(navController)
 
-        // 3. (IMPORTANTE) Centra el icono de hamburguesa que añade "setupActionBarWithNavController"
         binding.appBarMain.toolbar.post {
             for (i in 0 until binding.appBarMain.toolbar.childCount) {
                 val child = binding.appBarMain.toolbar.getChildAt(i)
@@ -70,19 +64,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
-
-    // 4. Elimina o vacía los métodos de menú
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        // Ya no inflamos nada. Puedes borrar este método o retornas true.
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        // Ya no se usa para el icono. Puedes borrar el contenido o el método.
-        return super.onOptionsItemSelected(item)
-    }
-
-
     override fun onSupportNavigateUp(): Boolean {
         val navController = findNavController(R.id.nav_host_fragment_content_main)
         return navController.navigateUp(appBarConfiguration) || super.onSupportNavigateUp()
