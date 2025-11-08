@@ -3,13 +3,23 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_navigation"
-    app:startDestination="@+id/nav_close">
+    app:startDestination="@+id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="uva.smov.huelgates.ui.home.HomeFragment"
+        android:label="@string/menu_home"
+        tools:layout="@layout/fragment_home">
+
+        <!-- La acción ahora apunta al destino correcto -->
+        <action
+            android:id="@+id/action_nav_home_to_nav_narrativa"
+            app:destination="@id/nav_narrativa" /> <!-- CORRECCIÓN 2: El destino es nav_narrativa -->
+    </fragment>
 
     <fragment
         android:id="@+id/nav_close"
-        android:name="uva.smov.huelgates.ui.home.HomeFragment"
-        android:label="@string/menu_home"
-        tools:layout="@layout/fragment_home" />
+        android:label="@string/menu_home" />
 
     <fragment
         android:id="@+id/nav_settings"
@@ -22,4 +32,22 @@
         android:name="uva.smov.huelgates.ui.credits.CreditsFragment"
         android:label="@string/menu_settings"
         tools:layout="@layout/fragment_credits" />
+
+    <fragment
+        android:id="@+id/nav_narrativa"
+        android:name="uva.smov.huelgates.ui.narrativa.NarrativaFragment"
+        android:label="@string/menu_narrativa"
+        tools:layout="@layout/fragment_narrativa">
+        <action
+            android:id="@+id/action_narrativa_to_crearEquipo"
+            app:destination="@id/nav_crear_equipo" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_crear_equipo"
+        android:name="uva.smov.huelgates.ui.crearequipo.CrearEquipoFragment"
+        android:label="Crear Equipo"
+        tools:layout="@layout/fragment_crear_equipo" />
+
+
 </navigation>
