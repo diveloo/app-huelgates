@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Huelgates" >
         <activity
-            android:name=".ui.narrativa.Narrativa"
+            android:name=".ui.narrativa.NarrativaFragment"
             android:exported="false"
             android:label="@string/title_activity_narrativa"
             android:theme="@style/Theme.Huelgates.NoActionBar" />

@@ -38,8 +38,9 @@
 
     <fragment
         android:id="@+id/nav_narrativa"
-        android:name="uva.smov.huelgates.ui.narrativa.Narrativa"
-        android:label="fragment_narrativa"
+        android:name="uva.smov.huelgates.ui.narrativa.NarrativaFragment"
+        android:label="@string/menu_narrativa"
         tools:layout="@layout/fragment_narrativa" />
+
 
 </navigation>

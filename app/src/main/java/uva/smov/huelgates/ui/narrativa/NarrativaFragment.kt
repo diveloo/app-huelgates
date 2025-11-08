@@ -10,7 +10,7 @@ import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentNarrativaBinding
 
 // CAMBIO 1: La clase ahora hereda de Fragment, no de AppCompatActivity
-class Narrativa : Fragment() {
+class NarrativaFragment : Fragment() {
 
     // CAMBIO 2: La variable _binding y binding ahora usan el tipo del Fragment
     private var _binding: FragmentNarrativaBinding? = null
