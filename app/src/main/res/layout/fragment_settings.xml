@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="24dp"
-    tools:context=".ui.gallery.SettingsFragment"
+    tools:context=".ui.settings.SettingsFragment"
     android:background="@color/light1"> <!-- Asegúrate de tener este color definido -->
 
     <!-- SECCIÓN DE IDIOMA -->
