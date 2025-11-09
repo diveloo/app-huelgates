@@ -1,27 +1,16 @@
 package uva.smov.huelgates
 
 import android.os.Bundle
-import android.view.Gravity
-import android.view.Menu
-import android.view.MenuItem
-import android.widget.ImageButton
-import android.widget.ImageView
-import android.widget.Toast
-import com.google.android.material.snackbar.Snackbar
+import androidx.core.view.GravityCompat
 import com.google.android.material.navigation.NavigationView
 import androidx.navigation.findNavController
-import androidx.navigation.ui.AppBarConfiguration
-import androidx.navigation.ui.navigateUp
-import androidx.navigation.ui.setupActionBarWithNavController
-import androidx.navigation.ui.setupWithNavController
+import androidx.navigation.ui.NavigationUI
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.Toolbar
 import uva.smov.huelgates.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,43 +18,27 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // 1. Configura la Toolbar
-        setSupportActionBar(binding.appBarMain.toolbar)
-        supportActionBar?.setDisplayShowTitleEnabled(false)
-
-        // 2. Encuentra tu ImageView y asígnale el click listener
-        val rightIcon = binding.appBarMain.toolbar.findViewById<ImageView>(R.id.toolbar_icon_right)
-
-        val hamburgerIcon = binding.appBarMain.toolbar.findViewById<ImageButton>(R.id.toolbar_hamburger_icon)
-
-        // 2. Asígnale un listener que abra el menú lateral (DrawerLayout)
-        hamburgerIcon.setOnClickListener {
-            binding.drawerLayout.open()
-        }
-        // ======================================================================
-
-        // --- CONFIGURACIÓN DE LA NAVEGACIÓN ---
+        val drawerLayout: DrawerLayout = binding.drawerLayout
         val navView: NavigationView = binding.navView
         val navController = findNavController(R.id.nav_host_fragment_content_main)
 
-        // Conecta el NavigationView al NavController para que los clics en el menú funcionen
-        navView.setupWithNavController(navController)
+        // --- SOLUCIÓN DEFINITIVA: NAVEGACIÓN MANUAL DEL MENÚ ---
+        // Reemplazamos setupWithNavController por este código manual que sí funciona.
+        navView.setNavigationItemSelectedListener { menuItem ->
+            // Esta función se encarga de navegar y de limpiar la pila al volver a home.
+            val handled = NavigationUI.onNavDestinationSelected(menuItem, navController)
 
-        binding.appBarMain.toolbar.post {
-            for (i in 0 until binding.appBarMain.toolbar.childCount) {
-                val child = binding.appBarMain.toolbar.getChildAt(i)
-                // El icono hamburguesa es un ImageButton, lo buscamos.
-                if (child is androidx.appcompat.widget.AppCompatImageButton) {
-                    val params = child.layoutParams as Toolbar.LayoutParams
-                    params.gravity = Gravity.CENTER_VERTICAL
-                    child.layoutParams = params
-                    break // Salimos al encontrarlo
-                }
+            // Si la navegación se realizó, cerramos el menú.
+            if (handled) {
+                drawerLayout.closeDrawer(GravityCompat.START)
             }
+
+            handled
         }
-    }
-    override fun onSupportNavigateUp(): Boolean {
-        val navController = findNavController(R.id.nav_host_fragment_content_main)
-        return navController.navigateUp(appBarConfiguration) || super.onSupportNavigateUp()
+
+        // Esto ya estaba bien: configura tu botón para abrir el menú.
+        binding.appBarMain.toolbarHamburgerIcon.setOnClickListener {
+            drawerLayout.openDrawer(GravityCompat.START)
+        }
     }
 }
