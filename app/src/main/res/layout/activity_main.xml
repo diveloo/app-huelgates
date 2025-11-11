@@ -32,20 +32,10 @@
             app:defaultNavHost="true"
             app:navGraph="@navigation/mobile_navigation"
             app:layout_constraintTop_toBottomOf="@id/app_bar_main"
-            app:layout_constraintBottom_toTopOf="@+id/bottom_nav_view"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- 3. La barra de navegación inferior para la pantalla de juego -->
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottom_nav_view"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:background="?android:attr/windowBackground"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:menu="@menu/bottom_nav_menu" />
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
     <!-- FIN DE LA MODIFICACIÓN -->
@@ -60,7 +50,6 @@
         android:fitsSystemWindows="true"
         android:paddingTop="50dp"
         app:drawerLayoutCornerSize="21dp"
-        app:headerLayout="@layout/nav_header_main"
         app:itemHorizontalPadding="20dp"
         app:itemIconSize="40dp"
         app:itemIconTint="@color/light7"
