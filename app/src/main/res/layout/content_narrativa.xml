@@ -87,7 +87,7 @@
         android:layout_height="45dp"
         android:layout_marginStart="100dp"
         android:layout_marginBottom="-50dp"
-        android:src="@drawable/icono_pensar"
+        android:src="@drawable/ic_pensar"
         app:tint="@color/light3"
         app:layout_constraintBottom_toTopOf="@+id/queen_image"
         app:layout_constraintStart_toStartOf="@+id/queen_image" />
@@ -113,7 +113,7 @@
         android:layout_height="32dp"
         android:layout_marginTop="8dp"
         android:contentDescription="Icono de sonido"
-        android:src="@drawable/icono_sonido"
+        android:src="@drawable/ic_sonido"
         app:layout_constraintTop_toBottomOf="@+id/text_card"
         app:layout_constraintEnd_toEndOf="@+id/text_card"
         app:tint="#C9B585" />
