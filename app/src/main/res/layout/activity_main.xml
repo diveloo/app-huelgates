@@ -9,11 +9,47 @@
     android:fitsSystemWindows="true"
     tools:openDrawer="start">
 
-    <include
-        android:id="@+id/app_bar_main"
-        layout="@layout/app_bar_main"
+    <!-- INICIO DE LA MODIFICACIÓN: Contenedor principal para la UI -->
+    <!-- Hemos cambiado el <include> por un ConstraintLayout para posicionar todo -->
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent">
+
+        <!-- 1. La Toolbar se mantiene arriba -->
+        <include
+            android:id="@+id/app_bar_main"
+            layout="@layout/app_bar_main"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- 2. Contenedor para tus Fragmentos (Home, Game, etc.) -->
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/nav_host_fragment_content_main"
+            android:name="androidx.navigation.fragment.NavHostFragment"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:defaultNavHost="true"
+            app:navGraph="@navigation/mobile_navigation"
+            app:layout_constraintTop_toBottomOf="@id/app_bar_main"
+            app:layout_constraintBottom_toTopOf="@+id/bottom_nav_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- 3. La barra de navegación inferior para la pantalla de juego -->
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottom_nav_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="?android:attr/windowBackground"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:menu="@menu/bottom_nav_menu" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- FIN DE LA MODIFICACIÓN -->
+
 
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view"
@@ -24,13 +60,14 @@
         android:fitsSystemWindows="true"
         android:paddingTop="50dp"
         app:drawerLayoutCornerSize="21dp"
+        app:headerLayout="@layout/nav_header_main"
         app:itemHorizontalPadding="20dp"
         app:itemIconSize="40dp"
         app:itemIconTint="@color/light7"
         app:itemRippleColor="@color/light4"
         app:itemTextAppearance="@style/NavigationItemTextSize"
         app:itemTextColor="@color/light7"
-
         app:itemVerticalPadding="20dp"
         app:menu="@menu/activity_main_drawer" />
+
 </androidx.drawerlayout.widget.DrawerLayout>
