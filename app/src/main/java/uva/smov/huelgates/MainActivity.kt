@@ -24,15 +24,17 @@ class MainActivity : AppCompatActivity() {
 
         // --- SOLUCIÓN DEFINITIVA: NAVEGACIÓN MANUAL DEL MENÚ ---
         // Reemplazamos setupWithNavController por este código manual que sí funciona.
+        // --- SOLUCIÓN DEFINITIVA: NAVEGACIÓN MANUAL DEL MENÚ ---
         navView.setNavigationItemSelectedListener { menuItem ->
+            // 1. CIERRA EL MENÚ INCONDICIONALMENTE
+            // Esto asegura que el menú siempre se oculte al pulsar una opción.
+            drawerLayout.closeDrawer(GravityCompat.START)
+
+            // 2. REALIZA LA NAVEGACIÓN
             // Esta función se encarga de navegar y de limpiar la pila al volver a home.
             val handled = NavigationUI.onNavDestinationSelected(menuItem, navController)
 
-            // Si la navegación se realizó, cerramos el menú.
-            if (handled) {
-                drawerLayout.closeDrawer(GravityCompat.START)
-            }
-
+            // 3. Devuelve si la navegación se manejó.
             handled
         }
 
