@@ -1,0 +1,12 @@
+<!-- File: res/color/bottom_nav_item_selector.xml -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Color cuando el ítem está seleccionado (activo) -->
+    <!-- Usamos dark2, el marrón oscuro, para el ítem activo -->
+    <item android:state_checked="true" android:color="@color/dark2" />
+
+    <!-- Color por defecto (inactivo) -->
+    <!-- Usamos light7, el marrón más claro, para los ítems inactivos -->
+    <item android:state_checked="false" android:color="@color/light7" />
+
+</selector>

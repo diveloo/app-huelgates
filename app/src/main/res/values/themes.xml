@@ -1,57 +1,57 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tu tema principal de la aplicación (se mantiene igual) -->
     <style name="Theme.Huelgates" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-
         <item name="colorPrimary">@color/light7</item>
-
         <item name="colorPrimaryVariant">@color/dark1</item>
-
         <item name="colorOnPrimary">@color/light1</item>
-
-
         <item name="colorSecondary">@color/light4</item>
-
         <item name="colorSecondaryVariant">@color/light6</item>
-
         <item name="colorOnSecondary">@color/dark1</item>
-
-
         <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
-
         <item name="android:colorBackground">@color/light1</item>
-
         <item name="colorOnBackground">@color/dark1</item>
-
         <item name="colorControlHighlight">@color/light4</item>
-
     </style>
 
+    <!-- Tus otros estilos (se mantienen igual) -->
     <style name="Theme.Huelgates.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>
-
     <style name="Theme.Huelgates.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
-
     <style name="Theme.Huelgates.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
     <style name="ToolbarTheme" parent="ThemeOverlay.AppCompat.ActionBar">
-    <!-- Este atributo cambia el color del icono de hamburguesa, la flecha de "atrás" y otros iconos de navegación -->
-    <item name="colorControlNormal">@color/light7</item>
-
+        <item name="colorControlNormal">@color/light7</item>
     </style>
-    <style name="GameBottomNavigationView" parent="Widget.MaterialComponents.BottomNavigationView">
-        <!-- 1. Fondo general de la barra (el beige claro) -->
+
+    <!-- ==================== INICIO DE LA CORRECCIÓN ==================== -->
+
+    <!-- ESTILO CORREGIDO Y FINAL PARA EL MENÚ INFERIOR -->
+    <style name="GameBottomNavigationView">
+        <!-- 1. Fondo general de la barra (YA ESTÁ CORRECTO) -->
         <item name="android:background">@color/light1</item>
 
-        <!-- 2. Color del texto (siempre marrón oscuro) -->
-        <item name="itemTextColor">@color/light7</item>
+        <!-- === INICIO DE LA CORRECCIÓN === -->
+        <!-- 2. (CORREGIDO) Debes usar el SELECTOR de color, no un color fijo -->
+        <item name="itemIconTint">@color/bottom_nav_item_selector</item>
 
-        <!-- 3. Color de los iconos (siempre marrón oscuro) -->
-        <item name="itemIconTint">@color/light7</item>
+        <!-- 3. (CORREGIDO) Lo mismo para el texto -->
+        <item name="itemTextColor">@color/bottom_nav_item_selector</item>
+        <!-- === FIN DE LA CORRECCIÓN === -->
 
-        <!-- 4. Asigna nuestro SELECTOR como fondo de los ítems. ESTA ES LA CLAVE. -->
-        <item name="itemBackground">@drawable/bottom_nav_item_background_selector</item>
+        <!-- 4. Estilo para el INDICADOR del ítem activo (el recuadro beige oscuro) -->
+        <item name="itemActiveIndicatorStyle">@style/App.BottomNavigation.Indicator</item>
 
-        <!-- 5. Anula el efecto "ripple" para un look más limpio -->
-        <item name="itemRippleColor">@null</item>
+        <!-- 5. Color del efecto "ripple" al pulsar -->
+        <item name="itemRippleColor">@color/light3</item>
+
+        <!-- 6. Asegura que el texto siempre sea visible -->
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <!-- ESTILO QUE DEFINE LA FORMA Y COLOR DEL INDICADOR ACTIVO -->
+    <style name="App.BottomNavigation.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <!-- Usa el drawable que define la forma redondeada y el color de fondo -->
+        <item name="android:drawable">@drawable/bottom_nav_item_active_background</item>
     </style>
 </resources>
