@@ -42,6 +42,16 @@
         android:id="@+id/nav_crear_equipo"
         android:name="uva.smov.huelgates.ui.crearequipo.CrearEquipoFragment"
         android:label="Crear Equipo"
-        tools:layout="@layout/fragment_crear_equipo" />
+        tools:layout="@layout/fragment_crear_equipo">
+        <action
+            android:id="@+id/action_crearEquipo_to_game"
+            app:destination="@id/nav_game" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_game"
+        android:name="uva.smov.huelgates.ui.game.GameFragment"
+        android:label="Juego"
+        tools:layout="@layout/fragment_game" />
 
 </navigation>
