@@ -36,5 +36,22 @@
     <style name="ToolbarTheme" parent="ThemeOverlay.AppCompat.ActionBar">
     <!-- Este atributo cambia el color del icono de hamburguesa, la flecha de "atrás" y otros iconos de navegación -->
     <item name="colorControlNormal">@color/light7</item>
-</style>
+
+    </style>
+    <style name="GameBottomNavigationView" parent="Widget.MaterialComponents.BottomNavigationView">
+        <!-- 1. Fondo general de la barra (el beige claro) -->
+        <item name="android:background">@color/light1</item>
+
+        <!-- 2. Color del texto (siempre marrón oscuro) -->
+        <item name="itemTextColor">@color/light7</item>
+
+        <!-- 3. Color de los iconos (siempre marrón oscuro) -->
+        <item name="itemIconTint">@color/light7</item>
+
+        <!-- 4. Asigna nuestro SELECTOR como fondo de los ítems. ESTA ES LA CLAVE. -->
+        <item name="itemBackground">@drawable/bottom_nav_item_background_selector</item>
+
+        <!-- 5. Anula el efecto "ripple" para un look más limpio -->
+        <item name="itemRippleColor">@null</item>
+    </style>
 </resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Cambia este color por el beige exacto de tu diseño -->
+    <solid android:color="@color/light4" />
+
+    <!-- Ajusta el radio para que coincida con tu imagen -->
+    <corners android:radius="16dp" />
+
+</shape>
