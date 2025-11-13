@@ -1,13 +1,286 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.map.MapFragment">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="Mapa" />
+    <!-- Imagen del mapa de fondo -->
 
-</FrameLayout>
+    <!-- Etiqueta: Claustro -->
+
+    <ImageView
+        android:id="@+id/map_image"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/descripcion_mapa"
+        android:scaleType="centerCrop"
+        android:src="@drawable/mapa"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <TextView
+        android:id="@+id/label_claustro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="serif"
+        android:rotation="-5"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        android:text="CLAUSTRO"
+        android:textColor="#E4D5B7"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.683"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.149" />
+
+    <ImageView
+        android:id="@+id/indicator_claustro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintEnd_toEndOf="@id/label_claustro"
+        app:layout_constraintStart_toStartOf="@id/label_claustro"
+        app:layout_constraintTop_toBottomOf="@id/label_claustro" />
+
+    <!-- Etiqueta: Sala del Sepulcro -->
+
+    <TextView
+        android:id="@+id/label_sepulcro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="serif"
+        android:gravity="center"
+        android:rotation="-8"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        android:text="SALA DEL\nSEPULCRO"
+        android:textColor="#E4D5B7"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.079"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.32" />
+
+    <ImageView
+        android:id="@+id/indicator_sepulcro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintEnd_toEndOf="@id/label_sepulcro"
+        app:layout_constraintStart_toStartOf="@id/label_sepulcro"
+        app:layout_constraintTop_toBottomOf="@id/label_sepulcro" />
+
+    <!-- Etiqueta: Iglesia -->
+
+    <TextView
+        android:id="@+id/label_iglesia"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="serif"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        android:text="IGLESIA"
+        android:textColor="#E4D5B7"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.25"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.487" />
+
+    <ImageView
+        android:id="@+id/indicator_iglesia"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintEnd_toEndOf="@id/label_iglesia"
+        app:layout_constraintStart_toStartOf="@id/label_iglesia"
+        app:layout_constraintTop_toBottomOf="@id/label_iglesia" />
+
+    <!-- Etiqueta: Sala del Piano -->
+
+    <TextView
+        android:id="@+id/label_piano"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="serif"
+        android:gravity="center"
+        android:rotation="6"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        android:text="SALA DEL\nPIANO"
+        android:textColor="#E4D5B7"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.185"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.658" />
+
+    <ImageView
+        android:id="@+id/indicator_piano"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintEnd_toEndOf="@id/label_piano"
+        app:layout_constraintStart_toStartOf="@id/label_piano"
+        app:layout_constraintTop_toBottomOf="@id/label_piano" />
+
+    <!-- Etiqueta: Sótano -->
+    <TextView
+        android:id="@+id/label_sotano"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="serif"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        android:text="SÓTANO"
+        android:textColor="#E4D5B7"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.65"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.45" />
+
+    <ImageView
+        android:id="@+id/indicator_sotano"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintEnd_toEndOf="@id/label_sotano"
+        app:layout_constraintStart_toStartOf="@id/label_sotano"
+        app:layout_constraintTop_toBottomOf="@id/label_sotano" />
+
+    <!-- Etiqueta: Sala Capitular -->
+
+    <TextView
+        android:id="@+id/label_capitular"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="serif"
+        android:gravity="center"
+        android:rotation="5"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        android:text="SALA\nCAPITULAR"
+        android:textColor="#E4D5B7"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.786"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.642" />
+
+    <ImageView
+        android:id="@+id/indicator_capitular"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintEnd_toEndOf="@id/label_capitular"
+        app:layout_constraintStart_toStartOf="@id/label_capitular"
+        app:layout_constraintTop_toBottomOf="@id/label_capitular" />
+
+    <!-- Etiqueta: Camino -->
+
+    <TextView
+        android:id="@+id/label_camino"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="serif"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        android:text="CAMINO"
+        android:textColor="#E4D5B7"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.588"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.818" />
+
+    <ImageView
+        android:id="@+id/indicator_camino"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintEnd_toEndOf="@id/label_camino"
+        app:layout_constraintStart_toStartOf="@id/label_camino"
+        app:layout_constraintTop_toBottomOf="@id/label_camino" />
+
+
+    <!-- Etiqueta: Arco Mudéjar -->
+
+    <TextView
+        android:id="@+id/label_arco"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="serif"
+        android:gravity="center"
+        android:rotation="-8"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        android:text="ARCO\nMUDÉJAR"
+        android:textColor="#E4D5B7"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.893"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.902" />
+
+    <ImageView
+        android:id="@+id/indicator_arco"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:src="@drawable/indicator_location"
+        app:layout_constraintEnd_toEndOf="@id/label_arco"
+        app:layout_constraintStart_toStartOf="@id/label_arco"
+        app:layout_constraintTop_toBottomOf="@id/label_arco" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
