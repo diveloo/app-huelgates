@@ -53,6 +53,28 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent" />
 
+                <TextView
+                    android:id="@+id/toolbar_timer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/timer_background_shape"
+                    android:gravity="center_vertical"
+                    android:text=" 50:00"
+                    android:textColor="@color/dark2"
+                    android:textStyle="bold"
+                    android:textSize="24sp"
+                    android:paddingStart="16dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="8dp"
+                    android:visibility="gone"
+                    tools:visibility="visible"
+                    app:drawableStartCompat="@drawable/ic_timer"
+                    app:drawableTint="@color/dark2"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/toolbar_icon_right"
+                    app:layout_constraintStart_toEndOf="@+id/toolbar_hamburger_icon"
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <!-- ======================================================= -->
                 <!-- ELEMENTO 2: ICONO DE LA DERECHA (YA FUNCIONABA BIEN)   -->

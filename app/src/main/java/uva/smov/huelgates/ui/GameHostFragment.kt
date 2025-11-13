@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.NavigationUI
@@ -39,6 +40,14 @@ class GameHostFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+
+        // --- INICIO: Lógica para mostrar/ocultar el contador ---
+        // Busca el contador en la Toolbar de la Activity
+        val timerTextView = activity?.findViewById<TextView>(R.id.toolbar_timer)
+        // Lo hace visible cuando se muestra este fragmento
+        timerTextView?.visibility = View.VISIBLE
+
+        // --- FIN: Lógica del contador ---
         val bottomNavContainer = binding.bottomNavContainer
         val navHostFragment = childFragmentManager.findFragmentById(R.id.game_nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
