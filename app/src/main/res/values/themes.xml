@@ -48,10 +48,7 @@
         <!-- 3. Color de los iconos (siempre marrón oscuro) -->
         <item name="itemIconTint">@color/light7</item>
 
-        <!-- 4. Asigna nuestro SELECTOR como fondo de los ítems. ESTA ES LA CLAVE. -->
-        <item name="itemBackground">@drawable/bottom_nav_item_background_selector</item>
-
-        <!-- 5. Anula el efecto "ripple" para un look más limpio -->
-        <item name="itemRippleColor">@null</item>
     </style>
+
+
 </resources>

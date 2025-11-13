@@ -1,7 +1,7 @@
-package uva.smov.huelgates.ui.game
+package uva.smov.huelgates.ui.arco
 
 import androidx.lifecycle.ViewModel
 
-class GameViewModel : ViewModel() {
+class ArcoViewModel : ViewModel() {
     // TODO: Implement the ViewModel
 }

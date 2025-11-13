@@ -8,9 +8,9 @@
     <!-- La pantalla inicial del juego (el sótano) -->
     <fragment
         android:id="@+id/game_home_fragment"
-        android:name="uva.smov.huelgates.ui.game.GameFragment"
+        android:name="uva.smov.huelgates.ui.arco.ArcoFragment"
         android:label="fragment_game_home"
-        tools:layout="@layout/fragment_game" />
+        tools:layout="@layout/fragment_arco" />
 
     <!-- Las otras pantallas accesibles desde la barra inferior -->
     <!-- <fragment

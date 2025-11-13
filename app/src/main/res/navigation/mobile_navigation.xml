@@ -50,8 +50,8 @@
 
     <fragment
         android:id="@+id/nav_game"
-        android:name="uva.smov.huelgates.ui.game.GameFragment"
+        android:name="uva.smov.huelgates.ui.GameHostFragment"
         android:label="Juego"
-        tools:layout="@layout/fragment_game" />
+        tools:layout="@layout/fragment_game_host" />
 
 </navigation>
