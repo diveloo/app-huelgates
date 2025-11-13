@@ -15,7 +15,9 @@
             android:name=".ui.narrativa.NarrativaFragment"
             android:exported="false"
             android:label="@string/title_activity_narrativa"
-            android:theme="@style/Theme.Huelgates.NoActionBar" />
+            android:theme="@style/Theme.Huelgates.NoActionBar">
+
+        </activity>
         <activity
             android:name=".MainActivity"
             android:exported="true"

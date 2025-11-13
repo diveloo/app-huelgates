@@ -6,7 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import com.google.android.material.textfield.TextInputLayout
+import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentCrearEquipoBinding
 
 class CrearEquipoFragment : Fragment() {
@@ -50,7 +52,7 @@ class CrearEquipoFragment : Fragment() {
         binding.startAdventureButton.setOnClickListener {
             // Aquí irá la lógica para guardar los nombres y navegar a la siguiente pantalla
             // Por ejemplo:
-            // findNavController().navigate(R.id.action_crearEquipo_to_siguientePantalla)
+            findNavController().navigate(R.id.action_crearEquipo_to_game)
         }
     }
 
