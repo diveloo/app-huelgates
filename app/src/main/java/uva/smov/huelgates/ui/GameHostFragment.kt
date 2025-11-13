@@ -6,10 +6,17 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.NavigationUI
 import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentGameHostBinding // 1. Importa el View Binding
+import androidx.core.view.isEmpty
+import androidx.navigation.NavOptions
+import androidx.navigation.ui.onNavDestinationSelected
+
+import androidx.navigation.ui.onNavDestinationSelected
+import androidx.navigation.ui.setupWithNavController
 
 class GameHostFragment : Fragment() {
 
@@ -26,35 +33,62 @@ class GameHostFragment : Fragment() {
         return binding.root
     }
 
+    // En uva/smov/huelgates/ui/GameHostFragment.kt
+
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // BUSCA EL CONTENEDOR USANDO 'binding' (referencia al layout del fragmento)
         val bottomNavContainer = binding.bottomNavContainer
-
-        // Busca el NavController del NavHost que está DENTRO de este fragmento
         val navHostFragment = childFragmentManager.findFragmentById(R.id.game_nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
 
-        // Solo crear la barra si el contenedor está vacío para evitar duplicados
-        if (bottomNavContainer.childCount == 0) {
-            // Crea la BottomNavigationView aplicando el estilo desde el constructor
-            val bottomNavView = BottomNavigationView(requireContext(), null, 0, R.style.GameBottomNavigationView)
-
-            // ★★★ SOLUCIÓN DEFINITIVA ★★★
-            // Forzamos el color de fondo por código para anular cualquier valor del tema DayNight.
+        if (bottomNavContainer.isEmpty()) {
+            val bottomNavView = BottomNavigationView(
+                requireContext(),
+                null,
+                0,
+                R.style.GameBottomNavigationView
+            )
+            bottomNavView.inflateMenu(R.menu.bottom_nav_menu)
+            bottomNavView.labelVisibilityMode = BottomNavigationView.LABEL_VISIBILITY_LABELED
             bottomNavView.setBackgroundColor(requireContext().getColor(R.color.light1))
 
-            bottomNavView.apply {
-                inflateMenu(R.menu.bottom_nav_menu)
-                setupWithNavController(navController)
-                labelVisibilityMode = BottomNavigationView.LABEL_VISIBILITY_LABELED
+            // --- INICIO DE LA IMPLEMENTACIÓN SIMPLIFICADA Y CORRECTA ---
+
+            // 1. GESTIÓN VISUAL: Se encarga solo de resaltar el ítem correcto cuando cambia el destino.
+            navController.addOnDestinationChangedListener { _, destination, _ ->
+                // Si el destino tiene un ítem de menú correspondiente, lo marca.
+                bottomNavView.menu.findItem(destination.id)?.isChecked = true
             }
 
-            // Añade la vista ya estilizada al contenedor
+            // 2. GESTIÓN DE CLICS Y ESTADO: Nuestro listener personalizado que hace toda la magia.
+            bottomNavView.setOnItemSelectedListener { item ->
+                val builder = NavOptions.Builder()
+                    .setLaunchSingleTop(true)
+                    .setRestoreState(true)
+                    .setPopUpTo(
+                        destinationId = navController.graph.startDestinationId,
+                        inclusive = false,
+                        saveState = true
+                    )
+
+                val options = builder.build()
+
+                try {
+                    navController.navigate(item.itemId, null, options)
+                    true // Clic manejado
+                } catch (e: IllegalArgumentException) {
+                    false // Destino no encontrado, probablemente por un clic rápido
+                }
+            }
+
+            // --- FIN DE LA IMPLEMENTACIÓN ---
+
             bottomNavContainer.addView(bottomNavView)
         }
     }
+
 
     override fun onDestroyView() {
         super.onDestroyView()
