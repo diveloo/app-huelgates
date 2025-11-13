@@ -28,170 +28,180 @@
         android:gravity="center_vertical"
         android:background="@drawable/rounded_background">
 
-    <!-- TextView para la posición (con color) -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="1º"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#FFD700" /> <!-- Color Dorado -->
+        <!-- TextView para la posición (con color y nueva fuente) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1º"
+            android:textSize="24sp"
+            android:fontFamily="@font/cinzel_bold"
+            android:textColor="#FFD700" /> <!-- Color Dorado -->
 
-    <!-- TextView para el nombre del equipo -->
-    <TextView
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:text="Equipo 1"
-        android:textSize="20sp"
-        android:layout_marginStart="16dp"
-        android:textColor="#A98B4F" />
+        <!-- TextView para el nombre del equipo (con nueva fuente) -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Equipo 1"
+            android:textSize="22sp"
+            android:fontFamily="@font/cinzel_bold"
+            android:layout_marginStart="16dp"
+            android:textColor="#A98B4F" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="72 ptos"
-        android:textSize="18sp"
-        android:textColor="#5D4037" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="72 ptos"
+            android:textSize="20sp"
+            android:fontFamily="@font/cinzel_regular"
+            android:textColor="#5D4037" />
     </LinearLayout>
 
-        <!-- 2do Puesto -->
+    <!-- 2do Puesto -->
     <LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:padding="16dp"
-    android:layout_marginBottom="12dp"
-    android:gravity="center_vertical"
-    android:background="@drawable/rounded_background">
-
-    <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="2º"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#C0C0C0" /> <!-- Color Plata -->
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:layout_marginBottom="12dp"
+        android:gravity="center_vertical"
+        android:background="@drawable/rounded_background">
 
-    <TextView
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:text="Equipo 2"
-        android:textSize="20sp"
-        android:layout_marginStart="16dp"
-        android:textColor="#A98B4F"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2º"
+            android:textSize="24sp"
+            android:fontFamily="@font/cinzel_bold"
+            android:textColor="#C0C0C0" /> <!-- Color Plata -->
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="60 ptos"
-        android:textSize="18sp"
-        android:textColor="#5D4037"/>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Equipo 2"
+            android:textSize="22sp"
+            android:fontFamily="@font/cinzel_bold"
+            android:layout_marginStart="16dp"
+            android:textColor="#A98B4F"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="60 ptos"
+            android:textSize="20sp"
+            android:fontFamily="@font/cinzel_regular"
+            android:textColor="#5D4037"/>
     </LinearLayout>
 
-        <!-- 3er Puesto -->
+    <!-- 3er Puesto -->
     <LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:padding="16dp"
-    android:layout_marginBottom="12dp"
-    android:gravity="center_vertical"
-    android:background="@drawable/rounded_background">
-
-    <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="3º"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#CD7F32" /> <!-- Color Bronce -->
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:layout_marginBottom="12dp"
+        android:gravity="center_vertical"
+        android:background="@drawable/rounded_background">
 
-    <TextView
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:text="Equipo 3"
-        android:textSize="20sp"
-        android:layout_marginStart="16dp"
-        android:textColor="#A98B4F"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="3º"
+            android:textSize="24sp"
+            android:fontFamily="@font/cinzel_bold"
+            android:textColor="#CD7F32" /> <!-- Color Bronce -->
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="48 ptos"
-        android:textSize="18sp"
-        android:textColor="#5D4037"/>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Equipo 3"
+            android:textSize="22sp"
+            android:fontFamily="@font/cinzel_bold"
+            android:layout_marginStart="16dp"
+            android:textColor="#A98B4F"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="48 ptos"
+            android:textSize="20sp"
+            android:fontFamily="@font/cinzel_regular"
+            android:textColor="#5D4037"/>
     </LinearLayout>
 
-        <!-- 4to Puesto -->
+    <!-- 4to Puesto -->
     <LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:padding="16dp"
-    android:layout_marginBottom="12dp"
-    android:gravity="center_vertical"
-    android:background="@drawable/rounded_background">
-
-    <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="4º"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#8C7B75" /> <!-- Color distinto para el resto -->
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:layout_marginBottom="12dp"
+        android:gravity="center_vertical"
+        android:background="@drawable/rounded_background">
 
-    <TextView
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:text="Equipo 4"
-        android:textSize="20sp"
-        android:layout_marginStart="16dp"
-        android:textColor="#A98B4F"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="4º"
+            android:textSize="24sp"
+            android:fontFamily="@font/cinzel_bold"
+            android:textColor="#8C7B75" /> <!-- Color distinto para el resto -->
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="36 ptos"
-        android:textSize="18sp"
-        android:textColor="#5D4037"/>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Equipo 4"
+            android:textSize="22sp"
+            android:fontFamily="@font/cinzel_bold"
+            android:layout_marginStart="16dp"
+            android:textColor="#A98B4F"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="36 ptos"
+            android:textSize="20sp"
+            android:fontFamily="@font/cinzel_regular"
+            android:textColor="#5D4037"/>
     </LinearLayout>
 
-        <!-- 5to Puesto -->
+    <!-- 5to Puesto -->
     <LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:padding="16dp"
-    android:gravity="center_vertical"
-    android:background="@drawable/rounded_background">
-
-    <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="5º"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#8C7B75" /> <!-- Color distinto para el resto -->
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical"
+        android:background="@drawable/rounded_background">
 
-    <TextView
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:text="Equipo 5"
-        android:textSize="20sp"
-        android:layout_marginStart="16dp"
-        android:textColor="#A98B4F"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="5º"
+            android:textSize="24sp"
+            android:fontFamily="@font/cinzel_bold"
+            android:textColor="#8C7B75" /> <!-- Color distinto para el resto -->
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="35 ptos"
-        android:textSize="18sp"
-        android:textColor="#5D4037"/>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Equipo 5"
+            android:textSize="22sp"
+            android:fontFamily="@font/cinzel_bold"
+            android:layout_marginStart="16dp"
+            android:textColor="#A98B4F"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="35 ptos"
+            android:textSize="20sp"
+            android:fontFamily="@font/cinzel_regular"
+            android:textColor="#5D4037"/>
     </LinearLayout>
 
-        </LinearLayout>
+</LinearLayout>
