@@ -3,32 +3,32 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/game_navigation"
-    app:startDestination="@id/game_home_fragment">
+    app:startDestination="@id/navigation_home">
 
     <!-- La pantalla inicial del juego (el sótano) -->
     <fragment
-        android:id="@+id/game_home_fragment"
+        android:id="@+id/navigation_home"
         android:name="uva.smov.huelgates.ui.arco.ArcoFragment"
         android:label="fragment_game_home"
         tools:layout="@layout/fragment_arco" />
 
     <!-- Las otras pantallas accesibles desde la barra inferior -->
-    <!-- <fragment
-        android:id="@+id/inventory_fragment"
+    <fragment
+        android:id="@+id/navigation_inventory"
         android:name="uva.smov.huelgates.ui.inventory.InventoryFragment"
         android:label="fragment_inventory"
         tools:layout="@layout/fragment_inventory" />
 
     <fragment
-        android:id="@+id/map_fragment"
+        android:id="@+id/navigation_map"
         android:name="uva.smov.huelgates.ui.map.MapFragment"
         android:label="fragment_map"
         tools:layout="@layout/fragment_map" />
 
     <fragment
-        android:id="@+id/stats_fragment"
+        android:id="@+id/navigation_stats"
         android:name="uva.smov.huelgates.ui.stats.StatsFragment"
         android:label="fragment_stats"
-        tools:layout="@layout/fragment_stats" /> -->
+        tools:layout="@layout/fragment_stats" />
 
 </navigation>

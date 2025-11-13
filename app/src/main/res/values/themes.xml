@@ -48,6 +48,9 @@
         <!-- 3. Color de los iconos (siempre marrón oscuro) -->
         <item name="itemIconTint">@color/light7</item>
 
+        <!-- 4. ★★★ ESTA ES LA LÍNEA CLAVE ★★★ -->
+        <!-- Asigna nuestro SELECTOR como el fondo para CADA ítem. -->
+        <item name="itemBackground">@drawable/bottom_nav_item_background_selector</item>
     </style>
 
 
