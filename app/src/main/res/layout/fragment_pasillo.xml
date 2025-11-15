@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.pasillo.PasilloFragment">
+
+    <!-- 1. ScrollView para que la imagen sea deslizable -->
+    <HorizontalScrollView
+        android:id="@+id/horizontal_scroll_view_pasillo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <!-- Contenedor para la imagen y futuras áreas clicables -->
+        <FrameLayout
+            android:id="@+id/image_container_pasillo"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/pasillo_background_image"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:contentDescription="Vista panorámica del pasillo del monasterio"
+                android:scaleType="centerCrop"
+                android:src="@drawable/pasillo" />
+
+            <!-- Aquí podrás añadir botones o áreas clicables en el futuro -->
+
+        </FrameLayout>
+
+    </HorizontalScrollView>
+
+    <!-- 2. Botón de volver (fijo) -->
+    <ImageButton
+        android:id="@+id/button_back_to_camino"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Volver al camino"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back" />
+
+</FrameLayout>
