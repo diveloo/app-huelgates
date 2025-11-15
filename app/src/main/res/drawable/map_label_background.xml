@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Color de fondo (el sepia oscuro que ya usamos) -->
+    <solid android:color="#B03A2E28" />
+
+    <!-- Radio de las esquinas (ajusta este valor si quieres más o menos curva) -->
+    <corners android:radius="8dp" />
+
+</shape>
