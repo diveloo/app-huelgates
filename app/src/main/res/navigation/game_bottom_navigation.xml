@@ -41,10 +41,36 @@
                 app:destination="@id/nav_sala_piano"
                 app:enterAnim="@android:anim/fade_in"
                 app:exitAnim="@android:anim/fade_out" />
-            <!-- ★ AÑADE ESTA ACCIÓN PARA NAVEGAR A LA SALA CAPITULAR ★ -->
             <action
                 android:id="@+id/action_pasilloFragment_to_salaCapitularFragment"
                 app:destination="@id/nav_sala_capitular"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+            <action
+                android:id="@+id/action_pasilloFragment_to_iglesiaFragment"
+                app:destination="@id/nav_iglesia"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+            <action
+                android:id="@+id/action_pasilloFragment_to_sotanoFragment"
+                app:destination="@id/nav_sotano"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+            <action
+                android:id="@+id/action_pasilloFragment_to_claustroFragment"
+                app:destination="@id/nav_claustro"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_iglesia"
+            android:name="uva.smov.huelgates.ui.iglesia.IglesiaFragment"
+            android:label="IglesiaFragment"
+            tools:layout="@layout/fragment_iglesia">
+            <action
+                android:id="@+id/action_iglesiaFragment_to_salaSepulcroFragment"
+                app:destination="@id/nav_sala_sepulcro"
                 app:enterAnim="@android:anim/fade_in"
                 app:exitAnim="@android:anim/fade_out" />
         </fragment>
@@ -55,12 +81,30 @@
             android:label="SalaPianoFragment"
             tools:layout="@layout/fragment_sala_piano" />
 
-        <!-- ★ AÑADE EL NUEVO FRAGMENTO DE LA SALA CAPITULAR ★ -->
         <fragment
             android:id="@+id/nav_sala_capitular"
             android:name="uva.smov.huelgates.ui.capitular.SalaCapitularFragment"
             android:label="SalaCapitularFragment"
             tools:layout="@layout/fragment_sala_capitular" />
+
+        <fragment
+            android:id="@+id/nav_sala_sepulcro"
+            android:name="uva.smov.huelgates.ui.sepulcro.SepulcroFragment"
+            android:label="SalaSepulcroFragment"
+            tools:layout="@layout/fragment_sala_sepulcro" />
+
+        <fragment
+            android:id="@+id/nav_sotano"
+            android:name="uva.smov.huelgates.ui.sotano.SotanoFragment"
+            android:label="SotanoFragment"
+            tools:layout="@layout/fragment_sotano" />
+
+        <!-- ★★★ THIS IS THE MISSING PART ★★★ -->
+        <fragment
+            android:id="@+id/nav_claustro"
+            android:name="uva.smov.huelgates.ui.claustro.ClaustroFragment"
+            android:label="ClaustroFragment"
+            tools:layout="@layout/fragment_claustro" />
 
     </navigation>
 

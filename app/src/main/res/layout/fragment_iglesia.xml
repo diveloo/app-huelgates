@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.iglesia.IglesiaFragment">
+
+    <!-- ScrollView para la imagen deslizable -->
+    <HorizontalScrollView
+        android:id="@+id/horizontal_scroll_view_iglesia"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <!-- Contenedor para la imagen y futuras áreas clicables -->
+        <FrameLayout
+            android:id="@+id/image_container_iglesia"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/iglesia_background_image"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:contentDescription="Vista de la Iglesia"
+                android:scaleType="centerCrop"
+                android:src="@drawable/iglesia" />
+
+            <!-- ★★★ ZONA DE CLIC CORREGIDA PARA LA PUERTA DEL SEPULCRO (LATERAL DERECHA) ★★★ -->
+            <View
+                android:id="@+id/click_area_puerta_sepulcro"
+                android:layout_width="100dp"
+                android:layout_height="200dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="40dp"
+                android:layout_marginBottom="15dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Entrar a la Sala del Sepulcro" />
+
+
+        </FrameLayout>
+    </HorizontalScrollView>
+
+    <!-- Botón de volver (fijo) -->
+    <ImageButton
+        android:id="@+id/button_back_to_pasillo_from_iglesia"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Volver al pasillo"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back" />
+
+</FrameLayout>

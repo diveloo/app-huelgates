@@ -54,11 +54,32 @@ class PasilloFragment : Fragment() {
             findNavController().navigate(R.id.action_pasilloFragment_to_salaPianoFragment)
         }
 
-        // ★★★ LÓGICA NUEVA PARA ENTRAR A LA SALA CAPITULAR ★★★
+        // Lógica para entrar a la Sala Capitular
         binding.clickAreaPuertaCapitular.setOnClickListener {
-            playSound(R.raw.abrir_puerta) // Reutilizamos el mismo sonido
+            playSound(R.raw.abrir_puerta)
             locationViewModel.updateLocation("CAPITULAR")
             findNavController().navigate(R.id.action_pasilloFragment_to_salaCapitularFragment)
+        }
+
+        // Lógica para entrar a la Iglesia
+        binding.clickAreaPuertaIglesia.setOnClickListener {
+            playSound(R.raw.abrir_puerta)
+            locationViewModel.updateLocation("IGLESIA")
+            findNavController().navigate(R.id.action_pasilloFragment_to_iglesiaFragment)
+        }
+
+        // Lógica para entrar al Sótano
+        binding.clickAreaPuertaSotano.setOnClickListener {
+            playSound(R.raw.abrir_puerta)
+            locationViewModel.updateLocation("SOTANO")
+            findNavController().navigate(R.id.action_pasilloFragment_to_sotanoFragment)
+        }
+
+        // ★★★ LÓGICA NUEVA PARA ENTRAR AL CLAUSTRO ★★★
+        binding.clickAreaPuertaClaustro.setOnClickListener {
+            playSound(R.raw.abrir_puerta) // Reutilizamos el sonido
+            locationViewModel.updateLocation("CLAUSTRO") // Actualiza la ubicación
+            findNavController().navigate(R.id.action_pasilloFragment_to_claustroFragment) // Navega
         }
     }
 
