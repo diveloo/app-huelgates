@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentCaminoBinding // Importa el ViewBinding generado
 
 class CaminoFragment : Fragment() {
@@ -13,6 +14,8 @@ class CaminoFragment : Fragment() {
     private var _binding: FragmentCaminoBinding? = null
     // Esta propiedad solo es válida entre onCreateView y onDestroyView.
     private val binding get() = _binding!!
+
+    private var isShovelPicked = false;
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -34,7 +37,15 @@ class CaminoFragment : Fragment() {
 
         // Aquí puedes añadir la lógica para otros elementos interactivos
         // Por ejemplo, si la carretilla fuera un botón:
-        // binding.carretilla.setOnClickListener { ... }
+        binding.clickAreaCarretilla.setOnClickListener {
+            if(!isShovelPicked){
+                binding.caminoBackgroundImage.setImageResource(R.drawable.camino2)
+
+                it.visibility = View.GONE
+
+                isShovelPicked = true;
+            }
+        }
     }
 
     override fun onDestroyView() {

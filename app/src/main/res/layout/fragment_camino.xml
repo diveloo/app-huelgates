@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ★★★ PASO 1: Usar un FrameLayout como contenedor principal ★★★ -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.camino.CaminoFragment">
 
-    <!-- ★★★ PASO 2: El ScrollView ahora está DENTRO del FrameLayout ★★★ -->
-    <!-- Ocupa toda la pantalla, pero está en una capa inferior. -->
     <HorizontalScrollView
         android:id="@+id/horizontal_scroll_view_camino"
         android:layout_width="match_parent"
@@ -16,8 +13,9 @@
         android:overScrollMode="never"
         android:scrollbars="none">
 
-        <!-- La imagen sigue dentro de su propio FrameLayout para el desplazamiento -->
+        <!-- El FrameLayout que contiene los elementos que se desplazan -->
         <FrameLayout
+            android:id="@+id/image_container_camino"
             android:layout_width="wrap_content"
             android:layout_height="match_parent">
 
@@ -30,13 +28,27 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/camino" />
 
+            <!-- ★★★ NUEVO BOTÓN INVISIBLE SOBRE LA CARRETILLA ★★★ -->
+            <!--
+                Esta es la zona de clic. Está dentro del mismo FrameLayout
+                que la imagen, por lo que se desplazará junto a ella.
+                Ajusta los márgenes y el tamaño para que encaje bien.
+            -->
+            <View
+                android:id="@+id/click_area_carretilla"
+                android:layout_width="250dp"
+                android:layout_height="200dp"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="80dp"
+                android:layout_marginBottom="50dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Tocar la carretilla" />
+
         </FrameLayout>
 
     </HorizontalScrollView>
 
-    <!-- ★★★ PASO 3: El botón de volver está FUERA del ScrollView ★★★ -->
-    <!-- Ahora es un "hermano" del ScrollView, por lo que no se desplaza. -->
-    <!-- Se posiciona en la esquina inferior izquierda del FrameLayout principal. -->
+    <!-- Botón de volver (fijo) -->
     <ImageButton
         android:id="@+id/button_back_to_arco"
         android:layout_width="64dp"
