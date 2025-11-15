@@ -15,6 +15,12 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent">
 
+        <!-- ★★★ BOTÓN INVISIBLE AÑADIDO AQUÍ ★★★ -->
+        <!--
+            - android:layout_gravity: Lo posiciona dentro del FrameLayout.
+            - android:layout_marginTop/marginStart: Ajusta su posición exacta sobre la puerta del arco.
+            - Tienes que ajustar los valores de los márgenes y del tamaño para que encaje perfectamente.
+        -->
         <ImageView
             android:id="@+id/imageView3"
             android:layout_width="wrap_content"
@@ -24,19 +30,13 @@
             android:src="@drawable/arco"
             tools:ignore="ContentDescription" />
 
-        <!-- ★★★ BOTÓN INVISIBLE AÑADIDO AQUÍ ★★★ -->
-        <!--
-            - android:layout_gravity: Lo posiciona dentro del FrameLayout.
-            - android:layout_marginTop/marginStart: Ajusta su posición exacta sobre la puerta del arco.
-            - Tienes que ajustar los valores de los márgenes y del tamaño para que encaje perfectamente.
-        -->
         <Button
             android:id="@+id/button_to_camino"
-            android:layout_width="170dp"
-            android:layout_height="200dp"
+            android:layout_width="100dp"
+            android:layout_height="150dp"
             android:layout_gravity="center"
-            android:layout_marginStart="50dp"
-            android:layout_marginTop="100dp"
+            android:layout_marginStart="7dp"
+            android:layout_marginTop="120dp"
             android:background="@android:color/transparent"
             android:contentDescription="Avanzar hacia el camino" />
 
