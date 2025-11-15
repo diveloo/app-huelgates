@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentArcoBinding // 1. Importa el View Binding
 
 class ArcoFragment : Fragment() {
@@ -39,6 +41,11 @@ class ArcoFragment : Fragment() {
                 val scrollTo = (imageWidth - screenWidth) / 2
                 binding.horizontalScrollView.scrollTo(scrollTo, 0)
             }
+        }
+
+        binding.buttonToCamino.setOnClickListener {
+            // Navega hacia CaminoFragment usando la acción que definimos
+            findNavController().navigate(R.id.action_arcoFragment_to_caminoFragment)
         }
     }
 

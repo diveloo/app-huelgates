@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.camino.CaminoFragment">
+
+    <!-- Imagen de fondo que ocupa toda la pantalla -->
+    <ImageView
+        android:id="@+id/camino_background_image"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="Vista del camino hacia el palacio"
+        android:scaleType="centerCrop"
+        android:src="@drawable/camino"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Botón de flecha para volver atrás -->
+    <!-- Anclado abajo a la izquierda -->
+    <ImageButton
+        android:id="@+id/button_back_to_arco"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Volver al arco"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Puedes añadir aquí otros elementos interactivos si los necesitas,
+         por ejemplo, la carretilla si se puede hacer clic en ella -->
+
+</androidx.constraintlayout.widget.ConstraintLayout>
