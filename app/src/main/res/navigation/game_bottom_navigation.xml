@@ -3,9 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/game_navigation"
-    app:startDestination="@id/nav_home"> <!-- Esto ya está bien, apunta al ID del include. -->
-
-    <!-- Las otras pantallas accesibles desde la barra inferior -->
+    app:startDestination="@id/nav_home">
 
     <navigation android:id="@+id/nav_home"
         app:startDestination="@id/nav_arco">
@@ -14,44 +12,48 @@
             android:name="uva.smov.huelgates.ui.arco.ArcoFragment"
             android:label="Arco Mudéjar"
             tools:layout="@layout/fragment_arco" >
-
             <action
                 android:id="@+id/action_arcoFragment_to_caminoFragment"
                 app:destination="@id/nav_camino"
                 app:enterAnim="@android:anim/fade_in"
-                app:exitAnim="@android:anim/fade_out"
-                app:popEnterAnim="@android:anim/fade_in"
-                app:popExitAnim="@android:anim/fade_out"
-                />
+                app:exitAnim="@android:anim/fade_out" />
         </fragment>
-
 
         <fragment
             android:id="@+id/nav_camino"
             android:name="uva.smov.huelgates.ui.camino.CaminoFragment"
             android:label="CaminoFragment"
             tools:layout="@layout/fragment_camino">
-
-            <!-- ★ 1. AÑADE ESTA ACCIÓN PARA NAVEGAR AL PASILLO ★ -->
             <action
                 android:id="@+id/action_caminoFragment_to_pasilloFragment"
                 app:destination="@id/nav_pasillo"
                 app:enterAnim="@android:anim/fade_in"
-                app:exitAnim="@android:anim/fade_out"
-                app:popEnterAnim="@android:anim/fade_in"
-                app:popExitAnim="@android:anim/fade_out" />
+                app:exitAnim="@android:anim/fade_out" />
         </fragment>
 
-        <!-- ★ 2. AÑADE EL NUEVO FRAGMENTO DEL PASILLO ★ -->
         <fragment
             android:id="@+id/nav_pasillo"
             android:name="uva.smov.huelgates.ui.pasillo.PasilloFragment"
             android:label="PasilloFragment"
-            tools:layout="@layout/fragment_pasillo" />
+            tools:layout="@layout/fragment_pasillo" >
+            <!-- ★ AÑADE ESTA ACCIÓN PARA NAVEGAR A LA SALA DEL PIANO ★ -->
+            <action
+                android:id="@+id/action_pasilloFragment_to_salaPianoFragment"
+                app:destination="@id/nav_sala_piano"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <!-- ★ AÑADE EL NUEVO FRAGMENTO DE LA SALA DEL PIANO ★ -->
+        <fragment
+            android:id="@+id/nav_sala_piano"
+            android:name="uva.smov.huelgates.ui.piano.SalaPianoFragment"
+            android:label="SalaPianoFragment"
+            tools:layout="@layout/fragment_sala_piano" />
 
     </navigation>
 
-
+    <!-- Fragmentos de la barra inferior -->
     <fragment
         android:id="@+id/nav_inventory"
         android:name="uva.smov.huelgates.ui.inventory.InventoryFragment"
@@ -67,6 +69,4 @@
         android:name="uva.smov.huelgates.ui.map.MapFragment"
         android:label="fragment_map"
         tools:layout="@layout/fragment_map" />
-
-
 </navigation>
