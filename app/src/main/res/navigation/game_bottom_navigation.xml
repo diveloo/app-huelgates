@@ -15,11 +15,17 @@
                 android:label="Arco Mudéjar"
                 tools:layout="@layout/fragment_arco" >
 
-                    <!-- Acción para ir desde el Arco HACIA el Camino -->
-                    <action
-                        android:id="@+id/action_arcoFragment_to_caminoFragment"
-                        app:destination="@id/nav_camino" />
+                <!-- ★★★ FORMA FÁCIL Y RÁPIDA ★★★ -->
+                <action
+                    android:id="@+id/action_arcoFragment_to_caminoFragment"
+                    app:destination="@id/nav_camino"
+                    app:enterAnim="@android:anim/fade_in"
+                    app:exitAnim="@android:anim/fade_out"
+                    app:popEnterAnim="@android:anim/fade_in"
+                    app:popExitAnim="@android:anim/fade_out"
+                    />
             </fragment>
+
 
             <fragment
                 android:id="@+id/nav_camino"
