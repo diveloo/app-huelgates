@@ -40,6 +40,17 @@
                 android:background="@android:color/transparent"
                 android:contentDescription="Entrar a la Sala del Piano" />
 
+            <View
+                android:id="@+id/click_area_puerta_capitular"
+                android:layout_width="140dp"
+                android:layout_height="320dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="25dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Entrar a la Sala Capitular" />
+
+
         </FrameLayout>
 
 

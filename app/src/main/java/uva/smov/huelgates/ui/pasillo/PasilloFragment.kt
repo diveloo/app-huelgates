@@ -47,18 +47,21 @@ class PasilloFragment : Fragment() {
             findNavController().popBackStack()
         }
 
-        // LÓGICA PARA ENTRAR A LA SALA DEL PIANO (CON SONIDO)
+        // Lógica para entrar a la Sala del Piano
         binding.clickAreaPuertaPiano.setOnClickListener {
-            // ★ 2. Reproduce el sonido de abrir puerta
             playSound(R.raw.abrir_puerta)
-
-            // Actualiza la ubicación en el ViewModel
             locationViewModel.updateLocation("PIANO")
-
-            // Navega al nuevo fragmento
             findNavController().navigate(R.id.action_pasilloFragment_to_salaPianoFragment)
         }
+
+        // ★★★ LÓGICA NUEVA PARA ENTRAR A LA SALA CAPITULAR ★★★
+        binding.clickAreaPuertaCapitular.setOnClickListener {
+            playSound(R.raw.abrir_puerta) // Reutilizamos el mismo sonido
+            locationViewModel.updateLocation("CAPITULAR")
+            findNavController().navigate(R.id.action_pasilloFragment_to_salaCapitularFragment)
+        }
     }
+
 
     // ★ 3. Función reutilizable para reproducir sonidos
     private fun playSound(soundId: Int) {
