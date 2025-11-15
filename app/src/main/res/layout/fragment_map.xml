@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.map.MapFragment">
 
     <!-- Imagen del mapa de fondo -->
-
-    <!-- Etiqueta: Claustro -->
-
     <ImageView
         android:id="@+id/map_image"
         android:layout_width="0dp"
@@ -19,64 +15,102 @@
         android:src="@drawable/mapa"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/label_claustro"
+    <!-- ==================================================================== -->
+    <!-- Etiqueta: Claustro                                                 -->
+    <!-- ==================================================================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/sticker_claustro"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="serif"
         android:rotation="-5"
-        android:shadowColor="#000000"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="3"
-        android:text="CLAUSTRO"
-        android:textColor="#E4D5B7"
-        android:textSize="20sp"
-        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.683"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.149" />
+        app:layout_constraintVertical_bias="0.149">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/map_label_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/label_claustro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="CLAUSTRO"
+            android:textColor="#E4D5B7"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ImageView
         android:id="@+id/indicator_claustro"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:src="@drawable/indicator_location_empty"
-        app:layout_constraintEnd_toEndOf="@id/label_claustro"
-        app:layout_constraintStart_toStartOf="@id/label_claustro"
-        app:layout_constraintTop_toBottomOf="@id/label_claustro" />
+        app:layout_constraintEnd_toEndOf="@id/sticker_claustro"
+        app:layout_constraintStart_toStartOf="@id/sticker_claustro"
+        app:layout_constraintTop_toBottomOf="@id/sticker_claustro" />
 
-    <!-- Etiqueta: Sala del Sepulcro -->
-
-    <TextView
-        android:id="@+id/label_sepulcro"
+    <!-- ==================================================================== -->
+    <!-- Etiqueta: Sala del Sepulcro                                        -->
+    <!-- ==================================================================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/sticker_sepulcro"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="serif"
-        android:gravity="center"
         android:rotation="-8"
-        android:shadowColor="#000000"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="3"
-        android:text="SALA DEL\nSEPULCRO"
-        android:textColor="#E4D5B7"
-        android:textSize="20sp"
-        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.079"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.32" />
+        app:layout_constraintVertical_bias="0.32">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/map_label_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/label_sepulcro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="SALA DEL\nSEPULCRO"
+            android:textColor="#E4D5B7"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ImageView
         android:id="@+id/indicator_sepulcro"
@@ -84,64 +118,104 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:src="@drawable/indicator_location_empty"
-        app:layout_constraintEnd_toEndOf="@id/label_sepulcro"
-        app:layout_constraintStart_toStartOf="@id/label_sepulcro"
-        app:layout_constraintTop_toBottomOf="@id/label_sepulcro" />
+        app:layout_constraintEnd_toEndOf="@id/sticker_sepulcro"
+        app:layout_constraintStart_toStartOf="@id/sticker_sepulcro"
+        app:layout_constraintTop_toBottomOf="@id/sticker_sepulcro" />
 
-    <!-- Etiqueta: Iglesia -->
 
-    <TextView
-        android:id="@+id/label_iglesia"
+    <!-- ==================================================================== -->
+    <!-- Etiqueta: Iglesia                                                  -->
+    <!-- ==================================================================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/sticker_iglesia"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="serif"
-        android:shadowColor="#000000"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="3"
-        android:text="IGLESIA"
-        android:textColor="#E4D5B7"
-        android:textSize="18sp"
-        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.25"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.487" />
+        app:layout_constraintVertical_bias="0.487">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/map_label_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/label_iglesia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="IGLESIA"
+            android:textColor="#E4D5B7"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ImageView
         android:id="@+id/indicator_iglesia"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:src="@drawable/indicator_location_empty"
-        app:layout_constraintEnd_toEndOf="@id/label_iglesia"
-        app:layout_constraintStart_toStartOf="@id/label_iglesia"
-        app:layout_constraintTop_toBottomOf="@id/label_iglesia" />
+        app:layout_constraintEnd_toEndOf="@id/sticker_iglesia"
+        app:layout_constraintStart_toStartOf="@id/sticker_iglesia"
+        app:layout_constraintTop_toBottomOf="@id/sticker_iglesia" />
 
-    <!-- Etiqueta: Sala del Piano -->
 
-    <TextView
-        android:id="@+id/label_piano"
+    <!-- ==================================================================== -->
+    <!-- Etiqueta: Sala del Piano                                           -->
+    <!-- ==================================================================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/sticker_piano"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="serif"
-        android:gravity="center"
         android:rotation="6"
-        android:shadowColor="#000000"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="3"
-        android:text="SALA DEL\nPIANO"
-        android:textColor="#E4D5B7"
-        android:textSize="20sp"
-        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.185"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.658" />
+        app:layout_constraintVertical_bias="0.658">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/map_label_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/label_piano"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="SALA DEL\nPIANO"
+            android:textColor="#E4D5B7"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ImageView
         android:id="@+id/indicator_piano"
@@ -149,63 +223,104 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:src="@drawable/indicator_location_empty"
-        app:layout_constraintEnd_toEndOf="@id/label_piano"
-        app:layout_constraintStart_toStartOf="@id/label_piano"
-        app:layout_constraintTop_toBottomOf="@id/label_piano" />
+        app:layout_constraintEnd_toEndOf="@id/sticker_piano"
+        app:layout_constraintStart_toStartOf="@id/sticker_piano"
+        app:layout_constraintTop_toBottomOf="@id/sticker_piano" />
 
-    <!-- Etiqueta: Sótano -->
-    <TextView
-        android:id="@+id/label_sotano"
+
+    <!-- ==================================================================== -->
+    <!-- Etiqueta: Sótano                                                   -->
+    <!-- ==================================================================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/sticker_sotano"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="serif"
-        android:shadowColor="#000000"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="3"
-        android:text="SÓTANO"
-        android:textColor="#E4D5B7"
-        android:textSize="20sp"
-        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.65"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.45" />
+        app:layout_constraintVertical_bias="0.45">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/map_label_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/label_sotano"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="SÓTANO"
+            android:textColor="#E4D5B7"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ImageView
         android:id="@+id/indicator_sotano"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:src="@drawable/indicator_location_empty"
-        app:layout_constraintEnd_toEndOf="@id/label_sotano"
-        app:layout_constraintStart_toStartOf="@id/label_sotano"
-        app:layout_constraintTop_toBottomOf="@id/label_sotano" />
+        app:layout_constraintEnd_toEndOf="@id/sticker_sotano"
+        app:layout_constraintStart_toStartOf="@id/sticker_sotano"
+        app:layout_constraintTop_toBottomOf="@id/sticker_sotano" />
 
-    <!-- Etiqueta: Sala Capitular -->
 
-    <TextView
-        android:id="@+id/label_capitular"
+    <!-- ==================================================================== -->
+    <!-- Etiqueta: Sala Capitular                                           -->
+    <!-- ==================================================================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/sticker_capitular"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="serif"
-        android:gravity="center"
         android:rotation="5"
-        android:shadowColor="#000000"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="3"
-        android:text="SALA\nCAPITULAR"
-        android:textColor="#E4D5B7"
-        android:textSize="20sp"
-        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.786"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.642" />
+        app:layout_constraintVertical_bias="0.642">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/map_label_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/label_capitular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="SALA\nCAPITULAR"
+            android:textColor="#E4D5B7"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ImageView
         android:id="@+id/indicator_capitular"
@@ -213,65 +328,104 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:src="@drawable/indicator_location_empty"
-        app:layout_constraintEnd_toEndOf="@id/label_capitular"
-        app:layout_constraintStart_toStartOf="@id/label_capitular"
-        app:layout_constraintTop_toBottomOf="@id/label_capitular" />
+        app:layout_constraintEnd_toEndOf="@id/sticker_capitular"
+        app:layout_constraintStart_toStartOf="@id/sticker_capitular"
+        app:layout_constraintTop_toBottomOf="@id/sticker_capitular" />
 
-    <!-- Etiqueta: Camino -->
 
-    <TextView
-        android:id="@+id/label_camino"
+    <!-- ==================================================================== -->
+    <!-- Etiqueta: Camino                                                   -->
+    <!-- ==================================================================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/sticker_camino"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="serif"
-        android:shadowColor="#000000"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="3"
-        android:text="CAMINO"
-        android:textColor="#E4D5B7"
-        android:textSize="20sp"
-        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.588"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.818" />
+        app:layout_constraintVertical_bias="0.818">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/map_label_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/label_camino"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="CAMINO"
+            android:textColor="#E4D5B7"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ImageView
         android:id="@+id/indicator_camino"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:src="@drawable/indicator_location_empty"
-        app:layout_constraintEnd_toEndOf="@id/label_camino"
-        app:layout_constraintStart_toStartOf="@id/label_camino"
-        app:layout_constraintTop_toBottomOf="@id/label_camino" />
+        app:layout_constraintEnd_toEndOf="@id/sticker_camino"
+        app:layout_constraintStart_toStartOf="@id/sticker_camino"
+        app:layout_constraintTop_toBottomOf="@id/sticker_camino" />
 
 
-    <!-- Etiqueta: Arco Mudéjar -->
-
-    <TextView
-        android:id="@+id/label_arco"
+    <!-- ==================================================================== -->
+    <!-- Etiqueta: Arco Mudéjar                                             -->
+    <!-- ==================================================================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/sticker_arco"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="serif"
-        android:gravity="center"
         android:rotation="-8"
-        android:shadowColor="#000000"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="3"
-        android:text="ARCO\nMUDÉJAR"
-        android:textColor="#E4D5B7"
-        android:textSize="20sp"
-        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.893"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.902" />
+        app:layout_constraintVertical_bias="0.902">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/map_label_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/label_arco"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="ARCO\nMUDÉJAR"
+            android:textColor="#E4D5B7"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ImageView
         android:id="@+id/indicator_arco"
@@ -279,8 +433,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:src="@drawable/indicator_location"
-        app:layout_constraintEnd_toEndOf="@id/label_arco"
-        app:layout_constraintStart_toStartOf="@id/label_arco"
-        app:layout_constraintTop_toBottomOf="@id/label_arco" />
+        app:layout_constraintEnd_toEndOf="@id/sticker_arco"
+        app:layout_constraintStart_toStartOf="@id/sticker_arco"
+        app:layout_constraintTop_toBottomOf="@id/sticker_arco" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
