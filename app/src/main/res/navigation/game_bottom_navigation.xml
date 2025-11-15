@@ -3,32 +3,51 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/game_navigation"
-    app:startDestination="@id/navigation_home"> <!-- Esto ya está bien, apunta al ID del include. -->
+    app:startDestination="@id/nav_home"> <!-- Esto ya está bien, apunta al ID del include. -->
 
     <!-- Las otras pantallas accesibles desde la barra inferior -->
 
-        <navigation android:id="@+id/navigation_home"
-            app:startDestination="@id/arcoFragment">
+        <navigation android:id="@+id/nav_home"
+            app:startDestination="@id/nav_arco">
             <fragment
-                android:id="@+id/arcoFragment"
+                android:id="@+id/nav_arco"
                 android:name="uva.smov.huelgates.ui.arco.ArcoFragment"
-                android:label="ArcoFragment"
-                tools:layout="@layout/fragment_arco"/>
+                android:label="Arco Mudéjar"
+                tools:layout="@layout/fragment_arco" >
+
+                <!-- ★★★ FORMA FÁCIL Y RÁPIDA ★★★ -->
+                <action
+                    android:id="@+id/action_arcoFragment_to_caminoFragment"
+                    app:destination="@id/nav_camino"
+                    app:enterAnim="@android:anim/fade_in"
+                    app:exitAnim="@android:anim/fade_out"
+                    app:popEnterAnim="@android:anim/fade_in"
+                    app:popExitAnim="@android:anim/fade_out"
+                    />
+            </fragment>
+
+
+            <fragment
+                android:id="@+id/nav_camino"
+                android:name="uva.smov.huelgates.ui.camino.CaminoFragment"
+                android:label="CaminoFragment"
+                tools:layout="@layout/fragment_camino"/>
+
         </navigation>
 
 
         <fragment
-            android:id="@+id/navigation_inventory"
+            android:id="@+id/nav_inventory"
             android:name="uva.smov.huelgates.ui.inventory.InventoryFragment"
             android:label="fragment_inventory"
             tools:layout="@layout/fragment_inventory" />
         <fragment
-            android:id="@+id/navigation_stats"
+            android:id="@+id/nav_stats"
             android:name="uva.smov.huelgates.ui.stats.StatsFragment"
             android:label="fragment_stats"
             tools:layout="@layout/fragment_stats" />
         <fragment
-            android:id="@+id/navigation_map"
+            android:id="@+id/nav_map"
             android:name="uva.smov.huelgates.ui.map.MapFragment"
             android:label="fragment_map"
             tools:layout="@layout/fragment_map" />

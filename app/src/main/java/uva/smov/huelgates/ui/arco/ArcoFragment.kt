@@ -1,16 +1,18 @@
 package uva.smov.huelgates.ui.arco
 
+import android.media.MediaPlayer // ★★★ 1. Importa la clase MediaPlayer ★★★
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import uva.smov.huelgates.databinding.FragmentArcoBinding // 1. Importa el View Binding
+import androidx.navigation.fragment.findNavController
+import uva.smov.huelgates.R
+import uva.smov.huelgates.databinding.FragmentArcoBinding
 
 class ArcoFragment : Fragment() {
 
     private var _binding: FragmentArcoBinding? = null
-    // Esta propiedad solo es válida entre onCreateView y onDestroyView.
     private val binding get() = _binding!!
 
     override fun onCreateView(
@@ -18,32 +20,51 @@ class ArcoFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentArcoBinding.inflate(inflater, container, false) // 2. Infla la vista con View Binding
+        _binding = FragmentArcoBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // 3. Añade el código para centrar la imagen
-        // Usamos post para asegurarnos de que la vista ya se ha medido y dibujado en la pantalla.
+        // Tu código para centrar el ScrollView
         binding.horizontalScrollView.post {
-            // Calculamos el ancho total de la imagen
             val imageWidth = binding.imageView3.width
-            // Calculamos el ancho de la pantalla visible dentro del ScrollView
             val screenWidth = binding.horizontalScrollView.width
-
-            // Si la imagen es más ancha que la pantalla, la centramos
             if (imageWidth > screenWidth) {
-                // La posición para centrar es (ancho total - ancho pantalla) / 2
                 val scrollTo = (imageWidth - screenWidth) / 2
                 binding.horizontalScrollView.scrollTo(scrollTo, 0)
             }
+        }
+
+        binding.buttonToCamino.setOnClickListener {
+            // ★★★ 2. Llama a la función para reproducir el sonido ★★★
+            playSound()
+
+            // Navega al siguiente fragmento
+            findNavController().navigate(R.id.action_arcoFragment_to_caminoFragment)
+        }
+    }
+
+    // ★★★ 3. Crea la función para reproducir el sonido ★★★
+    private fun playSound() {
+        // Obtenemos el contexto de forma segura
+        context?.let { ctx ->
+            // Creamos una instancia de MediaPlayer con nuestro recurso de sonido
+            val mediaPlayer = MediaPlayer.create(ctx, R.raw.footsteps) // Usa el nombre de tu archivo
+
+            // Es una buena práctica liberar los recursos cuando el sonido termina
+            mediaPlayer.setOnCompletionListener { mp ->
+                mp.release()
+            }
+
+            // Iniciamos la reproducción
+            mediaPlayer.start()
         }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding = null // 4. Limpia la referencia al binding para evitar fugas de memoria
+        _binding = null
     }
 }
