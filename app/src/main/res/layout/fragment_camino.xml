@@ -28,13 +28,7 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/camino" />
 
-            <!-- ★★★ NUEVO BOTÓN INVISIBLE SOBRE LA CARRETILLA ★★★ -->
-            <!--
-                Esta es la zona de clic. Está dentro del mismo FrameLayout
-                que la imagen, por lo que se desplazará junto a ella.
-                Ajusta los márgenes y el tamaño para que encaje bien.
-            -->
-            <!-- ★★★ ZONA DE CLIC DEFINITIVA PARA LA PALA ★★★ -->
+            <!-- Zona de clic para la pala -->
             <View
                 android:id="@+id/click_area_carretilla"
                 android:layout_width="40dp"
@@ -45,9 +39,14 @@
                 android:background="@android:color/transparent"
                 android:contentDescription="Tocar la carretilla" />
 
-
-
-
+            <View
+                android:id="@+id/click_area_puerta_monasterio"
+                android:layout_width="120dp"
+                android:layout_height="250dp"
+                android:layout_gravity="center"
+                android:layout_marginStart="50dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Entrar al monasterio" />
 
         </FrameLayout>
 
