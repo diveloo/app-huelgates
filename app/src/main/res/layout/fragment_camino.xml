@@ -34,15 +34,20 @@
                 que la imagen, por lo que se desplazará junto a ella.
                 Ajusta los márgenes y el tamaño para que encaje bien.
             -->
+            <!-- ★★★ ZONA DE CLIC DEFINITIVA PARA LA PALA ★★★ -->
             <View
                 android:id="@+id/click_area_carretilla"
-                android:layout_width="250dp"
-                android:layout_height="200dp"
+                android:layout_width="40dp"
+                android:layout_height="90dp"
                 android:layout_gravity="bottom|end"
-                android:layout_marginEnd="80dp"
-                android:layout_marginBottom="50dp"
+                android:layout_marginEnd="70dp"
+                android:layout_marginBottom="140dp"
                 android:background="@android:color/transparent"
                 android:contentDescription="Tocar la carretilla" />
+
+
+
+
 
         </FrameLayout>
 
