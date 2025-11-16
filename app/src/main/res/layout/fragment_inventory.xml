@@ -1,151 +1,184 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="top|center_horizontal"
-    android:padding="24dp"
     android:background="#F5F0E5"
+    android:paddingStart="24dp"
+    android:paddingTop="24dp"
+    android:paddingEnd="24dp"
     tools:context=".ui.inventory.InventoryFragment">
 
     <!-- Imagen de la Mochila -->
     <ImageView
         android:id="@+id/backpack_image"
-        android:layout_width="180dp"
-        android:layout_height="180dp"
-        android:src="@drawable/mochila"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:contentDescription="Mochila del inventario"
-        android:layout_marginBottom="24dp"/>
+        android:src="@drawable/mochila"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.4" /> <!-- Reducido un poco para dar más espacio vertical -->
 
     <!-- Título: Útiles -->
     <TextView
         android:id="@+id/title_tools"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Útiles"
-        android:textSize="22sp"
-        android:textColor="#5D4037"
+        android:layout_marginTop="16dp"
         android:fontFamily="serif"
-        android:layout_marginBottom="12dp"/>
+        android:text="Útiles"
+        android:textColor="#5D4037"
+        android:textSize="22sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/backpack_image" />
 
-    <!-- Cuadrícula para Útiles -->
-    <GridLayout
-        android:layout_width="wrap_content"
+    <!-- Flow para organizar los Útiles -->
+    <androidx.constraintlayout.helper.widget.Flow
+        android:id="@+id/flow_tools"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:columnCount="3"
-        android:rowCount="1"
-        android:orientation="horizontal"
-        android:layout_marginBottom="24dp">
+        android:layout_marginTop="8dp"
+        app:constraint_referenced_ids="item_llave,item_pala,item_util_vacio"
+        app:flow_horizontalGap="16dp"
+        app:flow_horizontalStyle="packed"
+        app:flow_maxElementsWrap="3"
+        app:flow_wrapMode="chain"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title_tools" />
 
-        <!-- Slot 1: Llave -->
-        <ImageView
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:src="@drawable/llave"
-            android:background="@drawable/inventory_slot_background"
-            android:padding="12dp"
-            android:layout_marginEnd="12dp"
-            android:contentDescription="Llave" />
+    <!-- Items de Útiles -->
+    <ImageView
+        android:id="@+id/item_llave"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Llave"
+        android:padding="12dp"
+        android:src="@drawable/llave"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintHorizontal_weight="1" />
 
-        <!-- Slot 2: Pala -->
-        <ImageView
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:src="@drawable/pala"
-            android:background="@drawable/inventory_slot_background"
-            android:padding="12dp"
-            android:layout_marginEnd="12dp"
-            android:contentDescription="Pala" />
+    <ImageView
+        android:id="@+id/item_pala"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Pala"
+        android:padding="12dp"
+        android:src="@drawable/pala"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintHorizontal_weight="1" />
 
-        <!-- Slot 3: Vacío -->
-        <View
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:background="@drawable/inventory_slot_background" />
+    <View
+        android:id="@+id/item_util_vacio"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/inventory_slot_background"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintHorizontal_weight="1" />
 
-    </GridLayout>
 
     <!-- Título: Objetos de Maria de Molina -->
     <TextView
         android:id="@+id/title_quest_items"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Objetos de Maria de Molina"
-        android:textSize="22sp"
-        android:textColor="#5D4037"
+        android:layout_marginTop="24dp"
         android:fontFamily="serif"
-        android:layout_marginBottom="12dp"/>
+        android:text="Objetos de Maria de Molina"
+        android:textColor="#5D4037"
+        android:textSize="22sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/flow_tools" />
 
-    <!-- Cuadrícula para Objetos de Misión -->
-    <GridLayout
-        android:layout_width="wrap_content"
+    <!-- Flow para organizar los Objetos de Misión -->
+    <androidx.constraintlayout.helper.widget.Flow
+        android:id="@+id/flow_quest_items"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:columnCount="3"
-        android:rowCount="2"
-        android:orientation="horizontal">
+        android:layout_marginTop="8dp"
+        app:constraint_referenced_ids="item_corona,item_gema_roja,item_gema_azul,item_gema_morada,item_gema_naranja,item_gema_verde"
+        app:flow_horizontalGap="16dp"
+        app:flow_verticalGap="16dp"
+        app:flow_horizontalStyle="packed"
+        app:flow_maxElementsWrap="3"
+        app:flow_wrapMode="chain"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title_quest_items" />
 
-        <!-- Slot 1: Corona -->
-        <ImageView
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:src="@drawable/corona_huecos"
-            android:background="@drawable/inventory_slot_background"
-            android:padding="12dp"
-            android:layout_marginEnd="12dp"
-            android:layout_marginBottom="12dp"
-            android:contentDescription="Corona" />
+    <!-- Items de Misión -->
+    <ImageView
+        android:id="@+id/item_corona"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Corona"
+        android:padding="12dp"
+        android:src="@drawable/corona_huecos"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintHorizontal_weight="1" />
 
-        <!-- Slot 2: Gema Roja -->
-        <ImageView
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:src="@drawable/gema_roja"
-            android:background="@drawable/inventory_slot_background"
-            android:padding="16dp"
-            android:layout_marginEnd="12dp"
-            android:layout_marginBottom="12dp"
-            android:contentDescription="Gema Roja" />
+    <ImageView
+        android:id="@+id/item_gema_roja"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Gema Roja"
+        android:padding="16dp"
+        android:src="@drawable/gema_roja"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintHorizontal_weight="1" />
 
-        <!-- Slot 3: Gema Azul -->
-        <ImageView
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:src="@drawable/gema_azul"
-            android:background="@drawable/inventory_slot_background"
-            android:padding="16dp"
-            android:layout_marginBottom="12dp"
-            android:contentDescription="Gema Azul" />
+    <ImageView
+        android:id="@+id/item_gema_azul"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Gema Azul"
+        android:padding="16dp"
+        android:src="@drawable/gema_azul"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintHorizontal_weight="1" />
 
-        <!-- Slot 4: Gema Morada -->
-        <ImageView
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:src="@drawable/gema_morada"
-            android:background="@drawable/inventory_slot_background"
-            android:padding="16dp"
-            android:layout_marginEnd="12dp"
-            android:contentDescription="Gema Morada" />
+    <ImageView
+        android:id="@+id/item_gema_morada"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Gema Morada"
+        android:padding="16dp"
+        android:src="@drawable/gema_morada"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintHorizontal_weight="1" />
 
-        <!-- Slot 5: Gema Naranja -->
-        <ImageView
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:src="@drawable/gema_naranja"
-            android:background="@drawable/inventory_slot_background"
-            android:padding="16dp"
-            android:layout_marginEnd="12dp"
-            android:contentDescription="Gema Naranja" />
+    <ImageView
+        android:id="@+id/item_gema_naranja"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Gema Naranja"
+        android:padding="16dp"
+        android:src="@drawable/gema_naranja"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintHorizontal_weight="1" />
 
-        <!-- Slot 6: Gema Verde -->
-        <ImageView
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:src="@drawable/gema_verde"
-            android:background="@drawable/inventory_slot_background"
-            android:padding="16dp"
-            android:contentDescription="Gema Verde" />
+    <ImageView
+        android:id="@+id/item_gema_verde"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Gema Verde"
+        android:padding="16dp"
+        android:src="@drawable/gema_verde"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintHorizontal_weight="1" />
 
-    </GridLayout>
-
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
