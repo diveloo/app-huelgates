@@ -1,6 +1,6 @@
 package uva.smov.huelgates.ui.pasillo
 
-import android.media.MediaPlayer // ★ 1. Importa MediaPlayer
+// import android.media.MediaPlayer // Ya no se necesita esta importación
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -11,6 +11,7 @@ import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentPasilloBinding
+import uva.smov.huelgates.ui.SoundManager // ★ 1. IMPORTA EL GESTOR DE SONIDO UNIFICADO
 
 class PasilloFragment : Fragment() {
 
@@ -49,51 +50,43 @@ class PasilloFragment : Fragment() {
 
         // Lógica para entrar a la Sala del Piano
         binding.clickAreaPuertaPiano.setOnClickListener {
-            playSound(R.raw.abrir_puerta)
+            // ★ 2. LLAMA A playSound() DEL GESTOR CENTRALIZADO ★
+            SoundManager.playSound(requireContext(), R.raw.abrir_puerta)
             locationViewModel.updateLocation("PIANO")
             findNavController().navigate(R.id.action_pasilloFragment_to_salaPianoFragment)
         }
 
         // Lógica para entrar a la Sala Capitular
         binding.clickAreaPuertaCapitular.setOnClickListener {
-            playSound(R.raw.abrir_puerta)
+            SoundManager.playSound(requireContext(), R.raw.abrir_puerta)
             locationViewModel.updateLocation("CAPITULAR")
             findNavController().navigate(R.id.action_pasilloFragment_to_salaCapitularFragment)
         }
 
         // Lógica para entrar a la Iglesia
         binding.clickAreaPuertaIglesia.setOnClickListener {
-            playSound(R.raw.abrir_puerta)
+            SoundManager.playSound(requireContext(), R.raw.abrir_puerta)
             locationViewModel.updateLocation("IGLESIA")
             findNavController().navigate(R.id.action_pasilloFragment_to_iglesiaFragment)
         }
 
         // Lógica para entrar al Sótano
         binding.clickAreaPuertaSotano.setOnClickListener {
-            playSound(R.raw.abrir_puerta)
+            SoundManager.playSound(requireContext(), R.raw.abrir_puerta)
             locationViewModel.updateLocation("SOTANO")
             findNavController().navigate(R.id.action_pasilloFragment_to_sotanoFragment)
         }
 
-        // ★★★ LÓGICA NUEVA PARA ENTRAR AL CLAUSTRO ★★★
+        // Lógica para entrar al Claustro
         binding.clickAreaPuertaClaustro.setOnClickListener {
-            playSound(R.raw.abrir_puerta) // Reutilizamos el sonido
+            SoundManager.playSound(requireContext(), R.raw.abrir_puerta) // Reutilizamos el sonido
             locationViewModel.updateLocation("CLAUSTRO") // Actualiza la ubicación
             findNavController().navigate(R.id.action_pasilloFragment_to_claustroFragment) // Navega
         }
     }
 
 
-    // ★ 3. Función reutilizable para reproducir sonidos
-    private fun playSound(soundId: Int) {
-        context?.let { ctx ->
-            val mediaPlayer = MediaPlayer.create(ctx, soundId)
-            mediaPlayer.setOnCompletionListener { mp ->
-                mp.release() // Libera recursos cuando el sonido termina
-            }
-            mediaPlayer.start()
-        }
-    }
+    // La lógica ahora está completamente centralizada en SoundManager.
 
     override fun onDestroyView() {
         super.onDestroyView()

@@ -11,6 +11,7 @@ import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentIglesiaBinding
+import uva.smov.huelgates.ui.SoundManager
 
 class IglesiaFragment : Fragment() {
 
@@ -48,7 +49,7 @@ class IglesiaFragment : Fragment() {
 
         // ★★★ LÓGICA NUEVA PARA ENTRAR AL SEPULCRO ★★★
         binding.clickAreaPuertaSepulcro.setOnClickListener {
-            // Aquí puedes añadir un sonido si lo deseas. Ej: playSound(R.raw.abrir_puerta)
+            SoundManager.playSound(requireContext(),R.raw.abrir_puerta)
             locationViewModel.updateLocation("SEPULCRO") // Actualiza la ubicación
             findNavController().navigate(R.id.action_iglesiaFragment_to_salaSepulcroFragment) // Navega
         }

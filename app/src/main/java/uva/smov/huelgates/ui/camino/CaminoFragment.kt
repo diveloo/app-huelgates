@@ -1,23 +1,21 @@
-package uva.smov.huelgates.ui.camino // Asegúrate de que el package sea el correcto
-
-import android.media.MediaPlayer // ★ 1. Importa MediaPlayer
+package uva.smov.huelgates.ui.camino// import android.media.MediaPlayer // Ya no se necesita esta importación
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels // ★ 2. Importa el delegado de ViewModel
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
-import uva.smov.huelgates.LocationViewModel // ★ 3. Importa nuestro ViewModel
+import uva.smov.huelgates.LocationViewModel
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentCaminoBinding
+import uva.smov.huelgates.ui.SoundManager // ★ 1. IMPORTA EL GESTOR DE SONIDO UNIFICADO
 
 class CaminoFragment : Fragment() {
 
     private var _binding: FragmentCaminoBinding? = null
     private val binding get() = _binding!!
 
-    // ★ 4. Obtén la instancia del ViewModel compartido
     private val locationViewModel: LocationViewModel by activityViewModels()
 
     private var isShovelPicked = false
@@ -35,7 +33,7 @@ class CaminoFragment : Fragment() {
 
         // Configurar el listener para el botón de volver
         binding.buttonBackToArco.setOnClickListener {
-            // ★ Actualiza la ubicación al volver atrás
+            // Actualiza la ubicación al volver atrás
             locationViewModel.updateLocation("ARCO")
             findNavController().popBackStack()
         }
@@ -46,33 +44,24 @@ class CaminoFragment : Fragment() {
                 binding.caminoBackgroundImage.setImageResource(R.drawable.camino2)
                 it.visibility = View.GONE
                 isShovelPicked = true
+                SoundManager.playSound(requireContext(), R.raw.item_pickup)
             }
         }
 
-        // ★★★ 5. AÑADE LA LÓGICA PARA LA PUERTA DEL MONASTERIO ★★★
+        // Lógica para la puerta del monasterio
         binding.clickAreaPuertaMonasterio.setOnClickListener {
-            // 1. Reproduce el sonido de la puerta
-            playSound(R.raw.abrir_monasterio)
+            // ★ 2. LLAMA A playSound() DEL GESTOR CENTRALIZADO ★
+            SoundManager.playSound(requireContext(), R.raw.abrir_monasterio)
 
             // 2. Actualiza la ubicación en el ViewModel
-            locationViewModel.updateLocation("PASILLO") // Usamos "PASILLO" como identificador
+            locationViewModel.updateLocation("PASILLO")
 
-            // 3. Navega al nuevo fragmento usando la acción que definimos en el nav_graph
+            // 3. Navega al nuevo fragmento
             findNavController().navigate(R.id.action_caminoFragment_to_pasilloFragment)
         }
     }
 
-    // ★ 6. Función reutilizable para reproducir sonidos
-    private fun playSound(soundId: Int) {
-        context?.let { ctx ->
-            val mediaPlayer = MediaPlayer.create(ctx, soundId)
-            mediaPlayer.setOnCompletionListener { mp ->
-                mp.release() // Libera recursos cuando el sonido termina
-            }
-            mediaPlayer.start()
-        }
-    }
-
+    // La lógica ahora está centralizada en SoundManager.
 
     override fun onDestroyView() {
         super.onDestroyView()
