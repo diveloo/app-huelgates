@@ -1,6 +1,6 @@
 package uva.smov.huelgates.ui.arco
 
-import android.media.MediaPlayer
+// import android.media.MediaPlayer // Ya no se necesita esta importación
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -11,6 +11,7 @@ import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentArcoBinding
+import uva.smov.huelgates.ui.SoundManager // ★ 1. IMPORTA EL GESTOR DE SONIDO UNIFICADO
 
 class ArcoFragment : Fragment() {
 
@@ -41,10 +42,11 @@ class ArcoFragment : Fragment() {
         }
 
         binding.buttonToCamino.setOnClickListener {
-            playSound()
+            // ★ 2. LLAMA A playSound() DEL GESTOR CENTRALIZADO ★
+            // La lógica para decidir si el sonido suena o no ya está dentro del SoundManager.
+            SoundManager.playSound(requireContext(), R.raw.footsteps)
 
-            // ★ ESTE ES EL CAMBIO CLAVE ★
-            // Ahora actualizamos la ubicación con una etiqueta String.
+            // Actualizamos la ubicación con una etiqueta String.
             locationViewModel.updateLocation("CAMINO")
 
             // La navegación sigue funcionando igual.
@@ -52,15 +54,7 @@ class ArcoFragment : Fragment() {
         }
     }
 
-    private fun playSound() {
-        context?.let { ctx ->
-            val mediaPlayer = MediaPlayer.create(ctx, R.raw.footsteps)
-            mediaPlayer.setOnCompletionListener { mp ->
-                mp.release()
-            }
-            mediaPlayer.start()
-        }
-    }
+    // Ya no es necesario, hemos centralizado toda la lógica en SoundManager.
 
     override fun onDestroyView() {
         super.onDestroyView()

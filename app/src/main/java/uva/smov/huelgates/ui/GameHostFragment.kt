@@ -5,19 +5,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.view.isEmpty
 import androidx.fragment.app.Fragment
+import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
-import androidx.navigation.ui.NavigationUI
-import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import uva.smov.huelgates.R
-import uva.smov.huelgates.databinding.FragmentGameHostBinding // 1. Importa el View Binding
-import androidx.core.view.isEmpty
-import androidx.navigation.NavOptions
-import androidx.navigation.ui.onNavDestinationSelected
-
-import androidx.navigation.ui.onNavDestinationSelected
-import androidx.navigation.ui.setupWithNavController
+import uva.smov.huelgates.databinding.FragmentGameHostBinding
 
 class GameHostFragment : Fragment() {
 
@@ -29,78 +23,67 @@ class GameHostFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        // Usa View Binding para inflar el layout, es más seguro
         _binding = FragmentGameHostBinding.inflate(inflater, container, false)
         return binding.root
     }
 
-    // En uva/smov/huelgates/ui/GameHostFragment.kt
-
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-
-        // --- INICIO: Lógica para mostrar/ocultar el contador ---
-        // Busca el contador en la Toolbar de la Activity
+        // Lógica de la UI (contador y BottomNavigationView) sin cambios...
         val timerTextView = activity?.findViewById<TextView>(R.id.toolbar_timer)
-        // Lo hace visible cuando se muestra este fragmento
         timerTextView?.visibility = View.VISIBLE
-
-        // --- FIN: Lógica del contador ---
         val bottomNavContainer = binding.bottomNavContainer
         val navHostFragment = childFragmentManager.findFragmentById(R.id.game_nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
 
         if (bottomNavContainer.isEmpty()) {
             val bottomNavView = BottomNavigationView(
-                requireContext(),
-                null,
-                0,
-                R.style.GameBottomNavigationView
+                requireContext(), null, 0, R.style.GameBottomNavigationView
             )
             bottomNavView.inflateMenu(R.menu.bottom_nav_menu)
             bottomNavView.labelVisibilityMode = BottomNavigationView.LABEL_VISIBILITY_LABELED
             bottomNavView.setBackgroundColor(requireContext().getColor(R.color.light1))
 
-            // --- INICIO DE LA IMPLEMENTACIÓN SIMPLIFICADA Y CORRECTA ---
-
-            // 1. GESTIÓN VISUAL: Se encarga solo de resaltar el ítem correcto cuando cambia el destino.
             navController.addOnDestinationChangedListener { _, destination, _ ->
-                // Si el destino tiene un ítem de menú correspondiente, lo marca.
                 bottomNavView.menu.findItem(destination.id)?.isChecked = true
             }
 
-            // 2. GESTIÓN DE CLICS Y ESTADO: Nuestro listener personalizado que hace toda la magia.
             bottomNavView.setOnItemSelectedListener { item ->
                 val builder = NavOptions.Builder()
                     .setLaunchSingleTop(true)
                     .setRestoreState(true)
                     .setPopUpTo(
-                        destinationId = navController.graph.startDestinationId,
+                        navController.graph.startDestinationId,
                         inclusive = false,
                         saveState = true
                     )
-
                 val options = builder.build()
-
                 try {
                     navController.navigate(item.itemId, null, options)
-                    true // Clic manejado
+                    true
                 } catch (e: IllegalArgumentException) {
-                    false // Destino no encontrado, probablemente por un clic rápido
+                    false
                 }
             }
-
-            // --- FIN DE LA IMPLEMENTACIÓN ---
-
             bottomNavContainer.addView(bottomNavView)
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // ★ CORRECCIÓN: Llama a start() en lugar de resume() ★
+        // Esto iniciará la música la primera vez que se entre al fragmento
+        // (si la preferencia está activada) y la reanudará las veces siguientes.
+        SoundManager.startMusic(requireContext())
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding = null // Limpia la referencia para evitar fugas de memoria
+        _binding = null
+        // Consideración: Si este es el único fragmento con música, aquí se podría
+        // llamar a MusicManager.release(), pero si se navega a otro fragmento y
+        // luego se vuelve, la música se crearía de nuevo. La gestión en MainActivity
+        // para release() sigue siendo la más robusta para evitar fugas al cerrar la app.
     }
 }
