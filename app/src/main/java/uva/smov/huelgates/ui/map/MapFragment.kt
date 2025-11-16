@@ -60,7 +60,7 @@ class MapFragment : Fragment() {
             "IGLESIA" -> binding.indicatorIglesia.setImageResource(R.drawable.indicator_location)
             "PIANO" -> binding.indicatorPiano.setImageResource(R.drawable.indicator_location)
             "SEPULCRO" -> binding.indicatorSepulcro.setImageResource(R.drawable.indicator_location)
-            // Añade aquí un 'case' para cada una de tus ubicaciones (Salas)
+            "CAPITULAR" -> binding.indicatorCapitular.setImageResource(R.drawable.indicator_location)
         }
     }
 
