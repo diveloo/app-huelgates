@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
+import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentSalaPianoBinding
 
 class SalaPianoFragment : Fragment() {
@@ -39,12 +40,28 @@ class SalaPianoFragment : Fragment() {
             }
         }
 
+        // Funcionalidad al pulsar en la partitura
+        binding.buttonPartitura.setOnClickListener {
+            binding.salaPianoBackgroundImage.setImageResource(R.drawable.piano_partitura)
+            // Oculta el botón de la partitura para que no se pueda volver a pulsar
+            it.visibility = View.GONE
+            // IMPORTANTE: Se elimina la línea que oculta el botón de volver.
+            // binding.buttonBackToPasillo.visibility = View.GONE
+        }
+
         // Funcionalidad al botón de volver
         binding.buttonBackToPasillo.setOnClickListener {
-            // Actualiza la ubicación en el ViewModel a "PASILLO"
-            locationViewModel.updateLocation("PASILLO")
-            // Vuelve a la pantalla anterior
-            findNavController().popBackStack()
+            // Comprueba si la imagen actual es la partitura
+            if (binding.salaPianoBackgroundImage.drawable.constantState == resources.getDrawable(R.drawable.piano_partitura, null).constantState) {
+                // Si es la partitura, vuelve a la imagen de la sala del piano
+                binding.salaPianoBackgroundImage.setImageResource(R.drawable.salapiano_con)
+                // Y vuelve a mostrar el botón de la partitura
+                binding.buttonPartitura.visibility = View.VISIBLE
+            } else {
+                // Si no, vuelve al pasillo como antes
+                locationViewModel.updateLocation("PASILLO")
+                findNavController().popBackStack()
+            }
         }
     }
 
