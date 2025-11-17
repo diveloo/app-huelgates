@@ -97,6 +97,7 @@
         android:contentDescription="Volver al camino"
         android:padding="8dp"
         android:scaleType="fitCenter"
-        android:src="@drawable/ic_arrow_back" />
+        android:src="@drawable/ic_arrow_back"
+        android:tint="@color/light2"/>
 
 </FrameLayout>

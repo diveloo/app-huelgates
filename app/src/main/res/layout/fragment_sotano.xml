@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -29,6 +30,17 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/sotano" />
 
+            <!-- ★★★ ÁREA DE CLIC NUEVA PARA EL COFRE ★★★ -->
+            <View
+                android:id="@+id/click_area_cofre"
+                android:layout_width="250dp"
+                android:layout_height="250dp"
+                android:layout_gravity="end|bottom"
+                android:layout_marginEnd="100dp"
+                android:layout_marginBottom="80dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Ir al cofre del sótano" />
+
         </FrameLayout>
     </HorizontalScrollView>
 
@@ -44,6 +56,7 @@
         android:contentDescription="Volver al pasillo"
         android:padding="8dp"
         android:scaleType="fitCenter"
-        android:src="@drawable/ic_arrow_back" />
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2" />
 
 </FrameLayout>
