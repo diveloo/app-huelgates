@@ -85,7 +85,18 @@
             android:id="@+id/nav_sala_capitular"
             android:name="uva.smov.huelgates.ui.capitular.SalaCapitularFragment"
             android:label="SalaCapitularFragment"
-            tools:layout="@layout/fragment_sala_capitular" />
+            tools:layout="@layout/fragment_sala_capitular" >
+            <action
+                android:id="@+id/action_salaCapitular_to_armarioFragment"
+                app:destination="@id/nav_armario"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out"/>
+            <action
+                android:id="@+id/action_salaCapitular_to_armarioAbiertoFragment"
+                app:destination="@id/nav_armario_der_cerrado"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out"/>
+        </fragment>
 
         <fragment
             android:id="@+id/nav_sala_sepulcro"
@@ -99,12 +110,41 @@
             android:label="SotanoFragment"
             tools:layout="@layout/fragment_sotano" />
 
-        <!-- ★★★ THIS IS THE MISSING PART ★★★ -->
         <fragment
             android:id="@+id/nav_claustro"
             android:name="uva.smov.huelgates.ui.claustro.ClaustroFragment"
             android:label="ClaustroFragment"
             tools:layout="@layout/fragment_claustro" />
+
+        <!-- FRAGMENTO ARMADIO IZQUIERDO -->
+        <fragment
+            android:id="@+id/nav_armario"
+            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioFragment"
+            android:label="ArmarioFragment"
+            tools:layout="@layout/fragment_armario_sala_capitular_izq" />
+
+        <!-- FRAGMENTO para el armario derecho CERRADO -->
+        <fragment
+            android:id="@+id/nav_armario_der_cerrado"
+            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioDerechoFragment"
+            android:label="ArmarioDerechoFragment"
+            tools:layout="@layout/fragment_armario_sala_capitular_der" >
+            <!-- Acción para abrir el armario -->
+            <!-- ▼▼▼ CAMBIO REALIZADO AQUÍ ▼▼▼ -->
+            <action
+                android:id="@+id/action_armarioDerechoCerrado_to_abierto"
+                app:destination="@id/nav_armario_abierto"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+            <!-- Las líneas popUpTo y popUpToInclusive han sido eliminadas -->
+        </fragment>
+
+        <!-- FRAGMENTO ARMADIO DERECHO ABIERTO -->
+        <fragment
+            android:id="@+id/nav_armario_abierto"
+            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioAbiertoFragment"
+            android:label="ArmarioAbiertoFragment"
+            tools:layout="@layout/fragment_armario_sala_capitular_abierto" />
 
     </navigation>
 
