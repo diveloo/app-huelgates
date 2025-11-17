@@ -73,6 +73,11 @@
                 app:destination="@id/nav_sala_sepulcro"
                 app:enterAnim="@android:anim/fade_in"
                 app:exitAnim="@android:anim/fade_out" />
+            <action
+                android:id="@+id/action_iglesiaFragment_to_iglesiaAltarFragment"
+                app:destination="@id/nav_iglesia_altar"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
         </fragment>
 
         <fragment
@@ -145,6 +150,13 @@
             android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioAbiertoFragment"
             android:label="ArmarioAbiertoFragment"
             tools:layout="@layout/fragment_armario_sala_capitular_abierto" />
+
+        <!-- ★★★ FRAGMENTO NUEVO PARA EL ALTAR DE LA IGLESIA ★★★ -->
+        <fragment
+            android:id="@+id/nav_iglesia_altar"
+            android:name="uva.smov.huelgates.ui.iglesia.IglesiaAltarFragment"
+            android:label="IglesiaAltarFragment"
+            tools:layout="@layout/fragment_iglesia_altar" />
 
     </navigation>
 

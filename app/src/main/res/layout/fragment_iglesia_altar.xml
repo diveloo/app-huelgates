@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    tools:context=".ui.iglesia.IglesiaAltarFragment">
+
+    <!-- Fondo del Altar -->
+    <ImageView
+        android:id="@+id/altar_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/iglesia_altar"
+        android:contentDescription="Vista cercana del altar de la iglesia" />
+
+    <!-- Áreas clicables para las llaves -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginBottom="40dp"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/key_1_area"
+            android:layout_width="40dp"
+            android:layout_height="80dp"
+            android:layout_marginHorizontal="8dp"
+            android:contentDescription="Llave 1"
+            android:background="@android:color/transparent"/>
+
+        <View
+            android:id="@+id/key_2_area"
+            android:layout_width="40dp"
+            android:layout_height="80dp"
+            android:layout_marginHorizontal="8dp"
+            android:contentDescription="Llave 2"
+            android:background="@android:color/transparent"/>
+
+        <View
+            android:id="@+id/key_3_area"
+            android:layout_width="40dp"
+            android:layout_height="80dp"
+            android:layout_marginHorizontal="8dp"
+            android:contentDescription="Llave 3 (cruz)"
+            android:background="@android:color/transparent"/>
+
+        <View
+            android:id="@+id/key_4_area"
+            android:layout_width="40dp"
+            android:layout_height="80dp"
+            android:layout_marginHorizontal="8dp"
+            android:contentDescription="Llave 4"
+            android:background="@android:color/transparent"/>
+
+        <View
+            android:id="@+id/key_5_area"
+            android:layout_width="40dp"
+            android:layout_height="80dp"
+            android:layout_marginHorizontal="8dp"
+            android:contentDescription="Llave 5"
+            android:background="@android:color/transparent"/>
+    </LinearLayout>
+
+    <!-- Botón para volver a la vista principal de la iglesia -->
+    <ImageButton
+        android:id="@+id/button_back_to_iglesia"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Volver a la iglesia"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2" />
+
+</FrameLayout>
