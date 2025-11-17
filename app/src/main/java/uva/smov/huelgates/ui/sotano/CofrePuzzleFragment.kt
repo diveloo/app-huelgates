@@ -30,7 +30,6 @@ class CofrePuzzleFragment : Fragment() {
 
         // Configura el botón para volver a la vista del cofre.
         binding.buttonBackToCofre.setOnClickListener {
-            locationViewModel.updateLocation("COFRE SOTANO")
             findNavController().popBackStack()
         }
 

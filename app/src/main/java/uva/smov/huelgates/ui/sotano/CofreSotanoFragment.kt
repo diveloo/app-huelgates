@@ -37,8 +37,6 @@ class CofreSotanoFragment : Fragment() {
 
         // ★★★ LÓGICA ACTUALIZADA PARA NAVEGAR AL PUZLE DEL COFRE ★★★
         binding.cofreBackground.setOnClickListener {
-            // Actualiza la ubicación
-            locationViewModel.updateLocation("PUZLE COFRE")
             // Navega al fragmento del puzle
             findNavController().navigate(R.id.action_cofreSotanoFragment_to_cofrePuzzleFragment)
         }

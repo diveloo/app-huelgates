@@ -56,7 +56,6 @@ class IglesiaFragment : Fragment() {
 
         // ★★★ LÓGICA NUEVA PARA IR AL ALTAR ★★★
         binding.clickAreaAltar.setOnClickListener {
-            locationViewModel.updateLocation("ALTAR") // Actualiza la ubicación
             findNavController().navigate(R.id.action_iglesiaFragment_to_iglesiaAltarFragment)
         }
     }

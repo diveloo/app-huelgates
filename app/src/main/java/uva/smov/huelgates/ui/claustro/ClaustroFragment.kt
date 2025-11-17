@@ -52,23 +52,16 @@ class ClaustroFragment : Fragment() {
     }
 
     private fun setupClickableAreas() {
-        // ★★★ LÓGICA ACTUALIZADA PARA EL ÁREA DE TIERRA 1 ★★★
+        // Navegación para el área de tierra 1
         binding.tierraArea1.setOnClickListener {
-            // Reproduce un sonido y navega al nuevo fragmento
             findNavController().navigate(R.id.action_claustroFragment_to_claustroCajaFragment)
         }
 
+        // ★★★ Navegación para el área de tierra 2 ★★★
         binding.tierraArea2.setOnClickListener {
-
+            findNavController().navigate(R.id.action_claustroFragment_to_claustroSinCajaFragment)
         }
-
-        // Mantén las otras áreas de tierra con su lógica actual si es necesario
-        // binding.tierraArea3.setOnClickListener { handleAreaClick("Tierra 3") }
-        // binding.tierraArea4.setOnClickListener { handleAreaClick("Tierra 4") }
     }
-
-
-
 
     override fun onDestroyView() {
         super.onDestroyView()

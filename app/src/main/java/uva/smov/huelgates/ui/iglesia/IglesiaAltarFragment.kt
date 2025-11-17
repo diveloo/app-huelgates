@@ -32,17 +32,13 @@ class IglesiaAltarFragment : Fragment() {
 
         // Botón para volver a la vista principal de la iglesia
         binding.buttonBackToIglesia.setOnClickListener {
-            // Actualiza la ubicación de vuelta a la IGLESIA
-            locationViewModel.updateLocation("IGLESIA")
             // Vuelve al fragmento anterior en la pila de navegación
             findNavController().popBackStack()
         }
 
         // ★★★ LÓGICA NUEVA PARA NAVEGAR A LOS CANDELABROS ★★★
         binding.clickAreaCopa.setOnClickListener {
-            // Actualiza la ubicación a "CANDELABROS"
-            locationViewModel.updateLocation("CANDELABROS")
-            // Navega al nuevo fragmento
+           // Navega al nuevo fragmento
             findNavController().navigate(R.id.action_iglesiaAltarFragment_to_iglesiaCandelabrosFragment)
         }
 

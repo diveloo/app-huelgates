@@ -31,8 +31,6 @@ class IglesiaCandelabrosFragment : Fragment() {
 
         // Configura el botón para volver a la vista del altar.
         binding.buttonBackToAltar.setOnClickListener {
-            // Actualiza la ubicación de vuelta al ALTAR.
-            locationViewModel.updateLocation("ALTAR")
             // Navega hacia atrás en la pila de navegación.
             findNavController().popBackStack()
         }
