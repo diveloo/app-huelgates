@@ -8,7 +8,9 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
+import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentIglesiaAltarBinding
+import uva.smov.huelgates.ui.SoundManager
 
 class IglesiaAltarFragment : Fragment() {
 
@@ -34,6 +36,14 @@ class IglesiaAltarFragment : Fragment() {
             locationViewModel.updateLocation("IGLESIA")
             // Vuelve al fragmento anterior en la pila de navegación
             findNavController().popBackStack()
+        }
+
+        // ★★★ LÓGICA NUEVA PARA NAVEGAR A LOS CANDELABROS ★★★
+        binding.clickAreaCopa.setOnClickListener {
+            // Actualiza la ubicación a "CANDELABROS"
+            locationViewModel.updateLocation("CANDELABROS")
+            // Navega al nuevo fragmento
+            findNavController().navigate(R.id.action_iglesiaAltarFragment_to_iglesiaCandelabrosFragment)
         }
 
         // Aquí puedes añadir la lógica para interactuar con las llaves
