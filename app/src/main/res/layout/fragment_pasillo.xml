@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".ui.pasillo.PasilloFragment">
 
     <!-- 1. ScrollView para que la imagen sea deslizable -->
@@ -98,6 +99,6 @@
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
-        android:tint="@color/light2"/>
+        app:tint="@color/light2"/>
 
 </FrameLayout>

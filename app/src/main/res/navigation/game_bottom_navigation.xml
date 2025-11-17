@@ -127,7 +127,14 @@
             android:id="@+id/nav_claustro"
             android:name="uva.smov.huelgates.ui.claustro.ClaustroFragment"
             android:label="ClaustroFragment"
-            tools:layout="@layout/fragment_claustro" />
+            tools:layout="@layout/fragment_claustro">
+
+            <action
+                android:id="@+id/action_claustroFragment_to_claustroCajaFragment"
+                app:destination="@id/nav_claustro_caja"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
 
         <!-- FRAGMENTO ARMADIO IZQUIERDO -->
         <fragment
@@ -214,4 +221,11 @@
         android:name="uva.smov.huelgates.ui.map.MapFragment"
         android:label="fragment_map"
         tools:layout="@layout/fragment_map" />
+
+    <fragment
+        android:id="@+id/nav_claustro_caja"
+        android:name="uva.smov.huelgates.ui.claustro.ClaustroCajaFragment"
+        android:label="ClaustroCajaFragment"
+        tools:layout="@layout/fragment_claustro_caja" />
+
 </navigation>

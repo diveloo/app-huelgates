@@ -4,11 +4,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
+import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentClaustroBinding
+import uva.smov.huelgates.ui.SoundManager
 
 class ClaustroFragment : Fragment() {
 
@@ -40,12 +43,32 @@ class ClaustroFragment : Fragment() {
 
         // Funcionalidad al botón de volver
         binding.buttonBackToPasilloFromClaustro.setOnClickListener {
-            // Actualiza la ubicación en el ViewModel a "PASILLO"
             locationViewModel.updateLocation("PASILLO")
-            // Vuelve a la pantalla anterior
             findNavController().popBackStack()
         }
+
+        // Lógica para las áreas clicables
+        setupClickableAreas()
     }
+
+    private fun setupClickableAreas() {
+        // ★★★ LÓGICA ACTUALIZADA PARA EL ÁREA DE TIERRA 1 ★★★
+        binding.tierraArea1.setOnClickListener {
+            // Reproduce un sonido y navega al nuevo fragmento
+            findNavController().navigate(R.id.action_claustroFragment_to_claustroCajaFragment)
+        }
+
+        binding.tierraArea2.setOnClickListener {
+
+        }
+
+        // Mantén las otras áreas de tierra con su lógica actual si es necesario
+        // binding.tierraArea3.setOnClickListener { handleAreaClick("Tierra 3") }
+        // binding.tierraArea4.setOnClickListener { handleAreaClick("Tierra 4") }
+    }
+
+
+
 
     override fun onDestroyView() {
         super.onDestroyView()

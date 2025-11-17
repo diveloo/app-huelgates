@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".ui.claustro.ClaustroFragment">
 
     <!-- ScrollView para la imagen deslizable -->
@@ -14,8 +15,8 @@
         android:overScrollMode="never"
         android:scrollbars="none">
 
-        <!-- Contenedor para la imagen -->
-        <FrameLayout
+        <!-- Contenedor para la imagen y las áreas clicables -->
+        <RelativeLayout
             android:id="@+id/image_container_claustro"
             android:layout_width="wrap_content"
             android:layout_height="match_parent">
@@ -29,7 +30,35 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/claustro" />
 
-        </FrameLayout>
+            <!-- ★★★ ÁREAS CLICABLES PARA LAS ZONAS DE TIERRA ★★★ -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="150dp"
+                android:layout_alignParentBottom="true"
+                android:layout_centerHorizontal="true"
+                android:layout_marginBottom="120dp"
+                android:orientation="horizontal">
+
+                <!-- Área de tierra 1 -->
+                <View
+                    android:id="@+id/tierra_area_1"
+                    android:layout_width="150dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="60dp"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="Zona de tierra 1" />
+
+                <!-- Área de tierra 2 -->
+                <View
+                    android:id="@+id/tierra_area_2"
+                    android:layout_width="150dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="60dp"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="Zona de tierra 2" />
+            </LinearLayout>
+
+        </RelativeLayout>
     </HorizontalScrollView>
 
     <!-- Botón de volver al pasillo -->
@@ -44,6 +73,7 @@
         android:contentDescription="Volver al pasillo"
         android:padding="8dp"
         android:scaleType="fitCenter"
-        android:src="@drawable/ic_arrow_back" />
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2" />
 
 </FrameLayout>

@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".ui.sepulcro.SepulcroFragment">
 
     <!-- ScrollView para la imagen deslizable -->
@@ -44,6 +45,7 @@
         android:contentDescription="Volver a la Iglesia"
         android:padding="8dp"
         android:scaleType="fitCenter"
-        android:src="@drawable/ic_arrow_back" />
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"/>
 
 </FrameLayout>
