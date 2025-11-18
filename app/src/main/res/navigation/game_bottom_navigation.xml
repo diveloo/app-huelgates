@@ -64,6 +64,9 @@
                 app:enterAnim="@android:anim/fade_in"
                 app:exitAnim="@android:anim/fade_out" />
             <action
+                android:id="@+id/action_pasilloFragment_to_cajonIzquierdoFragment"
+                app:destination="@id/cajonIzquierdoFragment"/>
+            <action
                 android:id="@+id/action_pasilloFragment_to_cajonDerechoFragment"
                 app:destination="@id/cajonDerechoFragment"/>
         </fragment>
@@ -73,6 +76,13 @@
             android:name="uva.smov.huelgates.ui.pasillo.cajon.CajonDerechoFragment"
             android:label="fragment_cajon_derecho"
             tools:layout="@layout/fragment_cajon_derecho" />
+        <fragment
+            android:id="@+id/cajonIzquierdoFragment"
+            android:name="uva.smov.huelgates.ui.pasillo.CajonIzquierdoFragment"
+            android:label="fragment_cajon_izquierdo"
+            tools:layout="@layout/fragment_cajon_izquierdo" />
+
+
         <fragment
             android:id="@+id/nav_iglesia"
             android:name="uva.smov.huelgates.ui.iglesia.IglesiaFragment"

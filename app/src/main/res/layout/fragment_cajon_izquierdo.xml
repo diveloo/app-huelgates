@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.pasillo.CajonIzquierdoFragment">
+
+    <!-- 1. Imagen de fondo (Cajones cerrados por defecto) -->
+    <ImageView
+        android:id="@+id/cajon_izq_background_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/cajon_pasillo_izq"
+        android:contentDescription="Cajones del pasillo"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- 2. Zona clicable del CAJÓN (Para abrirlo) -->
+    <ImageButton
+        android:id="@+id/button_abrir_cajon"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Abrir cajón del medio"
+        app:layout_constraintTop_toTopOf="@id/guideline_cajon_top"
+        app:layout_constraintBottom_toBottomOf="@id/guideline_cajon_bottom"
+        app:layout_constraintStart_toStartOf="@id/guideline_cajon_left"
+        app:layout_constraintEnd_toEndOf="@id/guideline_cajon_right" />
+
+    <!-- 3. Zona clicable de la PARTITURA (Oculta por defecto) -->
+    <ImageButton
+        android:id="@+id/button_coger_partitura"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Coger partitura"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="@id/guideline_partitura_top"
+        app:layout_constraintBottom_toBottomOf="@id/guideline_partitura_bottom"
+        app:layout_constraintStart_toStartOf="@id/guideline_partitura_left"
+        app:layout_constraintEnd_toEndOf="@id/guideline_partitura_right"
+        tools:visibility="visible" />
+
+    <!-- 4. Botón para volver atrás -->
+    <ImageButton
+        android:id="@+id/button_back_to_pasillo_izq"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Volver al Pasillo"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- GUÍAS PARA LA ZONA DEL CAJÓN -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_cajon_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.61" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_cajon_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.70" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_cajon_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.38" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_cajon_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.57" />
+
+    <!-- GUÍAS PARA LA ZONA DE LA PARTITURA -->
+    <!-- Ajusta estos valores para que encajen con la partitura en tu imagen -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_partitura_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.52" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_partitura_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.64" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_partitura_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.44" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_partitura_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.78" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
