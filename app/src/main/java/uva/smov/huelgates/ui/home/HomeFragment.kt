@@ -34,7 +34,7 @@ class HomeFragment : Fragment() {
 
         // Botón "Crear Aventura" -> Ir a Narrativa (o donde definas)
         binding.buttonCreateAdventure.setOnClickListener {
-            findNavController().navigate(R.id.action_nav_home_to_nav_narrativa)
+            findNavController().navigate(R.id.action_nav_home_to_nav_inicio_sesion)
         }
     }
 

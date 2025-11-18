@@ -16,10 +16,9 @@
             android:id="@+id/action_nav_home_to_nav_codigo_juego"
             app:destination="@id/nav_codigo_juego" />
 
-        <!-- El otro botón (Crear Aventura) seguirá llevando a donde decidas, por ahora lo dejamos pendiente o a narrativa -->
         <action
-            android:id="@+id/action_nav_home_to_nav_narrativa"
-            app:destination="@id/nav_narrativa" />
+            android:id="@+id/action_nav_home_to_nav_inicio_sesion"
+            app:destination="@id/nav_inicio_sesion" />
     </fragment>
 
     <!-- NUEVO FRAGMENTO REGISTRADO -->
@@ -33,6 +32,21 @@
         <action
             android:id="@+id/action_codigoJuego_to_nav_narrativa"
             app:destination="@id/nav_narrativa" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_inicio_sesion"
+        android:name="uva.smov.huelgates.ui.login.InicioSesionFragment"
+        android:label="Iniciar Sesión"
+        tools:layout="@layout/fragment_inicio_sesion">
+
+        <action
+            android:id="@+id/action_login_to_registro"
+            app:destination="@id/nav_registro" />
+
+        <action
+            android:id="@+id/action_login_to_sesiones"
+            app:destination="@id/nav_sesiones" />
     </fragment>
 
     <!-- ... Resto de fragmentos (Settings, Credits, Narrativa, etc.) ... -->
@@ -57,6 +71,18 @@
             android:id="@+id/action_narrativa_to_crearEquipo"
             app:destination="@id/nav_crear_equipo" />
     </fragment>
+
+    <fragment
+        android:id="@+id/nav_registro"
+        android:name="uva.smov.huelgates.ui.login.RegistroFragment"
+        android:label="Crear Cuenta"
+        tools:layout="@layout/fragment_registro" />
+
+    <fragment
+        android:id="@+id/nav_sesiones"
+        android:name="uva.smov.huelgates.ui.sesiones.SesionesFragment"
+        android:label="Sesiones"
+        tools:layout="@layout/fragment_sesiones" />
 
     <!-- ... (Crear Equipo y GameHost igual que antes) ... -->
     <fragment
