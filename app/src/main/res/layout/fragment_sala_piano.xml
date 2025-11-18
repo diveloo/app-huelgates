@@ -25,7 +25,7 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent">
 
-            <!-- La imagen de fondo. Se ajusta para que el ConstraintLayout conozca su tamaño -->
+            <!-- La imagen de fondo -->
             <ImageView
                 android:id="@+id/sala_piano_background_image"
                 android:layout_width="wrap_content"
@@ -38,7 +38,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- 3. Zona clicable para la partitura, ahora posicionada con guías -->
+            <!-- 3a. ZONA CLICABLE: Partitura -->
             <ImageButton
                 android:id="@+id/button_partitura"
                 android:layout_width="0dp"
@@ -50,45 +50,88 @@
                 app:layout_constraintStart_toStartOf="@id/guideline_horizontal_42"
                 app:layout_constraintTop_toTopOf="@id/guideline_vertical_50" />
 
+            <!-- ✅ 3b. ZONA CLICABLE: Cajón del mueble -->
+            <ImageButton
+                android:id="@+id/button_abrir_cajon_piano"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Ver cajón del mueble"
+                app:layout_constraintBottom_toTopOf="@id/guideline_cajon_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guideline_cajon_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_cajon_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_cajon_top" />
 
-            <!-- 4. GUÍAS para posicionar la partitura de forma relativa -->
-            <!-- Ajusta los porcentajes para que coincidan perfectamente con tu imagen -->
+            <!-- 4. GUÍAS -->
 
-            <!-- Guías Horizontales (Eje X) para la partitura -->
+            <!-- Guías Partitura (Existentes) -->
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_horizontal_42"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.38" /> <!-- Cambiado de 0.42 a 0.38 (más ancho) -->
+                app:layout_constraintGuide_percent="0.38" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_horizontal_52"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.56" /> <!-- Cambiado de 0.52 a 0.56 (más ancho) -->
+                app:layout_constraintGuide_percent="0.56" />
 
-
-            <!-- Guías Verticales (Eje Y) para la partitura -->
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_vertical_50"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.53" /> <!-- Cambiado de 0.50 a 0.53 (más abajo) -->
+                app:layout_constraintGuide_percent="0.53" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_vertical_68"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.68" /> <!-- Se mantiene igual -->
+                app:layout_constraintGuide_percent="0.68" />
+
+            <!-- ✅ NUEVAS GUÍAS para el Cajón -->
+            <!-- Ajusta estos porcentajes según dónde esté el cajón en tu imagen 'salapiano_sin' -->
+
+            <!-- Borde izquierdo del cajón -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cajon_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.87" />
+
+            <!-- Borde derecho del cajón -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cajon_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="1" />
+
+            <!-- Borde superior del cajón -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cajon_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.62" />
+
+            <!-- Borde inferior del cajón -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cajon_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.78" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </HorizontalScrollView>
 
-    <!-- Botón de volver (fijo, fuera del ScrollView) -->
+    <!-- Botón de volver (fijo) -->
     <ImageButton
         android:id="@+id/button_back_to_pasillo"
         android:layout_width="64dp"

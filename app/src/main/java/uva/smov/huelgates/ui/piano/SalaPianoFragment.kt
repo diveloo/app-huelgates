@@ -63,6 +63,10 @@ class SalaPianoFragment : Fragment() {
                 findNavController().popBackStack()
             }
         }
+
+        binding.buttonAbrirCajonPiano.setOnClickListener {
+            findNavController().navigate(R.id.action_salaPianoFragment_to_cajonPianoFragment) // Asegúrate de tener esta acción creada en el navigation graph
+        }
     }
 
     override fun onDestroyView() {

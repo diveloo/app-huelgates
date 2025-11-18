@@ -104,7 +104,17 @@
             android:id="@+id/nav_sala_piano"
             android:name="uva.smov.huelgates.ui.piano.SalaPianoFragment"
             android:label="SalaPianoFragment"
-            tools:layout="@layout/fragment_sala_piano" />
+            tools:layout="@layout/fragment_sala_piano">
+            <action
+                android:id="@+id/action_salaPianoFragment_to_cajonPianoFragment"
+                app:destination="@id/nav_cajon_piano" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_cajon_piano"
+            android:name="uva.smov.huelgates.ui.piano.CajonPianoFragment"
+            android:label="CajonPianoFragment"
+            tools:layout="@layout/fragment_cajon_piano" />
 
         <fragment
             android:id="@+id/nav_sala_capitular"
@@ -122,6 +132,7 @@
                 app:enterAnim="@android:anim/fade_in"
                 app:exitAnim="@android:anim/fade_out"/>
         </fragment>
+
 
         <fragment
             android:id="@+id/nav_sala_sepulcro"
