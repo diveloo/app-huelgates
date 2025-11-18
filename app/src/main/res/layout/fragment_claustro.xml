@@ -1,26 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".ui.claustro.ClaustroFragment">
 
-    <!-- ScrollView para la imagen deslizable -->
+    <!-- 1. ScrollView para la imagen deslizable -->
     <HorizontalScrollView
         android:id="@+id/horizontal_scroll_view_claustro"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
         android:overScrollMode="never"
-        android:scrollbars="none">
+        android:scrollbars="none"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Contenedor para la imagen y las áreas clicables -->
-        <RelativeLayout
-            android:id="@+id/image_container_claustro"
+        <!-- 2. Contenedor ConstraintLayout para la imagen y las áreas clicables -->
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="wrap_content"
             android:layout_height="match_parent">
 
+            <!-- Imagen de fondo -->
             <ImageView
                 android:id="@+id/claustro_background_image"
                 android:layout_width="wrap_content"
@@ -28,45 +33,88 @@
                 android:adjustViewBounds="true"
                 android:contentDescription="Vista del Claustro"
                 android:scaleType="centerCrop"
-                android:src="@drawable/claustro" />
+                android:src="@drawable/claustro"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- ★★★ ÁREAS CLICABLES PARA LAS ZONAS DE TIERRA ★★★ -->
-            <LinearLayout
+            <!-- 3. Zona clicable para TIERRA 1, posicionada con guías -->
+            <ImageButton
+                android:id="@+id/tierra_area_1"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Zona de tierra 1"
+                app:layout_constraintBottom_toTopOf="@id/guideline_tierra_v_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guideline_tierra1_h_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_tierra1_h_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_tierra_v_top" />
+
+            <!-- 4. Zona clicable para TIERRA 2, posicionada con guías -->
+            <ImageButton
+                android:id="@+id/tierra_area_2"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Zona de tierra 2"
+                app:layout_constraintBottom_toTopOf="@id/guideline_tierra_v_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guideline_tierra2_h_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_tierra2_h_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_tierra_v_top" />
+
+
+            <!-- 5. GUÍAS para posicionar los elementos de forma relativa -->
+
+            <!-- Guías para TIERRA 1 (izquierda) -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_tierra1_h_left"
                 android:layout_width="wrap_content"
-                android:layout_height="150dp"
-                android:layout_alignParentBottom="true"
-                android:layout_centerHorizontal="true"
-                android:layout_marginBottom="120dp"
-                android:orientation="horizontal">
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.10" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_tierra1_h_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.40" />
 
-                <!-- Área de tierra 1 -->
-                <View
-                    android:id="@+id/tierra_area_1"
-                    android:layout_width="150dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginHorizontal="60dp"
-                    android:background="@android:color/transparent"
-                    android:contentDescription="Zona de tierra 1" />
+            <!-- Guías para TIERRA 2 (derecha) -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_tierra2_h_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.60" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_tierra2_h_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.90" />
 
-                <!-- Área de tierra 2 -->
-                <View
-                    android:id="@+id/tierra_area_2"
-                    android:layout_width="150dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginHorizontal="60dp"
-                    android:background="@android:color/transparent"
-                    android:contentDescription="Zona de tierra 2" />
-            </LinearLayout>
+            <!-- Guías Verticales (comunes para ambas zonas) -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_tierra_v_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.69" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_tierra_v_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.85" />
 
-        </RelativeLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </HorizontalScrollView>
 
-    <!-- Botón de volver al pasillo -->
+    <!-- Botón de volver (fijo, fuera del ScrollView) -->
     <ImageButton
         android:id="@+id/button_back_to_pasillo_from_claustro"
         android:layout_width="64dp"
         android:layout_height="64dp"
-        android:layout_gravity="bottom|start"
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
@@ -74,6 +122,8 @@
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
-        app:tint="@color/light2" />
+        app:tint="@color/light2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-</FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

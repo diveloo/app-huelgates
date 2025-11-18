@@ -1,26 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.piano.SalaPianoFragment">
 
-    <!-- ScrollView para la imagen deslizable -->
+    <!-- 1. ScrollView para la imagen deslizable -->
     <HorizontalScrollView
         android:id="@+id/horizontal_scroll_view_piano"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
         android:overScrollMode="never"
-        android:scrollbars="none">
+        android:scrollbars="none"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Contenedor para la imagen y futuras áreas clicables -->
-        <FrameLayout
-            android:id="@+id/image_container_piano"
+        <!-- 2. Contenedor ConstraintLayout para la imagen y las áreas clicables -->
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="wrap_content"
             android:layout_height="match_parent">
 
+            <!-- La imagen de fondo. Se ajusta para que el ConstraintLayout conozca su tamaño -->
             <ImageView
                 android:id="@+id/sala_piano_background_image"
                 android:layout_width="wrap_content"
@@ -28,28 +33,66 @@
                 android:adjustViewBounds="true"
                 android:contentDescription="Vista de la sala del piano"
                 android:scaleType="centerCrop"
-                android:src="@drawable/salapiano_con" />
+                android:src="@drawable/salapiano_con"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Zona clicable para la partitura (ajuste de precisión final) -->
+            <!-- 3. Zona clicable para la partitura, ahora posicionada con guías -->
             <ImageButton
                 android:id="@+id/button_partitura"
-                android:layout_width="100dp"
-                android:layout_height="110dp"
-                android:layout_gravity="center_horizontal|top"
-                android:layout_marginTop="370dp"
-                android:layout_marginEnd="15dp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:background="@android:color/transparent"
-                android:contentDescription="Ver partitura" />
+                android:contentDescription="Ver partitura"
+                app:layout_constraintBottom_toTopOf="@id/guideline_vertical_68"
+                app:layout_constraintEnd_toStartOf="@id/guideline_horizontal_52"
+                app:layout_constraintStart_toStartOf="@id/guideline_horizontal_42"
+                app:layout_constraintTop_toTopOf="@id/guideline_vertical_50" />
 
-        </FrameLayout>
+
+            <!-- 4. GUÍAS para posicionar la partitura de forma relativa -->
+            <!-- Ajusta los porcentajes para que coincidan perfectamente con tu imagen -->
+
+            <!-- Guías Horizontales (Eje X) para la partitura -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_horizontal_42"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.38" /> <!-- Cambiado de 0.42 a 0.38 (más ancho) -->
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_horizontal_52"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.56" /> <!-- Cambiado de 0.52 a 0.56 (más ancho) -->
+
+
+            <!-- Guías Verticales (Eje Y) para la partitura -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_vertical_50"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.53" /> <!-- Cambiado de 0.50 a 0.53 (más abajo) -->
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_vertical_68"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.68" /> <!-- Se mantiene igual -->
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </HorizontalScrollView>
 
-    <!-- Botón de volver (fijo) -->
+    <!-- Botón de volver (fijo, fuera del ScrollView) -->
     <ImageButton
         android:id="@+id/button_back_to_pasillo"
         android:layout_width="64dp"
         android:layout_height="64dp"
-        android:layout_gravity="bottom|start"
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
@@ -57,6 +100,8 @@
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
-        app:tint="@color/light2" />
+        app:tint="@color/light2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-</FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

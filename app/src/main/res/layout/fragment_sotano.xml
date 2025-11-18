@@ -1,26 +1,28 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?><androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.sotano.SotanoFragment">
 
-    <!-- ScrollView para la imagen deslizable -->
+    <!-- 1. ScrollView para la imagen deslizable -->
     <HorizontalScrollView
         android:id="@+id/horizontal_scroll_view_sotano"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
-        android:overScrollMode="never"
-        android:scrollbars="none">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Contenedor para la imagen -->
-        <FrameLayout
-            android:id="@+id/image_container_sotano"
+        <!-- 2. Contenedor ConstraintLayout para la imagen y las áreas clicables -->
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="wrap_content"
             android:layout_height="match_parent">
 
+            <!-- Imagen de fondo -->
             <ImageView
                 android:id="@+id/sotano_background_image"
                 android:layout_width="wrap_content"
@@ -28,28 +30,66 @@
                 android:adjustViewBounds="true"
                 android:contentDescription="Vista del Sótano"
                 android:scaleType="centerCrop"
-                android:src="@drawable/sotano" />
+                android:src="@drawable/sotano"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- ★★★ ÁREA DE CLIC NUEVA PARA EL COFRE ★★★ -->
-            <View
+            <!-- 3. ÁREA CLICABLE PARA EL COFRE, posicionada con guías -->
+            <ImageButton
                 android:id="@+id/click_area_cofre"
-                android:layout_width="250dp"
-                android:layout_height="250dp"
-                android:layout_gravity="end|bottom"
-                android:layout_marginEnd="100dp"
-                android:layout_marginBottom="80dp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:background="@android:color/transparent"
-                android:contentDescription="Ir al cofre del sótano" />
+                android:contentDescription="Ir al cofre del sótano"
+                app:layout_constraintBottom_toTopOf="@id/guideline_cofre_v_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guideline_cofre_h_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_cofre_h_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_cofre_v_top" />
 
-        </FrameLayout>
+
+            <!-- 4. GUÍAS para posicionar el cofre de forma relativa -->
+
+            <!-- ★★★ AJUSTES REALIZADOS AQUÍ ★★★ -->
+            <!-- Guías Horizontales (Eje X) para el cofre -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cofre_h_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.62" /> <!-- Movido de 0.55 a 0.58 -->
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cofre_h_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.80" /> <!-- Movido de 0.70 a 0.73 -->
+
+
+            <!-- Guías Verticales (Eje Y) para el cofre -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cofre_v_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.68" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cofre_v_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.88" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </HorizontalScrollView>
 
-    <!-- Botón de volver (fijo) -->
+    <!-- Botón de volver (fijo, fuera del ScrollView) -->
     <ImageButton
         android:id="@+id/button_back_to_pasillo_from_sotano"
         android:layout_width="64dp"
         android:layout_height="64dp"
-        android:layout_gravity="bottom|start"
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
@@ -57,6 +97,8 @@
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
-        app:tint="@color/light2" />
+        app:tint="@color/light2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-</FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
