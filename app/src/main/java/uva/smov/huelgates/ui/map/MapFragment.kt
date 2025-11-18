@@ -62,7 +62,6 @@ class MapFragment : Fragment() {
             "SEPULCRO" -> binding.indicatorSepulcro.setImageResource(R.drawable.indicator_location)
             "CAPITULAR" -> binding.indicatorCapitular.setImageResource(R.drawable.indicator_location)
             "PASILLO" -> binding.indicatorPasillo.setImageResource(R.drawable.indicator_location)
-
         }
     }
 

@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
+import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentSalaCapitularBinding
 
 class SalaCapitularFragment : Fragment() {
@@ -28,7 +29,7 @@ class SalaCapitularFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Centra la imagen al iniciar
+        // Centrar la imagen
         binding.horizontalScrollViewCapitular.post {
             val imageWidth = binding.salaCapitularBackgroundImage.width
             val screenWidth = binding.horizontalScrollViewCapitular.width
@@ -38,11 +39,20 @@ class SalaCapitularFragment : Fragment() {
             }
         }
 
-        // Funcionalidad al botón de volver
+        // Al pulsar la puerta izquierda, navega al armario izquierdo (nav_armario)
+        binding.clickablePuertaIzquierda.setOnClickListener {
+            findNavController().navigate(R.id.action_salaCapitular_to_armarioFragment)
+        }
+
+        // Al pulsar la puerta derecha, navega al armario derecho (nav_armario_abierto)
+        binding.clickablePuertaDerecha.setOnClickListener {
+            // ▼▼▼ LÍNEA CORREGIDA ▼▼▼
+            findNavController().navigate(R.id.action_salaCapitular_to_armarioAbiertoFragment)
+        }
+
+        // Funcionalidad del botón de volver
         binding.buttonBackToPasilloFromCapitular.setOnClickListener {
-            // Actualiza la ubicación en el ViewModel a "PASILLO"
             locationViewModel.updateLocation("PASILLO")
-            // Vuelve a la pantalla anterior
             findNavController().popBackStack()
         }
     }

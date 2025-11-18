@@ -1,25 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.pasillo.PasilloFragment">
 
-    <!-- 1. ScrollView para que la imagen sea deslizable -->
+    <!-- 1. ScrollView para la imagen deslizable -->
     <HorizontalScrollView
         android:id="@+id/horizontal_scroll_view_pasillo"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
         android:overScrollMode="never"
-        android:scrollbars="none">
+        android:scrollbars="none"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Contenedor para la imagen y futuras áreas clicables -->
-        <FrameLayout
-            android:id="@+id/image_container_pasillo"
+        <!-- 2. Contenedor ConstraintLayout para la imagen y las áreas clicables -->
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="wrap_content"
             android:layout_height="match_parent">
 
+            <!-- Imagen de fondo -->
             <ImageView
                 android:id="@+id/pasillo_background_image"
                 android:layout_width="wrap_content"
@@ -27,76 +33,196 @@
                 android:adjustViewBounds="true"
                 android:contentDescription="Vista panorámica del pasillo del monasterio"
                 android:scaleType="centerCrop"
-                android:src="@drawable/pasillo" />
+                android:src="@drawable/pasillo"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- ★★★ ZONA DE CLIC CORREGIDA PARA LA PRIMERA PUERTA IZQUIERDA ★★★ -->
-            <View
+            <!-- 3. ZONAS CLICABLES (Ahora como ImageButton y posicionadas con Guías) -->
+
+            <!-- Puerta del Piano (Izquierda) -->
+            <ImageButton
                 android:id="@+id/click_area_puerta_piano"
-                android:layout_width="110dp"
-                android:layout_height="320dp"
-                android:layout_gravity="start|center_vertical"
-                android:layout_marginStart="45dp"
-                android:layout_marginBottom="25dp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:background="@android:color/transparent"
-                android:contentDescription="Entrar a la Sala del Piano" />
+                android:contentDescription="Entrar a la Sala del Piano"
+                app:layout_constraintBottom_toTopOf="@id/guideline_v_bottom_outer"
+                app:layout_constraintEnd_toStartOf="@id/guideline_h_piano_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_h_piano_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_v_top_outer" />
 
-            <View
+            <!-- Puerta Capitular (Derecha) -->
+            <ImageButton
                 android:id="@+id/click_area_puerta_capitular"
-                android:layout_width="110dp"
-                android:layout_height="320dp"
-                android:layout_gravity="end|center_vertical"
-                android:layout_marginEnd="45dp"
-                android:layout_marginBottom="25dp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:background="@android:color/transparent"
-                android:contentDescription="Entrar a la Sala Capitular" />
+                android:contentDescription="Entrar a la Sala Capitular"
+                app:layout_constraintBottom_toTopOf="@id/guideline_v_bottom_outer"
+                app:layout_constraintEnd_toStartOf="@id/guideline_h_capitular_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_h_capitular_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_v_top_outer" />
 
-            <View
+            <!-- Puerta de la Iglesia (Centro-izquierda) -->
+            <ImageButton
                 android:id="@+id/click_area_puerta_iglesia"
-                android:layout_width="50dp"
-                android:layout_height="280dp"
-                android:layout_gravity="start|center_vertical"
-                android:layout_marginStart="260dp"
-                android:layout_marginBottom="35dp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:background="@android:color/transparent"
-                android:contentDescription="Entrar a la Iglesia" />
+                android:contentDescription="Entrar a la Iglesia"
+                app:layout_constraintBottom_toTopOf="@id/guideline_v_bottom_inner"
+                app:layout_constraintEnd_toStartOf="@id/guideline_h_iglesia_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_h_iglesia_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_v_top_inner" />
 
-            <View
+            <!-- Puerta del Sótano (Centro-derecha) -->
+            <ImageButton
                 android:id="@+id/click_area_puerta_sotano"
-                android:layout_width="50dp"
-                android:layout_height="280dp"
-                android:layout_gravity="end|center_vertical"
-                android:layout_marginEnd="260dp"
-                android:layout_marginBottom="35dp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:background="@android:color/transparent"
-                android:contentDescription="Entrar al Sótano" />
+                android:contentDescription="Entrar al Sótano"
+                app:layout_constraintBottom_toTopOf="@id/guideline_v_bottom_inner"
+                app:layout_constraintEnd_toStartOf="@id/guideline_h_sotano_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_h_sotano_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_v_top_inner" />
 
-            <View
+            <!-- Puerta del Claustro (Centro) -->
+            <ImageButton
                 android:id="@+id/click_area_puerta_claustro"
-                android:layout_width="70dp"
-                android:layout_height="250dp"
-                android:layout_gravity="center"
-                android:layout_marginStart="0dp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:background="@android:color/transparent"
-                android:contentDescription="Entrar al Claustro" />
+                android:contentDescription="Entrar al Claustro"
+                app:layout_constraintBottom_toTopOf="@id/guideline_v_bottom_center"
+                app:layout_constraintEnd_toStartOf="@id/guideline_h_claustro_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_h_claustro_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_v_top_center" />
 
+            <!-- 4. GUÍAS para posicionar todas las puertas -->
 
-        </FrameLayout>
+            <!-- Guías Verticales (eje Y) -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_v_top_outer"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.21"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_v_bottom_outer"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.85"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_v_top_inner"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.39"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_v_bottom_inner"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.65"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_v_top_center"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.40"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_v_bottom_center"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.85"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
 
+            <!-- Guías Horizontales (eje X) -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_piano_left"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.07"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_piano_right"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.19"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
 
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_iglesia_left"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.34"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_iglesia_right"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.40"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_claustro_left"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.45"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_claustro_right"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.55"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_sotano_left"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.60"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_sotano_right"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.65"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_capitular_left"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.77"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_capitular_right"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.91"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </HorizontalScrollView>
 
-    <!-- 2. Botón de volver (fijo) -->
+    <!-- 5. Botón de volver (fijo) -->
     <ImageButton
         android:id="@+id/button_back_to_camino"
         android:layout_width="64dp"
         android:layout_height="64dp"
-        android:layout_gravity="bottom|start"
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
         android:contentDescription="Volver al camino"
         android:padding="8dp"
         android:scaleType="fitCenter"
-        android:src="@drawable/ic_arrow_back" />
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-</FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

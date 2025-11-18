@@ -1,45 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<HorizontalScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/horizontal_scroll_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:scrollbars="none"
-    android:overScrollMode="never"
     tools:context=".ui.arco.ArcoFragment">
 
-    <!-- El FrameLayout ahora tiene un ID para poder referenciarlo desde el código -->
-    <FrameLayout
-        android:id="@+id/image_container"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent">
+    <!-- 1. ScrollView para la imagen deslizable -->
+    <HorizontalScrollView
+        android:id="@+id/horizontal_scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- ★★★ BOTÓN INVISIBLE AÑADIDO AQUÍ ★★★ -->
-        <!--
-            - android:layout_gravity: Lo posiciona dentro del FrameLayout.
-            - android:layout_marginTop/marginStart: Ajusta su posición exacta sobre la puerta del arco.
-            - Tienes que ajustar los valores de los márgenes y del tamaño para que encaje perfectamente.
-        -->
-        <ImageView
-            android:id="@+id/imageView3"
+        <!-- 2. Contenedor ConstraintLayout para la imagen y el área clicable -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/image_container"
             android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:adjustViewBounds="true"
-            android:scaleType="centerCrop"
-            android:src="@drawable/arco"
-            tools:ignore="ContentDescription" />
+            android:layout_height="match_parent">
 
-        <Button
-            android:id="@+id/button_to_camino"
-            android:layout_width="100dp"
-            android:layout_height="150dp"
-            android:layout_gravity="center"
-            android:layout_marginStart="7dp"
-            android:layout_marginTop="120dp"
-            android:background="@android:color/transparent"
-            android:contentDescription="Avanzar hacia el camino" />
+            <!-- Imagen de fondo -->
+            <ImageView
+                android:id="@+id/imageView3"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:scaleType="centerCrop"
+                android:src="@drawable/arco"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="ContentDescription" />
 
-    </FrameLayout>
+            <!-- 3. ÁREA CLICABLE PARA AVANZAR, posicionada con guías -->
+            <ImageButton
+                android:id="@+id/button_to_camino"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Avanzar hacia el camino"
+                app:layout_constraintBottom_toTopOf="@id/guideline_arco_v_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guideline_arco_h_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_arco_h_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_arco_v_top" />
 
-</HorizontalScrollView>
+
+            <!-- 4. GUÍAS para posicionar el área clicable de forma relativa -->
+            <!-- Ajusta los porcentajes para que coincidan perfectamente con tu imagen -->
+
+            <!-- Guías Horizontales (Eje X) para el arco -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_arco_h_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.41" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_arco_h_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.60" />
+
+
+            <!-- Guías Verticales (Eje Y) para el arco -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_arco_v_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.54" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_arco_v_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.78" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </HorizontalScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

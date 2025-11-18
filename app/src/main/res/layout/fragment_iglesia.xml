@@ -1,25 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.iglesia.IglesiaFragment">
 
-    <!-- ScrollView para la imagen deslizable -->
+    <!-- 1. ScrollView para la imagen deslizable -->
     <HorizontalScrollView
         android:id="@+id/horizontal_scroll_view_iglesia"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
-        android:overScrollMode="never"
-        android:scrollbars="none">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Contenedor para la imagen y futuras áreas clicables -->
-        <FrameLayout
-            android:id="@+id/image_container_iglesia"
+        <!-- 2. Contenedor ConstraintLayout para la imagen y las áreas clicables -->
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="wrap_content"
             android:layout_height="match_parent">
 
+            <!-- Imagen de fondo -->
             <ImageView
                 android:id="@+id/iglesia_background_image"
                 android:layout_width="wrap_content"
@@ -27,35 +31,114 @@
                 android:adjustViewBounds="true"
                 android:contentDescription="Vista de la Iglesia"
                 android:scaleType="centerCrop"
-                android:src="@drawable/iglesia" />
+                android:src="@drawable/iglesia"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- ★★★ ZONA DE CLIC CORREGIDA PARA LA PUERTA DEL SEPULCRO (LATERAL DERECHA) ★★★ -->
-            <View
+            <!-- 3. Zona clicable para la PUERTA DEL SEPULCRO, posicionada con guías -->
+            <ImageButton
                 android:id="@+id/click_area_puerta_sepulcro"
-                android:layout_width="100dp"
-                android:layout_height="200dp"
-                android:layout_gravity="end|center_vertical"
-                android:layout_marginEnd="40dp"
-                android:layout_marginBottom="15dp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:background="@android:color/transparent"
-                android:contentDescription="Entrar a la Sala del Sepulcro" />
+                android:contentDescription="Entrar a la Sala del Sepulcro"
+                app:layout_constraintBottom_toTopOf="@id/guideline_sepulcro_v_85"
+                app:layout_constraintEnd_toStartOf="@id/guideline_sepulcro_h_95"
+                app:layout_constraintStart_toStartOf="@id/guideline_sepulcro_h_80"
+                app:layout_constraintTop_toTopOf="@id/guideline_sepulcro_v_50" />
+
+            <!-- 4. Zona clicable para el ALTAR, posicionada con guías -->
+            <ImageButton
+                android:id="@+id/click_area_altar"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Ir al altar"
+                app:layout_constraintBottom_toTopOf="@id/guideline_altar_v_80"
+                app:layout_constraintEnd_toStartOf="@id/guideline_altar_h_55"
+                app:layout_constraintStart_toStartOf="@id/guideline_altar_h_45"
+                app:layout_constraintTop_toTopOf="@id/guideline_altar_v_65" />
 
 
-        </FrameLayout>
+            <!-- 5. GUÍAS para posicionar los elementos de forma relativa -->
+
+            <!-- Guías para la PUERTA DEL SEPULCRO (derecha) -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_sepulcro_h_80"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.67" /> <!-- Borde izquierdo se mantiene -->
+
+            <!-- ★★★ AJUSTE FINAL REALIZADO AQUÍ ★★★ -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_sepulcro_h_95"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.85" /> <!-- Movida de 0.78 a 0.79 -->
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_sepulcro_v_50"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.50" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_sepulcro_v_85"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.85" />
+
+            <!-- Guías para el ALTAR (centro) -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_altar_h_45"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.43" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_altar_h_55"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.57" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_altar_v_65"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.50" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_altar_v_80"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.68" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </HorizontalScrollView>
 
-    <!-- Botón de volver (fijo) -->
+    <!-- Botón de volver (fijo, fuera del ScrollView) -->
     <ImageButton
         android:id="@+id/button_back_to_pasillo_from_iglesia"
         android:layout_width="64dp"
         android:layout_height="64dp"
-        android:layout_gravity="bottom|start"
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
         android:contentDescription="Volver al pasillo"
         android:padding="8dp"
         android:scaleType="fitCenter"
-        android:src="@drawable/ic_arrow_back" />
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-</FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

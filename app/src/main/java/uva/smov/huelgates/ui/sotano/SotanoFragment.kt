@@ -1,4 +1,3 @@
-// Archivo: app/src/main/java/uva/smov/huelgates/ui/sotano/SotanoFragment.kt
 package uva.smov.huelgates.ui.sotano
 
 import android.os.Bundle
@@ -9,7 +8,9 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
+import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentSotanoBinding
+import uva.smov.huelgates.ui.SoundManager
 
 class SotanoFragment : Fragment() {
 
@@ -45,6 +46,14 @@ class SotanoFragment : Fragment() {
             locationViewModel.updateLocation("PASILLO")
             // Vuelve a la pantalla anterior
             findNavController().popBackStack()
+        }
+
+        // ★★★ LÓGICA NUEVA PARA NAVEGAR AL COFRE ★★★
+        binding.clickAreaCofre.setOnClickListener {
+            // Actualiza la ubicación a "COFRE"
+            locationViewModel.updateLocation("COFRE SOTANO")
+            // Navega al nuevo fragmento del cofre
+            findNavController().navigate(R.id.action_sotanoFragment_to_cofreSotanoFragment)
         }
     }
 

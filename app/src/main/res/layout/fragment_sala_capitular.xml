@@ -1,49 +1,134 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.capitular.SalaCapitularFragment">
 
-    <!-- ScrollView para la imagen deslizable -->
+    <!-- 1. AÑADIMOS EL HORIZONTALSCROLLVIEW -->
+    <!-- Ocupará toda la pantalla y permitirá el desplazamiento horizontal del contenido. -->
     <HorizontalScrollView
-        android:id="@+id/horizontal_scroll_view_capitular"
+        android:id="@+id/horizontalScrollViewCapitular"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:overScrollMode="never"
-        android:scrollbars="none">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Contenedor para la imagen y futuras áreas clicables -->
-        <FrameLayout
-            android:id="@+id/image_container_capitular"
+        <!-- 2. TODO EL CONTENIDO "SCROLLEABLE" VA DENTRO DE UN CONSTRAINTLAYOUT -->
+        <!-- Este ConstraintLayout será tan ancho como la imagen de fondo. -->
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="wrap_content"
             android:layout_height="match_parent">
 
+            <!-- La imagen de fondo. 'adjustViewBounds' es importante para que el ConstraintLayout sepa su tamaño -->
             <ImageView
                 android:id="@+id/sala_capitular_background_image"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:adjustViewBounds="true"
-                android:contentDescription="Vista de la Sala Capitular"
                 android:scaleType="centerCrop"
-                android:src="@drawable/sala_capitular" />
+                android:src="@drawable/sala_capitular"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="ContentDescription" />
 
-        </FrameLayout>
+            <!-- ÁREA CLICABLE: PUERTA IZQUIERDA -->
+            <!-- Ahora se posiciona relativa a la imagen, no a la pantalla. -->
+            <ImageButton
+                android:id="@+id/clickable_puerta_izquierda"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Entrar por la puerta izquierda"
+                app:layout_constraintBottom_toTopOf="@+id/guideline_vertical_80"
+                app:layout_constraintEnd_toStartOf="@+id/guideline_horizontal_35"
+                app:layout_constraintStart_toStartOf="@+id/guideline_horizontal_20"
+                app:layout_constraintTop_toTopOf="@+id/guideline_vertical_55" />
+
+            <!-- ÁREA CLICABLE: PUERTA DERECHA -->
+            <ImageButton
+                android:id="@+id/clickable_puerta_derecha"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Entrar por la puerta derecha"
+                app:layout_constraintBottom_toTopOf="@+id/guideline_vertical_80"
+                app:layout_constraintEnd_toStartOf="@+id/guideline_horizontal_85"
+                app:layout_constraintStart_toStartOf="@+id/guideline_horizontal_70"
+                app:layout_constraintTop_toTopOf="@+id/guideline_vertical_55" />
+
+
+            <!-- GUÍAS (Guidelines): Se adaptan al tamaño del ConstraintLayout interior -->
+            <!-- Guías Horizontales (eje X) -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_horizontal_20"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.23" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_horizontal_35"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.35" />
+
+            <!-- ★★★ AJUSTE REALIZADO AQUÍ ★★★ -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_horizontal_70"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.65" /> <!-- Cambiado de 0.70 a 0.65 -->
+
+            <!-- ★★★ Y AQUÍ ★★★ -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_horizontal_85"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.77" /> <!-- Cambiado de 0.85 a 0.80 -->
+
+
+            <!-- Guías Verticales (eje Y) -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_vertical_55"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.69" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_vertical_80"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.86" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
     </HorizontalScrollView>
 
-    <!-- Botón de volver (fijo) -->
+    <!-- 3. EL BOTÓN DE VOLVER SE QUEDA FUERA DEL SCROLLVIEW PARA QUE NO SE MUEVA -->
     <ImageButton
         android:id="@+id/button_back_to_pasillo_from_capitular"
         android:layout_width="64dp"
         android:layout_height="64dp"
-        android:layout_gravity="bottom|start"
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
         android:contentDescription="Volver al pasillo"
         android:padding="8dp"
         android:scaleType="fitCenter"
-        android:src="@drawable/ic_arrow_back" />
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-</FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -53,6 +53,11 @@ class IglesiaFragment : Fragment() {
             locationViewModel.updateLocation("SEPULCRO") // Actualiza la ubicación
             findNavController().navigate(R.id.action_iglesiaFragment_to_salaSepulcroFragment) // Navega
         }
+
+        // ★★★ LÓGICA NUEVA PARA IR AL ALTAR ★★★
+        binding.clickAreaAltar.setOnClickListener {
+            findNavController().navigate(R.id.action_iglesiaFragment_to_iglesiaAltarFragment)
+        }
     }
 
 

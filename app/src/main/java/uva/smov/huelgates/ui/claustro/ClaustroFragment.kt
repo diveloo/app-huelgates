@@ -4,11 +4,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
+import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentClaustroBinding
+import uva.smov.huelgates.ui.SoundManager
 
 class ClaustroFragment : Fragment() {
 
@@ -40,10 +43,23 @@ class ClaustroFragment : Fragment() {
 
         // Funcionalidad al botón de volver
         binding.buttonBackToPasilloFromClaustro.setOnClickListener {
-            // Actualiza la ubicación en el ViewModel a "PASILLO"
             locationViewModel.updateLocation("PASILLO")
-            // Vuelve a la pantalla anterior
             findNavController().popBackStack()
+        }
+
+        // Lógica para las áreas clicables
+        setupClickableAreas()
+    }
+
+    private fun setupClickableAreas() {
+        // Navegación para el área de tierra 1
+        binding.tierraArea1.setOnClickListener {
+            findNavController().navigate(R.id.action_claustroFragment_to_claustroCajaFragment)
+        }
+
+        // ★★★ Navegación para el área de tierra 2 ★★★
+        binding.tierraArea2.setOnClickListener {
+            findNavController().navigate(R.id.action_claustroFragment_to_claustroSinCajaFragment)
         }
     }
 

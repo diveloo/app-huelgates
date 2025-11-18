@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.capitular.armario.ArmarioFragment">
+
+    <!-- Imagen de fondo, empieza con la puerta CERRADA -->
+    <ImageView
+        android:id="@+id/armario_background_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/sala_capitular_armario"
+        android:contentDescription="Armario derecho de la sala capitular, cerrado." />
+
+
+    <!-- Botón de volver -->
+    <ImageButton
+        android:id="@+id/button_back_to_capitular_from_armario"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Volver a la Sala Capitular"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"/>
+
+</FrameLayout>
