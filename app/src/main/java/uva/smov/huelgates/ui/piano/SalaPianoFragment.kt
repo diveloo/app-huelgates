@@ -42,7 +42,7 @@ class SalaPianoFragment : Fragment() {
 
         // Funcionalidad al pulsar en la partitura
         binding.buttonPartitura.setOnClickListener {
-            binding.salaPianoBackgroundImage.setImageResource(R.drawable.piano_partitura)
+            binding.salaPianoBackgroundImage.setImageResource(R.drawable.piano_vacio)
             // Oculta el botón de la partitura para que no se pueda volver a pulsar
             it.visibility = View.GONE
             // IMPORTANTE: Se elimina la línea que oculta el botón de volver.
@@ -52,9 +52,9 @@ class SalaPianoFragment : Fragment() {
         // Funcionalidad al botón de volver
         binding.buttonBackToPasillo.setOnClickListener {
             // Comprueba si la imagen actual es la partitura
-            if (binding.salaPianoBackgroundImage.drawable.constantState == resources.getDrawable(R.drawable.piano_partitura, null).constantState) {
+            if (binding.salaPianoBackgroundImage.drawable.constantState == resources.getDrawable(R.drawable.piano_vacio, null).constantState) {
                 // Si es la partitura, vuelve a la imagen de la sala del piano
-                binding.salaPianoBackgroundImage.setImageResource(R.drawable.salapiano_con)
+                binding.salaPianoBackgroundImage.setImageResource(R.drawable.salapiano_sin)
                 // Y vuelve a mostrar el botón de la partitura
                 binding.buttonPartitura.visibility = View.VISIBLE
             } else {
