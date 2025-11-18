@@ -23,6 +23,8 @@
 
         <item name="colorControlHighlight">@color/light4</item>
 
+        <item name="android:listChoiceIndicatorSingle">@android:color/transparent</item>
+
     </style>
 
     <style name="Theme.Huelgates.NoActionBar">

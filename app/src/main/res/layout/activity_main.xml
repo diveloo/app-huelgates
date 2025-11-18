@@ -62,6 +62,7 @@
         app:itemIconTint="@color/light7"
         app:itemRippleColor="@color/light4"
         app:itemTextAppearance="@style/NavigationItemTextSize"
+        app:itemBackground="@color/light3"
         app:itemTextColor="@color/light7"
         app:itemVerticalPadding="20dp"
         app:menu="@menu/activity_main_drawer" />
