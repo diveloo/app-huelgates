@@ -12,5 +12,8 @@
     <color name="dark1">#1F1F1F</color>
     <color name="dark2">#5E503F</color>
     <color name="dark3">#A9927D</color>
+    <!-- Colores para la pantalla de código -->
+    <color name="background_cream">#F5F0E6</color>
+    <color name="dark2_transparente">#804A4A4A</color>
 
 </resources>
