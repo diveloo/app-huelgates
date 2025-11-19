@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.piano
 
+import android.media.SoundPool
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,16 +10,19 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.R
-import uva.smov.huelgates.databinding.FragmentPianoBinding // Asegúrate de que el nombre coincide con tu XML
+import uva.smov.huelgates.databinding.FragmentPianoBinding
 
 class PianoFragment : Fragment() {
 
     private var _binding: FragmentPianoBinding? = null
     private val binding get() = _binding!!
 
+    // Variables de Sonido
+    private lateinit var soundPool: SoundPool
+    private val soundMap = mutableMapOf<Int, Int>() // Mapa para vincular Tecla -> ID de sonido cargado
+
     // Variable para almacenar lo que escribe el usuario
     private var inputActual = ""
-    // La respuesta correcta al problema de economía
     private val RESPUESTA_CORRECTA = "1500"
 
     override fun onCreateView(
@@ -32,21 +36,24 @@ class PianoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Inicializar el sistema de sonido
+        initSoundPool()
+
         // 1. Click en la partitura -> Abrir el puzle
         binding.partituraBackground.setOnClickListener {
             binding.layoutPuzzlePiano.visibility = View.VISIBLE
-            binding.buttonBackToSala.visibility = View.GONE // Ocultar botón de atrás
+            binding.buttonBackToSala.visibility = View.GONE
             inputActual = ""
             actualizarPantalla()
         }
 
-        // 2. Botón para cerrar el puzle (la X de arriba)
+        // 2. Botón para cerrar el puzle
         binding.btnCerrarPuzle.setOnClickListener {
             binding.layoutPuzzlePiano.visibility = View.GONE
             binding.buttonBackToSala.visibility = View.VISIBLE
         }
 
-        // 3. Botón Volver (Solo visible si el puzle está cerrado)
+        // 3. Botón Volver
         binding.buttonBackToSala.setOnClickListener {
             findNavController().popBackStack()
         }
@@ -55,18 +62,48 @@ class PianoFragment : Fragment() {
         configurarTeclado()
     }
 
+    private fun initSoundPool() {
+        // Creamos el SoundPool (máximo 5 sonidos simultáneos para acordes o rapidez)
+        soundPool = SoundPool.Builder().setMaxStreams(5).build()
+
+        // Cargar los sonidos desde la carpeta res/raw
+        // Asegúrate de tener estos archivos o cambia los nombres
+        soundMap[0] = soundPool.load(context, R.raw.nota_do, 1)
+        soundMap[1] = soundPool.load(context, R.raw.nota_re, 1)
+        soundMap[2] = soundPool.load(context, R.raw.nota_mi, 1)
+        soundMap[3] = soundPool.load(context, R.raw.nota_fa, 1)
+        soundMap[4] = soundPool.load(context, R.raw.nota_sol, 1)
+        soundMap[5] = soundPool.load(context, R.raw.nota_la, 1)
+        soundMap[6] = soundPool.load(context, R.raw.nota_si, 1)
+        soundMap[7] = soundPool.load(context, R.raw.nota_do, 1) // Do octava alta
+        soundMap[8] = soundPool.load(context, R.raw.nota_re, 1)
+        soundMap[9] = soundPool.load(context, R.raw.nota_mi, 1)
+    }
+
+    private fun reproducirNota(numero: Int) {
+        val soundId = soundMap[numero]
+        if (soundId != null) {
+            // play(id, volumenIzq, volumenDer, prioridad, loop, velocidad)
+            soundPool.play(soundId, 1f, 1f, 0, 0, 1f)
+        }
+    }
+
     private fun configurarTeclado() {
-        val botonesNumeros = listOf(
-            binding.btn0, binding.btn1, binding.btn2, binding.btn3,
-            binding.btn4, binding.btn5, binding.btn6, binding.btn7,
-            binding.btn8, binding.btn9
+        // Mapa de botones a números enteros para saber qué nota tocar
+        val botonesMap = mapOf(
+            binding.btn0 to 0, binding.btn1 to 1, binding.btn2 to 2, binding.btn3 to 3,
+            binding.btn4 to 4, binding.btn5 to 5, binding.btn6 to 6, binding.btn7 to 7,
+            binding.btn8 to 8, binding.btn9 to 9
         )
 
-        // Asignar listener a todos los números
-        botonesNumeros.forEach { boton ->
+        botonesMap.forEach { (boton, numero) ->
             boton.setOnClickListener {
-                if (inputActual.length < 6) { // Límite de caracteres
-                    inputActual += boton.text
+                // 1. Reproducir sonido
+                reproducirNota(numero)
+
+                // 2. Lógica del puzle
+                if (inputActual.length < 6) {
+                    inputActual += numero.toString()
                     actualizarPantalla()
                 }
             }
@@ -91,21 +128,20 @@ class PianoFragment : Fragment() {
     private fun verificarRespuesta() {
         if (inputActual == RESPUESTA_CORRECTA) {
             Toast.makeText(context, "¡Correcto!", Toast.LENGTH_SHORT).show()
-
-            // AQUÍ PONES LA LÓGICA DE VICTORIA
-            // Ejemplo: Navegar, dar un objeto, reproducir sonido...
             binding.layoutPuzzlePiano.visibility = View.GONE
             binding.buttonBackToSala.visibility = View.VISIBLE
-
+            // Aquí tu lógica de premio...
         } else {
-            Toast.makeText(context, "Respuesta incorrecta", Toast.LENGTH_SHORT).show()
-            inputActual = "" // Borrar al fallar
+            Toast.makeText(context, "Melodía incorrecta", Toast.LENGTH_SHORT).show()
+            inputActual = ""
             actualizarPantalla()
         }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
+        // Importante: Liberar memoria del SoundPool
+        soundPool.release()
         _binding = null
     }
 }

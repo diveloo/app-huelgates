@@ -1,79 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.capitular.armario.ArmarioDerAbiertoFragment"> <!-- Contexto corregido al Fragment correcto -->
+    tools:context=".ui.capitular.armario.ArmarioDerechoFragment">
 
-    <!-- Imagen de fondo, empieza con la puerta CERRADA -->
+    <!-- 1. Imagen de fondo (Cambiará por código) -->
     <ImageView
-        android:id="@+id/armario_background_image"
+        android:id="@+id/armario_der_background"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="centerCrop"
-        android:src="@drawable/sala_capitular_armario"
-        android:contentDescription="Armario derecho de la sala capitular, cerrado."
+        android:src="@drawable/sala_capitular_cadenas"
+        android:contentDescription="Armario derecho con cadenas"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Área clicable sobre las puertas del armario -->
+    <!-- 2. Área de interacción (Sirve para Cadenas y para Puertas) -->
     <ImageButton
-        android:id="@+id/clickable_area_puertas"
+        android:id="@+id/action_area_armario_der"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="?attr/selectableItemBackground"
-        android:contentDescription="Abrir armario"
-        app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
-        app:layout_constraintEnd_toEndOf="@id/guideline_right"
-        app:layout_constraintStart_toStartOf="@id/guideline_left"
-        app:layout_constraintTop_toTopOf="@id/guideline_top" />
+        android:background="@android:color/transparent"
+        android:contentDescription="Interactuar con el armario"
+        app:layout_constraintTop_toTopOf="@id/guide_center_top"
+        app:layout_constraintBottom_toBottomOf="@id/guide_center_bottom"
+        app:layout_constraintStart_toStartOf="@id/guide_center_left"
+        app:layout_constraintEnd_toEndOf="@id/guide_center_right" />
 
-    <!-- Guías para delimitar el área clicable de las puertas -->
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline_top"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.63" />
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline_bottom"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.88" />
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline_left"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.30" /> <!-- ▲ AJUSTADO: De 0.26 a 0.30 para moverlo a la derecha -->
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline_right"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.80" />
-
-    <!-- Botón de volver -->
+    <!-- 3. Botón Volver -->
     <ImageButton
-        android:id="@+id/button_back_to_capitular_from_armario"
+        android:id="@+id/button_back_to_capitular"
         android:layout_width="64dp"
         android:layout_height="64dp"
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
-        android:contentDescription="Volver a la Sala Capitular"
+        android:contentDescription="Volver"
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
         app:tint="@color/light2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- GUÍAS (Centradas en las puertas/cadenas) -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_center_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.63" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_center_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.90" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_center_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.20" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_center_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.88" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
