@@ -16,18 +16,14 @@ class CrearEquipoFragment : Fragment() {
     private var _binding: FragmentCrearEquipoBinding? = null
     private val binding get() = _binding!!
 
-    // Lista para gestionar los campos de jugador
     private lateinit var playerFields: List<TextInputLayout>
     private var currentPlayerCount = 1
 
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
+        inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val crearEquipoViewModel =
-            ViewModelProvider(this).get(CrearEquipoViewModel::class.java)
-
+        val crearEquipoViewModel = ViewModelProvider(this).get(CrearEquipoViewModel::class.java)
         _binding = FragmentCrearEquipoBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -35,41 +31,73 @@ class CrearEquipoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Inicializamos la lista con los layouts de los jugadores
         playerFields = listOf(
-            binding.jugador1Layout,
-            binding.jugador2Layout,
-            binding.jugador3Layout,
-            binding.jugador4Layout
+            binding.jugador1Layout, // index 0
+            binding.jugador2Layout, // index 1
+            binding.jugador3Layout, // index 2
+            binding.jugador4Layout  // index 3
         )
 
-        // Configuración del listener para el botón "Añadir Jugador"
+        // Configurar botón de añadir
         binding.addPlayerButton.setOnClickListener {
             addPlayerField()
         }
 
-        // Configuración del listener para el botón "Comenzar la aventura"
+        // Configurar botones de eliminar (Solo para jugadores 2, 3 y 4)
+        // Empezamos en index 1 porque el Jugador 1 no se suele eliminar
+        for (i in playerFields.indices) {
+            playerFields[i].setEndIconOnClickListener {
+                removePlayerField(i)
+            }
+        }
+
         binding.startAdventureButton.setOnClickListener {
-            // Aquí irá la lógica para guardar los nombres y navegar a la siguiente pantalla
-            // Por ejemplo:
             findNavController().navigate(R.id.action_crearEquipo_to_game)
         }
     }
 
     private fun addPlayerField() {
-        // Si ya hemos mostrado 4 jugadores, no hacemos nada
-        if (currentPlayerCount >= playerFields.size) {
-            binding.addPlayerButton.isEnabled = false // Opcional: deshabilitar el botón
-            return
-        }
+        if (currentPlayerCount >= playerFields.size) return
 
-        // Hacemos visible el siguiente campo de jugador
+        // Hacemos visible el siguiente campo
         playerFields[currentPlayerCount].visibility = View.VISIBLE
         currentPlayerCount++
 
-        // Si después de añadir, ya hemos llegado al máximo, deshabilitamos el botón
+        refreshAddButtonState()
+    }
+
+    private fun removePlayerField(indexToRemove: Int) {
+        // Caso especial: Si intentamos borrar el último jugador que queda visible
+        // (es decir, solo hay 1 jugador activo), no lo ocultamos, solo borramos texto.
+        if (currentPlayerCount == 1) {
+            playerFields[0].editText?.text?.clear()
+            return
+        }
+
+        // 1. Desplazar los textos de los jugadores inferiores hacia arriba
+        for (i in indexToRemove until currentPlayerCount - 1) {
+            val nextPlayerText = playerFields[i + 1].editText?.text.toString()
+            playerFields[i].editText?.setText(nextPlayerText)
+        }
+
+        // 2. Limpiar el último campo que estaba visible
+        val lastVisibleIndex = currentPlayerCount - 1
+        playerFields[lastVisibleIndex].editText?.text?.clear()
+        playerFields[lastVisibleIndex].visibility = View.GONE
+
+        // 3. Reducir el contador
+        currentPlayerCount--
+
+        refreshAddButtonState()
+    }
+
+    private fun refreshAddButtonState() {
+        // Controla la visibilidad/estado del botón añadir
         if (currentPlayerCount >= playerFields.size) {
-            binding.addPlayerButton.visibility = View.GONE // Ocultamos el botón
+            binding.addPlayerButton.visibility = View.GONE
+        } else {
+            binding.addPlayerButton.visibility = View.VISIBLE
+            binding.addPlayerButton.isEnabled = true
         }
     }
 
