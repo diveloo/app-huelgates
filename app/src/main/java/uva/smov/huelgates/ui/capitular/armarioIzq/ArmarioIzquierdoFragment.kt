@@ -1,4 +1,4 @@
-package uva.smov.huelgates.ui.capitular.armario
+package uva.smov.huelgates.ui.capitular.armarioIzq
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -7,9 +7,9 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.R
-import uva.smov.huelgates.databinding.FragmentArmarioSalaCapitularIzqBinding // <-- Binding corregido
+import uva.smov.huelgates.databinding.FragmentArmarioSalaCapitularIzqBinding
 
-class ArmarioFragment : Fragment() {
+class ArmarioIzquierdoFragment : Fragment() {
 
     private var _binding: FragmentArmarioSalaCapitularIzqBinding? = null
     private val binding get() = _binding!!
@@ -26,10 +26,16 @@ class ArmarioFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.buttonAbrirArmario.setOnClickListener {
+            // Navegar al fragmento que creaste antes (Armario Abierto)
+            findNavController().navigate(R.id.action_armarioIzquierdo_to_armarioIzqAbierto)
+        }
         // Configurar el botón de volver a la Sala Capitular.
         binding.buttonBackToCapitularFromArmario.setOnClickListener {
             findNavController().popBackStack() // Vuelve a la pantalla anterior (SalaCapitular).
         }
+
+
     }
 
     override fun onDestroyView() {

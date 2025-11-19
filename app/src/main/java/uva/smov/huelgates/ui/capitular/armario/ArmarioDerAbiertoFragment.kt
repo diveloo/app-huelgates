@@ -10,7 +10,7 @@ import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentArmarioSalaCapitularAbiertoBinding
 import uva.smov.huelgates.ui.SoundManager // <-- Importamos nuestro SoundManager
 
-class ArmarioAbiertoFragment : Fragment() {
+class ArmarioDerAbiertoFragment : Fragment() {
 
     private var _binding: FragmentArmarioSalaCapitularAbiertoBinding? = null
     private val binding get() = _binding!!

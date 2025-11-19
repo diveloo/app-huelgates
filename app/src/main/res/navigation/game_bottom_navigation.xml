@@ -184,9 +184,22 @@
         <!-- FRAGMENTO ARMADIO IZQUIERDO -->
         <fragment
             android:id="@+id/nav_armario"
-            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioFragment"
+            android:name="uva.smov.huelgates.ui.capitular.armarioIzq.ArmarioIzquierdoFragment"
             android:label="ArmarioFragment"
-            tools:layout="@layout/fragment_armario_sala_capitular_izq" />
+            tools:layout="@layout/fragment_armario_sala_capitular_izq">
+
+            <action
+                android:id="@+id/action_armarioIzquierdo_to_armarioIzqAbierto"
+                app:destination="@id/nav_armario_izq_abierto"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_armario_izq_abierto"
+            android:name="uva.smov.huelgates.ui.capitular.armarioIzq.ArmarioIzqAbiertoFragment"
+            android:label="ArmarioIzqAbiertoFragment"
+            tools:layout="@layout/fragment_armario_izq_abierto" />
 
         <!-- FRAGMENTO para el armario derecho CERRADO -->
         <fragment
@@ -204,7 +217,7 @@
         <!-- FRAGMENTO ARMADIO DERECHO ABIERTO -->
         <fragment
             android:id="@+id/nav_armario_abierto"
-            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioAbiertoFragment"
+            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioDerAbiertoFragment"
             android:label="ArmarioAbiertoFragment"
             tools:layout="@layout/fragment_armario_sala_capitular_abierto" />
 
