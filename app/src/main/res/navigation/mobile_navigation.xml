@@ -82,7 +82,14 @@
         android:id="@+id/nav_sesiones"
         android:name="uva.smov.huelgates.ui.sesiones.SesionesFragment"
         android:label="Sesiones"
-        tools:layout="@layout/fragment_sesiones" />
+        tools:layout="@layout/fragment_sesiones">
+
+    <action
+        android:id="@+id/action_sesiones_to_detalle"
+        app:destination="@id/nav_detalle_sesion" />
+    </fragment>
+
+
 
     <!-- ... (Crear Equipo y GameHost igual que antes) ... -->
     <fragment
@@ -100,5 +107,11 @@
         android:name="uva.smov.huelgates.ui.GameHostFragment"
         android:label="Juego"
         tools:layout="@layout/fragment_game_host" />
+
+    <fragment
+        android:id="@+id/nav_detalle_sesion"
+        android:name="uva.smov.huelgates.ui.sesiones.DetalleSesionFragment"
+        android:label="Detalle Sesión"
+        tools:layout="@layout/fragment_detalle_sesion" />
 
 </navigation>

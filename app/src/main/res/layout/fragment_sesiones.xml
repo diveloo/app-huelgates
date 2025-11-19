@@ -8,28 +8,8 @@
     android:background="#F5F0E6"
     tools:context=".ui.sesiones.SesionesFragment">
 
-    <!-- HEADER: Menú y Logo pequeño -->
-    <ImageView
-        android:id="@+id/icon_menu"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_margin="20dp"
-        android:src="@drawable/ic_menu_camera"
-        app:tint="#5D4037"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-    <!-- Nota: usa tu icono de menu hamburguesa si tienes uno, o ic_menu_camera provisionalmente -->
-
-    <ImageView
-        android:id="@+id/icon_logo_small"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        android:layout_margin="10dp"
-        android:src="@drawable/logo"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
     <!-- TÍTULO "Sesiones" -->
+    <!-- He cambiado el constraintTop a 'parent' y aumentado el marginTop a 80dp para bajarlo -->
     <TextView
         android:id="@+id/text_titulo_sesiones"
         android:layout_width="wrap_content"
@@ -42,7 +22,7 @@
         android:textSize="36sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/icon_logo_small" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Línea divisoria -->
     <View

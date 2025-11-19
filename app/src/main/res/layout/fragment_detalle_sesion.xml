@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F0E6"
+    tools:context=".ui.sesiones.DetalleSesionFragment">
+
+    <!-- SCROLLVIEW para permitir desplazamiento si el texto es largo -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:paddingBottom="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="40dp">
+
+            <!-- TÍTULO DE LA SESIÓN -->
+            <!-- Margen superior reducido a 20dp para ajustarse al borde superior -->
+            <TextView
+                android:id="@+id/text_titulo_detalle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/cinzel_decorative_regular"
+                android:text="Sesión 4º ESO"
+                android:textColor="#5D4037"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Línea divisoria -->
+            <View
+                android:id="@+id/divider_detalle"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="5dp"
+                android:background="#BCAAA4"
+                app:layout_constraintTop_toBottomOf="@+id/text_titulo_detalle" />
+
+            <!-- INFORMACIÓN GENERAL (Tiempo y Código) -->
+            <TextView
+                android:id="@+id/text_tiempo_total"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="15dp"
+                android:fontFamily="@font/crimson_text_bold"
+                android:text="Tiempo total: 50 MIN"
+                android:textColor="#5D4037"
+                android:textSize="20sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/divider_detalle" />
+
+            <TextView
+                android:id="@+id/text_codigo_detalle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/crimson_text_bold"
+                android:text="Código: 47893"
+                android:textColor="#3E2723"
+                android:textSize="20sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/text_tiempo_total" />
+
+            <!-- TARJETA DEL PROBLEMA -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_problema"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="20dp"
+                app:cardBackgroundColor="#E6DDC5"
+                app:cardCornerRadius="15dp"
+                app:cardElevation="0dp"
+                app:layout_constraintTop_toBottomOf="@+id/text_codigo_detalle">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="20dp">
+
+                    <!-- Cabecera Problema -->
+                    <TextView
+                        android:id="@+id/text_num_problema"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/crimson_text_bold"
+                        android:text="Problema 5"
+                        android:textColor="#5D4037"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/text_solucion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/crimson_text_bold"
+                        android:text="Solución: 200"
+                        android:textColor="#3E2723"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <!-- Título del Problema -->
+                    <TextView
+                        android:id="@+id/text_titulo_problema"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:fontFamily="@font/crimson_text_bold"
+                        android:text="Sótano"
+                        android:textColor="#5D4037"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/text_num_problema" />
+
+                    <!-- Descripción del Problema -->
+                    <TextView
+                        android:id="@+id/text_desc_problema"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:fontFamily="@font/crimson_text_bold"
+                        android:lineSpacingExtra="4dp"
+                        android:text="El coste fijo anual por la inspección y deshumidificación del Sótano es de 18.000 €. El monasterio ofrece alquileres de espacios de almacenamiento a terceros por 100 € al mes..."
+                        android:textColor="#5D4037"
+                        android:textSize="16sp"
+                        app:layout_constraintTop_toBottomOf="@+id/text_titulo_problema" />
+
+                    <!-- Controles de Navegación de Problemas -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="30dp"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        app:layout_constraintTop_toBottomOf="@+id/text_desc_problema">
+
+                        <!-- Botón Anterior (<) -->
+                        <Button
+                            android:id="@+id/btn_prev_problem"
+                            android:layout_width="60dp"
+                            android:layout_height="45dp"
+                            android:backgroundTint="#C1A467"
+                            android:fontFamily="@font/crimson_text_bold"
+                            android:text="&lt;"
+                            android:textColor="@android:color/white"
+                            android:textSize="18sp"
+                            app:cornerRadius="8dp" />
+
+                        <!-- Botón Editar Problema -->
+                        <Button
+                            android:id="@+id/btn_edit_problem"
+                            android:layout_width="100dp"
+                            android:layout_height="45dp"
+                            android:layout_marginHorizontal="20dp"
+                            android:backgroundTint="#C1A467"
+                            android:fontFamily="@font/crimson_text_bold"
+                            android:text="Editar"
+                            android:textAllCaps="false"
+                            android:textColor="@android:color/white"
+                            app:cornerRadius="8dp" />
+
+                        <!-- Botón Siguiente (>) -->
+                        <Button
+                            android:id="@+id/btn_next_problem"
+                            android:layout_width="60dp"
+                            android:layout_height="45dp"
+                            android:backgroundTint="#C1A467"
+                            android:fontFamily="@font/crimson_text_bold"
+                            android:text="&gt;"
+                            android:textColor="@android:color/white"
+                            android:textSize="18sp"
+                            app:cornerRadius="8dp" />
+
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Botones Inferiores (Guardar y Borrar) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:gravity="center_horizontal"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                app:layout_constraintTop_toBottomOf="@+id/card_problema">
+
+                <Button
+                    android:id="@+id/btn_guardar_sesion"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#C1A467"
+                    android:fontFamily="@font/crimson_text_bold"
+                    android:text="Guardar"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    app:cornerRadius="10dp" />
+
+                <Button
+                    android:id="@+id/btn_borrar_sesion"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#C1A467"
+                    android:fontFamily="@font/crimson_text_bold"
+                    android:text="Borrar Sesión"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    app:cornerRadius="10dp" />
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <!-- Botón Atrás (Fijo en pantalla) -->
+    <ImageButton
+        android:id="@+id/btn_back_detalle"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="20dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Volver"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:tint="#C1A467" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

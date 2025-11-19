@@ -52,7 +52,16 @@ class SesionesAdapter(private val listaSesiones: List<Sesion>) :
             sesion.activa = !sesion.activa
             notifyItemChanged(position)
         }
-    }
+        holder.btnEditar.setOnClickListener { view ->
+            // Usamos Navigation buscando el controlador desde la vista del botón
+            androidx.navigation.Navigation.findNavController(view)
+                .navigate(R.id.action_sesiones_to_detalle)
 
+            // O si prefieres pasar datos (avanzado):
+            // val action = SesionesFragmentDirections.actionSesionesToDetalle(sesion.nombre)
+            // view.findNavController().navigate(action)
+
+        }
+    }
     override fun getItemCount() = listaSesiones.size
 }
