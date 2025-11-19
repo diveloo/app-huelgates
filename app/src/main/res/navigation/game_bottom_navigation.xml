@@ -108,8 +108,17 @@
             <action
                 android:id="@+id/action_salaPianoFragment_to_cajonPianoFragment"
                 app:destination="@id/nav_cajon_piano" />
+            <action
+                android:id="@+id/action_salaPianoFragment_to_pianoFragment"
+                app:destination="@id/nav_piano" />
         </fragment>
 
+
+        <fragment
+            android:id="@+id/nav_piano"
+            android:name="uva.smov.huelgates.ui.piano.PianoFragment"
+            android:label="CajonPianoFragment"
+            tools:layout="@layout/fragment_piano" />
         <fragment
             android:id="@+id/nav_cajon_piano"
             android:name="uva.smov.huelgates.ui.piano.CajonPianoFragment"
