@@ -78,6 +78,7 @@ object SoundManager {
             // Crea una instancia de MediaPlayer solo para este sonido
             val sfxPlayer = MediaPlayer.create(context, soundResId)
 
+            sfxPlayer.setVolume(0.5f, 0.5f)
             // Libera los recursos automáticamente cuando el sonido termina
             sfxPlayer.setOnCompletionListener { player ->
                 player.release()

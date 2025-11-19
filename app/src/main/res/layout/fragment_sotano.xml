@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><androidx.constraintlayout.widget.ConstraintLayout
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -22,7 +23,7 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent">
 
-            <!-- Imagen de fondo -->
+            <!-- Imagen de fondo (Inicialmente oscura/interruptor) -->
             <ImageView
                 android:id="@+id/sotano_background_image"
                 android:layout_width="wrap_content"
@@ -30,44 +31,55 @@
                 android:adjustViewBounds="true"
                 android:contentDescription="Vista del Sótano"
                 android:scaleType="centerCrop"
-                android:src="@drawable/sotano"
+                android:src="@drawable/sotano_interruptor"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- 3. ÁREA CLICABLE PARA EL COFRE, posicionada con guías -->
+            <!-- ✅ 3. NUEVA ÁREA CLICABLE: El Interruptor -->
+            <ImageButton
+                android:id="@+id/click_area_interruptor"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Encender luz"
+                app:layout_constraintBottom_toTopOf="@id/guideline_interruptor_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guideline_interruptor_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_interruptor_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_interruptor_top" />
+
+            <!-- 4. Área clicable para el COFRE (Desactivada visualmente si quieres, o por código) -->
+            <!-- Se activará solo cuando haya luz -->
             <ImageButton
                 android:id="@+id/click_area_cofre"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:background="@android:color/transparent"
                 android:contentDescription="Ir al cofre del sótano"
+                android:enabled="false"
                 app:layout_constraintBottom_toTopOf="@id/guideline_cofre_v_bottom"
                 app:layout_constraintEnd_toStartOf="@id/guideline_cofre_h_right"
                 app:layout_constraintStart_toStartOf="@id/guideline_cofre_h_left"
                 app:layout_constraintTop_toTopOf="@id/guideline_cofre_v_top" />
 
 
-            <!-- 4. GUÍAS para posicionar el cofre de forma relativa -->
+            <!-- 5. GUÍAS -->
 
-            <!-- ★★★ AJUSTES REALIZADOS AQUÍ ★★★ -->
-            <!-- Guías Horizontales (Eje X) para el cofre -->
+            <!-- Guías COFRE (Las que ya tenías) -->
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_cofre_h_left"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.62" /> <!-- Movido de 0.55 a 0.58 -->
+                app:layout_constraintGuide_percent="0.62" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_cofre_h_right"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.80" /> <!-- Movido de 0.70 a 0.73 -->
+                app:layout_constraintGuide_percent="0.80" />
 
-
-            <!-- Guías Verticales (Eje Y) para el cofre -->
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_cofre_v_top"
                 android:layout_width="wrap_content"
@@ -82,10 +94,40 @@
                 android:orientation="horizontal"
                 app:layout_constraintGuide_percent="0.88" />
 
+            <!-- ✅ NUEVAS GUÍAS PARA EL INTERRUPTOR -->
+            <!-- Ajusta estos porcentajes según dónde esté el interruptor en tu imagen 'sotano_interruptor' -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_interruptor_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.46" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_interruptor_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.53" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_interruptor_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.44" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_interruptor_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.58" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
     </HorizontalScrollView>
 
-    <!-- Botón de volver (fijo, fuera del ScrollView) -->
+    <!-- Botón de volver (fijo) -->
     <ImageButton
         android:id="@+id/button_back_to_pasillo_from_sotano"
         android:layout_width="64dp"

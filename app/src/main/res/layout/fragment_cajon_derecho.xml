@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.pasillo.CajonDerechoFragment">
+
+    <!-- 1. Imagen de fondo del cajón en primer plano -->
+    <ImageView
+        android:id="@+id/cajon_background_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/cajon_pasillo_der"
+        android:contentDescription="Vista de cerca del cajón derecho del pasillo." />
+
+    <!-- 2. Botón para volver al PasilloFragment -->
+    <ImageButton
+        android:id="@+id/button_back_to_pasillo"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Volver al Pasillo"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"/>
+
+</FrameLayout>

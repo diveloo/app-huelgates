@@ -83,6 +83,14 @@ class PasilloFragment : Fragment() {
             locationViewModel.updateLocation("CLAUSTRO") // Actualiza la ubicación
             findNavController().navigate(R.id.action_pasilloFragment_to_claustroFragment) // Navega
         }
+
+        binding.clickAreaCajonIzquierdo.setOnClickListener {
+            findNavController().navigate(R.id.action_pasilloFragment_to_cajonIzquierdoFragment)
+        }
+
+        binding.clickAreaCajonDerecho.setOnClickListener {
+            findNavController().navigate(R.id.action_pasilloFragment_to_cajonDerechoFragment)
+        }
     }
 
 

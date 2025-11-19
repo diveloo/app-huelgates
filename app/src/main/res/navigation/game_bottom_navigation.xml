@@ -63,7 +63,25 @@
                 app:destination="@id/nav_claustro"
                 app:enterAnim="@android:anim/fade_in"
                 app:exitAnim="@android:anim/fade_out" />
+            <action
+                android:id="@+id/action_pasilloFragment_to_cajonIzquierdoFragment"
+                app:destination="@id/cajonIzquierdoFragment"/>
+            <action
+                android:id="@+id/action_pasilloFragment_to_cajonDerechoFragment"
+                app:destination="@id/cajonDerechoFragment"/>
         </fragment>
+
+        <fragment
+            android:id="@+id/cajonDerechoFragment"
+            android:name="uva.smov.huelgates.ui.pasillo.cajon.CajonDerechoFragment"
+            android:label="fragment_cajon_derecho"
+            tools:layout="@layout/fragment_cajon_derecho" />
+        <fragment
+            android:id="@+id/cajonIzquierdoFragment"
+            android:name="uva.smov.huelgates.ui.pasillo.CajonIzquierdoFragment"
+            android:label="fragment_cajon_izquierdo"
+            tools:layout="@layout/fragment_cajon_izquierdo" />
+
 
         <fragment
             android:id="@+id/nav_iglesia"
@@ -86,7 +104,26 @@
             android:id="@+id/nav_sala_piano"
             android:name="uva.smov.huelgates.ui.piano.SalaPianoFragment"
             android:label="SalaPianoFragment"
-            tools:layout="@layout/fragment_sala_piano" />
+            tools:layout="@layout/fragment_sala_piano">
+            <action
+                android:id="@+id/action_salaPianoFragment_to_cajonPianoFragment"
+                app:destination="@id/nav_cajon_piano" />
+            <action
+                android:id="@+id/action_salaPianoFragment_to_pianoFragment"
+                app:destination="@id/nav_piano" />
+        </fragment>
+
+
+        <fragment
+            android:id="@+id/nav_piano"
+            android:name="uva.smov.huelgates.ui.piano.PianoFragment"
+            android:label="CajonPianoFragment"
+            tools:layout="@layout/fragment_piano" />
+        <fragment
+            android:id="@+id/nav_cajon_piano"
+            android:name="uva.smov.huelgates.ui.piano.CajonPianoFragment"
+            android:label="CajonPianoFragment"
+            tools:layout="@layout/fragment_cajon_piano" />
 
         <fragment
             android:id="@+id/nav_sala_capitular"
@@ -103,13 +140,64 @@
                 app:destination="@id/nav_armario_der_cerrado"
                 app:enterAnim="@android:anim/fade_in"
                 app:exitAnim="@android:anim/fade_out"/>
+            <action
+                android:id="@+id/action_salaCapitular_to_sillaFragment"
+                app:destination="@id/nav_silla"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out"/>
         </fragment>
+
+        <!-- FRAGMENTO ARMADIO IZQUIERDO -->
+        <fragment
+            android:id="@+id/nav_armario"
+            android:name="uva.smov.huelgates.ui.capitular.armarioIzq.ArmarioIzquierdoFragment"
+            android:label="ArmarioFragment"
+            tools:layout="@layout/fragment_armario_sala_capitular_izq">
+
+            <action
+                android:id="@+id/action_armarioIzquierdo_to_armarioIzqAbierto"
+                app:destination="@id/nav_armario_izq_abierto"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_armario_izq_abierto"
+            android:name="uva.smov.huelgates.ui.capitular.armarioIzq.ArmarioIzqAbiertoFragment"
+            android:label="ArmarioIzqAbiertoFragment"
+            tools:layout="@layout/fragment_armario_izq_abierto" />
+
+        <!-- FRAGMENTO para el armario derecho CERRADO -->
+        <fragment
+            android:id="@+id/nav_armario_der_cerrado"
+            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioDerechoFragment"
+            android:label="ArmarioDerechoFragment"
+            tools:layout="@layout/fragment_armario_sala_capitular_der" >
+            <action
+                android:id="@+id/action_armarioDerechoCerrado_to_abierto"
+                app:destination="@id/nav_armario_abierto"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <!-- FRAGMENTO ARMADIO DERECHO ABIERTO -->
+        <fragment
+            android:id="@+id/nav_armario_abierto"
+            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioDerAbiertoFragment"
+            android:label="ArmarioAbiertoFragment"
+            tools:layout="@layout/fragment_armario_sala_capitular_abierto" />
 
         <fragment
             android:id="@+id/nav_sala_sepulcro"
             android:name="uva.smov.huelgates.ui.sepulcro.SepulcroFragment"
             android:label="SalaSepulcroFragment"
             tools:layout="@layout/fragment_sala_sepulcro" />
+
+        <fragment
+            android:id="@+id/nav_silla"
+            android:name="uva.smov.huelgates.ui.capitular.SillaFragment"
+            android:label="SillaFragment"
+            tools:layout="@layout/fragment_silla" />
 
         <fragment
             android:id="@+id/nav_sotano"
@@ -141,34 +229,19 @@
                 app:enterAnim="@android:anim/fade_in"
                 app:exitAnim="@android:anim/fade_out" />
 
-        </fragment>
-
-        <!-- FRAGMENTO ARMADIO IZQUIERDO -->
-        <fragment
-            android:id="@+id/nav_armario"
-            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioFragment"
-            android:label="ArmarioFragment"
-            tools:layout="@layout/fragment_armario_sala_capitular_izq" />
-
-        <!-- FRAGMENTO para el armario derecho CERRADO -->
-        <fragment
-            android:id="@+id/nav_armario_der_cerrado"
-            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioDerechoFragment"
-            android:label="ArmarioDerechoFragment"
-            tools:layout="@layout/fragment_armario_sala_capitular_der" >
             <action
-                android:id="@+id/action_armarioDerechoCerrado_to_abierto"
-                app:destination="@id/nav_armario_abierto"
+                android:id="@+id/action_claustroFragment_to_centroClaustroFragment"
+                app:destination="@id/nav_centro_claustro"
                 app:enterAnim="@android:anim/fade_in"
                 app:exitAnim="@android:anim/fade_out" />
+
         </fragment>
 
-        <!-- FRAGMENTO ARMADIO DERECHO ABIERTO -->
         <fragment
-            android:id="@+id/nav_armario_abierto"
-            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioAbiertoFragment"
-            android:label="ArmarioAbiertoFragment"
-            tools:layout="@layout/fragment_armario_sala_capitular_abierto" />
+            android:id="@+id/nav_centro_claustro"
+            android:name="uva.smov.huelgates.ui.claustro.CentroClaustroFragment"
+            android:label="CentroClaustroFragment"
+            tools:layout="@layout/fragment_centro_claustro" />
 
         <!-- ★★★ FRAGMENTO PARA EL ALTAR DE LA IGLESIA ★★★ -->
         <fragment

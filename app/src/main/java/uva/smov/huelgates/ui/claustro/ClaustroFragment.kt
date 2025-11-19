@@ -4,14 +4,12 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentClaustroBinding
-import uva.smov.huelgates.ui.SoundManager
 
 class ClaustroFragment : Fragment() {
 
@@ -41,6 +39,11 @@ class ClaustroFragment : Fragment() {
             }
         }
 
+        binding.areaCentro.setOnClickListener {
+            // Asegúrate de tener creada esta acción en tu nav_graph.xml
+            // ID sugerido: action_claustroFragment_to_centroClaustroFragment
+            findNavController().navigate(R.id.action_claustroFragment_to_centroClaustroFragment)
+        }
         // Funcionalidad al botón de volver
         binding.buttonBackToPasilloFromClaustro.setOnClickListener {
             locationViewModel.updateLocation("PASILLO")

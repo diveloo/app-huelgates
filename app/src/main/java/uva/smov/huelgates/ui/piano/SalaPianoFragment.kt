@@ -1,4 +1,3 @@
-// Archivo: app/src/main/java/uva/smov/huelgates/ui/piano/SalaPianoFragment.kt
 package uva.smov.huelgates.ui.piano
 
 import android.os.Bundle
@@ -30,7 +29,7 @@ class SalaPianoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Centra la imagen al iniciar
+        // Centra la imagen al iniciar (Scroll horizontal)
         binding.horizontalScrollViewPiano.post {
             val imageWidth = binding.salaPianoBackgroundImage.width
             val screenWidth = binding.horizontalScrollViewPiano.width
@@ -40,28 +39,20 @@ class SalaPianoFragment : Fragment() {
             }
         }
 
-        // Funcionalidad al pulsar en la partitura
+        // ✅ 1. Click en la partitura -> Navegar al nuevo fragmento
         binding.buttonPartitura.setOnClickListener {
-            binding.salaPianoBackgroundImage.setImageResource(R.drawable.piano_partitura)
-            // Oculta el botón de la partitura para que no se pueda volver a pulsar
-            it.visibility = View.GONE
-            // IMPORTANTE: Se elimina la línea que oculta el botón de volver.
-            // binding.buttonBackToPasillo.visibility = View.GONE
+            findNavController().navigate(R.id.action_salaPianoFragment_to_pianoFragment)
         }
 
-        // Funcionalidad al botón de volver
+        // ✅ 2. Click en volver -> Volver al pasillo (ya no hay lógica de cambio de imagen)
         binding.buttonBackToPasillo.setOnClickListener {
-            // Comprueba si la imagen actual es la partitura
-            if (binding.salaPianoBackgroundImage.drawable.constantState == resources.getDrawable(R.drawable.piano_partitura, null).constantState) {
-                // Si es la partitura, vuelve a la imagen de la sala del piano
-                binding.salaPianoBackgroundImage.setImageResource(R.drawable.salapiano_con)
-                // Y vuelve a mostrar el botón de la partitura
-                binding.buttonPartitura.visibility = View.VISIBLE
-            } else {
-                // Si no, vuelve al pasillo como antes
-                locationViewModel.updateLocation("PASILLO")
-                findNavController().popBackStack()
-            }
+            locationViewModel.updateLocation("PASILLO")
+            findNavController().popBackStack()
+        }
+
+        // 3. Click en el cajón -> Navegar al fragmento del cajón
+        binding.buttonAbrirCajonPiano.setOnClickListener {
+            findNavController().navigate(R.id.action_salaPianoFragment_to_cajonPianoFragment)
         }
     }
 

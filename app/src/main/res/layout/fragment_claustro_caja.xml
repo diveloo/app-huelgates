@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -7,21 +8,36 @@
     android:background="@color/black"
     tools:context=".ui.claustro.ClaustroCajaFragment">
 
-    <!-- Fondo con la imagen de la caja -->
+    <!-- Fondo con la imagen (cambia dinámicamente) -->
     <ImageView
         android:id="@+id/caja_background"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:contentDescription="Vista de una caja en el claustro"
         android:scaleType="centerCrop"
-        android:src="@drawable/claustro_caja" />
+        android:src="@drawable/claustro_sin_cofre_izq"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Botón para volver al claustro -->
+    <!-- Zona Clicable Invisible: La Tierra / Caja -->
+    <ImageButton
+        android:id="@+id/button_interactuar_tierra"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Excavar tierra"
+        app:layout_constraintTop_toTopOf="@id/guideline_tierra_top"
+        app:layout_constraintBottom_toBottomOf="@id/guideline_tierra_bottom"
+        app:layout_constraintStart_toStartOf="@id/guideline_tierra_left"
+        app:layout_constraintEnd_toEndOf="@id/guideline_tierra_right" />
+
+    <!-- Botón para volver atrás (Siempre visible) -->
     <ImageButton
         android:id="@+id/button_back_to_claustro"
         android:layout_width="64dp"
         android:layout_height="64dp"
-        android:layout_gravity="bottom|start"
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
@@ -29,6 +45,107 @@
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
-        app:tint="@color/light6" />
+        app:tint="@color/light7"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-</FrameLayout>
+    <!-- ============================================================ -->
+    <!-- CONTENEDOR DEL PUZLE DE ECONOMÍA (Oculto inicialmente)      -->
+    <!-- ============================================================ -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_view_puzzle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginHorizontal="32dp"
+        android:visibility="gone"
+        android:alpha="0.7"
+        app:cardBackgroundColor="#E6DED5"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="8dp"
+        app:layout_constraintBottom_toBottomOf="@+id/caja_background"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="24dp">
+
+            <!-- Texto del Enunciado del Puzle -->
+            <TextView
+                android:id="@+id/puzzle_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-condensed"
+                android:gravity="center"
+                android:text="Una sociedad tiene unos costes fijos de 100.000€. Efectúa ventas de 8.500 unidades a un precio de 50 €/unidad y tiene unos costes variables de 30 €/unidad. Debéis calcular el beneficio con las ventas actuales (8.500 unidades). El resultado será el código que abrirá este cofre."
+                android:textColor="#5D4037"
+                android:textSize="16sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Etiqueta "CÓDIGO" -->
+            <TextView
+                android:id="@+id/label_codigo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="CÓDIGO"
+                android:textColor="#5D4037"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/puzzle_text" />
+
+            <!-- Campo para introducir el código -->
+            <TextView
+                android:id="@+id/code_input"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="monospace"
+                android:text="00000"
+                android:textColor="#5D4037"
+                android:textSize="40sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/label_codigo" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- GUÍAS -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_tierra_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.35" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_tierra_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.58" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_tierra_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.24" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_tierra_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.75" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -50,6 +50,10 @@ class SalaCapitularFragment : Fragment() {
             findNavController().navigate(R.id.action_salaCapitular_to_armarioAbiertoFragment)
         }
 
+        binding.clickableSillaDerecha.setOnClickListener {
+            // Navegar al fragmento de la silla
+            findNavController().navigate(R.id.action_salaCapitular_to_sillaFragment)
+        }
         // Funcionalidad del botón de volver
         binding.buttonBackToPasilloFromCapitular.setOnClickListener {
             locationViewModel.updateLocation("PASILLO")

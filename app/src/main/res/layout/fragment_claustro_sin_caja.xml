@@ -14,7 +14,7 @@
         android:layout_height="match_parent"
         android:contentDescription="Vista de una zona de tierra en el claustro"
         android:scaleType="centerCrop"
-        android:src="@drawable/claustro_sin_cofre" />
+        android:src="@drawable/claustro_sin_cofre_der" />
 
     <!-- Botón para volver al claustro -->
     <ImageButton

@@ -95,10 +95,37 @@
                 android:layout_height="0dp"
                 android:background="@android:color/transparent"
                 android:contentDescription="Entrar al Claustro"
-                app:layout_constraintBottom_toTopOf="@id/guideline_v_bottom_center"
+                app:layout_constraintBottom_toTopOf="@+id/guideline_v_bottom_inner"
                 app:layout_constraintEnd_toStartOf="@id/guideline_h_claustro_right"
                 app:layout_constraintStart_toStartOf="@id/guideline_h_claustro_left"
                 app:layout_constraintTop_toTopOf="@id/guideline_v_top_center" />
+
+            <!-- ✅ INICIO: ZONAS AÑADIDAS PARA CAJONES -->
+            <!-- Cajón Izquierdo -->
+            <ImageButton
+                android:id="@+id/click_area_cajon_izquierdo"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Examinar cajón izquierdo"
+                app:layout_constraintBottom_toTopOf="@id/guideline_v_cajon_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guideline_h_cajon_izq_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_h_cajon_izq_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_v_cajon_top" />
+
+            <!-- Cajón Derecho -->
+            <ImageButton
+                android:id="@+id/click_area_cajon_derecho"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Examinar cajón derecho"
+                app:layout_constraintBottom_toTopOf="@id/guideline_v_cajon_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guideline_h_cajon_der_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_h_cajon_der_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_v_cajon_top" />
+            <!-- ✅ FIN: ZONAS AÑADIDAS PARA CAJONES -->
+
 
             <!-- 4. GUÍAS para posicionar todas las puertas -->
 
@@ -140,6 +167,21 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
 
+            <!-- ✅ INICIO: GUÍAS VERTICALES PARA CAJONES -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_v_cajon_top"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.45"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_v_cajon_bottom"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.70"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <!-- ✅ FIN: GUÍAS VERTICALES PARA CAJONES -->
+
             <!-- Guías Horizontales (eje X) -->
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_h_piano_left"
@@ -154,10 +196,25 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
 
+            <!-- ✅ INICIO: GUÍAS HORIZONTALES PARA CAJÓN IZQUIERDO -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_cajon_izq_left"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.25"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_cajon_izq_right"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.34"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <!-- ✅ FIN: GUÍAS HORIZONTALES PARA CAJÓN IZQUIERDO -->
+
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_h_iglesia_left"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.34"
+                app:layout_constraintGuide_percent="0.35"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
             <androidx.constraintlayout.widget.Guideline
@@ -192,6 +249,21 @@
                 app:layout_constraintGuide_percent="0.65"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
+
+            <!-- ✅ INICIO: GUÍAS HORIZONTALES PARA CAJÓN DERECHO -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_cajon_der_left"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.66"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h_cajon_der_right"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.75"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <!-- ✅ FIN: GUÍAS HORIZONTALES PARA CAJÓN DERECHO -->
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_h_capitular_left"
