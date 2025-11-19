@@ -132,25 +132,37 @@ class ArmarioIzqAbiertoFragment : Fragment() {
         binding.btnOption3.text = q.options[2]
     }
 
-    private fun checkAnswer(selectedIndex: Int) {
+    private fun checkAnswer(selectedType: Int) {
         val currentQ = questionsList[currentQuestionIndex]
 
-        if (selectedIndex == currentQ.correctOptionIndex) {
+        // CAMBIO AQUÍ: Usamos correctOptionIndex en vez de type
+        if (selectedType == currentQ.correctOptionIndex) {
+            // ACIERTO
             correctAnswersCount++
             Toast.makeText(context, "¡Correcto!", Toast.LENGTH_SHORT).show()
 
-            if (correctAnswersCount >= TOTAL_QUESTIONS_TO_WIN) {
-                victory()
+            // Avanzamos a la siguiente pregunta solo si acertamos
+            currentQuestionIndex++
+
+            if (currentQuestionIndex >= TOTAL_QUESTIONS_TO_WIN) { // Asegúrate de usar la constante correcta
+                victory() // Llamada a la victoria, no finishQuiz()
             } else {
-                currentQuestionIndex++
                 loadQuestion()
             }
+
         } else {
-            Toast.makeText(context, "Incorrecto. Inténtalo de nuevo.", Toast.LENGTH_SHORT).show()
-            correctAnswersCount = 0
-            currentQuestionIndex = 0
-            loadQuestion()
+            // FALLO - REINICIO
+            Toast.makeText(context, "Incorrecto. ¡Debes empezar de nuevo!", Toast.LENGTH_LONG).show()
+
+            // Reiniciamos todo a cero
+            restartQuiz()
         }
+    }
+
+    private fun restartQuiz() {
+        currentQuestionIndex = 0
+        correctAnswersCount = 0
+        loadQuestion()
     }
 
     // Se llama al ganar el Quiz
