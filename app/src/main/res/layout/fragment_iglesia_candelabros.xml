@@ -177,7 +177,7 @@
                 android:layout_height="match_parent"
                 android:layout_marginEnd="40dp"
                 android:layout_weight="1"
-                android:backgroundTint="#2196F3"
+                android:backgroundTint="@color/light5"
                 android:paddingVertical="16dp"
                 android:text="COSTE FIJO"
                 android:textColor="@android:color/white" />
@@ -188,7 +188,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="12dp"
-                android:backgroundTint="#FF9800"
+                android:backgroundTint="@color/light4"
                 android:text="COSTE VARIABLE"
                 android:textColor="@android:color/white"
                 android:paddingVertical="16dp"/>
