@@ -75,9 +75,9 @@ class PianoFragment : Fragment() {
         soundMap[4] = soundPool.load(context, R.raw.nota_sol, 1)
         soundMap[5] = soundPool.load(context, R.raw.nota_la, 1)
         soundMap[6] = soundPool.load(context, R.raw.nota_si, 1)
-        soundMap[7] = soundPool.load(context, R.raw.nota_do, 1) // Do octava alta
-        soundMap[8] = soundPool.load(context, R.raw.nota_re, 1)
-        soundMap[9] = soundPool.load(context, R.raw.nota_mi, 1)
+        soundMap[7] = soundPool.load(context, R.raw.nota_do_alto, 1) // Do octava alta
+        soundMap[8] = soundPool.load(context, R.raw.nota_re_alto, 1)
+        soundMap[9] = soundPool.load(context, R.raw.nota_mi_alto, 1)
     }
 
     private fun reproducirNota(numero: Int) {
