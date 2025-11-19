@@ -140,45 +140,11 @@
                 app:destination="@id/nav_armario_der_cerrado"
                 app:enterAnim="@android:anim/fade_in"
                 app:exitAnim="@android:anim/fade_out"/>
-        </fragment>
-
-
-        <fragment
-            android:id="@+id/nav_sala_sepulcro"
-            android:name="uva.smov.huelgates.ui.sepulcro.SepulcroFragment"
-            android:label="SalaSepulcroFragment"
-            tools:layout="@layout/fragment_sala_sepulcro" />
-
-        <fragment
-            android:id="@+id/nav_sotano"
-            android:name="uva.smov.huelgates.ui.sotano.SotanoFragment"
-            android:label="SotanoFragment"
-            tools:layout="@layout/fragment_sotano">
             <action
-                android:id="@+id/action_sotanoFragment_to_cofreSotanoFragment"
-                app:destination="@id/nav_cofre_sotano"
+                android:id="@+id/action_salaCapitular_to_sillaFragment"
+                app:destination="@id/nav_silla"
                 app:enterAnim="@android:anim/fade_in"
-                app:exitAnim="@android:anim/fade_out" />
-        </fragment>
-
-        <fragment
-            android:id="@+id/nav_claustro"
-            android:name="uva.smov.huelgates.ui.claustro.ClaustroFragment"
-            android:label="ClaustroFragment"
-            tools:layout="@layout/fragment_claustro">
-
-            <action
-                android:id="@+id/action_claustroFragment_to_claustroCajaFragment"
-                app:destination="@id/nav_claustro_caja"
-                app:enterAnim="@android:anim/fade_in"
-                app:exitAnim="@android:anim/fade_out" />
-
-            <action
-                android:id="@+id/action_claustroFragment_to_claustroSinCajaFragment"
-                app:destination="@id/nav_claustro_sin_caja"
-                app:enterAnim="@android:anim/fade_in"
-                app:exitAnim="@android:anim/fade_out" />
-
+                app:exitAnim="@android:anim/fade_out"/>
         </fragment>
 
         <!-- FRAGMENTO ARMADIO IZQUIERDO -->
@@ -220,6 +186,52 @@
             android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioDerAbiertoFragment"
             android:label="ArmarioAbiertoFragment"
             tools:layout="@layout/fragment_armario_sala_capitular_abierto" />
+
+        <fragment
+            android:id="@+id/nav_sala_sepulcro"
+            android:name="uva.smov.huelgates.ui.sepulcro.SepulcroFragment"
+            android:label="SalaSepulcroFragment"
+            tools:layout="@layout/fragment_sala_sepulcro" />
+
+        <fragment
+            android:id="@+id/nav_silla"
+            android:name="uva.smov.huelgates.ui.capitular.SillaFragment"
+            android:label="SillaFragment"
+            tools:layout="@layout/fragment_silla" />
+
+        <fragment
+            android:id="@+id/nav_sotano"
+            android:name="uva.smov.huelgates.ui.sotano.SotanoFragment"
+            android:label="SotanoFragment"
+            tools:layout="@layout/fragment_sotano">
+            <action
+                android:id="@+id/action_sotanoFragment_to_cofreSotanoFragment"
+                app:destination="@id/nav_cofre_sotano"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_claustro"
+            android:name="uva.smov.huelgates.ui.claustro.ClaustroFragment"
+            android:label="ClaustroFragment"
+            tools:layout="@layout/fragment_claustro">
+
+            <action
+                android:id="@+id/action_claustroFragment_to_claustroCajaFragment"
+                app:destination="@id/nav_claustro_caja"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+
+            <action
+                android:id="@+id/action_claustroFragment_to_claustroSinCajaFragment"
+                app:destination="@id/nav_claustro_sin_caja"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+
+        </fragment>
+
+
 
         <!-- ★★★ FRAGMENTO PARA EL ALTAR DE LA IGLESIA ★★★ -->
         <fragment
