@@ -12,6 +12,7 @@ object SoundManager {
 
     private var backgroundMediaPlayer: MediaPlayer? = null
     private const val KEY_MUSIC_ENABLED = "music_enabled"
+    private var narrationPlayer: MediaPlayer? = null
 
     /**
      * Inicia o reanuda la música de fondo si está habilitada en los ajustes.
@@ -87,4 +88,48 @@ object SoundManager {
             e.printStackTrace()
         }
     }
+    /**
+     * Reproduce una narración.
+     * @param onComplete Función opcional que se ejecuta cuando el audio termina.
+     */
+    fun playNarration(context: Context, @RawRes soundResId: Int, onComplete: (() -> Unit)? = null) {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        val isEnabled = prefs.getBoolean(KEY_SFX_ENABLED, true)
+
+        if (!isEnabled) return
+
+        stopNarration() // Detener anterior
+
+        try {
+            narrationPlayer = MediaPlayer.create(context, soundResId)
+            narrationPlayer?.setOnCompletionListener {
+                releaseNarration()
+                // EJECUTAR LA ACCIÓN DE FINALIZACIÓN (ej. parar video)
+                onComplete?.invoke()
+            }
+            narrationPlayer?.start()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    /**
+     * Detiene la narración actual. Útil al salir del Fragment.
+     */
+    fun stopNarration() {
+        if (narrationPlayer?.isPlaying == true) {
+            narrationPlayer?.stop()
+        }
+        releaseNarration()
+    }
+
+    private fun releaseNarration() {
+        narrationPlayer?.release()
+        narrationPlayer = null
+    }
+
+    fun isNarrationPlaying(): Boolean {
+        return narrationPlayer?.isPlaying == true
+    }
+
 }
