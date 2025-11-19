@@ -229,9 +229,19 @@
                 app:enterAnim="@android:anim/fade_in"
                 app:exitAnim="@android:anim/fade_out" />
 
+            <action
+                android:id="@+id/action_claustroFragment_to_centroClaustroFragment"
+                app:destination="@id/nav_centro_claustro"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+
         </fragment>
 
-
+        <fragment
+            android:id="@+id/nav_centro_claustro"
+            android:name="uva.smov.huelgates.ui.claustro.CentroClaustroFragment"
+            android:label="CentroClaustroFragment"
+            tools:layout="@layout/fragment_centro_claustro" />
 
         <!-- ★★★ FRAGMENTO PARA EL ALTAR DE LA IGLESIA ★★★ -->
         <fragment
