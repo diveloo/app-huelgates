@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.capitular.silla.SillaFragment">
+    tools:context=".ui.salaCapitular.silla.SillaFragment">
 
     <!-- 1. Imagen de fondo (Inicialmente con llave) -->
     <ImageView

@@ -1,4 +1,4 @@
-package uva.smov.huelgates.ui.capitular.silla
+package uva.smov.huelgates.ui.salaCapitular.silla
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData

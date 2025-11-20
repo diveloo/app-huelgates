@@ -127,7 +127,7 @@
 
         <fragment
             android:id="@+id/nav_sala_capitular"
-            android:name="uva.smov.huelgates.ui.capitular.SalaCapitularFragment"
+            android:name="uva.smov.huelgates.ui.salaCapitular.SalaCapitularFragment"
             android:label="SalaCapitularFragment"
             tools:layout="@layout/fragment_sala_capitular" >
             <action
@@ -150,7 +150,7 @@
         <!-- FRAGMENTO ARMADIO IZQUIERDO -->
         <fragment
             android:id="@+id/nav_armario"
-            android:name="uva.smov.huelgates.ui.capitular.armarioIzq.ArmarioIzquierdoFragment"
+            android:name="uva.smov.huelgates.ui.salaCapitular.armarioIzq.ArmarioIzquierdoFragment"
             android:label="ArmarioFragment"
             tools:layout="@layout/fragment_armario_sala_capitular_izq">
 
@@ -163,14 +163,14 @@
 
         <fragment
             android:id="@+id/nav_armario_izq_abierto"
-            android:name="uva.smov.huelgates.ui.capitular.armarioIzq.ArmarioIzqAbiertoFragment"
+            android:name="uva.smov.huelgates.ui.salaCapitular.armarioIzq.ArmarioIzqAbiertoFragment"
             android:label="ArmarioIzqAbiertoFragment"
             tools:layout="@layout/fragment_armario_izq_abierto" />
 
         <!-- FRAGMENTO para el armario derecho CERRADO -->
         <fragment
             android:id="@+id/nav_armario_der_cerrado"
-            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioDerechoFragment"
+            android:name="uva.smov.huelgates.ui.salaCapitular.armarioDer.ArmarioDerechoFragment"
             android:label="ArmarioDerechoFragment"
             tools:layout="@layout/fragment_armario_sala_capitular_der" >
             <action
@@ -183,7 +183,7 @@
         <!-- FRAGMENTO ARMADIO DERECHO ABIERTO -->
         <fragment
             android:id="@+id/nav_armario_abierto"
-            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioDerAbiertoFragment"
+            android:name="uva.smov.huelgates.ui.salaCapitular.armarioDer.ArmarioDerAbiertoFragment"
             android:label="ArmarioAbiertoFragment"
             tools:layout="@layout/fragment_armario_sala_capitular_abierto" />
 
@@ -195,7 +195,7 @@
 
         <fragment
             android:id="@+id/nav_silla"
-            android:name="uva.smov.huelgates.ui.capitular.silla.SillaFragment"
+            android:name="uva.smov.huelgates.ui.salaCapitular.silla.SillaFragment"
             android:label="SillaFragment"
             tools:layout="@layout/fragment_silla" />
 

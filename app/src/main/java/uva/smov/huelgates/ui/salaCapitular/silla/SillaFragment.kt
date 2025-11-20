@@ -1,4 +1,4 @@
-package uva.smov.huelgates.ui.capitular.silla
+package uva.smov.huelgates.ui.salaCapitular.silla
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -8,7 +8,6 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentSillaBinding

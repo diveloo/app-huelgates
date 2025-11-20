@@ -19,13 +19,19 @@ class GameViewModel : ViewModel() {
 
     private val _isSotanoLightOn = MutableLiveData<Boolean>(false)
 
+    private val _isArmarioQuizSolved = MutableLiveData<Boolean>(false)
+
+    private val _isArmarioDerChainsBroken = MutableLiveData<Boolean>(false)
+
     val isClaustroChestDugUp: LiveData<Boolean> = _isClaustroChestDugUp
     val isPartituraPicked: LiveData<Boolean> = _isPartituraPicked
     val isPartituraPlaced: LiveData<Boolean> = _isPartituraPlaced
 
     val isSotanoLightOn: LiveData<Boolean> = _isSotanoLightOn
 
+    val isArmarioQuizSolved: LiveData<Boolean> = _isArmarioQuizSolved
 
+    val isArmarioDerChainsBroken: LiveData<Boolean> = _isArmarioDerChainsBroken
 
 
     // Función para añadir un item al inventario
@@ -55,5 +61,13 @@ class GameViewModel : ViewModel() {
 
     fun setSotanoLightOn(isOn: Boolean) {
         _isSotanoLightOn.value = isOn
+    }
+
+    fun setArmarioQuizSolved(solved: Boolean) {
+        _isArmarioQuizSolved.value = solved
+    }
+
+    fun setArmarioDerChainsBroken(broken: Boolean) {
+        _isArmarioDerChainsBroken.value = broken
     }
 }
