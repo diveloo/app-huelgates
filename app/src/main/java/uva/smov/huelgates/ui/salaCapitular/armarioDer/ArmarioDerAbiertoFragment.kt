@@ -4,18 +4,27 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentArmarioSalaCapitularAbiertoBinding
-import uva.smov.huelgates.ui.SoundManager // <-- Importamos nuestro SoundManager
+import uva.smov.huelgates.ui.GameViewModel
+import uva.smov.huelgates.ui.SoundManager
 
 class ArmarioDerAbiertoFragment : Fragment() {
 
     private var _binding: FragmentArmarioSalaCapitularAbiertoBinding? = null
     private val binding get() = _binding!!
 
-    // Ya no necesitamos la variable mediaPlayer aquí
+    // 1. GameViewModel Compartido
+    private val sharedGameViewModel: GameViewModel by activityViewModels()
+
+    // 2. ViewModel Local
+    private val viewModel: ArmarioDerAbiertoViewModel by viewModels {
+        ArmarioDerAbiertoViewModelFactory(sharedGameViewModel)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -28,33 +37,64 @@ class ArmarioDerAbiertoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Lógica para recoger la gema
+        // Inicializar estado (¿Gema recogida o no?)
+        viewModel.checkInitialState()
+
+        setupClickListeners()
+        setupObservers()
+    }
+
+    private fun setupClickListeners() {
+        // Clic en la gema
         binding.clickableGema.setOnClickListener {
-            // 1. Ocultar el área clicable de la gema para que no se pueda volver a pulsar
-            it.visibility = View.GONE
-
-            // 2. Cambiar la imagen de fondo a la que no tiene gema
-            binding.armarioBackgroundImage.setImageResource(R.drawable.sala_capitular_armario_sin_gema)
-
-            // 3. Reproducir el sonido de recoger objeto usando el SoundManager
-            SoundManager.playSound(requireContext(), R.raw.item_pickup)
-
-            // TODO: Aquí deberías añadir la lógica para agregar la gema al inventario del jugador.
+            viewModel.onGemaClicked()
         }
 
-        // Botón para volver
+        // Botón Volver
         binding.buttonBackToCapitularFromAbierto.setOnClickListener {
-            findNavController().popBackStack() // Vuelve a la pantalla anterior (Armario Cerrado)
+            viewModel.onBackClicked()
         }
     }
 
-    // La función playSound() ya no es necesaria aquí
+    private fun setupObservers() {
+        // 1. Imagen de Fondo
+        viewModel.backgroundImage.observe(viewLifecycleOwner) { resId ->
+            binding.armarioBackgroundImage.setImageResource(resId)
+        }
+
+        // 2. Visibilidad de la Gema (Clickable)
+        viewModel.isGemVisible.observe(viewLifecycleOwner) { isVisible ->
+            binding.clickableGema.visibility = if (isVisible) View.VISIBLE else View.GONE
+            binding.clickableGema.isEnabled = isVisible
+        }
+
+        // 3. Sonidos
+        viewModel.soundEvent.observe(viewLifecycleOwner) { soundId ->
+            soundId?.let {
+                SoundManager.playSound(requireContext(), it)
+                viewModel.onSoundHandled()
+            }
+        }
+
+        // 4. Mensajes (Toast)
+        viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
+            msg?.let {
+                Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
+                viewModel.onMessageHandled()
+            }
+        }
+
+        // 5. Navegación (Volver)
+        viewModel.navigateBack.observe(viewLifecycleOwner) { navigate ->
+            if (navigate) {
+                findNavController().popBackStack()
+                viewModel.onNavigationHandled()
+            }
+        }
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
-        // Ya no es necesario liberar el mediaPlayer aquí, SoundManager lo gestiona.
-        // Si quisieras ser extra seguro, podrías llamar a SoundManager.release()
-        // en el onDestroy de tu actividad principal.
     }
 }
