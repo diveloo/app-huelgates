@@ -5,19 +5,25 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.view.isEmpty
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels // IMPORTANTE
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.fragment.findNavController // Para navegación global si es necesario
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentGameHostBinding
+import androidx.activity.OnBackPressedCallback
 
 class GameHostFragment : Fragment() {
 
     private var _binding: FragmentGameHostBinding? = null
-    // Esta propiedad solo es válida entre onCreateView y onDestroyView.
     private val binding get() = _binding!!
+
+    // Instanciamos el ViewModel asociado a este Fragmento
+    private val viewModel: GameHostViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -30,9 +36,60 @@ class GameHostFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Lógica de la UI (contador y BottomNavigationView) sin cambios...
+        val callback = object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                // Aquí definimos qué pasa si pulsa atrás.
+                // Si lo dejamos vacío, simplemente no hace nada (el botón se ignora).
+
+                // Opción: Mostrar un mensaje al usuario
+                Toast.makeText(
+                    context,
+                    "La aventura ha comenzado. ¡No puedes volver atrás!",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                // Si quisieras permitir navegar HACIA ATRÁS dentro del juego (ej. de Pasillo a Camino)
+                // pero NO salir del juego, descomenta esto:
+                /*
+                val navHostFragment = childFragmentManager.findFragmentById(R.id.game_nav_host_fragment) as NavHostFragment
+                if (!navHostFragment.navController.popBackStack()) {
+                    // Si no hay historial interno, mostramos el mensaje de bloqueo
+                    Toast.makeText(context, "¡Debes terminar la misión!", Toast.LENGTH_SHORT).show()
+                }
+                */
+            }
+        }
+
+        // Vinculamos el callback al ciclo de vida de este fragmento
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
+
         val timerTextView = activity?.findViewById<TextView>(R.id.toolbar_timer)
         timerTextView?.visibility = View.VISIBLE
+
+        viewModel.iniciarAventura()
+
+        viewModel.tiempoRestante.observe(viewLifecycleOwner) { tiempo ->
+            timerTextView?.text = tiempo
+        }
+
+        // --- LÓGICA DE FIN DE JUEGO ---
+        viewModel.juegoTerminado.observe(viewLifecycleOwner) { terminado ->
+            if (terminado) {
+                // 1. Ocultar el timer de la toolbar
+                timerTextView?.visibility = View.GONE
+
+                // 2. Navegar usando la acción del grafo PRINCIPAL
+                // Usamos try-catch por seguridad en caso de navegación rápida
+                try {
+                    // Este ID debe coincidir con el que pusimos en mobile_navigation.xml
+                    findNavController().navigate(R.id.action_game_to_stats_final)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+        }
+
+        // --- LÓGICA EXISTENTE DEL BOTTOM NAV (Sin cambios) ---
         val bottomNavContainer = binding.bottomNavContainer
         val navHostFragment = childFragmentManager.findFragmentById(R.id.game_nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
@@ -72,18 +129,15 @@ class GameHostFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        // ★ CORRECCIÓN: Llama a start() en lugar de resume() ★
-        // Esto iniciará la música la primera vez que se entre al fragmento
-        // (si la preferencia está activada) y la reanudará las veces siguientes.
         SoundManager.startMusic(requireContext())
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
+        // Opcional: Ocultar el timer al salir del modo juego si quieres
+        val timerTextView = activity?.findViewById<TextView>(R.id.toolbar_timer)
+        timerTextView?.visibility = View.GONE
+
         _binding = null
-        // Consideración: Si este es el único fragmento con música, aquí se podría
-        // llamar a MusicManager.release(), pero si se navega a otro fragmento y
-        // luego se vuelve, la música se crearía de nuevo. La gestión en MainActivity
-        // para release() sigue siendo la más robusta para evitar fugas al cerrar la app.
     }
 }

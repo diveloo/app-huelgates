@@ -106,7 +106,31 @@
         android:id="@+id/nav_game"
         android:name="uva.smov.huelgates.ui.GameHostFragment"
         android:label="Juego"
-        tools:layout="@layout/fragment_game_host" />
+        tools:layout="@layout/fragment_game_host" >
+
+        <action
+            android:id="@+id/action_game_to_stats_final"
+            app:destination="@id/nav_stats_final"
+            app:popUpTo="@id/nav_game"
+            app:popUpToInclusive="true"
+            app:enterAnim="@android:anim/fade_in"
+            app:exitAnim="@android:anim/fade_out"/>
+        <!-- popUpToInclusive="true" mata al GameHostFragment -->
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_stats_final"
+        android:name="uva.smov.huelgates.ui.stats.StatsFragment"
+        android:label="Estadísticas Finales"
+        tools:layout="@layout/fragment_stats">
+
+        <!-- Opcional: Acción para volver al inicio si hay un botón de 'Salir' -->
+        <action
+            android:id="@+id/action_stats_to_home"
+            app:destination="@id/nav_home"
+            app:popUpTo="@id/nav_home"
+            app:popUpToInclusive="true"/>
+    </fragment>
 
     <fragment
         android:id="@+id/nav_detalle_sesion"
