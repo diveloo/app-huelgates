@@ -304,7 +304,7 @@
 
     <fragment
         android:id="@+id/nav_claustro_caja"
-        android:name="uva.smov.huelgates.ui.claustro.ClaustroCajaFragment"
+        android:name="uva.smov.huelgates.ui.claustro.claustroCaja.ClaustroCajaFragment"
         android:label="ClaustroCajaFragment"
         tools:layout="@layout/fragment_claustro_caja" />
     <fragment

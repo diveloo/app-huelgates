@@ -1,7 +1,34 @@
 package uva.smov.huelgates.ui
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 
-class GameHostViewModel : ViewModel() {
-    // TODO: Implement the ViewModel
+class GameViewModel : ViewModel() {
+
+    // Usamos un Set (conjunto) para guardar los IDs de los items (ej: "PALA", "LLAVE")
+    // Usamos Set en vez de List para evitar duplicados
+    private val _inventoryItems = MutableLiveData<Set<String>>(emptySet())
+    val inventoryItems: LiveData<Set<String>> = _inventoryItems
+
+    //Variable persistente de cofre del claustro desenterrado
+    private val _isClaustroChestDugUp = MutableLiveData<Boolean>(false)
+    val isClaustroChestDugUp: LiveData<Boolean> = _isClaustroChestDugUp
+
+    // Función para añadir un item al inventario
+    fun addItem(itemId: String) {
+        val currentItems = _inventoryItems.value.orEmpty().toMutableSet()
+        if (currentItems.add(itemId)) {
+            _inventoryItems.value = currentItems
+        }
+    }
+
+    // Función para comprobar si tenemos un item
+    fun hasItem(itemId: String): Boolean {
+        return _inventoryItems.value?.contains(itemId) == true
+    }
+
+    fun setClaustroChestDugUp(isDug: Boolean) {
+        _isClaustroChestDugUp.value = isDug
+    }
 }
