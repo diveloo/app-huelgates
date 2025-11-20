@@ -279,7 +279,7 @@
         <!-- ★★★ FRAGMENTO PARA EL PUZLE DEL COFRE ★★★ -->
         <fragment
             android:id="@+id/nav_cofre_puzzle"
-            android:name="uva.smov.huelgates.ui.sotano.CofrePuzzleFragment"
+            android:name="uva.smov.huelgates.ui.sotano.cofrePuzzle.CofrePuzzleFragment"
             android:label="CofrePuzzleFragment"
             tools:layout="@layout/fragment_cofre_puzzle" />
 

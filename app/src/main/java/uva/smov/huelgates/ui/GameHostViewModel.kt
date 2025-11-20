@@ -29,6 +29,9 @@ class GameViewModel : ViewModel() {
 
     private val _isCandelabrosPuzzleSolved = MutableLiveData<Boolean>(false)
 
+    private val _isSotanoPuzzleSolved = MutableLiveData<Boolean>(false)
+
+
 
     val isClaustroChestDugUp: LiveData<Boolean> = _isClaustroChestDugUp
     val isPartituraPicked: LiveData<Boolean> = _isPartituraPicked
@@ -45,6 +48,9 @@ class GameViewModel : ViewModel() {
     val isPianoPuzzleSolved: LiveData<Boolean> = _isPianoPuzzleSolved
 
     val isCandelabrosPuzzleSolved: LiveData<Boolean> = _isCandelabrosPuzzleSolved
+
+    val isSotanoPuzzleSolved: LiveData<Boolean> = _isSotanoPuzzleSolved
+
 
 
 
@@ -96,5 +102,9 @@ class GameViewModel : ViewModel() {
 
     fun setCandelabrosPuzzleSolved(solved: Boolean) {
         _isCandelabrosPuzzleSolved.value = solved
+    }
+
+    fun setSotanoPuzzleSolved(solved: Boolean) {
+        _isSotanoPuzzleSolved.value = solved
     }
 }
