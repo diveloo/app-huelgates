@@ -17,9 +17,15 @@ class GameViewModel : ViewModel() {
     private val _isPartituraPicked = MutableLiveData<Boolean>(false)
     private val _isPartituraPlaced = MutableLiveData<Boolean>(false)
 
+    private val _isSotanoLightOn = MutableLiveData<Boolean>(false)
+
     val isClaustroChestDugUp: LiveData<Boolean> = _isClaustroChestDugUp
     val isPartituraPicked: LiveData<Boolean> = _isPartituraPicked
     val isPartituraPlaced: LiveData<Boolean> = _isPartituraPlaced
+
+    val isSotanoLightOn: LiveData<Boolean> = _isSotanoLightOn
+
+
 
 
     // Función para añadir un item al inventario
@@ -45,5 +51,9 @@ class GameViewModel : ViewModel() {
 
     fun setPartituraPlaced(placed: Boolean) {
         _isPartituraPlaced.value = placed
+    }
+
+    fun setSotanoLightOn(isOn: Boolean) {
+        _isSotanoLightOn.value = isOn
     }
 }
