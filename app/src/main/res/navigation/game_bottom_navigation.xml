@@ -259,7 +259,7 @@
         <!-- ★★★ FRAGMENTO PARA LOS CANDELABROS ★★★ -->
         <fragment
             android:id="@+id/nav_iglesia_candelabros"
-            android:name="uva.smov.huelgates.ui.iglesia.IglesiaCandelabrosFragment"
+            android:name="uva.smov.huelgates.ui.iglesia.candelabros.IglesiaCandelabrosFragment"
             android:label="IglesiaCandelabrosFragment"
             tools:layout="@layout/fragment_iglesia_candelabros" />
 
