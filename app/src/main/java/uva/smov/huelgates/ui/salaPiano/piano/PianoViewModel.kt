@@ -12,7 +12,6 @@ class PianoViewModel(
     private val gameViewModel: GameViewModel
 ) : ViewModel() {
 
-    // --- LIVEDATA ---
     private val _pianoImage = MutableLiveData<Int>()
     val pianoImage: LiveData<Int> = _pianoImage
 
@@ -31,15 +30,16 @@ class PianoViewModel(
     private val _puzzleSolvedEvent = MutableLiveData<Boolean>()
     val puzzleSolvedEvent: LiveData<Boolean> = _puzzleSolvedEvent
 
-    // --- LOGICA ---
+    // Lógica interna
     private var inputActual = ""
     private val RESPUESTA_CORRECTA = "1500"
 
     fun checkInitialState() {
-        // Usamos == true para evitar nulos
         val isPlaced = gameViewModel.isPartituraPlaced.value == true
-
         if (isPlaced) {
+            // CORRECCIÓN: Asegúrate que el nombre del drawable es el correcto en tu proyecto
+            // En pasos anteriores usamos "piano_con_partitura" o "piano_partitura"
+            // Usa el que tengas en tu carpeta res/drawable
             _pianoImage.value = R.drawable.piano_partitura
         } else {
             _pianoImage.value = R.drawable.piano_vacio
@@ -47,29 +47,30 @@ class PianoViewModel(
     }
 
     fun onPartituraAreaClicked() {
-        // Usamos == true para evitar nulos
         val isPlaced = gameViewModel.isPartituraPlaced.value == true
 
+        // CORRECCIÓN: Usamos 'isPianoSolved' (sin Puzzle)
+        val isSolved = gameViewModel.isPianoPuzzleSolved.value == true
+
+        if (isSolved) {
+            _messageEvent.value = "Ya he tocado esta melodía. Suena algo en la habitación..."
+            return
+        }
+
         if (isPlaced) {
-            // ESTADO 3: PUZLE
             _isPuzzleVisible.value = true
             inputActual = ""
             _puzzleDisplayText.value = ""
         } else {
-            // ESTADO 1 o 2
             if (gameViewModel.hasItem("PARTITURA")) {
-                // TIENE PARTITURA
                 gameViewModel.setPartituraPlaced(true)
                 _pianoImage.value = R.drawable.piano_partitura
-                _messageEvent.value = "Has colocado la partitura en el atril."
+                _messageEvent.value = "Has colocado la partitura."
             } else {
-                // NO TIENE PARTITURA (Aquí es donde se te cerraba)
-                _messageEvent.value = "No puedes tocar sin saber qué tocar. Necesitas una partitura."
+                _messageEvent.value = "Necesitas una partitura."
             }
         }
     }
-
-    // ... Resto de métodos (onClosePuzzleClicked, onNoteClicked...) siguen igual
 
     fun onClosePuzzleClicked() { _isPuzzleVisible.value = false }
 
@@ -88,9 +89,12 @@ class PianoViewModel(
 
     fun onVerifyClicked() {
         if (inputActual == RESPUESTA_CORRECTA) {
+            // CORRECCIÓN CLAVE: Actualizamos la variable correcta
+            gameViewModel.setPianoPuzzleSolved(true)
+
             _puzzleSolvedEvent.value = true
             _isPuzzleVisible.value = false
-            _messageEvent.value = "¡Melodía Correcta!"
+            _messageEvent.value = "¡Melodía Correcta! Ha aparecido algo debajo del taburete..."
         } else {
             _messageEvent.value = "Melodía incorrecta"
             inputActual = ""
@@ -103,9 +107,7 @@ class PianoViewModel(
     fun onSolvedHandled() { _puzzleSolvedEvent.value = false }
 }
 
-// Factory
-class PianoViewModelFactory(private val gameViewModel: GameViewModel) :
-    ViewModelProvider.Factory {
+class PianoViewModelFactory(private val gameViewModel: GameViewModel) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         return PianoViewModel(gameViewModel) as T
