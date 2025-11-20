@@ -11,7 +11,6 @@
         android:label="@string/menu_home"
         tools:layout="@layout/fragment_home">
 
-        <!-- CAMBIO: Ahora este botón lleva a CodigoJuego en lugar de Narrativa directa -->
         <action
             android:id="@+id/action_nav_home_to_nav_codigo_juego"
             app:destination="@id/nav_codigo_juego" />
@@ -21,14 +20,12 @@
             app:destination="@id/nav_inicio_sesion" />
     </fragment>
 
-    <!-- NUEVO FRAGMENTO REGISTRADO -->
     <fragment
         android:id="@+id/nav_codigo_juego"
         android:name="uva.smov.huelgates.ui.juego.CodigoJuegoFragment"
         android:label="Código de Juego"
         tools:layout="@layout/fragment_codigo_juego">
 
-        <!-- Acción para ir a narrativa tras meter el código -->
         <action
             android:id="@+id/action_codigoJuego_to_nav_narrativa"
             app:destination="@id/nav_narrativa" />
@@ -46,10 +43,11 @@
 
         <action
             android:id="@+id/action_login_to_sesiones"
-            app:destination="@id/nav_sesiones" />
+            app:destination="@id/nav_sesiones"
+            app:popUpTo="@id/nav_inicio_sesion"
+            app:popUpToInclusive="true" />
     </fragment>
 
-    <!-- ... Resto de fragmentos (Settings, Credits, Narrativa, etc.) ... -->
     <fragment
         android:id="@+id/nav_settings"
         android:name="uva.smov.huelgates.ui.settings.SettingsFragment"
@@ -89,9 +87,6 @@
         app:destination="@id/nav_detalle_sesion" />
     </fragment>
 
-
-
-    <!-- ... (Crear Equipo y GameHost igual que antes) ... -->
     <fragment
         android:id="@+id/nav_crear_equipo"
         android:name="uva.smov.huelgates.ui.crearequipo.CrearEquipoFragment"
