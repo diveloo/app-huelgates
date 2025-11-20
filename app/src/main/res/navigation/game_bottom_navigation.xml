@@ -78,7 +78,7 @@
             tools:layout="@layout/fragment_cajon_derecho" />
         <fragment
             android:id="@+id/cajonIzquierdoFragment"
-            android:name="uva.smov.huelgates.ui.pasillo.CajonIzquierdoFragment"
+            android:name="uva.smov.huelgates.ui.pasillo.cajonIzquierdo.CajonIzquierdoFragment"
             android:label="fragment_cajon_izquierdo"
             tools:layout="@layout/fragment_cajon_izquierdo" />
 
@@ -102,7 +102,7 @@
 
         <fragment
             android:id="@+id/nav_sala_piano"
-            android:name="uva.smov.huelgates.ui.piano.SalaPianoFragment"
+            android:name="uva.smov.huelgates.ui.salaPiano.SalaPianoFragment"
             android:label="SalaPianoFragment"
             tools:layout="@layout/fragment_sala_piano">
             <action
@@ -116,12 +116,12 @@
 
         <fragment
             android:id="@+id/nav_piano"
-            android:name="uva.smov.huelgates.ui.piano.PianoFragment"
+            android:name="uva.smov.huelgates.ui.salaPiano.piano.PianoFragment"
             android:label="CajonPianoFragment"
             tools:layout="@layout/fragment_piano" />
         <fragment
             android:id="@+id/nav_cajon_piano"
-            android:name="uva.smov.huelgates.ui.piano.CajonPianoFragment"
+            android:name="uva.smov.huelgates.ui.salaPiano.CajonPianoFragment"
             android:label="CajonPianoFragment"
             tools:layout="@layout/fragment_cajon_piano" />
 

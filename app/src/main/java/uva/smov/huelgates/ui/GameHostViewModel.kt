@@ -13,7 +13,14 @@ class GameViewModel : ViewModel() {
 
     //Variable persistente de cofre del claustro desenterrado
     private val _isClaustroChestDugUp = MutableLiveData<Boolean>(false)
+
+    private val _isPartituraPicked = MutableLiveData<Boolean>(false)
+    private val _isPartituraPlaced = MutableLiveData<Boolean>(false)
+
     val isClaustroChestDugUp: LiveData<Boolean> = _isClaustroChestDugUp
+    val isPartituraPicked: LiveData<Boolean> = _isPartituraPicked
+    val isPartituraPlaced: LiveData<Boolean> = _isPartituraPlaced
+
 
     // Función para añadir un item al inventario
     fun addItem(itemId: String) {
@@ -30,5 +37,13 @@ class GameViewModel : ViewModel() {
 
     fun setClaustroChestDugUp(isDug: Boolean) {
         _isClaustroChestDugUp.value = isDug
+    }
+
+    fun setPartituraPicked(picked: Boolean) {
+        _isPartituraPicked.value = picked
+    }
+
+    fun setPartituraPlaced(placed: Boolean) {
+        _isPartituraPlaced.value = placed
     }
 }

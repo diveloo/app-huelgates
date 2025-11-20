@@ -1,4 +1,4 @@
-package uva.smov.huelgates.ui.piano
+package uva.smov.huelgates.ui.salaPiano
 
 import android.os.Bundle
 import android.view.LayoutInflater

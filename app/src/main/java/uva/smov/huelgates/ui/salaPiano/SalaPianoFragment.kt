@@ -1,4 +1,4 @@
-package uva.smov.huelgates.ui.piano
+package uva.smov.huelgates.ui.salaPiano
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,17 +6,26 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentSalaPianoBinding
+import uva.smov.huelgates.ui.GameViewModel
 
 class SalaPianoFragment : Fragment() {
 
     private var _binding: FragmentSalaPianoBinding? = null
     private val binding get() = _binding!!
 
+    // 1. Shared ViewModels
     private val locationViewModel: LocationViewModel by activityViewModels()
+    private val sharedGameViewModel: GameViewModel by activityViewModels() // Necesario para el Factory
+
+    // 2. ViewModel Local con Factory
+    private val viewModel: SalaPianoViewModel by viewModels {
+        SalaPianoViewModelFactory(sharedGameViewModel)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -29,7 +38,20 @@ class SalaPianoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Centra la imagen al iniciar (Scroll horizontal)
+        // --- INICIALIZAR ESTADO (Imagen correcta) ---
+        viewModel.checkInitialState()
+
+        // --- SCROLL INICIAL ---
+        setupInitialScroll()
+
+        // --- LISTENERS ---
+        setupClickListeners()
+
+        // --- OBSERVERS ---
+        setupObservers()
+    }
+
+    private fun setupInitialScroll() {
         binding.horizontalScrollViewPiano.post {
             val imageWidth = binding.salaPianoBackgroundImage.width
             val screenWidth = binding.horizontalScrollViewPiano.width
@@ -38,21 +60,31 @@ class SalaPianoFragment : Fragment() {
                 binding.horizontalScrollViewPiano.scrollTo(scrollTo, 0)
             }
         }
+    }
 
-        // ✅ 1. Click en la partitura -> Navegar al nuevo fragmento
+    private fun setupClickListeners() {
+        // Ir al zoom del piano
         binding.buttonPartitura.setOnClickListener {
             findNavController().navigate(R.id.action_salaPianoFragment_to_pianoFragment)
         }
 
-        // ✅ 2. Click en volver -> Volver al pasillo (ya no hay lógica de cambio de imagen)
+        // Volver al pasillo
         binding.buttonBackToPasillo.setOnClickListener {
             locationViewModel.updateLocation("PASILLO")
             findNavController().popBackStack()
         }
 
-        // 3. Click en el cajón -> Navegar al fragmento del cajón
+        // Abrir cajón
         binding.buttonAbrirCajonPiano.setOnClickListener {
             findNavController().navigate(R.id.action_salaPianoFragment_to_cajonPianoFragment)
+        }
+    }
+
+    private fun setupObservers() {
+        // Observamos el cambio de imagen de la sala
+        viewModel.salaImage.observe(viewLifecycleOwner) { resId ->
+            // Cambiamos la imagen de fondo (asegúrate de que el ID en XML es sala_piano_background_image o similar)
+            binding.salaPianoBackgroundImage.setImageResource(resId)
         }
     }
 
