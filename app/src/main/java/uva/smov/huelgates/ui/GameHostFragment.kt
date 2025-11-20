@@ -75,14 +75,38 @@ class GameHostFragment : Fragment() {
         // --- LÓGICA DE FIN DE JUEGO ---
         viewModel.juegoTerminado.observe(viewLifecycleOwner) { terminado ->
             if (terminado) {
-                // 1. Ocultar el timer de la toolbar
+                // 1. Ocultar el timer
+                val timerTextView = activity?.findViewById<TextView>(R.id.toolbar_timer)
                 timerTextView?.visibility = View.GONE
 
-                // 2. Navegar usando la acción del grafo PRINCIPAL
-                // Usamos try-catch por seguridad en caso de navegación rápida
+                // 2. Navegar a GameOver indicando DERROTA (false)
                 try {
-                    // Este ID debe coincidir con el que pusimos en mobile_navigation.xml
-                    findNavController().navigate(R.id.action_game_to_stats_final)
+                    // Creamos el bundle con el argumento
+                    val bundle = Bundle().apply {
+                        putBoolean("hasWon", false)
+                    }
+
+                    findNavController().navigate(R.id.action_game_to_gameOver, bundle)
+
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+        }
+
+        viewModel.juegoGanado.observe(viewLifecycleOwner) { ganado ->
+            if (ganado) {
+                // 1. Ocultar el timer visualmente
+                val timerTextView = activity?.findViewById<TextView>(R.id.toolbar_timer)
+                timerTextView?.visibility = View.GONE
+
+                // 2. Navegar a GameOver indicando VICTORIA (true)
+                try {
+                    val bundle = Bundle().apply {
+                        putBoolean("hasWon", true) // <--- Aquí está la clave
+                    }
+                    // Usamos la misma acción que para la derrota, pero con diferente bundle
+                    findNavController().navigate(R.id.action_game_to_gameOver, bundle)
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }

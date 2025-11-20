@@ -20,6 +20,9 @@ class GameHostViewModel : ViewModel() {
     // TIEMPO INICIAL: 50 Minutos (en milisegundos)
     private val TIEMPO_INICIAL_MS = 1 * 60 * 1000L
 
+    private val _juegoGanado = MutableLiveData<Boolean>()
+    val juegoGanado: LiveData<Boolean> get() = _juegoGanado
+
     // Método para iniciar el contador
     fun iniciarAventura() {
         // Si el timer ya existe, no lo reiniciamos para evitar conflictos
@@ -48,5 +51,10 @@ class GameHostViewModel : ViewModel() {
     override fun onCleared() {
         super.onCleared()
         timer?.cancel()
+    }
+
+    fun completarMisionConExito() {
+        timer?.cancel() // Detener el cronómetro
+        _juegoGanado.value = true
     }
 }
