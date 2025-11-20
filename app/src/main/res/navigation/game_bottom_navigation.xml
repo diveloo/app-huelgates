@@ -195,7 +195,7 @@
 
         <fragment
             android:id="@+id/nav_silla"
-            android:name="uva.smov.huelgates.ui.capitular.SillaFragment"
+            android:name="uva.smov.huelgates.ui.capitular.silla.SillaFragment"
             android:label="SillaFragment"
             tools:layout="@layout/fragment_silla" />
 
