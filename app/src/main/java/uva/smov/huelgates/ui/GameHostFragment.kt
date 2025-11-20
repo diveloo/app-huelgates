@@ -23,7 +23,7 @@ class GameHostFragment : Fragment() {
     private val binding get() = _binding!!
 
     // Instanciamos el ViewModel asociado a este Fragmento
-    private val viewModel: GameHostViewModel by viewModels()
+    private val viewModel: GameViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

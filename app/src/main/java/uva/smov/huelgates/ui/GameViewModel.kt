@@ -33,7 +33,6 @@ class GameViewModel : ViewModel() {
     private val _isSotanoPuzzleSolved = MutableLiveData<Boolean>(false)
 
 
-
     val isClaustroChestDugUp: LiveData<Boolean> = _isClaustroChestDugUp
     val isPartituraPicked: LiveData<Boolean> = _isPartituraPicked
     val isPartituraPlaced: LiveData<Boolean> = _isPartituraPlaced
@@ -52,7 +51,7 @@ class GameViewModel : ViewModel() {
 
     val isSotanoPuzzleSolved: LiveData<Boolean> = _isSotanoPuzzleSolved
 
-    
+
     // LiveData para el texto del tiempo (ej. "49:59")
     private val _tiempoRestante = MutableLiveData<String>()
     val tiempoRestante: LiveData<String> get() = _tiempoRestante
@@ -93,68 +92,68 @@ class GameViewModel : ViewModel() {
         }.start()
     }
 
-    // Limpiar el timer cuando el ViewModel se destruye
-    override fun onCleared() {
-        super.onCleared()
-        timer?.cancel()
-    }
+        // Limpiar el timer cuando el ViewModel se destruye
+        override fun onCleared() {
+            super.onCleared()
+            timer?.cancel()
+        }
 
-    fun completarMisionConExito() {
-        timer?.cancel() // Detener el cronómetro
-        _juegoGanado.value = true
+        fun completarMisionConExito() {
+            timer?.cancel() // Detener el cronómetro
+            _juegoGanado.value = true
+        }
 
 
+        // Función para añadir un item al inventario
+        fun addItem(itemId: String) {
+            val currentItems = _inventoryItems.value.orEmpty().toMutableSet()
+            if (currentItems.add(itemId)) {
+                _inventoryItems.value = currentItems
+            }
+        }
 
-    // Función para añadir un item al inventario
-    fun addItem(itemId: String) {
-        val currentItems = _inventoryItems.value.orEmpty().toMutableSet()
-        if (currentItems.add(itemId)) {
-            _inventoryItems.value = currentItems
+        // Función para comprobar si tenemos un item
+        fun hasItem(itemId: String): Boolean {
+            return _inventoryItems.value?.contains(itemId) == true
+        }
+
+        fun setClaustroChestDugUp(isDug: Boolean) {
+            _isClaustroChestDugUp.value = isDug
+        }
+
+        fun setPartituraPicked(picked: Boolean) {
+            _isPartituraPicked.value = picked
+        }
+
+        fun setPartituraPlaced(placed: Boolean) {
+            _isPartituraPlaced.value = placed
+        }
+
+        fun setSotanoLightOn(isOn: Boolean) {
+            _isSotanoLightOn.value = isOn
+        }
+
+        fun setArmarioQuizSolved(solved: Boolean) {
+            _isArmarioQuizSolved.value = solved
+        }
+
+        fun setArmarioDerChainsBroken(broken: Boolean) {
+            _isArmarioDerChainsBroken.value = broken
+        }
+
+        fun setClaustroPuzzleSolved(solved: Boolean) {
+            _isClaustroPuzzleSolved.value = solved
+        }
+
+        fun setPianoPuzzleSolved(solved: Boolean) {
+            _isPianoPuzzleSolved.value = solved
+        }
+
+        fun setCandelabrosPuzzleSolved(solved: Boolean) {
+            _isCandelabrosPuzzleSolved.value = solved
+        }
+
+        fun setSotanoPuzzleSolved(solved: Boolean) {
+            _isSotanoPuzzleSolved.value = solved
         }
     }
-
-    // Función para comprobar si tenemos un item
-    fun hasItem(itemId: String): Boolean {
-        return _inventoryItems.value?.contains(itemId) == true
-    }
-
-    fun setClaustroChestDugUp(isDug: Boolean) {
-        _isClaustroChestDugUp.value = isDug
-    }
-
-    fun setPartituraPicked(picked: Boolean) {
-        _isPartituraPicked.value = picked
-    }
-
-    fun setPartituraPlaced(placed: Boolean) {
-        _isPartituraPlaced.value = placed
-    }
-
-    fun setSotanoLightOn(isOn: Boolean) {
-        _isSotanoLightOn.value = isOn
-    }
-
-    fun setArmarioQuizSolved(solved: Boolean) {
-        _isArmarioQuizSolved.value = solved
-    }
-
-    fun setArmarioDerChainsBroken(broken: Boolean) {
-        _isArmarioDerChainsBroken.value = broken
-    }
-
-    fun setClaustroPuzzleSolved(solved: Boolean) {
-        _isClaustroPuzzleSolved.value = solved
-    }
-
-    fun setPianoPuzzleSolved(solved: Boolean) {
-        _isPianoPuzzleSolved.value = solved
-    }
-
-    fun setCandelabrosPuzzleSolved(solved: Boolean) {
-        _isCandelabrosPuzzleSolved.value = solved
-    }
-
-    fun setSotanoPuzzleSolved(solved: Boolean) {
-        _isSotanoPuzzleSolved.value = solved
-    }
-}
