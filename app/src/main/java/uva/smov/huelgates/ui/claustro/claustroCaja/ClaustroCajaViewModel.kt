@@ -12,7 +12,8 @@ class ClaustroCajaViewModel(
     private val gameViewModel: GameViewModel
 ) : ViewModel() {
 
-    // Estados visuales
+    // ... (Tus otros LiveData: _backgroundImage, _hideInteractButton, etc. igual que antes) ...
+
     private val _backgroundImage = MutableLiveData<Int>()
     val backgroundImage: LiveData<Int> = _backgroundImage
 
@@ -22,75 +23,97 @@ class ClaustroCajaViewModel(
     private val _hideInteractButton = MutableLiveData<Boolean>(false)
     val hideInteractButton: LiveData<Boolean> = _hideInteractButton
 
+    private val _isGemaVisible = MutableLiveData<Boolean>(false)
+    val isGemaVisible: LiveData<Boolean> = _isGemaVisible
+
     private val _messageEvent = MutableLiveData<String?>()
     val messageEvent: LiveData<String?> = _messageEvent
 
-    // Estado interno local:
-    // 0: Tierra (Solo si no se ha desenterrado antes globalmente)
-    // 1: Cofre desenterrado
-    // 2: Zoom cerradura
-    private var estadoLocal = 0
+    private val _soundEvent = MutableLiveData<Int?>()
+    val soundEvent: LiveData<Int?> = _soundEvent
 
-    // --- INICIALIZACIÓN ---
+    private val CORRECT_CODE = "735"
+
+    // --- INICIALIZACIÓN (Igual que antes) ---
     fun checkInitialState() {
-        // Consultamos a la memoria global si ya lo desenterramos antes
         val isDugUp = gameViewModel.isClaustroChestDugUp.value == true
+        val isPuzzleSolved = gameViewModel.isClaustroPuzzleSolved.value == true
+        val hasGema = gameViewModel.hasItem("GEMA_AZUL")
 
-        if (isDugUp) {
-            // Si ya estaba desenterrado, empezamos directamente en estado 1
-            estadoLocal = 1
-            _backgroundImage.value = R.drawable.claustro_caja
+        _showPuzzle.value = false
+
+        if (hasGema) {
+            _backgroundImage.value = R.drawable.cofre_claustro_abierto
+            _hideInteractButton.value = true
+            _isGemaVisible.value = false
+        } else if (isPuzzleSolved) {
+            _backgroundImage.value = R.drawable.cofre_claustro_abierto
+            _hideInteractButton.value = true
+            _isGemaVisible.value = true
+        } else if (isDugUp) {
+            _backgroundImage.value = R.drawable.cerradura_claustro
+            _hideInteractButton.value = true
+            _isGemaVisible.value = false
         } else {
-            // Si no, empezamos en estado 0 (Tierra)
-            estadoLocal = 0
-            // Asumiendo que tienes una imagen base definida en el XML o puedes ponerla aquí
-            // _backgroundImage.value = R.drawable.tierra_claustro_normal
+            _backgroundImage.value = R.drawable.claustro_sin_cofre_izq
+            _hideInteractButton.value = false
+            _isGemaVisible.value = false
         }
     }
 
-    // --- ACCIÓN PRINCIPAL ---
+    // --- ACCIONES (onInteractClicked, onCofreCerradoClicked, onGemaClicked IGUAL que antes) ---
     fun onInteractClicked() {
-        when (estadoLocal) {
-            0 -> {
-                // ESTADO 0: INTENTAR DESENTERRAR
-                if (gameViewModel.hasItem("PALA")) {
-                    // ✅ TIENE PALA: Desenterramos
-                    estadoLocal = 1
-
-                    // Actualizamos memoria global para el futuro
-                    gameViewModel.setClaustroChestDugUp(true)
-
-                    // Actualizamos vista
-                    _backgroundImage.value = R.drawable.claustro_caja
-                    // Aquí podrías lanzar un evento de sonido si quieres
-                }
-            }
-            1 -> {
-                // ESTADO 1: HACER ZOOM AL COFRE
-                estadoLocal = 2
-
-                _backgroundImage.value = R.drawable.cerradura_claustro
-                _showPuzzle.value = true
-                _hideInteractButton.value = true // Ocultamos el botón para que ya no se pulse más
-            }
-            else -> {
-                // Ya en el puzzle, no hacemos nada con este botón
-            }
+        if (gameViewModel.hasItem("PALA")) {
+            gameViewModel.setClaustroChestDugUp(true)
+            checkInitialState()
+            _messageEvent.value = "Has desenterrado un cofre antiguo."
+        } else {
+            _messageEvent.value = "La tierra está muy dura. Necesito una herramienta."
         }
     }
 
+    fun onCofreCerradoClicked() {
+        val isDugUp = gameViewModel.isClaustroChestDugUp.value == true
+        val isSolved = gameViewModel.isClaustroPuzzleSolved.value == true
+        if (isDugUp && !isSolved) {
+            _showPuzzle.value = true
+        }
+    }
+
+    fun onGemaClicked() {
+        gameViewModel.addItem("GEMA_AZUL")
+        _soundEvent.value = R.raw.item_pickup
+        _messageEvent.value = "Has conseguido la Gema Azul"
+        checkInitialState()
+    }
+
+    // --- NUEVA LÓGICA DEL PUZZLE ---
+    // Ahora recibimos el string completo del EditText
+    fun onPuzzleSubmitClicked(code: String) {
+        if (code == CORRECT_CODE) {
+            gameViewModel.setClaustroPuzzleSolved(true)
+            _showPuzzle.value = false
+            _soundEvent.value = R.raw.abrir_monasterio
+            _messageEvent.value = "¡El cofre se ha abierto!"
+            checkInitialState()
+        } else {
+            _messageEvent.value = "Código incorrecto"
+            // No reseteamos nada visual, dejamos que el usuario borre o corrija
+        }
+    }
+
+    fun onPuzzleCancelClicked() {
+        _showPuzzle.value = false
+    }
+
+    // ... (Limpieza y Factory igual que antes) ...
     fun onMessageHandled() { _messageEvent.value = null }
+    fun onSoundHandled() { _soundEvent.value = null }
 }
 
-// Factory
-class ClaustroCajaViewModelFactory(
-    private val gameViewModel: GameViewModel
-) : ViewModelProvider.Factory {
+class ClaustroCajaViewModelFactory(private val gameViewModel: GameViewModel) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
-        if (modelClass.isAssignableFrom(ClaustroCajaViewModel::class.java)) {
-            return ClaustroCajaViewModel(gameViewModel) as T
-        }
-        throw IllegalArgumentException("Unknown ViewModel class")
+        return ClaustroCajaViewModel(gameViewModel) as T
     }
 }
