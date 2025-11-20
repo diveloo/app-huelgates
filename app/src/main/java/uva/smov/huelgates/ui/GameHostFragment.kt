@@ -16,14 +16,15 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentGameHostBinding
 import androidx.activity.OnBackPressedCallback
+import androidx.fragment.app.activityViewModels
 
 class GameHostFragment : Fragment() {
 
     private var _binding: FragmentGameHostBinding? = null
     private val binding get() = _binding!!
 
-    // Instanciamos el ViewModel asociado a este Fragmento
-    private val viewModel: GameViewModel by viewModels()
+   // Usamos activityViewModels para compartir la instancia con los fragmentos hijos (Sepulcro, Inventario...)
+    private val viewModel: GameViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

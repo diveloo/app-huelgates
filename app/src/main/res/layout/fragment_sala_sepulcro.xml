@@ -30,6 +30,18 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/sepulcro" />
 
+            <!-- AÑADIDO: IMAGEN DE LA CORONA -->
+            <!-- Ajusta layout_gravity y margins para colocarla sobre la tumba -->
+            <ImageView
+                android:id="@+id/iv_corona_sepulcro"
+                android:layout_width="108dp"
+                android:layout_height="125dp"
+                android:layout_gravity="center"
+                android:clickable="true"
+                android:contentDescription="Corona antigua con huecos para gemas"
+                android:focusable="true"
+                android:src="@drawable/corona_huecos" />
+
         </FrameLayout>
     </HorizontalScrollView>
 
