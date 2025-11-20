@@ -1,4 +1,4 @@
-package uva.smov.huelgates.ui.capitular.armarioIzq
+package uva.smov.huelgates.ui.salaCapitular.armarioIzq
 
 import android.os.Bundle
 import android.view.LayoutInflater

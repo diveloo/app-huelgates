@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.capitular.armario.ArmarioDerechoFragment">
+    tools:context=".ui.salaCapitular.armarioDer.ArmarioDerechoFragment">
 
     <!-- 1. Imagen de fondo (Cambiará por código) -->
     <ImageView

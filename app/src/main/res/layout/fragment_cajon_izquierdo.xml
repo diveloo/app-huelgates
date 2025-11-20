@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.pasillo.CajonIzquierdoFragment">
+    tools:context=".ui.pasillo.cajonIzquierdo.CajonIzquierdoFragment">
 
     <!-- 1. Imagen de fondo (Cajones cerrados por defecto) -->
     <ImageView

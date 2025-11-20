@@ -1,24 +1,32 @@
-package uva.smov.huelgates.ui.camino// import android.media.MediaPlayer // Ya no se necesita esta importación
+package uva.smov.huelgates.ui.camino
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentCaminoBinding
-import uva.smov.huelgates.ui.SoundManager // ★ 1. IMPORTA EL GESTOR DE SONIDO UNIFICADO
+import uva.smov.huelgates.ui.GameViewModel
+import uva.smov.huelgates.ui.SoundManager
 
 class CaminoFragment : Fragment() {
 
     private var _binding: FragmentCaminoBinding? = null
     private val binding get() = _binding!!
 
-    private val locationViewModel: LocationViewModel by activityViewModels()
+    // 1. Obtenemos las instancias globales (Activity Scope)
+    private val sharedGameViewModel: GameViewModel by activityViewModels()
+    private val sharedLocationViewModel: LocationViewModel by activityViewModels()
 
-    private var isShovelPicked = false
+    // 2. Inicializamos el ViewModel Local USANDO EL FACTORY para pasarle las dependencias
+    private val viewModel: CaminoViewModel by viewModels {
+        CaminoViewModelFactory(sharedGameViewModel, sharedLocationViewModel)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -31,37 +39,61 @@ class CaminoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Configurar el listener para el botón de volver
+        // Inicialización: El VM decide qué mostrar
+        viewModel.checkInitialState()
+
+        // A) LISTENERS: El fragmento solo pasa el evento de click, nada más.
         binding.buttonBackToArco.setOnClickListener {
-            // Actualiza la ubicación al volver atrás
-            locationViewModel.updateLocation("ARCO")
-            findNavController().popBackStack()
+            viewModel.onBackClicked()
         }
 
-        // Lógica para la carretilla
         binding.clickAreaCarretilla.setOnClickListener {
-            if(!isShovelPicked){
+            viewModel.onCarretillaClicked() // ¡Ya no pasamos argumentos! El VM ya lo sabe.
+        }
+
+        binding.clickAreaPuertaMonasterio.setOnClickListener {
+            viewModel.onPuertaMonasterioClicked()
+        }
+
+        // B) OBSERVERS: Solo actualizamos la UI
+        setupObservers()
+    }
+
+    private fun setupObservers() {
+        // 1. Observar cambios visuales (Pala visible/invisible)
+        viewModel.showShovelInScene.observe(viewLifecycleOwner) { showShovel ->
+            if (showShovel) {
+                binding.caminoBackgroundImage.setImageResource(R.drawable.camino)
+                binding.clickAreaCarretilla.visibility = View.VISIBLE
+            } else {
                 binding.caminoBackgroundImage.setImageResource(R.drawable.camino2)
-                it.visibility = View.GONE
-                isShovelPicked = true
-                SoundManager.playSound(requireContext(), R.raw.item_pickup)
+                binding.clickAreaCarretilla.visibility = View.GONE
             }
         }
 
-        // Lógica para la puerta del monasterio
-        binding.clickAreaPuertaMonasterio.setOnClickListener {
-            // ★ 2. LLAMA A playSound() DEL GESTOR CENTRALIZADO ★
-            SoundManager.playSound(requireContext(), R.raw.abrir_monasterio)
+        // 2. Sonidos
+        viewModel.soundEvent.observe(viewLifecycleOwner) { soundResId ->
+            soundResId?.let {
+                SoundManager.playSound(requireContext(), it)
+                viewModel.onSoundHandled()
+            }
+        }
 
-            // 2. Actualiza la ubicación en el ViewModel
-            locationViewModel.updateLocation("PASILLO")
-
-            // 3. Navega al nuevo fragmento
-            findNavController().navigate(R.id.action_caminoFragment_to_pasilloFragment)
+        // 3. Navegación (El Fragmento solo ejecuta la orden final de Android Navigation)
+        viewModel.navigationEvent.observe(viewLifecycleOwner) { event ->
+            event?.let {
+                when (it) {
+                    is CaminoNavigationEvent.BackToArco -> {
+                        findNavController().popBackStack()
+                    }
+                    is CaminoNavigationEvent.ToPasillo -> {
+                        findNavController().navigate(R.id.action_caminoFragment_to_pasilloFragment)
+                    }
+                }
+                viewModel.onNavigationHandled()
+            }
         }
     }
-
-    // La lógica ahora está centralizada en SoundManager.
 
     override fun onDestroyView() {
         super.onDestroyView()

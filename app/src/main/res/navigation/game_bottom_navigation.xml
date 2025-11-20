@@ -78,7 +78,7 @@
             tools:layout="@layout/fragment_cajon_derecho" />
         <fragment
             android:id="@+id/cajonIzquierdoFragment"
-            android:name="uva.smov.huelgates.ui.pasillo.CajonIzquierdoFragment"
+            android:name="uva.smov.huelgates.ui.pasillo.cajonIzquierdo.CajonIzquierdoFragment"
             android:label="fragment_cajon_izquierdo"
             tools:layout="@layout/fragment_cajon_izquierdo" />
 
@@ -102,7 +102,7 @@
 
         <fragment
             android:id="@+id/nav_sala_piano"
-            android:name="uva.smov.huelgates.ui.piano.SalaPianoFragment"
+            android:name="uva.smov.huelgates.ui.salaPiano.SalaPianoFragment"
             android:label="SalaPianoFragment"
             tools:layout="@layout/fragment_sala_piano">
             <action
@@ -116,18 +116,18 @@
 
         <fragment
             android:id="@+id/nav_piano"
-            android:name="uva.smov.huelgates.ui.piano.PianoFragment"
+            android:name="uva.smov.huelgates.ui.salaPiano.piano.PianoFragment"
             android:label="CajonPianoFragment"
             tools:layout="@layout/fragment_piano" />
         <fragment
             android:id="@+id/nav_cajon_piano"
-            android:name="uva.smov.huelgates.ui.piano.CajonPianoFragment"
+            android:name="uva.smov.huelgates.ui.salaPiano.cajonPiano.CajonPianoFragment"
             android:label="CajonPianoFragment"
             tools:layout="@layout/fragment_cajon_piano" />
 
         <fragment
             android:id="@+id/nav_sala_capitular"
-            android:name="uva.smov.huelgates.ui.capitular.SalaCapitularFragment"
+            android:name="uva.smov.huelgates.ui.salaCapitular.SalaCapitularFragment"
             android:label="SalaCapitularFragment"
             tools:layout="@layout/fragment_sala_capitular" >
             <action
@@ -150,7 +150,7 @@
         <!-- FRAGMENTO ARMADIO IZQUIERDO -->
         <fragment
             android:id="@+id/nav_armario"
-            android:name="uva.smov.huelgates.ui.capitular.armarioIzq.ArmarioIzquierdoFragment"
+            android:name="uva.smov.huelgates.ui.salaCapitular.armarioIzq.ArmarioIzquierdoFragment"
             android:label="ArmarioFragment"
             tools:layout="@layout/fragment_armario_sala_capitular_izq">
 
@@ -163,14 +163,14 @@
 
         <fragment
             android:id="@+id/nav_armario_izq_abierto"
-            android:name="uva.smov.huelgates.ui.capitular.armarioIzq.ArmarioIzqAbiertoFragment"
+            android:name="uva.smov.huelgates.ui.salaCapitular.armarioIzq.ArmarioIzqAbiertoFragment"
             android:label="ArmarioIzqAbiertoFragment"
             tools:layout="@layout/fragment_armario_izq_abierto" />
 
         <!-- FRAGMENTO para el armario derecho CERRADO -->
         <fragment
             android:id="@+id/nav_armario_der_cerrado"
-            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioDerechoFragment"
+            android:name="uva.smov.huelgates.ui.salaCapitular.armarioDer.ArmarioDerechoFragment"
             android:label="ArmarioDerechoFragment"
             tools:layout="@layout/fragment_armario_sala_capitular_der" >
             <action
@@ -183,7 +183,7 @@
         <!-- FRAGMENTO ARMADIO DERECHO ABIERTO -->
         <fragment
             android:id="@+id/nav_armario_abierto"
-            android:name="uva.smov.huelgates.ui.capitular.armario.ArmarioDerAbiertoFragment"
+            android:name="uva.smov.huelgates.ui.salaCapitular.armarioDer.ArmarioDerAbiertoFragment"
             android:label="ArmarioAbiertoFragment"
             tools:layout="@layout/fragment_armario_sala_capitular_abierto" />
 
@@ -195,7 +195,7 @@
 
         <fragment
             android:id="@+id/nav_silla"
-            android:name="uva.smov.huelgates.ui.capitular.SillaFragment"
+            android:name="uva.smov.huelgates.ui.salaCapitular.silla.SillaFragment"
             android:label="SillaFragment"
             tools:layout="@layout/fragment_silla" />
 
@@ -259,7 +259,7 @@
         <!-- ★★★ FRAGMENTO PARA LOS CANDELABROS ★★★ -->
         <fragment
             android:id="@+id/nav_iglesia_candelabros"
-            android:name="uva.smov.huelgates.ui.iglesia.IglesiaCandelabrosFragment"
+            android:name="uva.smov.huelgates.ui.iglesia.candelabros.IglesiaCandelabrosFragment"
             android:label="IglesiaCandelabrosFragment"
             tools:layout="@layout/fragment_iglesia_candelabros" />
 
@@ -279,7 +279,7 @@
         <!-- ★★★ FRAGMENTO PARA EL PUZLE DEL COFRE ★★★ -->
         <fragment
             android:id="@+id/nav_cofre_puzzle"
-            android:name="uva.smov.huelgates.ui.sotano.CofrePuzzleFragment"
+            android:name="uva.smov.huelgates.ui.sotano.cofrePuzzle.CofrePuzzleFragment"
             android:label="CofrePuzzleFragment"
             tools:layout="@layout/fragment_cofre_puzzle" />
 
@@ -304,7 +304,7 @@
 
     <fragment
         android:id="@+id/nav_claustro_caja"
-        android:name="uva.smov.huelgates.ui.claustro.ClaustroCajaFragment"
+        android:name="uva.smov.huelgates.ui.claustro.claustroCaja.ClaustroCajaFragment"
         android:label="ClaustroCajaFragment"
         tools:layout="@layout/fragment_claustro_caja" />
     <fragment
