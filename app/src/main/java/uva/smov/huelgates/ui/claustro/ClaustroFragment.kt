@@ -4,19 +4,29 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentClaustroBinding
+import uva.smov.huelgates.ui.GameViewModel
 
 class ClaustroFragment : Fragment() {
 
     private var _binding: FragmentClaustroBinding? = null
     private val binding get() = _binding!!
 
-    private val locationViewModel: LocationViewModel by activityViewModels()
+    // 1. Obtenemos las instancias globales
+    private val sharedGameViewModel: GameViewModel by activityViewModels()
+    private val sharedLocationViewModel: LocationViewModel by activityViewModels()
+
+    // 2. Inicializamos el ViewModel Local usando el FACTORY
+    private val viewModel: ClaustroViewModel by viewModels {
+        ClaustroViewModelFactory(sharedGameViewModel, sharedLocationViewModel)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -29,7 +39,12 @@ class ClaustroFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Centra la imagen al iniciar
+        setupInitialScroll() // Lógica puramente visual
+        setupClickListeners()
+        setupObservers()
+    }
+
+    private fun setupInitialScroll() {
         binding.horizontalScrollViewClaustro.post {
             val imageWidth = binding.claustroBackgroundImage.width
             val screenWidth = binding.horizontalScrollViewClaustro.width
@@ -38,31 +53,57 @@ class ClaustroFragment : Fragment() {
                 binding.horizontalScrollViewClaustro.scrollTo(scrollTo, 0)
             }
         }
-
-        binding.areaCentro.setOnClickListener {
-            // Asegúrate de tener creada esta acción en tu nav_graph.xml
-            // ID sugerido: action_claustroFragment_to_centroClaustroFragment
-            findNavController().navigate(R.id.action_claustroFragment_to_centroClaustroFragment)
-        }
-        // Funcionalidad al botón de volver
-        binding.buttonBackToPasilloFromClaustro.setOnClickListener {
-            locationViewModel.updateLocation("PASILLO")
-            findNavController().popBackStack()
-        }
-
-        // Lógica para las áreas clicables
-        setupClickableAreas()
     }
 
-    private fun setupClickableAreas() {
-        // Navegación para el área de tierra 1
-        binding.tierraArea1.setOnClickListener {
-            findNavController().navigate(R.id.action_claustroFragment_to_claustroCajaFragment)
+    private fun setupClickListeners() {
+        // Botón Volver
+        binding.buttonBackToPasilloFromClaustro.setOnClickListener {
+            viewModel.onBackClicked()
         }
 
-        // ★★★ Navegación para el área de tierra 2 ★★★
+        // Área Central
+        binding.areaCentro.setOnClickListener {
+            viewModel.onAreaCentroClicked()
+        }
+
+        // Otras áreas de tierra
+        binding.tierraArea1.setOnClickListener {
+            viewModel.onTierraIzquierdaClicked()
+        }
+
         binding.tierraArea2.setOnClickListener {
-            findNavController().navigate(R.id.action_claustroFragment_to_claustroSinCajaFragment)
+            viewModel.onTierraDerechaClicked()
+        }
+    }
+
+    private fun setupObservers() {
+        // 1. Navegación
+        viewModel.navigationEvent.observe(viewLifecycleOwner) { event ->
+            event?.let {
+                when (it) {
+                    is ClaustroNavigationEvent.BackToPasillo -> {
+                        findNavController().popBackStack()
+                    }
+                    is ClaustroNavigationEvent.ToCentroClaustro -> {
+                        findNavController().navigate(R.id.action_claustroFragment_to_centroClaustroFragment)
+                    }
+                    is ClaustroNavigationEvent.ToClaustroCaja -> {
+                        findNavController().navigate(R.id.action_claustroFragment_to_claustroCajaFragment)
+                    }
+                    is ClaustroNavigationEvent.ToClaustroSinCaja -> {
+                        findNavController().navigate(R.id.action_claustroFragment_to_claustroSinCajaFragment)
+                    }
+                }
+                viewModel.onNavigationHandled()
+            }
+        }
+
+        // 2. Mensajes (Feedback al usuario si no tiene la pala)
+        viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
+            msg?.let {
+                Toast.makeText(requireContext(), it, Toast.LENGTH_LONG).show()
+                viewModel.onMessageHandled()
+            }
         }
     }
 

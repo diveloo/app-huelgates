@@ -4,20 +4,28 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentSotanoBinding
+import uva.smov.huelgates.ui.GameViewModel
 import uva.smov.huelgates.ui.SoundManager
-
 
 class SotanoFragment : Fragment() {
 
     private var _binding: FragmentSotanoBinding? = null
     private val binding get() = _binding!!
 
-    // Estado de la luz
-    private var isLightOn = false
+    // 1. GameViewModel Compartido
+    private val sharedGameViewModel: GameViewModel by activityViewModels()
+
+    // 2. ViewModel Local
+    private val viewModel: SotanoViewModel by viewModels {
+        SotanoViewModelFactory(sharedGameViewModel)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -30,39 +38,85 @@ class SotanoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Estado inicial: Luz apagada, Cofre desactivado
-        binding.clickAreaCofre.isEnabled = false
-        binding.clickAreaCofre.isClickable = false
+        // Inicializar lógica (¿Oscuro? ¿Interruptor? ¿Luz?)
+        viewModel.checkInitialState()
 
-        // 1. Listener del Interruptor
+        setupClickListeners()
+        setupObservers()
+    }
+
+    private fun setupClickListeners() {
+        // 1. Interruptor
         binding.clickAreaInterruptor.setOnClickListener {
-            if (!isLightOn) {
-                // Encender luz
-                binding.sotanoBackgroundImage.setImageResource(R.drawable.sotano)
+            viewModel.onInterruptorClicked()
+        }
 
-                SoundManager.playSound(requireContext(), R.raw.interruptor)
+        // 2. Cofre
+        binding.clickAreaCofre.setOnClickListener {
+            viewModel.onCofreClicked()
+        }
 
-                // Activar el cofre
-                binding.clickAreaCofre.isEnabled = true
-                binding.clickAreaCofre.isClickable = true
+        // 3. Volver
+        binding.buttonBackToPasilloFromSotano.setOnClickListener {
+            viewModel.onBackClicked()
+        }
 
-                // Actualizar estado
-                isLightOn = true
+        // 4. Click general en la imagen de fondo (para feedback si está oscuro)
+        binding.sotanoBackgroundImage.setOnClickListener {
+            viewModel.onScreenClickedEnOscuridad()
+        }
+    }
 
-                // Opcional: Desactivar el interruptor si ya no se va a apagar
-                binding.clickAreaInterruptor.isEnabled = false
+    private fun setupObservers() {
+        // A. Imagen de Fondo
+        viewModel.backgroundImage.observe(viewLifecycleOwner) { resId ->
+            binding.sotanoBackgroundImage.setImageResource(resId)
+        }
+
+        // B. Estado Interruptor
+        viewModel.isInterruptorEnabled.observe(viewLifecycleOwner) { isEnabled ->
+            binding.clickAreaInterruptor.isEnabled = isEnabled
+            // Opcional: Si quieres que sea clickable solo si está habilitado
+            binding.clickAreaInterruptor.isClickable = isEnabled
+        }
+
+        // C. Estado Cofre
+        viewModel.isCofreEnabled.observe(viewLifecycleOwner) { isEnabled ->
+            binding.clickAreaCofre.isEnabled = isEnabled
+            binding.clickAreaCofre.isClickable = isEnabled
+            // Opcional: Cambiar visibilidad si quieres ocultar el área de click
+        }
+
+        // D. Sonidos
+        viewModel.soundEvent.observe(viewLifecycleOwner) { soundId ->
+            soundId?.let {
+                SoundManager.playSound(requireContext(), it)
+                viewModel.onSoundHandled()
             }
         }
 
-        // 2. Listener del Cofre (Solo funcionará si isEnabled es true)
-        binding.clickAreaCofre.setOnClickListener {
-            // Navegar al detalle del cofre o lo que tengas planeado
-            findNavController().navigate(R.id.action_sotanoFragment_to_cofreSotanoFragment)
+        // E. Mensajes
+        viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
+            msg?.let {
+                Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
+                viewModel.onMessageHandled()
+            }
         }
 
-        // 3. Listener Volver
-        binding.buttonBackToPasilloFromSotano.setOnClickListener {
-            findNavController().popBackStack()
+        // F. Navegación (Ir al Cofre)
+        viewModel.navigateToCofre.observe(viewLifecycleOwner) { navigate ->
+            if (navigate) {
+                findNavController().navigate(R.id.action_sotanoFragment_to_cofreSotanoFragment)
+                viewModel.onNavigationHandled()
+            }
+        }
+
+        // G. Navegación (Volver)
+        viewModel.navigateBack.observe(viewLifecycleOwner) { navigate ->
+            if (navigate) {
+                findNavController().popBackStack()
+                viewModel.onNavigationHandled()
+            }
         }
     }
 

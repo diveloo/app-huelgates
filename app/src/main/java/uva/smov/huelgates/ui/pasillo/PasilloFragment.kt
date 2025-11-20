@@ -1,25 +1,33 @@
 package uva.smov.huelgates.ui.pasillo
 
-// import android.media.MediaPlayer // Ya no se necesita esta importación
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentPasilloBinding
-import uva.smov.huelgates.ui.SoundManager // ★ 1. IMPORTA EL GESTOR DE SONIDO UNIFICADO
+import uva.smov.huelgates.ui.GameViewModel
+import uva.smov.huelgates.ui.SoundManager
 
 class PasilloFragment : Fragment() {
 
     private var _binding: FragmentPasilloBinding? = null
     private val binding get() = _binding!!
 
-    // Obtenemos la instancia del ViewModel compartido
-    private val locationViewModel: LocationViewModel by activityViewModels()
+    // 1. ViewModels Compartidos
+    private val sharedGameViewModel: GameViewModel by activityViewModels()
+    private val sharedLocationViewModel: LocationViewModel by activityViewModels()
+
+    // 2. ViewModel Local con Factory
+    private val viewModel: PasilloViewModel by viewModels {
+        PasilloViewModelFactory(sharedGameViewModel, sharedLocationViewModel)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -32,7 +40,12 @@ class PasilloFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Centra la imagen al iniciar
+        setupInitialScroll()
+        setupClickListeners()
+        setupObservers()
+    }
+
+    private fun setupInitialScroll() {
         binding.horizontalScrollViewPasillo.post {
             val imageWidth = binding.pasilloBackgroundImage.width
             val screenWidth = binding.horizontalScrollViewPasillo.width
@@ -41,60 +54,80 @@ class PasilloFragment : Fragment() {
                 binding.horizontalScrollViewPasillo.scrollTo(scrollTo, 0)
             }
         }
-
-        // Funcionalidad al botón de volver
-        binding.buttonBackToCamino.setOnClickListener {
-            locationViewModel.updateLocation("CAMINO")
-            findNavController().popBackStack()
-        }
-
-        // Lógica para entrar a la Sala del Piano
-        binding.clickAreaPuertaPiano.setOnClickListener {
-            // ★ 2. LLAMA A playSound() DEL GESTOR CENTRALIZADO ★
-            SoundManager.playSound(requireContext(), R.raw.abrir_puerta)
-            locationViewModel.updateLocation("PIANO")
-            findNavController().navigate(R.id.action_pasilloFragment_to_salaPianoFragment)
-        }
-
-        // Lógica para entrar a la Sala Capitular
-        binding.clickAreaPuertaCapitular.setOnClickListener {
-            SoundManager.playSound(requireContext(), R.raw.abrir_puerta)
-            locationViewModel.updateLocation("CAPITULAR")
-            findNavController().navigate(R.id.action_pasilloFragment_to_salaCapitularFragment)
-        }
-
-        // Lógica para entrar a la Iglesia
-        binding.clickAreaPuertaIglesia.setOnClickListener {
-            SoundManager.playSound(requireContext(), R.raw.abrir_puerta)
-            locationViewModel.updateLocation("IGLESIA")
-            findNavController().navigate(R.id.action_pasilloFragment_to_iglesiaFragment)
-        }
-
-        // Lógica para entrar al Sótano
-        binding.clickAreaPuertaSotano.setOnClickListener {
-            SoundManager.playSound(requireContext(), R.raw.abrir_puerta)
-            locationViewModel.updateLocation("SOTANO")
-            findNavController().navigate(R.id.action_pasilloFragment_to_sotanoFragment)
-        }
-
-        // Lógica para entrar al Claustro
-        binding.clickAreaPuertaClaustro.setOnClickListener {
-            SoundManager.playSound(requireContext(), R.raw.abrir_puerta) // Reutilizamos el sonido
-            locationViewModel.updateLocation("CLAUSTRO") // Actualiza la ubicación
-            findNavController().navigate(R.id.action_pasilloFragment_to_claustroFragment) // Navega
-        }
-
-        binding.clickAreaCajonIzquierdo.setOnClickListener {
-            findNavController().navigate(R.id.action_pasilloFragment_to_cajonIzquierdoFragment)
-        }
-
-        binding.clickAreaCajonDerecho.setOnClickListener {
-            findNavController().navigate(R.id.action_pasilloFragment_to_cajonDerechoFragment)
-        }
     }
 
+    private fun setupClickListeners() {
+        // Botón Volver
+        binding.buttonBackToCamino.setOnClickListener {
+            viewModel.onBackClicked()
+        }
 
-    // La lógica ahora está completamente centralizada en SoundManager.
+        // ✅ Puerta Iglesia (La lógica está en el VM)
+        binding.clickAreaPuertaIglesia.setOnClickListener {
+            viewModel.onPuertaIglesiaClicked()
+        }
+
+        // Resto de puertas
+        binding.clickAreaPuertaPiano.setOnClickListener { viewModel.onPuertaPianoClicked() }
+        binding.clickAreaPuertaCapitular.setOnClickListener { viewModel.onPuertaCapitularClicked() }
+        binding.clickAreaPuertaSotano.setOnClickListener { viewModel.onPuertaSotanoClicked() }
+        binding.clickAreaPuertaClaustro.setOnClickListener { viewModel.onPuertaClaustroClicked() }
+
+        // Cajones
+        binding.clickAreaCajonIzquierdo.setOnClickListener { viewModel.onCajonIzquierdoClicked() }
+        binding.clickAreaCajonDerecho.setOnClickListener { viewModel.onCajonDerechoClicked() }
+    }
+
+    private fun setupObservers() {
+        // 1. Sonidos
+        viewModel.soundEvent.observe(viewLifecycleOwner) { soundResId ->
+            soundResId?.let {
+                SoundManager.playSound(requireContext(), it)
+                viewModel.onSoundHandled()
+            }
+        }
+
+        // 2. Mensajes (Toast)
+        viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
+            msg?.let {
+                Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
+                viewModel.onMessageHandled()
+            }
+        }
+
+        // 3. Navegación
+        viewModel.navigationEvent.observe(viewLifecycleOwner) { event ->
+            event?.let {
+                when (it) {
+                    is PasilloNavigationEvent.ToCamino -> {
+                        findNavController().popBackStack()
+                    }
+                    is PasilloNavigationEvent.ToIglesia -> {
+                        findNavController().navigate(R.id.action_pasilloFragment_to_iglesiaFragment)
+                    }
+                    is PasilloNavigationEvent.ToPiano -> {
+                        findNavController().navigate(R.id.action_pasilloFragment_to_salaPianoFragment)
+                    }
+                    is PasilloNavigationEvent.ToCapitular -> {
+                        findNavController().navigate(R.id.action_pasilloFragment_to_salaCapitularFragment)
+                    }
+                    is PasilloNavigationEvent.ToSotano -> {
+                        findNavController().navigate(R.id.action_pasilloFragment_to_sotanoFragment)
+                    }
+                    is PasilloNavigationEvent.ToClaustro -> {
+                        findNavController().navigate(R.id.action_pasilloFragment_to_claustroFragment)
+                    }
+                    is PasilloNavigationEvent.ToCajonIzquierdo -> {
+                        findNavController().navigate(R.id.action_pasilloFragment_to_cajonIzquierdoFragment)
+                    }
+                    is PasilloNavigationEvent.ToCajonDerecho -> {
+                        findNavController().navigate(R.id.action_pasilloFragment_to_cajonDerechoFragment)
+                    }
+                }
+                viewModel.onNavigationHandled()
+            }
+        }
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()
