@@ -39,6 +39,10 @@ class CandelabrosViewModel(
     val TYPE_FIJO = 0
     val TYPE_VARIABLE = 1
 
+    // --- NUEVO: Variables para el control de tiempo (Delay) ---
+    private var lastMessageTime: Long = 0
+    private val MESSAGE_DELAY = 1500L // 1.5 segundos de espera (ajustable)
+
     private val questionsList = listOf(
         CostQuestion("Alquiler mensual del local", TYPE_FIJO),
         CostQuestion("Materia prima (harina para pan)", TYPE_VARIABLE),
@@ -53,7 +57,8 @@ class CandelabrosViewModel(
     fun onLibroClicked() {
         val isSolved = gameViewModel.isCandelabrosPuzzleSolved.value == true
         if (isSolved) {
-            _messageEvent.value = "Ya has completado este estudio."
+            // Usamos delay para evitar spam si le dan muchas veces al libro
+            showMessageWithDelay("Ya has completado este puzzle.")
         } else {
             startQuiz()
         }
@@ -88,7 +93,10 @@ class CandelabrosViewModel(
         if (selectedType == currentQ.type) {
             // ACIERTO
             correctAnswersCount++
-            _messageEvent.value = "¡Correcto!"
+
+            // Usamos delay para el feedback intermedio
+            showMessageWithDelay("¡Correcto!")
+
             currentQuestionIndex++
 
             if (currentQuestionIndex >= TOTAL_QUESTIONS) {
@@ -98,7 +106,8 @@ class CandelabrosViewModel(
             }
         } else {
             // FALLO
-            _messageEvent.value = "Incorrecto. ¡Debes empezar de nuevo!"
+            // Usamos delay para evitar que salga muchas veces si pulsan rápido
+            showMessageWithDelay("Incorrecto. ¡Debes empezar de nuevo!")
             restartQuiz()
         }
     }
@@ -116,7 +125,18 @@ class CandelabrosViewModel(
             // 1. GUARDAR ESTADO GLOBAL (Aquí activamos la Gema)
             gameViewModel.setCandelabrosPuzzleSolved(true)
 
-            _messageEvent.value = "¡Excelente! Has clasificado todos los costes."
+            // El mensaje de victoria lo mostramos DIRECTO (sin delay) para asegurar que se ve al terminar
+            _messageEvent.value = "¡Excelente! Parece que ha aparecido algo en el pasillo..."
+        }
+    }
+
+    // --- NUEVO: Función auxiliar para controlar el spam de mensajes ---
+    private fun showMessageWithDelay(message: String) {
+        val currentTime = System.currentTimeMillis()
+        // Si ha pasado más tiempo que el delay definido, mostramos el mensaje
+        if (currentTime - lastMessageTime > MESSAGE_DELAY) {
+            _messageEvent.value = message
+            lastMessageTime = currentTime
         }
     }
 
