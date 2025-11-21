@@ -27,6 +27,8 @@
             android:layout_height="match_parent">
 
             <!-- Imagen de fondo -->
+
+            <!-- 3. ÁREA CLICABLE PARA AVANZAR, posicionada con guías -->
             <ImageView
                 android:id="@+id/imageView3"
                 android:layout_width="wrap_content"
@@ -37,9 +39,9 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.0"
                 tools:ignore="ContentDescription" />
 
-            <!-- 3. ÁREA CLICABLE PARA AVANZAR, posicionada con guías -->
             <ImageButton
                 android:id="@+id/button_to_camino"
                 android:layout_width="0dp"
@@ -50,6 +52,7 @@
                 app:layout_constraintEnd_toStartOf="@id/guideline_arco_h_right"
                 app:layout_constraintStart_toStartOf="@id/guideline_arco_h_left"
                 app:layout_constraintTop_toTopOf="@id/guideline_arco_v_top" />
+
 
 
             <!-- 4. GUÍAS para posicionar el área clicable de forma relativa -->
@@ -88,5 +91,20 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </HorizontalScrollView>
+
+    <ImageButton
+        android:id="@+id/btn_hint"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_boton_pista"
+        android:padding="10dp"
+        android:elevation="6dp"
+        android:src="@drawable/ic_pista"
+        android:scaleType="fitCenter"
+        android:contentDescription="Mostrar pista"
+        app:tint="@android:color/black"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
