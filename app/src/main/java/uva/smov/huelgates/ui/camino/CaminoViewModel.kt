@@ -9,13 +9,12 @@ import uva.smov.huelgates.LocationViewModel
 import uva.smov.huelgates.R
 import uva.smov.huelgates.ui.GameViewModel
 
-// Eventos de navegación simples (solo dicen "a dónde", sin lógica extra)
+// Eventos de navegación simples
 sealed class CaminoNavigationEvent {
     object ToPasillo : CaminoNavigationEvent()
     object BackToArco : CaminoNavigationEvent()
 }
 
-// 1. Ahora el ViewModel recibe los otros ViewModels en el constructor
 class CaminoViewModel(
     private val gameViewModel: GameViewModel,
     private val locationViewModel: LocationViewModel
@@ -31,18 +30,26 @@ class CaminoViewModel(
     private val _showShovelInScene = MutableLiveData<Boolean>()
     val showShovelInScene: LiveData<Boolean> = _showShovelInScene
 
+    // ★ NUEVO: LiveData para el texto de la pista
+    private val _hintText = MutableLiveData<String>()
+    val hintText: LiveData<String> = _hintText
+
     // --- Lógica de Inicialización ---
     fun checkInitialState() {
         // El ViewModel consulta directamente si tenemos la pala
         val hasShovel = gameViewModel.hasItem("PALA")
-        // Si YA la tenemos, NO mostramos la pala en la escena (false)
+
+        // 1. Si YA la tenemos, NO mostramos la pala en la escena (false)
         _showShovelInScene.value = !hasShovel
+
+        // 2. ★ Actualizamos la pista inicial según si tenemos la pala o no
+        updateHintText(hasShovel)
     }
 
     // --- Acciones de Usuario ---
 
     fun onBackClicked() {
-        locationViewModel.updateLocation("ARCO") // Lógica movida aquí
+        locationViewModel.updateLocation("ARCO")
         _navigationEvent.value = CaminoNavigationEvent.BackToArco
     }
 
@@ -53,15 +60,27 @@ class CaminoViewModel(
             gameViewModel.addItem("PALA")
 
             // 2. Feedback visual y sonoro
-            _soundEvent.value = R.raw.item_pickup // Asegúrate de tener este sonido o cambiarlo
+            _soundEvent.value = R.raw.item_pickup
             _showShovelInScene.value = false // Ocultar pala de la escena
+
+            // 3. ★ Al coger la pala, actualizamos la pista inmediatamente
+            updateHintText(true)
         }
     }
 
     fun onPuertaMonasterioClicked() {
-        _soundEvent.value = R.raw.abrir_monasterio // Asegúrate de tener este sonido
-        locationViewModel.updateLocation("PASILLO") // Lógica movida aquí
+        _soundEvent.value = R.raw.abrir_monasterio
+        locationViewModel.updateLocation("PASILLO")
         _navigationEvent.value = CaminoNavigationEvent.ToPasillo
+    }
+
+    // ★ Función auxiliar privada para decidir el texto de la pista
+    private fun updateHintText(hasShovel: Boolean) {
+        if (hasShovel) {
+            _hintText.value = "Sigue la senda del camino..."
+        } else {
+            _hintText.value = "Revisa la carretilla"
+        }
     }
 
     // Limpieza de eventos
@@ -69,7 +88,7 @@ class CaminoViewModel(
     fun onSoundHandled() { _soundEvent.value = null }
 }
 
-// 2. FACTORY: Necesario para poder pasar argumentos al ViewModel
+// FACTORY: Necesario para poder pasar argumentos al ViewModel
 class CaminoViewModelFactory(
     private val gameViewModel: GameViewModel,
     private val locationViewModel: LocationViewModel
