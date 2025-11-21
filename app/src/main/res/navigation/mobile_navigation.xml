@@ -5,33 +5,32 @@
     android:id="@+id/mobile_navigation"
     app:startDestination="@+id/nav_home">
 
+    <!-- Home (Pantalla Principal) -->
     <fragment
         android:id="@+id/nav_home"
         android:name="uva.smov.huelgates.ui.home.HomeFragment"
         android:label="@string/menu_home"
         tools:layout="@layout/fragment_home">
-
-        <!-- CAMBIO: Ahora este botón lleva a CodigoJuego en lugar de Narrativa directa -->
         <action
             android:id="@+id/action_nav_home_to_nav_codigo_juego"
             app:destination="@id/nav_codigo_juego" />
-
         <action
             android:id="@+id/action_nav_home_to_nav_inicio_sesion"
             app:destination="@id/nav_inicio_sesion" />
     </fragment>
 
-    <!-- NUEVO FRAGMENTO REGISTRADO -->
     <fragment
         android:id="@+id/nav_codigo_juego"
         android:name="uva.smov.huelgates.ui.juego.CodigoJuegoFragment"
         android:label="Código de Juego"
         tools:layout="@layout/fragment_codigo_juego">
 
-        <!-- Acción para ir a narrativa tras meter el código -->
         <action
             android:id="@+id/action_codigoJuego_to_nav_narrativa"
             app:destination="@id/nav_narrativa" />
+        <action
+            android:id="@+id/action_nav_codigo_juego_self"
+            app:destination="@id/nav_codigo_juego" />
     </fragment>
 
     <fragment
@@ -39,17 +38,16 @@
         android:name="uva.smov.huelgates.ui.login.InicioSesionFragment"
         android:label="Iniciar Sesión"
         tools:layout="@layout/fragment_inicio_sesion">
-
         <action
             android:id="@+id/action_login_to_registro"
             app:destination="@id/nav_registro" />
-
         <action
             android:id="@+id/action_login_to_sesiones"
-            app:destination="@id/nav_sesiones" />
+            app:destination="@id/nav_sesiones"
+            app:popUpTo="@id/nav_inicio_sesion"
+            app:popUpToInclusive="true" />
     </fragment>
 
-    <!-- ... Resto de fragmentos (Settings, Credits, Narrativa, etc.) ... -->
     <fragment
         android:id="@+id/nav_settings"
         android:name="uva.smov.huelgates.ui.settings.SettingsFragment"
@@ -78,24 +76,35 @@
         android:label="Crear Cuenta"
         tools:layout="@layout/fragment_registro" />
 
+    <!-- Flujo de Profesor (Sesiones y Problemas) -->
     <fragment
         android:id="@+id/nav_sesiones"
         android:name="uva.smov.huelgates.ui.sesiones.SesionesFragment"
         android:label="Sesiones"
         tools:layout="@layout/fragment_sesiones">
-
-    <action
-        android:id="@+id/action_sesiones_to_detalle"
-        app:destination="@id/nav_detalle_sesion" />
+        <action
+            android:id="@+id/action_sesiones_to_problem_list"
+            app:destination="@id/nav_problem_list" />
     </fragment>
 
+    <fragment
+        android:id="@+id/nav_problem_list"
+        android:name="uva.smov.huelgates.ui.sesiones.ProblemListFragment"
+        android:label="{nombreSesion}"
+        tools:layout="@layout/fragment_problem_list">
+        <argument
+            android:name="templateId"
+            app:argType="string" />
+        <argument
+            android:name="nombreSesion"
+            app:argType="string" />
+    </fragment>
 
+    <!-- Flujo de Alumno (Juego) -->
 
-    <!-- ... (Crear Equipo y GameHost igual que antes) ... -->
     <fragment
         android:id="@+id/nav_crear_equipo"
         android:name="uva.smov.huelgates.ui.crearequipo.CrearEquipoFragment"
-        android:label="Crear Equipo"
         tools:layout="@layout/fragment_crear_equipo">
         <action
             android:id="@+id/action_crearEquipo_to_game"
