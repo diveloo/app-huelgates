@@ -81,6 +81,7 @@ class SesionesFragment : Fragment() {
         val creatorId = auth.currentUser!!.uid
         firestoreRepository.getTemplatesForUser(creatorId,
             onUpdate = { templates ->
+                if (_binding == null) return@getTemplatesForUser // Evita el crash si la vista se destruye
                 if (templates.isEmpty()) {
                     binding.recyclerSesiones.visibility = View.GONE
                     binding.textNoSesiones.visibility = View.VISIBLE
@@ -91,6 +92,7 @@ class SesionesFragment : Fragment() {
                 }
             },
             onError = { error ->
+                if (_binding == null) return@getTemplatesForUser // Evita el crash si la vista se destruye
                 Log.w("SesionesFragment", "Error escuchando los documentos.", error)
                 binding.recyclerSesiones.visibility = View.GONE
                 binding.textNoSesiones.text = "Error al cargar las sesiones."

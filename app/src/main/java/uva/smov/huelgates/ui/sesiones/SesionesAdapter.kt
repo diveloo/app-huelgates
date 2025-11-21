@@ -30,11 +30,12 @@ class SesionesAdapter(
                 binding.btnActivar.text = "Activar"
             }
 
-            // Asignar los listeners para los botones
-            binding.btnEditar.setOnClickListener {
+            // Asignar el listener de edición a toda la caja
+            itemView.setOnClickListener {
                 onEditClick(template)
             }
 
+            // Asignar el listener de activación solo al botón
             binding.btnActivar.setOnClickListener {
                 onActivateClick(template)
             }

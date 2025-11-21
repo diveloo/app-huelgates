@@ -63,7 +63,7 @@ class GameViewModel : ViewModel() {
     private var timer: CountDownTimer? = null
 
     // TIEMPO INICIAL: 50 Minutos (en milisegundos)
-    private val TIEMPO_INICIAL_MS = 50 * 60 * 1000L
+    private val TIEMPO_INICIAL_MS = 1 * 60 * 1000L
 
     private val _juegoGanado = MutableLiveData<Boolean>()
     val juegoGanado: LiveData<Boolean> get() = _juegoGanado
