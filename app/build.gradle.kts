@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    //Aplicar el plugin
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -54,4 +56,16 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     implementation("androidx.preference:preference-ktx:1.2.1")
+
+    // 1. Firebase BOM (Maneja versiones automáticamente)
+    implementation(platform("com.google.firebase:firebase-bom:32.7.0")) // Verifica la última versión estable
+
+    // 2. Firebase Authentication (Para la tabla Users)
+    implementation("com.google.firebase:firebase-auth-ktx")
+
+    // 3. Cloud Firestore (Para Templates, Problems, Game)
+    implementation("com.google.firebase:firebase-firestore-ktx")
+
+    // Si necesitas también Analytics (opcional)
+    // implementation("com.google.firebase:firebase-analytics-ktx")
 }

@@ -46,7 +46,9 @@
 
         <action
             android:id="@+id/action_login_to_sesiones"
-            app:destination="@id/nav_sesiones" />
+            app:destination="@id/nav_sesiones"
+            app:popUpTo="@id/nav_inicio_sesion"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <!-- ... Resto de fragmentos (Settings, Credits, Narrativa, etc.) ... -->

@@ -1,6 +1,7 @@
 package uva.smov.huelgates.ui.sesiones
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,12 +9,23 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.ktx.auth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Query
+import com.google.firebase.firestore.ktx.firestore
+import com.google.firebase.ktx.Firebase
+import uva.smov.huelgates.data.Template
 import uva.smov.huelgates.databinding.FragmentSesionesBinding
 
 class SesionesFragment : Fragment() {
 
     private var _binding: FragmentSesionesBinding? = null
     private val binding get() = _binding!!
+
+    private lateinit var db: FirebaseFirestore
+    private lateinit var auth: FirebaseAuth
+    private lateinit var sesionesAdapter: SesionesAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -26,28 +38,85 @@ class SesionesFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // 1. Configurar RecyclerView con datos de prueba
-        val datosPrueba = listOf(
-            Sesion("Sesión 4º ESO", "50 MIN", "47893"),
-            Sesion("Sesión 3º ESO", "30 MIN", "92661"),
-            Sesion("Sesión 1º BACH", "90 MIN", "61728", activa = true), // Una activa por defecto
-            Sesion("Sesión 2º ESO", "40 MIN", "20192")
-        )
+        db = Firebase.firestore
+        auth = Firebase.auth
 
-        val adapter = SesionesAdapter(datosPrueba)
-        binding.recyclerSesiones.layoutManager = LinearLayoutManager(context)
-        binding.recyclerSesiones.adapter = adapter
-
-        // 2. Botón Nueva Sesión
-        binding.btnNuevaSesion.setOnClickListener {
-            Toast.makeText(context, "Crear nueva sesión...", Toast.LENGTH_SHORT).show()
-            // Aquí navegarías al fragmento de crear sesión si existiera
+        if (auth.currentUser == null) {
+            findNavController().navigateUp()
+            return
         }
 
-        // 3. Botón Atrás
+        setupRecyclerView()
+        loadTemplatesFromFirestore()
+
+        binding.btnNuevaSesion.setOnClickListener {
+            Toast.makeText(context, "Crear nueva sesión...", Toast.LENGTH_SHORT).show()
+        }
+
         binding.btnBackSesiones.setOnClickListener {
             findNavController().navigateUp()
         }
+    }
+
+    private fun setupRecyclerView() {
+        sesionesAdapter = SesionesAdapter(
+            templates = emptyList(),
+            onEditClick = { template ->
+                Toast.makeText(context, "Editar: ${template.nombreSesion}", Toast.LENGTH_SHORT).show()
+            },
+            onActivateClick = { template ->
+                toggleSessionActivation(template)
+            }
+        )
+        binding.recyclerSesiones.apply {
+            layoutManager = LinearLayoutManager(context)
+            adapter = sesionesAdapter
+        }
+    }
+
+    private fun loadTemplatesFromFirestore() {
+        val creatorId = auth.currentUser!!.uid
+
+        db.collection("Templates")
+            .whereEqualTo("creadorId", creatorId)
+            .orderBy("fechaCreacion", Query.Direction.DESCENDING)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    Log.w("SesionesFragment", "Error escuchando los documentos.", error)
+                    binding.recyclerSesiones.visibility = View.GONE
+                    binding.textNoSesiones.visibility = View.VISIBLE
+                    binding.textNoSesiones.text = "Error al cargar las sesiones."
+                    return@addSnapshotListener
+                }
+
+                if (snapshot != null) {
+                    val templates = snapshot.toObjects(Template::class.java)
+                    if (templates.isEmpty()) {
+                        // Si no hay templates, muestra el texto y oculta la lista
+                        binding.recyclerSesiones.visibility = View.GONE
+                        binding.textNoSesiones.visibility = View.VISIBLE
+                    } else {
+                        // Si hay templates, muestra la lista y oculta el texto
+                        binding.recyclerSesiones.visibility = View.VISIBLE
+                        binding.textNoSesiones.visibility = View.GONE
+                        sesionesAdapter.updateTemplates(templates)
+                    }
+                }
+            }
+    }
+
+    private fun toggleSessionActivation(template: Template) {
+        val docRef = db.collection("Templates").document(template.templateId)
+        val newState = !template.activa
+
+        docRef.update("activa", newState)
+            .addOnSuccessListener {
+                val actionText = if (newState) "activada" else "desactivada"
+                Toast.makeText(context, "'${template.nombreSesion}' ha sido $actionText.", Toast.LENGTH_SHORT).show()
+            }
+            .addOnFailureListener { e ->
+                Toast.makeText(context, "Error al actualizar: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
     }
 
     override fun onDestroyView() {
