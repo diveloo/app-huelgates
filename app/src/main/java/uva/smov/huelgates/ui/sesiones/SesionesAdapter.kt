@@ -1,67 +1,63 @@
 package uva.smov.huelgates.ui.sesiones
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import uva.smov.huelgates.R
+import uva.smov.huelgates.data.Template
+import uva.smov.huelgates.databinding.ItemSesionBinding
 
-// Modelo de datos simple
-data class Sesion(
-    val nombre: String,
-    val duracion: String,
-    val codigo: String,
-    var activa: Boolean = false
-)
+class SesionesAdapter(
+    private var templates: List<Template>,
+    private val onEditClick: (Template) -> Unit,
+    private val onActivateClick: (Template) -> Unit
+) : RecyclerView.Adapter<SesionesAdapter.SesionViewHolder>() {
 
-class SesionesAdapter(private val listaSesiones: List<Sesion>) :
-    RecyclerView.Adapter<SesionesAdapter.SesionViewHolder>() {
+    /**
+     * ViewHolder que contiene las vistas para cada item de la sesión.
+     * Utiliza ViewBinding para acceder a las vistas de forma segura.
+     */
+    inner class SesionViewHolder(private val binding: ItemSesionBinding) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(template: Template) {
+            binding.textNombreSesion.text = template.nombreSesion
+            binding.textCodigoValor.text = template.codigoAcceso
+            binding.textDuracion.text = "${template.tiempoLimiteMin} MIN"
 
-    class SesionViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val nombre: TextView = view.findViewById(R.id.text_nombre_sesion)
-        val duracion: TextView = view.findViewById(R.id.text_duracion)
-        val codigo: TextView = view.findViewById(R.id.text_codigo_valor)
-        val btnActivar: Button = view.findViewById(R.id.btn_activar)
-        val btnEditar: Button = view.findViewById(R.id.btn_editar)
+            // Cambiar el texto del botón según el estado de la sesión
+            if (template.activa) {
+                binding.btnActivar.text = "Desactivar"
+                // Aquí podrías cambiar también el color si quisieras
+            } else {
+                binding.btnActivar.text = "Activar"
+            }
+
+            // Asignar el listener de edición a toda la caja
+            itemView.setOnClickListener {
+                onEditClick(template)
+            }
+
+            // Asignar el listener de activación solo al botón
+            binding.btnActivar.setOnClickListener {
+                onActivateClick(template)
+            }
+        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SesionViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_sesion, parent, false)
-        return SesionViewHolder(view)
+        val binding = ItemSesionBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return SesionViewHolder(binding)
     }
 
     override fun onBindViewHolder(holder: SesionViewHolder, position: Int) {
-        val sesion = listaSesiones[position]
-        holder.nombre.text = sesion.nombre
-        holder.duracion.text = sesion.duracion
-        holder.codigo.text = sesion.codigo
-
-        // Lógica visual del botón Activar
-        if (sesion.activa) {
-            holder.btnActivar.text = "Desactivar"
-            // Podrías cambiar el color aquí si quieres
-        } else {
-            holder.btnActivar.text = "Activar"
-        }
-
-        holder.btnActivar.setOnClickListener {
-            // Aquí iría la lógica para activar la sesión
-            sesion.activa = !sesion.activa
-            notifyItemChanged(position)
-        }
-        holder.btnEditar.setOnClickListener { view ->
-            // Usamos Navigation buscando el controlador desde la vista del botón
-            androidx.navigation.Navigation.findNavController(view)
-                .navigate(R.id.action_sesiones_to_detalle)
-
-            // O si prefieres pasar datos (avanzado):
-            // val action = SesionesFragmentDirections.actionSesionesToDetalle(sesion.nombre)
-            // view.findNavController().navigate(action)
-
-        }
+        holder.bind(templates[position])
     }
-    override fun getItemCount() = listaSesiones.size
+
+    override fun getItemCount(): Int = templates.size
+
+    /**
+     * Actualiza la lista de templates en el adaptador y notifica al RecyclerView para que se redibuje.
+     */
+    fun updateTemplates(newTemplates: List<Template>) {
+        templates = newTemplates
+        notifyDataSetChanged() // Notifica al RecyclerView que los datos han cambiado
+    }
 }

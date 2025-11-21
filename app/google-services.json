@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "38972204714",
+    "project_id": "huelgatesapp",
+    "storage_bucket": "huelgatesapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:38972204714:android:b42d5613a527b7d3e9d2d3",
+        "android_client_info": {
+          "package_name": "uva.smov.huelgates"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgUr5r89oa7T1ZKF7135YmtmgveTGQpJU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
