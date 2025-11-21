@@ -9,8 +9,10 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.auth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
-import uva.smov.huelgates.data.FirestoreRepository
+import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentRegistroBinding
 
 class RegistroFragment : Fragment() {
@@ -18,7 +20,7 @@ class RegistroFragment : Fragment() {
     private var _binding: FragmentRegistroBinding? = null
     private val binding get() = _binding!!
     private lateinit var auth: FirebaseAuth
-    private lateinit var firestoreRepository: FirestoreRepository
+    private lateinit var db: FirebaseFirestore
 
     private companion object {
         const val DOMINIO_HUELLGATES = "@huelgates.com"
@@ -30,7 +32,7 @@ class RegistroFragment : Fragment() {
     ): View {
         _binding = FragmentRegistroBinding.inflate(inflater, container, false)
         auth = Firebase.auth
-        firestoreRepository = FirestoreRepository()
+        db = Firebase.firestore
         return binding.root
     }
 
@@ -76,16 +78,21 @@ class RegistroFragment : Fragment() {
                     val userId = firebaseUser?.uid
 
                     if (userId != null) {
-                        firestoreRepository.createUser(userId, usuarioUnico,
-                            onSuccess = {
+                        val user = hashMapOf(
+                            "userId" to userId,
+                            "nombreUsuario" to usuarioUnico
+                        )
+
+                        db.collection("Users").document(userId)
+                            .set(user)
+                            .addOnSuccessListener {
                                 Toast.makeText(requireContext(), "Registro exitoso. Ahora puedes iniciar sesión.", Toast.LENGTH_LONG).show()
                                 // Volver a la pantalla de inicio de sesión
                                 findNavController().navigateUp()
-                            },
-                            onFailure = { e ->
+                            }
+                            .addOnFailureListener { e ->
                                 Toast.makeText(requireContext(), "Error al guardar usuario: ${e.message}", Toast.LENGTH_LONG).show()
                             }
-                        )
                     }
                 } else {
                     Toast.makeText(requireContext(), "Fallo en el registro: ${task.exception?.message}", Toast.LENGTH_LONG).show()
