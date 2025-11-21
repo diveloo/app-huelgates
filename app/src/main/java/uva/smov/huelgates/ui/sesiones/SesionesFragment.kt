@@ -11,10 +11,9 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.auth
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.Query
-import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
+import uva.smov.huelgates.R
+import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.data.Template
 import uva.smov.huelgates.databinding.FragmentSesionesBinding
 
@@ -23,8 +22,8 @@ class SesionesFragment : Fragment() {
     private var _binding: FragmentSesionesBinding? = null
     private val binding get() = _binding!!
 
-    private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
+    private lateinit var firestoreRepository: FirestoreRepository
     private lateinit var sesionesAdapter: SesionesAdapter
 
     override fun onCreateView(
@@ -38,8 +37,8 @@ class SesionesFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        db = Firebase.firestore
         auth = Firebase.auth
+        firestoreRepository = FirestoreRepository()
 
         if (auth.currentUser == null) {
             findNavController().navigateUp()
@@ -47,7 +46,7 @@ class SesionesFragment : Fragment() {
         }
 
         setupRecyclerView()
-        loadTemplatesFromFirestore()
+        loadTemplates()
 
         binding.btnNuevaSesion.setOnClickListener {
             Toast.makeText(context, "Crear nueva sesión...", Toast.LENGTH_SHORT).show()
@@ -62,7 +61,11 @@ class SesionesFragment : Fragment() {
         sesionesAdapter = SesionesAdapter(
             templates = emptyList(),
             onEditClick = { template ->
-                Toast.makeText(context, "Editar: ${template.nombreSesion}", Toast.LENGTH_SHORT).show()
+                val bundle = Bundle().apply {
+                    putString("templateId", template.templateId)
+                    putString("sessionName", template.nombreSesion)
+                }
+                findNavController().navigate(R.id.action_sesiones_to_problem_list, bundle)
             },
             onActivateClick = { template ->
                 toggleSessionActivation(template)
@@ -74,49 +77,38 @@ class SesionesFragment : Fragment() {
         }
     }
 
-    private fun loadTemplatesFromFirestore() {
+    private fun loadTemplates() {
         val creatorId = auth.currentUser!!.uid
-
-        db.collection("Templates")
-            .whereEqualTo("creadorId", creatorId)
-            .orderBy("fechaCreacion", Query.Direction.DESCENDING)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    Log.w("SesionesFragment", "Error escuchando los documentos.", error)
+        firestoreRepository.getTemplatesForUser(creatorId,
+            onUpdate = { templates ->
+                if (templates.isEmpty()) {
                     binding.recyclerSesiones.visibility = View.GONE
                     binding.textNoSesiones.visibility = View.VISIBLE
-                    binding.textNoSesiones.text = "Error al cargar las sesiones."
-                    return@addSnapshotListener
+                } else {
+                    binding.recyclerSesiones.visibility = View.VISIBLE
+                    binding.textNoSesiones.visibility = View.GONE
+                    sesionesAdapter.updateTemplates(templates)
                 }
-
-                if (snapshot != null) {
-                    val templates = snapshot.toObjects(Template::class.java)
-                    if (templates.isEmpty()) {
-                        // Si no hay templates, muestra el texto y oculta la lista
-                        binding.recyclerSesiones.visibility = View.GONE
-                        binding.textNoSesiones.visibility = View.VISIBLE
-                    } else {
-                        // Si hay templates, muestra la lista y oculta el texto
-                        binding.recyclerSesiones.visibility = View.VISIBLE
-                        binding.textNoSesiones.visibility = View.GONE
-                        sesionesAdapter.updateTemplates(templates)
-                    }
-                }
+            },
+            onError = { error ->
+                Log.w("SesionesFragment", "Error escuchando los documentos.", error)
+                binding.recyclerSesiones.visibility = View.GONE
+                binding.textNoSesiones.text = "Error al cargar las sesiones."
+                binding.textNoSesiones.visibility = View.VISIBLE
             }
+        )
     }
 
     private fun toggleSessionActivation(template: Template) {
-        val docRef = db.collection("Templates").document(template.templateId)
-        val newState = !template.activa
-
-        docRef.update("activa", newState)
-            .addOnSuccessListener {
+        firestoreRepository.toggleTemplateActivation(template,
+            onSuccess = { newState ->
                 val actionText = if (newState) "activada" else "desactivada"
-                Toast.makeText(context, "'${template.nombreSesion}' ha sido $actionText.", Toast.LENGTH_SHORT).show()
-            }
-            .addOnFailureListener { e ->
+                Toast.makeText(context, "\'${template.nombreSesion}\' ha sido $actionText.", Toast.LENGTH_SHORT).show()
+            },
+            onFailure = { e ->
                 Toast.makeText(context, "Error al actualizar: ${e.message}", Toast.LENGTH_SHORT).show()
             }
+        )
     }
 
     override fun onDestroyView() {
