@@ -79,12 +79,26 @@ class ClaustroCajaFragment : Fragment() {
                 if (isCofreCerrado && !isPuzzleShowing) View.VISIBLE else View.GONE
         }
 
+        viewModel.problemEnunciado.observe(viewLifecycleOwner) { enunciado ->
+            // Asignamos el texto descargado al TextView
+            binding.puzzleText.text = enunciado
+        }
+
         // 2. Visibilidad del CardView del Puzzle
         viewModel.showPuzzle.observe(viewLifecycleOwner) { show ->
             binding.cardViewPuzzle.visibility = if (show) View.VISIBLE else View.GONE
             binding.buttonBackToClaustro.visibility = if (show) View.GONE else View.VISIBLE
 
-            if(show) binding.clickAreaAbrirPuzzle.visibility = View.GONE
+            if (show) {
+                // Si se muestra el puzle, ocultamos el área de clic para que no moleste
+                binding.clickAreaAbrirPuzzle.visibility = View.GONE
+            } else {
+                // AL CANCELAR: Comprobamos si el cofre sigue cerrado para volver a mostrar el área de clic
+                val isCofreCerrado = viewModel.backgroundImage.value == R.drawable.cerradura_claustro
+                if (isCofreCerrado) {
+                    binding.clickAreaAbrirPuzzle.visibility = View.VISIBLE
+                }
+            }
         }
 
         // Resto de observers (Botón Tierra, Gema, Sonido, Mensaje) igual que antes...
