@@ -2,8 +2,12 @@ package uva.smov.huelgates.ui.problemas
 
 import android.app.AlertDialog
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import uva.smov.huelgates.R
 import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.databinding.ItemProblemBinding
 
@@ -34,6 +38,26 @@ class ProblemAdapter(
                     }
                     .setNegativeButton("Cancelar", null)
                     .show()
+            }
+
+            // Mostrar opciones si es un problema de tipo test o V/F
+            binding.optionsContainer.removeAllViews() // Limpiar vistas anteriores
+            if ((problem.ordenInt == 4 || problem.ordenInt == 5) && !problem.opciones.isNullOrEmpty()) {
+                binding.optionsContainer.visibility = View.VISIBLE
+                problem.opciones.forEachIndexed { index, optionText ->
+                    val textView = TextView(itemView.context).apply {
+                        text = "$index - $optionText"
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        )
+                        setPadding(8, 4, 8, 4)
+                        setTextAppearance(android.R.style.TextAppearance_DeviceDefault_Medium)
+                    }
+                    binding.optionsContainer.addView(textView)
+                }
+            } else {
+                binding.optionsContainer.visibility = View.GONE
             }
         }
     }

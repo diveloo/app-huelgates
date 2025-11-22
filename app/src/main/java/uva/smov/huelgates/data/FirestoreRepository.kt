@@ -3,6 +3,7 @@ package uva.smov.huelgates.data
 import android.util.Log
 import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.Query
 
 class FirestoreRepository {
@@ -143,16 +144,10 @@ class FirestoreRepository {
             }
     }
 
-    fun updateProblem(templateId: String, documentId: String, problemId: String, enunciado: String, solucion: String, onComplete: (Boolean, Exception?) -> Unit) {
-        val problemUpdates = mapOf(
-            "problemId" to problemId,
-            "enunciado" to enunciado,
-            "solucion" to solucion
-        )
-
+    fun updateProblem(templateId: String, documentId: String, updates: Map<String, Any?>, onComplete: (Boolean, Exception?) -> Unit) {
         db.collection("Templates").document(templateId)
             .collection("Problems").document(documentId)
-            .update(problemUpdates)
+            .update(updates)
             .addOnSuccessListener {
                 onComplete(true, null)
             }
@@ -173,20 +168,21 @@ class FirestoreRepository {
             }
     }
 
-    fun getProblemsForCategory(templateId: String, categoryOrder: Int, onResult: (List<Problem>) -> Unit) {
-        db.collection("Templates").document(templateId)
+    fun getProblemsForCategory(templateId: String, categoryOrder: Int, onResult: (List<Problem>) -> Unit, onError: (Exception) -> Unit): ListenerRegistration {
+        return db.collection("Templates").document(templateId)
             .collection("Problems")
-            .whereEqualTo("orden", categoryOrder)
-            .get()
-            .addOnSuccessListener { documents ->
-                val problems = documents.mapNotNull { doc ->
-                    doc.toObject(Problem::class.java)?.copy(documentId = doc.id)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    onError(error)
+                    return@addSnapshotListener
                 }
-                onResult(problems)
-            }
-            .addOnFailureListener { exception ->
-                Log.e("FirestoreRepository", "Error getting problems for category $categoryOrder", exception)
-                onResult(emptyList())
+
+                if (snapshot != null) {
+                    val problems = snapshot.documents.mapNotNull { doc ->
+                        doc.toObject(Problem::class.java)?.copy(documentId = doc.id)
+                    }.filter { it.ordenInt == categoryOrder } // Filtra aquí
+                    onResult(problems)
+                }
             }
     }
 

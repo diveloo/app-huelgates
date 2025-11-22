@@ -17,7 +17,8 @@ data class Problem(
     val enunciado: String? = null,
     val solucion: Any? = null,
     val pista: String? = null,
-    val orden: Any? = null
+    val orden: Any? = null,
+    val opciones: List<String>? = null // Nuevo campo para las opciones
 ) {
     /**
      * Devuelve el valor de 'orden' como un Int de forma segura,

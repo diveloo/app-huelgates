@@ -29,8 +29,8 @@ class ProblemListFragment : Fragment() {
         "1 - Sala Piano (resultado numerico)",
         "2 - Claustro (resultado numerico)",
         "3 - Sótano (resultado numerico 4 cifras)",
-        "4 - Sala Capitular (tipo test)",
-        "5 - Iglesia (V o F)"
+        "4 - Iglesia (V o F)",
+        "5 - Sala Capitular (tipo test)"
     )
 
     override fun onCreateView(
@@ -81,7 +81,7 @@ class ProblemListFragment : Fragment() {
     }
 
     private fun setupRecyclerView() {
-        categoryAdapter = ProblemCategoryAdapter { categoryOrder ->
+        categoryAdapter = ProblemCategoryAdapter(categoryNames) { categoryOrder ->
             val categoryName = if (categoryOrder > 0 && categoryOrder <= categoryNames.size) {
                 categoryNames[categoryOrder - 1]
             } else {

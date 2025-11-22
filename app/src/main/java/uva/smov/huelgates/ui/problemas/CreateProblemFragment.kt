@@ -4,10 +4,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.textfield.TextInputLayout
+import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.databinding.FragmentCreateProblemBinding
@@ -53,12 +56,62 @@ class CreateProblemFragment : Fragment() {
         binding.btnCreateProblemConfirm.setOnClickListener {
             saveNewProblem()
         }
+
+        binding.btnAddOption.setOnClickListener {
+            addOptionField()
+        }
     }
 
     private fun setupCategorySpinner(categories: ArrayList<String>) {
         val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, categories)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.spinnerCategoria.adapter = adapter
+
+        binding.spinnerCategoria.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+                val order = position + 1
+                // Limpiar las opciones extra que se hayan añadido dinámicamente
+                while (binding.optionsContainerCreator.childCount > 2) {
+                    binding.optionsContainerCreator.removeViewAt(binding.optionsContainerCreator.childCount - 1)
+                }
+
+                when (order) {
+                    5 -> { // "Sala Capitular (tipo test)"
+                        binding.optionsContainerCreator.visibility = View.VISIBLE
+                        binding.btnAddOption.visibility = View.VISIBLE
+                        binding.inputLayoutSolucion.hint = "Solución (índice 0-3)"
+                    }
+                    4 -> { // "Iglesia (V o F)"
+                        binding.optionsContainerCreator.visibility = View.VISIBLE
+                        binding.btnAddOption.visibility = View.GONE // No se pueden añadir más opciones
+                        binding.inputLayoutSolucion.hint = "Solución (índice 0-1)"
+                    }
+                    else -> {
+                        binding.optionsContainerCreator.visibility = View.GONE
+                        binding.btnAddOption.visibility = View.GONE
+                        binding.inputLayoutSolucion.hint = "Solución"
+                    }
+                }
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>) { /* No hacer nada */ }
+        }
+    }
+
+    private fun addOptionField() {
+        val optionsCount = binding.optionsContainerCreator.childCount
+        if (optionsCount < 4) {
+            val inflater = LayoutInflater.from(requireContext())
+            val newOptionLayout = inflater.inflate(R.layout.item_create_option, binding.optionsContainerCreator, false) as TextInputLayout
+            newOptionLayout.hint = "Opción $optionsCount"
+            binding.optionsContainerCreator.addView(newOptionLayout)
+        } else {
+            Toast.makeText(context, "Máximo 4 opciones permitidas", Toast.LENGTH_SHORT).show()
+        }
+
+        if (binding.optionsContainerCreator.childCount >= 4) {
+            binding.btnAddOption.visibility = View.GONE
+        }
     }
 
     private fun saveNewProblem() {
@@ -79,12 +132,47 @@ class CreateProblemFragment : Fragment() {
             return
         }
 
+        var opciones: List<String>? = null
+        if (orden == 5 || orden == 4) {
+            opciones = mutableListOf()
+            for (i in 0 until binding.optionsContainerCreator.childCount) {
+                val optionLayout = binding.optionsContainerCreator.getChildAt(i) as? TextInputLayout
+                val optionText = optionLayout?.editText?.text?.toString()?.trim()
+                if (!optionText.isNullOrEmpty()) {
+                    opciones.add(optionText)
+                }
+            }
+
+            if (orden == 5) { // Validación para tipo test
+                if (opciones.size < 2) {
+                    Toast.makeText(context, "Debes añadir al menos 2 opciones para un problema de tipo test", Toast.LENGTH_SHORT).show()
+                    return
+                }
+                val solInt = solucion.toIntOrNull()
+                if (solInt == null || solInt !in 0 until opciones.size) {
+                    Toast.makeText(context, "La solución debe ser un número entre 0 y ${opciones.size - 1}", Toast.LENGTH_SHORT).show()
+                    return
+                }
+            } else if (orden == 4) { // Validación para V/F
+                if (opciones.size != 2) {
+                    Toast.makeText(context, "Debe haber exactamente 2 opciones para un problema de V/F", Toast.LENGTH_SHORT).show()
+                    return
+                }
+                val solInt = solucion.toIntOrNull()
+                if (solInt == null || solInt !in 0..1) {
+                    Toast.makeText(context, "La solución debe ser 0 o 1", Toast.LENGTH_SHORT).show()
+                    return
+                }
+            }
+        }
+
         val nuevoProblema = Problem(
             problemId = problemId,
             enunciado = enunciado,
             solucion = solucion,
             pista = if (pista.isNotEmpty()) pista else null,
-            orden = orden
+            orden = orden,
+            opciones = opciones
         )
 
         firestoreRepository.createProblem(templateId!!, nuevoProblema) { success, error ->
