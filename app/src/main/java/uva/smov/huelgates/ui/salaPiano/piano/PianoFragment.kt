@@ -98,6 +98,11 @@ class PianoFragment : Fragment() {
             binding.partituraBackground.setImageResource(resId)
         }
 
+        viewModel.problemEnunciado.observe(viewLifecycleOwner) { enunciado ->
+            // Actualizamos el TextView dentro del ScrollView
+            binding.textEnunciadoPiano.text = enunciado
+        }
+
         viewModel.isPuzzleVisible.observe(viewLifecycleOwner) { isVisible ->
             binding.layoutPuzzlePiano.visibility = if (isVisible) View.VISIBLE else View.GONE
             binding.buttonBackToSala.visibility = if (isVisible) View.GONE else View.VISIBLE
