@@ -29,6 +29,28 @@ class ClaustroViewModel(
     private val _messageEvent = MutableLiveData<String?>()
     val messageEvent: LiveData<String?> = _messageEvent
 
+    // LiveData para el texto de la pista
+    private val _hintText = MutableLiveData<String>()
+    val hintText: LiveData<String> = _hintText
+
+    // ★ NUEVO: LiveData para la visibilidad del botón de pista
+    private val _isHintVisible = MutableLiveData<Boolean>(true)
+    val isHintVisible: LiveData<Boolean> = _isHintVisible
+
+    // --- Inicialización de Estado ---
+    fun checkHintState() {
+        val hasBlueGem = gameViewModel.hasItem("GEMA_AZUL")
+        
+        if (hasBlueGem) {
+            // Si ya tenemos la gema azul, ocultamos la pista
+            _isHintVisible.value = false
+        } else {
+            // Si no, mostramos la pista por defecto
+            _isHintVisible.value = true
+            _hintText.value = "¿Que hace un papel en el suelo?"
+        }
+    }
+
     // --- Acciones de Usuario ---
 
     fun onBackClicked() {
@@ -37,7 +59,7 @@ class ClaustroViewModel(
     }
 
     fun onAreaCentroClicked() {
-        // El centro es accesible libremente (o según tu lógica original)
+        // El centro es accesible libremente
         _navigationEvent.value = ClaustroNavigationEvent.ToCentroClaustro
     }
 
@@ -55,7 +77,7 @@ class ClaustroViewModel(
     fun onMessageHandled() { _messageEvent.value = null }
 }
 
-// Factory (Igual que antes)
+// Factory
 class ClaustroViewModelFactory(
     private val gameViewModel: GameViewModel,
     private val locationViewModel: LocationViewModel
