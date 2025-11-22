@@ -106,6 +106,18 @@ class PianoFragment : Fragment() {
         viewModel.isPuzzleVisible.observe(viewLifecycleOwner) { isVisible ->
             binding.layoutPuzzlePiano.visibility = if (isVisible) View.VISIBLE else View.GONE
             binding.buttonBackToSala.visibility = if (isVisible) View.GONE else View.VISIBLE
+
+            binding.partituraBackground.isClickable = !isVisible
+            binding.partituraBackground.isEnabled = !isVisible
+
+            if (isVisible) {
+                // Al entrar al puzle, ponemos la imagen de la partitura en primer plano (zoom)
+                // Asegúrate de que R.drawable.partitura_piano es la imagen correcta del zoom
+                binding.partituraBackground.setImageResource(R.drawable.piano_partitura)
+            } else {
+                // Al salir, el ViewModel ya se encarga de restaurar la imagen correcta (con/sin partitura)
+                // mediante el observer de 'pianoImage', así que aquí no tocamos nada o dejamos que fluya.
+            }
         }
 
         viewModel.puzzleDisplayText.observe(viewLifecycleOwner) { text ->

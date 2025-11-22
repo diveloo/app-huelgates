@@ -1,4 +1,5 @@
 package uva.smov.huelgates.ui.salaPiano.piano
+
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -50,7 +51,9 @@ class PianoViewModel(
     // --- Inicialización ---
     fun checkInitialState() {
         val isPlaced = gameViewModel.isPartituraPlaced.value == true
+        // Estado base: Si está puesta, mostramos piano con partitura, si no, vacío
         _pianoImage.value = if (isPlaced) R.drawable.piano_partitura else R.drawable.piano_vacio
+        _isPuzzleVisible.value = false
     }
 
     // --- Acción Principal ---
@@ -77,31 +80,36 @@ class PianoViewModel(
         }
     }
 
-    // --- CARGA DESDE FIREBASE (Reutilizando tu función) ---
+    // --- CARGA DESDE FIREBASE ---
     private fun loadFirebaseProblem() {
         _isLoading.value = true
         val templateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
 
-        // Usamos tu función existente getProblemsForTemplate
         repository.getProblemsForTemplate(
             templateId = templateId,
             onUpdate = { problemsList ->
                 _isLoading.value = false
 
-                // Filtramos la lista localmente para encontrar el piano
+                // Filtramos la lista localmente para encontrar el piano (Orden 1, PIANO)
                 val pianoProblem = problemsList
-                    .filter { it.ordenInt == ProblemOrder.PIANO.id } // 1. Cogemos todos los del claustro
-                    .randomOrNull() // 2. Elegimos uno aleatorio
+                    .filter { it.ordenInt == ProblemOrder.PIANO.id }
+                    .randomOrNull()
 
                 if (pianoProblem != null) {
                     // Éxito: Actualizamos datos
                     respuestaCorrecta = pianoProblem.solucion.toString()
                     _problemEnunciado.value = pianoProblem.enunciado
 
-                    // Mostramos UI
+                    // Mostramos UI del Puzle
                     _isPuzzleVisible.value = true
                     inputActual = ""
                     _puzzleDisplayText.value = ""
+
+                    // === CAMBIO IMPORTANTE ===
+                    // Forzamos la imagen del puzzle (Zoom de la partitura).
+                    // Asegúrate de que 'partitura_piano' es tu imagen de zoom.
+                    // Si quieres la imagen normal con partitura usa 'piano_partitura'
+                    _pianoImage.value = R.drawable.piano_partitura
                 } else {
                     showMessageWithDelay("No se encontró el problema del piano en este nivel.")
                 }
@@ -113,13 +121,16 @@ class PianoViewModel(
         )
     }
 
-    // --- Lógica del Puzzle (Igual que antes) ---
+    // --- Lógica del Puzzle ---
     fun onVerifyClicked() {
         if (inputActual == respuestaCorrecta) {
             gameViewModel.setPianoPuzzleSolved(true)
             _puzzleSolvedEvent.value = true
             _isPuzzleVisible.value = false
-            _messageEvent.value = "¡Melodía Correcta!" // Mensaje directo
+            _messageEvent.value = "¡Melodía Correcta!"
+
+            // Al resolver, volvemos a la vista del piano (con partitura puesta)
+            _pianoImage.value = R.drawable.piano_partitura
         } else {
             showMessageWithDelay("Melodía incorrecta")
             inputActual = ""
@@ -127,8 +138,15 @@ class PianoViewModel(
         }
     }
 
-    // --- Funciones auxiliares ---
-    fun onClosePuzzleClicked() { _isPuzzleVisible.value = false }
+    // --- Cerrar Puzzle (X) ---
+    fun onClosePuzzleClicked() {
+        _isPuzzleVisible.value = false
+
+        // === CAMBIO IMPORTANTE ===
+        // Al cerrar el puzzle, DEBEMOS restaurar la imagen del piano con partitura
+        // (porque para entrar aquí, la partitura tuvo que estar puesta obligatoriamente)
+        _pianoImage.value = R.drawable.piano_partitura
+    }
 
     fun onNoteClicked(nota: Int) {
         _playNoteEvent.value = nota
@@ -159,11 +177,7 @@ class PianoViewModel(
 class PianoViewModelFactory(private val gameViewModel: GameViewModel) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
-        // 1. Creamos la instancia del repositorio aquí
         val repository = FirestoreRepository()
-
-        // 2. Se la pasamos al ViewModel junto con el gameViewModel
         return PianoViewModel(gameViewModel, repository) as T
     }
 }
-
