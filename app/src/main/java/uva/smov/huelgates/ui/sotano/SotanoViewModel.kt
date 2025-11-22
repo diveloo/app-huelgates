@@ -12,8 +12,6 @@ class SotanoViewModel(
     private val gameViewModel: GameViewModel
 ) : ViewModel() {
 
-    // ... (Tus LiveData existentes: _backgroundImage, _isInterruptorEnabled, etc.) ...
-
     private val _backgroundImage = MutableLiveData<Int>()
     val backgroundImage: LiveData<Int> = _backgroundImage
 
@@ -35,6 +33,14 @@ class SotanoViewModel(
     private val _navigateBack = MutableLiveData<Boolean>()
     val navigateBack: LiveData<Boolean> = _navigateBack
 
+    // LiveData para el texto de la pista
+    private val _hintText = MutableLiveData<String>()
+    val hintText: LiveData<String> = _hintText
+
+    // ★ NUEVO: LiveData para la visibilidad del botón de pista
+    private val _isHintVisible = MutableLiveData<Boolean>()
+    val isHintVisible: LiveData<Boolean> = _isHintVisible
+
     // --- VARIABLES PARA CONTROL DE COOLDOWN (Anti-Spam) ---
     private var lastMessageTime: Long = 0
     private val MESSAGE_COOLDOWN = 2000L // 2 segundos de espera
@@ -43,6 +49,10 @@ class SotanoViewModel(
     fun checkInitialState() {
         val isLightOn = gameViewModel.isSotanoLightOn.value == true
         val hasLinterna = gameViewModel.hasItem("LINTERNA")
+
+        // Actualizamos la pista y su visibilidad
+        updateHint(hasLinterna, isLightOn)
+        _isHintVisible.value = (hasLinterna || isLightOn)
 
         if (isLightOn) {
             _backgroundImage.value = R.drawable.sotano
@@ -61,6 +71,14 @@ class SotanoViewModel(
         }
     }
 
+    private fun updateHint(hasLinterna: Boolean, isLightOn: Boolean) {
+        if (hasLinterna || isLightOn) {
+            _hintText.value = "¿Habrá algo en los cofres?"
+        } else {
+            _hintText.value = "Necesito una fuente de luz."
+        }
+    }
+
     // --- ACCIONES ---
 
     fun onInterruptorClicked() {
@@ -70,6 +88,10 @@ class SotanoViewModel(
         _backgroundImage.value = R.drawable.sotano
         _isInterruptorEnabled.value = false
         _isCofreEnabled.value = true
+        
+        // Al encender la luz, aseguramos que la pista es visible y correcta
+        _isHintVisible.value = true
+        _hintText.value = "¿Habrá algo en los cofres?"
     }
 
     fun onCofreClicked() {
@@ -106,7 +128,6 @@ class SotanoViewModel(
     fun onNavigationHandled() { _navigateToCofre.value = false; _navigateBack.value = false }
 }
 
-// ... (Factory igual que antes) ...
 class SotanoViewModelFactory(private val gameViewModel: GameViewModel) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
