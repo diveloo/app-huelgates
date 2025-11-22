@@ -1,0 +1,86 @@
+package uva.smov.huelgates.ui.problemas
+
+import android.os.Bundle
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import uva.smov.huelgates.R
+import uva.smov.huelgates.data.FirestoreRepository
+import uva.smov.huelgates.databinding.FragmentProblemViewerBinding
+
+class ProblemViewerFragment : Fragment() {
+
+    private var _binding: FragmentProblemViewerBinding? = null
+    private val binding get() = _binding!!
+
+    private lateinit var firestoreRepository: FirestoreRepository
+    private lateinit var problemAdapter: ProblemAdapter
+
+    private var templateId: String? = null
+    private var categoryOrder: Int = -1
+    private var categoryName: String? = null
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentProblemViewerBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        firestoreRepository = FirestoreRepository()
+
+        arguments?.let {
+            templateId = it.getString("templateId")
+            categoryOrder = it.getInt("categoryOrder", -1)
+            categoryName = it.getString("categoryName")
+        }
+
+        binding.textTituloProblemViewer.text = categoryName ?: "Problemas"
+
+        setupRecyclerView()
+
+        binding.btnBackProblemViewer.setOnClickListener {
+            findNavController().navigateUp()
+        }
+
+        if (templateId != null && categoryOrder != -1) {
+            loadProblemsForCategory(templateId!!, categoryOrder)
+        } else {
+            Log.e("ProblemViewerFragment", "Faltan argumentos para cargar los problemas.")
+        }
+    }
+
+    private fun setupRecyclerView() {
+        problemAdapter = ProblemAdapter(emptyList()) { problem ->
+            // Acción al hacer clic en el botón de editar
+            val bundle = Bundle().apply {
+                putString("templateId", templateId)
+                putString("problemId", problem.documentId) // Pasamos el ID real del documento
+            }
+            findNavController().navigate(R.id.action_problemViewerFragment_to_editProblemFragment, bundle)
+        }
+        binding.recyclerProblems.apply {
+            layoutManager = LinearLayoutManager(context)
+            adapter = problemAdapter
+        }
+    }
+
+    private fun loadProblemsForCategory(templateId: String, order: Int) {
+        firestoreRepository.getProblemsForCategory(templateId, order) { problems ->
+            problemAdapter.updateProblems(problems)
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

@@ -123,4 +123,53 @@ class FirestoreRepository {
                 }
             }
     }
+
+    fun getProblemById(templateId: String, problemId: String, onSuccess: (Problem?) -> Unit, onError: (Exception) -> Unit) {
+        db.collection("Templates").document(templateId)
+            .collection("Problems").document(problemId)
+            .get()
+            .addOnSuccessListener { document ->
+                if (document != null && document.exists()) {
+                    val problem = document.toObject(Problem::class.java)
+                    onSuccess(problem)
+                } else {
+                    onSuccess(null) // No se encontró el documento
+                }
+            }
+            .addOnFailureListener { e ->
+                onError(e)
+            }
+    }
+
+    fun updateProblem(templateId: String, problemId: String, enunciado: String, solucion: String, onComplete: (Boolean, Exception?) -> Unit) {
+        val problemUpdates = mapOf(
+            "enunciado" to enunciado,
+            "solucion" to solucion
+        )
+
+        db.collection("Templates").document(templateId)
+            .collection("Problems").document(problemId)
+            .update(problemUpdates)
+            .addOnSuccessListener {
+                onComplete(true, null)
+            }
+            .addOnFailureListener { e ->
+                onComplete(false, e)
+            }
+    }
+
+    fun getProblemsForCategory(templateId: String, categoryOrder: Int, onResult: (List<Problem>) -> Unit) {
+        db.collection("Templates").document(templateId)
+            .collection("Problems")
+            .whereEqualTo("orden", categoryOrder)
+            .get()
+            .addOnSuccessListener { documents ->
+                val problems = documents.toObjects(Problem::class.java)
+                onResult(problems)
+            }
+            .addOnFailureListener { exception ->
+                Log.e("FirestoreRepository", "Error getting problems for category $categoryOrder", exception)
+                onResult(emptyList())
+            }
+    }
 }

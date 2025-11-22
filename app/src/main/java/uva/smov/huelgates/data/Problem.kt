@@ -1,12 +1,20 @@
 package uva.smov.huelgates.data
 
+import com.google.firebase.firestore.DocumentId
 import com.google.firebase.firestore.Exclude
 
 /**
  * Representa un documento de la subcolección 'Problems' dentro de un 'Template'.
  */
 data class Problem(
+    // Esta propiedad ahora se mapeará al campo 'problemId' de tu documento en Firestore.
     val problemId: String = "",
+
+    // Esta nueva propiedad guardará el ID real del documento, evitando conflictos.
+    @get:Exclude
+    @DocumentId
+    val documentId: String = "",
+
     val enunciado: String = "",
     val solucion: Any = "",
     val pista: String = "",

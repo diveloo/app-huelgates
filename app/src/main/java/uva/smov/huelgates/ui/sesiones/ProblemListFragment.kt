@@ -11,6 +11,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.ktx.Firebase
+import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.databinding.FragmentProblemListBinding
 
@@ -22,6 +23,15 @@ class ProblemListFragment : Fragment() {
     private lateinit var firestoreRepository: FirestoreRepository
     private lateinit var categoryAdapter: ProblemCategoryAdapter
     private var templateId: String? = null
+
+    // Lista de nombres de categorías para pasar al siguiente fragmento
+    private val categoryNames = listOf(
+        "Sala Piano (resultado numerico)",
+        "Claustro (resultado numerico)",
+        "Sótano (resultado numerico 4 cifras)",
+        "Sala Capitular (tipo test)",
+        "Iglesia (V o F)"
+    )
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -46,9 +56,10 @@ class ProblemListFragment : Fragment() {
             findNavController().navigateUp()
         }
 
-        if (templateId != null) {
-            loadProblems(templateId!!)
-            loadTemplateDetails(templateId!!)
+        val localTemplateId = templateId
+        if (localTemplateId != null) {
+            loadProblems(localTemplateId)
+            loadTemplateDetails(localTemplateId)
         } else {
             Log.e("ProblemListFragment", "templateId es null. No se pueden cargar los datos.")
         }
@@ -60,7 +71,19 @@ class ProblemListFragment : Fragment() {
 
     private fun setupRecyclerView() {
         categoryAdapter = ProblemCategoryAdapter { categoryOrder ->
-            Log.d("ProblemListFragment", "Has hecho clic en la categoría con orden: $categoryOrder")
+            // El 'orden' de la categoría es 1-5, el índice de la lista es 0-4
+            val categoryName = if (categoryOrder > 0 && categoryOrder <= categoryNames.size) {
+                categoryNames[categoryOrder - 1]
+            } else {
+                "Problemas"
+            }
+
+            val bundle = Bundle().apply {
+                putString("templateId", templateId)
+                putInt("categoryOrder", categoryOrder)
+                putString("categoryName", categoryName)
+            }
+            findNavController().navigate(R.id.action_problemListFragment_to_problemViewerFragment, bundle)
         }
         binding.recyclerProblemCategories.apply {
             layoutManager = LinearLayoutManager(context)
@@ -71,10 +94,13 @@ class ProblemListFragment : Fragment() {
     private fun loadProblems(templateId: String) {
         firestoreRepository.getProblemsForTemplate(templateId,
             onUpdate = { problems ->
+                if (_binding == null) return@getProblemsForTemplate
                 categoryAdapter.updateProblems(problems)
             },
             onError = { error ->
+                if (_binding == null) return@getProblemsForTemplate
                 Log.e("ProblemListFragment", "Error al cargar los problemas", error)
+                categoryAdapter.updateProblems(emptyList())
             }
         )
     }
@@ -82,6 +108,7 @@ class ProblemListFragment : Fragment() {
     private fun loadTemplateDetails(templateId: String) {
         firestoreRepository.getTemplateById(templateId, {
             template ->
+            if (_binding == null) return@getTemplateById
             if (template != null) {
                 binding.editTextNombreSesion.setText(template.nombreSesion)
                 binding.editTextTiempo.setText(template.tiempoLimiteMin.toString())
@@ -110,7 +137,7 @@ class ProblemListFragment : Fragment() {
         }
 
         val creatorId = Firebase.auth.currentUser?.uid
-        val localTemplateId = templateId // Crea una copia local inmutable
+        val localTemplateId = templateId
 
         if (localTemplateId != null && creatorId != null) {
             firestoreRepository.isTemplateDataUnique(creatorId, localTemplateId, nombre, codigo) { isNameUnique, isCodeUnique ->

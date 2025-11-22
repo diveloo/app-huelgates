@@ -8,7 +8,7 @@
     android:background="#F5F0E6"
     tools:context=".ui.sesiones.ProblemListFragment">
 
-    <!-- CAMPO DE NOMBRE DE SESIÓN (EDITABLE) - AHORA IDÉNTICO A LOS DEMÁS -->
+    <!-- CAMPO DE NOMBRE DE SESIÓN (EDITABLE) -->
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/input_layout_nombre_sesion"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -110,9 +110,9 @@
         android:contentDescription="Volver"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
-        app:layout_constraintBottom_toBottomOf="@id/btn_guardar_sesion"
+        app:layout_constraintBottom_toBottomOf="@+id/btn_guardar_sesion"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btn_guardar_sesion"
+        app:layout_constraintTop_toTopOf="@+id/btn_guardar_sesion"
         app:tint="#C1A467" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

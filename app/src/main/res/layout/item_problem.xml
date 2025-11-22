@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginTop="12dp"
+    app:cardBackgroundColor="#E6DDC5"
+    app:cardCornerRadius="15dp"
+    app:cardElevation="4dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp">
+
+        <!-- BOTÓN DE EDICIÓN (ESTILO GUARDAR) -->
+        <Button
+            android:id="@+id/btn_edit_problem"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:backgroundTint="#C1A467"
+            android:fontFamily="@font/crimson_text_bold"
+            android:minWidth="0dp"
+            android:paddingHorizontal="16dp"
+            android:text="Editar"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            app:cornerRadius="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- ID del Problema (Subtítulo) -->
+        <TextView
+            android:id="@+id/text_problem_id"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:fontFamily="@font/crimson_text_bold"
+            android:textColor="#804A4A4A"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_edit_problem"
+            app:layout_constraintEnd_toStartOf="@+id/btn_edit_problem"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/btn_edit_problem"
+            tools:text="ID: problem_abc_123" />
+
+        <!-- Descripción del Problema -->
+        <TextView
+            android:id="@+id/text_problem_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/crimson_text_bold"
+            android:textColor="#5D4037"
+            android:textSize="18sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btn_edit_problem"
+            tools:text="Este es el enunciado de un problema de ejemplo. Debería ser lo suficientemente largo como para ocupar un par de líneas." />
+
+        <!-- Solución del Problema -->
+        <TextView
+            android:id="@+id/text_problem_solution"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#D1C4E9"
+            android:fontFamily="@font/crimson_text_bold"
+            android:padding="8dp"
+            android:textColor="#311B92"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/text_problem_description"
+            tools:text="Solución: 42" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

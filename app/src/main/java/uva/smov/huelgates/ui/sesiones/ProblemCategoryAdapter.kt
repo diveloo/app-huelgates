@@ -25,7 +25,7 @@ class ProblemCategoryAdapter(
             binding.textCategoryTitle.text = categoryTitle
             
             // Contar cuántos problemas hay para esta categoría (orden)
-            val count = problems.count { it.ordenInt == categoryOrder } // Usando el getter seguro
+            val count = problems.count { it.ordenInt == categoryOrder }
             binding.textProblemCount.text = when (count) {
                 0 -> "Sin problemas definidos"
                 1 -> "1 problema definido"
