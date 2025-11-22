@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.iglesia
 
+import android.app.AlertDialog // ★ Importante
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -87,6 +88,26 @@ class IglesiaFragment : Fragment() {
         binding.buttonGemaNaranja.setOnClickListener {
             viewModel.onGemaClicked()
         }
+
+        // ★ Listener para el botón de pista
+        binding.btnHintIglesia.setOnClickListener {
+            showHintDialog()
+        }
+    }
+
+    // ★ Función para mostrar el diálogo de pista
+    private fun showHintDialog() {
+        val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("Pista")
+            .setIcon(R.drawable.ic_pista)
+            .setMessage(currentHint)
+            .setPositiveButton("Entendido") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .create()
+            .show()
     }
 
     private fun setupObservers() {
