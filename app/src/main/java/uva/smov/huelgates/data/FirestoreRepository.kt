@@ -1,5 +1,6 @@
 package uva.smov.huelgates.data
 
+import android.util.Log
 import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
@@ -53,8 +54,9 @@ class FirestoreRepository {
             }
     }
 
-    fun updateTemplateDetails(templateId: String, tiempo: Int, codigo: String, onSuccess: () -> Unit, onFailure: (Exception) -> Unit) {
+    fun updateTemplateDetails(templateId: String, nombre: String, tiempo: Int, codigo: String, onSuccess: () -> Unit, onFailure: (Exception) -> Unit) {
         val updates = mapOf(
+            "nombreSesion" to nombre,
             "tiempoLimiteMin" to tiempo,
             "codigoAcceso" to codigo
         )
@@ -64,24 +66,31 @@ class FirestoreRepository {
             .addOnFailureListener { e -> onFailure(e) }
     }
 
-    fun isAccessCodeUnique(codigo: String, currentTemplateId: String, onResult: (Boolean) -> Unit) {
-        db.collection("Templates")
-            .whereEqualTo("codigoAcceso", codigo)
+    fun isTemplateDataUnique(creatorId: String, templateId: String, nombre: String, codigo: String, onResult: (Boolean, Boolean) -> Unit) {
+        val nameQuery = db.collection("Templates")
+            .whereEqualTo("creadorId", creatorId)
+            .whereEqualTo("nombreSesion", nombre)
+            .whereNotEqualTo(FieldPath.documentId(), templateId)
+            .limit(1)
             .get()
-            .addOnSuccessListener { documents ->
-                var isUnique = true // Assume unique until proven otherwise.
-                for (doc in documents) {
-                    if (doc.id != currentTemplateId) {
-                        // Found another document with the same code. It's not unique.
-                        isUnique = false
-                        break // No need to check further.
-                    }
-                }
-                onResult(isUnique)
+
+        val codeQuery = db.collection("Templates")
+            .whereEqualTo("codigoAcceso", codigo)
+            .whereNotEqualTo(FieldPath.documentId(), templateId)
+            .limit(1)
+            .get()
+
+        nameQuery.addOnSuccessListener { nameDocs ->
+            val isNameUnique = nameDocs.isEmpty
+            codeQuery.addOnSuccessListener { codeDocs ->
+                val isCodeUnique = codeDocs.isEmpty
+                onResult(isNameUnique, isCodeUnique)
+            }.addOnFailureListener {
+                onResult(isNameUnique, false)
             }
-            .addOnFailureListener {
-                onResult(false)
-            }
+        }.addOnFailureListener {
+            onResult(false, false) // Si la primera consulta falla, no podemos validar nada
+        }
     }
 
 

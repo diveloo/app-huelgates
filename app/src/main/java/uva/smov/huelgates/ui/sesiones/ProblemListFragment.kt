@@ -9,8 +9,9 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.firebase.auth.ktx.auth
+import com.google.firebase.ktx.Firebase
 import uva.smov.huelgates.data.FirestoreRepository
-import uva.smov.huelgates.data.Template
 import uva.smov.huelgates.databinding.FragmentProblemListBinding
 
 class ProblemListFragment : Fragment() {
@@ -21,7 +22,6 @@ class ProblemListFragment : Fragment() {
     private lateinit var firestoreRepository: FirestoreRepository
     private lateinit var categoryAdapter: ProblemCategoryAdapter
     private var templateId: String? = null
-    private var sessionName: String? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -38,10 +38,7 @@ class ProblemListFragment : Fragment() {
 
         arguments?.let {
             templateId = it.getString("templateId")
-            sessionName = it.getString("sessionName")
         }
-
-        binding.textTituloProblemList.text = sessionName ?: "Editar Sesión"
 
         setupRecyclerView()
 
@@ -86,6 +83,7 @@ class ProblemListFragment : Fragment() {
         firestoreRepository.getTemplateById(templateId, {
             template ->
             if (template != null) {
+                binding.editTextNombreSesion.setText(template.nombreSesion)
                 binding.editTextTiempo.setText(template.tiempoLimiteMin.toString())
                 binding.editTextCodigo.setText(template.codigoAcceso)
             }
@@ -96,32 +94,42 @@ class ProblemListFragment : Fragment() {
     }
 
     private fun saveSessionDetails() {
-        val tiempoStr = binding.editTextTiempo.text.toString()
-        val codigo = binding.editTextCodigo.text.toString()
+        val nombre = binding.editTextNombreSesion.text.toString().trim()
+        val tiempoStr = binding.editTextTiempo.text.toString().trim()
+        val codigo = binding.editTextCodigo.text.toString().trim()
 
-        if (tiempoStr.isBlank() || codigo.isBlank()) {
+        if (nombre.isBlank() || tiempoStr.isBlank() || codigo.isBlank()) {
             Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
             return
         }
 
         val tiempo = tiempoStr.toIntOrNull()
-        if (tiempo == null) {
-            Toast.makeText(context, "El tiempo debe ser un número válido", Toast.LENGTH_SHORT).show()
+        if (tiempo == null || tiempo <= 0) {
+            Toast.makeText(context, "El tiempo debe ser un número positivo", Toast.LENGTH_SHORT).show()
             return
         }
 
-        if (templateId != null) {
-            firestoreRepository.isAccessCodeUnique(codigo, templateId!!) { isUnique ->
-                if (isUnique) {
-                    firestoreRepository.updateTemplateDetails(templateId!!, tiempo, codigo, {
-                        Toast.makeText(context, "Sesión guardada correctamente", Toast.LENGTH_SHORT).show()
-                    }, {
-                        error ->
-                        Toast.makeText(context, "Error al guardar: ${error.message}", Toast.LENGTH_SHORT).show()
-                    })
-                } else {
-                    Toast.makeText(context, "El código de acceso ya existe. Elige otro.", Toast.LENGTH_SHORT).show()
+        val creatorId = Firebase.auth.currentUser?.uid
+        val localTemplateId = templateId // Crea una copia local inmutable
+
+        if (localTemplateId != null && creatorId != null) {
+            firestoreRepository.isTemplateDataUnique(creatorId, localTemplateId, nombre, codigo) { isNameUnique, isCodeUnique ->
+                if (!isNameUnique) {
+                    Toast.makeText(context, "Ya tienes una sesión con este nombre.", Toast.LENGTH_SHORT).show()
+                    return@isTemplateDataUnique
                 }
+                if (!isCodeUnique) {
+                    Toast.makeText(context, "El código de acceso ya existe. Elige otro.", Toast.LENGTH_SHORT).show()
+                    return@isTemplateDataUnique
+                }
+
+                firestoreRepository.updateTemplateDetails(localTemplateId, nombre, tiempo, codigo, {
+                    Toast.makeText(context, "Sesión guardada correctamente", Toast.LENGTH_SHORT).show()
+                    findNavController().navigateUp()
+                }, {
+                    error ->
+                    Toast.makeText(context, "Error al guardar: ${error.message}", Toast.LENGTH_SHORT).show()
+                })
             }
         }
     }
