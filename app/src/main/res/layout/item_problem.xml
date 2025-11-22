@@ -29,8 +29,22 @@
             android:textColor="@android:color/white"
             android:textSize="14sp"
             app:cornerRadius="10dp"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/btn_delete_problem"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- BOTÓN DE ELIMINAR -->
+        <ImageButton
+            android:id="@+id/btn_delete_problem"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Eliminar Problema"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/papelera"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="#D32F2F" />
 
         <!-- ID del Problema (Subtítulo) -->
         <TextView

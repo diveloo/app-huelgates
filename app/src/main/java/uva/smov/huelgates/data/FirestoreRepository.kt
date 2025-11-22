@@ -189,4 +189,12 @@ class FirestoreRepository {
                 onResult(emptyList())
             }
     }
+
+    fun deleteProblem(templateId: String, documentId: String, onComplete: (Boolean, Exception?) -> Unit) {
+        db.collection("Templates").document(templateId)
+            .collection("Problems").document(documentId)
+            .delete()
+            .addOnSuccessListener { onComplete(true, null) }
+            .addOnFailureListener { e -> onComplete(false, e) }
+    }
 }

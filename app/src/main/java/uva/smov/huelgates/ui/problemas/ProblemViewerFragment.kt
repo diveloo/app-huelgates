@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -59,14 +60,33 @@ class ProblemViewerFragment : Fragment() {
     }
 
     private fun setupRecyclerView() {
-        problemAdapter = ProblemAdapter(emptyList()) { problem ->
-            // Acción al hacer clic en el botón de editar
-            val bundle = Bundle().apply {
-                putString("templateId", templateId)
-                putString("problemId", problem.documentId) // Pasamos el ID real del documento
+        problemAdapter = ProblemAdapter(
+            emptyList(),
+            onEditClick = { problem ->
+                // Acción al hacer clic en el botón de editar
+                val bundle = Bundle().apply {
+                    putString("templateId", templateId)
+                    putString("problemId", problem.documentId)
+                }
+                findNavController().navigate(R.id.action_problemViewerFragment_to_editProblemFragment, bundle)
+            },
+            onDeleteClick = { problem ->
+                // Acción al hacer clic en el botón de eliminar
+                templateId?.let { tid ->
+                    problem.documentId?.let { pid ->
+                        firestoreRepository.deleteProblem(tid, pid) { success, error ->
+                            if (success) {
+                                Toast.makeText(context, "Problema eliminado", Toast.LENGTH_SHORT).show()
+                                // Vuelve a la pantalla anterior para actualizar la lista
+                                findNavController().navigateUp()
+                            } else {
+                                Toast.makeText(context, "Error al eliminar: ${error?.message}", Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    }
+                }
             }
-            findNavController().navigate(R.id.action_problemViewerFragment_to_editProblemFragment, bundle)
-        }
+        )
         binding.recyclerProblems.apply {
             layoutManager = LinearLayoutManager(context)
             adapter = problemAdapter

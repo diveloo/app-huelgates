@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.problemas
 
+import android.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -8,7 +9,8 @@ import uva.smov.huelgates.databinding.ItemProblemBinding
 
 class ProblemAdapter(
     private var problems: List<Problem>,
-    private val onEditClick: (Problem) -> Unit // Listener para el clic de edición
+    private val onEditClick: (Problem) -> Unit, // Listener para el clic de edición
+    private val onDeleteClick: (Problem) -> Unit // Listener para el clic de eliminación
 ) : RecyclerView.Adapter<ProblemAdapter.ProblemViewHolder>() {
 
     inner class ProblemViewHolder(private val binding: ItemProblemBinding) : RecyclerView.ViewHolder(binding.root) {
@@ -20,6 +22,18 @@ class ProblemAdapter(
             // Configurar el listener para el botón de edición
             binding.btnEditProblem.setOnClickListener {
                 onEditClick(problem)
+            }
+
+            // Configurar el listener para el botón de eliminación
+            binding.btnDeleteProblem.setOnClickListener {
+                AlertDialog.Builder(itemView.context)
+                    .setTitle("Eliminar Problema")
+                    .setMessage("¿Estás seguro de que quieres eliminar este problema? Esta acción no se puede deshacer.")
+                    .setPositiveButton("Eliminar") { _, _ ->
+                        onDeleteClick(problem)
+                    }
+                    .setNegativeButton("Cancelar", null)
+                    .show()
             }
         }
     }
