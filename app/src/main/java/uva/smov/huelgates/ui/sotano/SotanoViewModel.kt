@@ -72,10 +72,10 @@ class SotanoViewModel(
     }
 
     private fun updateHint(hasLinterna: Boolean, isLightOn: Boolean) {
-        if (hasLinterna || isLightOn) {
-            _hintText.value = "¿Habrá algo en los cofres?"
-        } else {
-            _hintText.value = "Necesito una fuente de luz."
+        _hintText.value = when {
+            isLightOn -> "¿Habrá algo en los cofres?" // Luz encendida: objetivo cofres
+            hasLinterna -> "Deberia buscar un interruptor..." // Luz apagada pero tengo linterna
+            else -> "Está muy oscuro. Necesito una fuente de luz." // Luz apagada y sin linterna
         }
     }
 
