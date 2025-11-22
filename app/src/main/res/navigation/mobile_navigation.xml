@@ -101,6 +101,9 @@
         <action
             android:id="@+id/action_problemListFragment_to_problemViewerFragment"
             app:destination="@id/nav_problem_viewer" />
+        <action
+            android:id="@+id/action_problemListFragment_to_createProblemFragment"
+            app:destination="@id/nav_create_problem" />
     </fragment>
 
     <fragment
@@ -132,6 +135,16 @@
             app:argType="string" />
         <argument
             android:name="documentId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_create_problem"
+        android:name="uva.smov.huelgates.ui.problemas.CreateProblemFragment"
+        android:label="Crear Problema"
+        tools:layout="@layout/fragment_create_problem">
+        <argument
+            android:name="templateId"
             app:argType="string" />
     </fragment>
 

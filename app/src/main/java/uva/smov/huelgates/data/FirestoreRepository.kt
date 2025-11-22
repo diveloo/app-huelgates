@@ -161,6 +161,18 @@ class FirestoreRepository {
             }
     }
 
+    fun createProblem(templateId: String, problem: Problem, onComplete: (Boolean, Exception?) -> Unit) {
+        db.collection("Templates").document(templateId)
+            .collection("Problems")
+            .add(problem)
+            .addOnSuccessListener {
+                onComplete(true, null)
+            }
+            .addOnFailureListener { e ->
+                onComplete(false, e)
+            }
+    }
+
     fun getProblemsForCategory(templateId: String, categoryOrder: Int, onResult: (List<Problem>) -> Unit) {
         db.collection("Templates").document(templateId)
             .collection("Problems")

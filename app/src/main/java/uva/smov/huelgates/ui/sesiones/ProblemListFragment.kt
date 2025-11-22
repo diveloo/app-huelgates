@@ -25,12 +25,12 @@ class ProblemListFragment : Fragment() {
     private var templateId: String? = null
 
     // Lista de nombres de categorías para pasar al siguiente fragmento
-    private val categoryNames = listOf(
-        "Sala Piano (resultado numerico)",
-        "Claustro (resultado numerico)",
-        "Sótano (resultado numerico 4 cifras)",
-        "Sala Capitular (tipo test)",
-        "Iglesia (V o F)"
+    private val categoryNames = arrayListOf(
+        "1 - Sala Piano (resultado numerico)",
+        "2 - Claustro (resultado numerico)",
+        "3 - Sótano (resultado numerico 4 cifras)",
+        "4 - Sala Capitular (tipo test)",
+        "5 - Iglesia (V o F)"
     )
 
     override fun onCreateView(
@@ -51,10 +51,7 @@ class ProblemListFragment : Fragment() {
         }
 
         setupRecyclerView()
-
-        binding.btnBackProblemList.setOnClickListener {
-            findNavController().navigateUp()
-        }
+        setupButtons()
 
         val localTemplateId = templateId
         if (localTemplateId != null) {
@@ -63,15 +60,28 @@ class ProblemListFragment : Fragment() {
         } else {
             Log.e("ProblemListFragment", "templateId es null. No se pueden cargar los datos.")
         }
+    }
+
+    private fun setupButtons() {
+        binding.btnBackProblemList.setOnClickListener {
+            findNavController().navigateUp()
+        }
 
         binding.btnGuardarSesion.setOnClickListener {
             saveSessionDetails()
+        }
+
+        binding.btnCrearProblema.setOnClickListener {
+            val bundle = Bundle().apply {
+                putString("templateId", templateId)
+                putStringArrayList("categories", categoryNames)
+            }
+            findNavController().navigate(R.id.action_problemListFragment_to_createProblemFragment, bundle)
         }
     }
 
     private fun setupRecyclerView() {
         categoryAdapter = ProblemCategoryAdapter { categoryOrder ->
-            // El 'orden' de la categoría es 1-5, el índice de la lista es 0-4
             val categoryName = if (categoryOrder > 0 && categoryOrder <= categoryNames.size) {
                 categoryNames[categoryOrder - 1]
             } else {
