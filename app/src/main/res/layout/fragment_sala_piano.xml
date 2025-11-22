@@ -188,4 +188,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:tint="@color/light2" />
 
+    <ImageButton
+        android:id="@+id/btn_hint_piano"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_boton_pista"
+        android:padding="10dp"
+        android:elevation="6dp"
+        android:src="@drawable/ic_pista"
+        android:scaleType="fitCenter"
+        android:contentDescription="Mostrar pista"
+        app:tint="@android:color/black"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
