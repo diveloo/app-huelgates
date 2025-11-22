@@ -118,7 +118,9 @@ class FirestoreRepository {
                 }
 
                 if (snapshot != null) {
-                    val problems = snapshot.toObjects(Problem::class.java)
+                    val problems = snapshot.documents.mapNotNull { doc ->
+                        doc.toObject(Problem::class.java)?.copy(documentId = doc.id)
+                    }
                     onUpdate(problems)
                 }
             }
@@ -130,7 +132,7 @@ class FirestoreRepository {
             .get()
             .addOnSuccessListener { document ->
                 if (document != null && document.exists()) {
-                    val problem = document.toObject(Problem::class.java)
+                    val problem = document.toObject(Problem::class.java)?.copy(documentId = document.id)
                     onSuccess(problem)
                 } else {
                     onSuccess(null) // No se encontró el documento
@@ -141,14 +143,15 @@ class FirestoreRepository {
             }
     }
 
-    fun updateProblem(templateId: String, problemId: String, enunciado: String, solucion: String, onComplete: (Boolean, Exception?) -> Unit) {
+    fun updateProblem(templateId: String, documentId: String, problemId: String, enunciado: String, solucion: String, onComplete: (Boolean, Exception?) -> Unit) {
         val problemUpdates = mapOf(
+            "problemId" to problemId,
             "enunciado" to enunciado,
             "solucion" to solucion
         )
 
         db.collection("Templates").document(templateId)
-            .collection("Problems").document(problemId)
+            .collection("Problems").document(documentId)
             .update(problemUpdates)
             .addOnSuccessListener {
                 onComplete(true, null)
@@ -164,7 +167,9 @@ class FirestoreRepository {
             .whereEqualTo("orden", categoryOrder)
             .get()
             .addOnSuccessListener { documents ->
-                val problems = documents.toObjects(Problem::class.java)
+                val problems = documents.mapNotNull { doc ->
+                    doc.toObject(Problem::class.java)?.copy(documentId = doc.id)
+                }
                 onResult(problems)
             }
             .addOnFailureListener { exception ->

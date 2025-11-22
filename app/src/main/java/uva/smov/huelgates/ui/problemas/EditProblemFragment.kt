@@ -57,9 +57,9 @@ class EditProblemFragment : Fragment() {
         firestoreRepository.getProblemById(templateId!!, problemId!!, {
             problem ->
             if (problem != null) {
-                binding.textEditProblemId.text = "ID: ${problem.problemId}"
+                binding.editTextProblemId.setText(problem.problemId)
                 binding.editTextEnunciado.setText(problem.enunciado)
-                binding.editTextSolucion.setText(problem.solucion.toString())
+                binding.editTextSolucion.setText(problem.solucion?.toString() ?: "")
             } else {
                 Toast.makeText(context, "No se encontró el problema.", Toast.LENGTH_SHORT).show()
             }
@@ -70,15 +70,17 @@ class EditProblemFragment : Fragment() {
     }
 
     private fun saveProblemChanges() {
+        val nuevoProblemId = binding.editTextProblemId.text.toString().trim()
         val nuevoEnunciado = binding.editTextEnunciado.text.toString().trim()
         val nuevaSolucion = binding.editTextSolucion.text.toString().trim()
 
-        if (nuevoEnunciado.isEmpty() || nuevaSolucion.isEmpty()) {
+        if (nuevoProblemId.isEmpty() || nuevoEnunciado.isEmpty() || nuevaSolucion.isEmpty()) {
             Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
             return
         }
 
-        firestoreRepository.updateProblem(templateId!!, problemId!!, nuevoEnunciado, nuevaSolucion) {
+        // Aquí llamaremos a la función actualizada del repositorio
+        firestoreRepository.updateProblem(templateId!!, problemId!!, nuevoProblemId, nuevoEnunciado, nuevaSolucion) {
             success, error ->
             if (success) {
                 Toast.makeText(context, "Problema actualizado", Toast.LENGTH_SHORT).show()

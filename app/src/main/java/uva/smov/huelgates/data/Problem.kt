@@ -5,20 +5,19 @@ import com.google.firebase.firestore.Exclude
 
 /**
  * Representa un documento de la subcolección 'Problems' dentro de un 'Template'.
+ * Los campos son nulables para evitar crashes si faltan en Firestore.
  */
 data class Problem(
-    // Esta propiedad ahora se mapeará al campo 'problemId' de tu documento en Firestore.
-    val problemId: String = "",
+    val problemId: String? = null,
 
-    // Esta nueva propiedad guardará el ID real del documento, evitando conflictos.
     @get:Exclude
     @DocumentId
     val documentId: String = "",
 
-    val enunciado: String = "",
-    val solucion: Any = "",
-    val pista: String = "",
-    val orden: Any = 0 // Acepta cualquier tipo para evitar crashes
+    val enunciado: String? = null,
+    val solucion: Any? = null,
+    val pista: String? = null,
+    val orden: Any? = null
 ) {
     /**
      * Devuelve el valor de 'orden' como un Int de forma segura,
@@ -28,7 +27,7 @@ data class Problem(
     val ordenInt: Int
         get() = when (orden) {
             is Number -> orden.toInt()
-            is String -> orden.toIntOrNull() ?: 0
+            is String -> orden.toString().toIntOrNull() ?: 0
             else -> 0
         }
 }

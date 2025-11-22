@@ -25,20 +25,26 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- ID del Problema (No editable) -->
-    <TextView
-        android:id="@+id/text_edit_problem_id"
+    <!-- CAMPO PARA EDITAR EL ID DEL PROBLEMA -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_layout_problem_id"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="16dp"
-        android:fontFamily="@font/crimson_text_bold"
-        android:textColor="#804A4A4A"
-        android:textSize="16sp"
+        android:hint="ID del Problema (Ej: Puerta_1)"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/text_titulo_edit_problem"
-        tools:text="ID: problem_abc_123" />
+        app:layout_constraintTop_toBottomOf="@id/text_titulo_edit_problem">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_text_problem_id"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
 
     <!-- CAMPO PARA EDITAR EL ENUNCIADO -->
     <com.google.android.material.textfield.TextInputLayout
@@ -51,7 +57,7 @@
         android:hint="Enunciado del Problema"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/text_edit_problem_id">
+        app:layout_constraintTop_toBottomOf="@id/input_layout_problem_id">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edit_text_enunciado"
@@ -59,7 +65,7 @@
             android:layout_height="wrap_content"
             android:gravity="top"
             android:inputType="textMultiLine"
-            android:minLines="5" />
+            android:minLines="4" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <!-- CAMPO PARA EDITAR LA SOLUCIÓN -->
@@ -73,7 +79,7 @@
         android:hint="Solución"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/input_layout_enunciado">
+        app:layout_constraintTop_toBottomOf="@id/input_layout_enunciado">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edit_text_solucion"
@@ -110,9 +116,9 @@
         android:contentDescription="Volver sin guardar"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
-        app:layout_constraintBottom_toBottomOf="@+id/btn_save_problem"
+        app:layout_constraintBottom_toBottomOf="@id/btn_save_problem"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/btn_save_problem"
+        app:layout_constraintTop_toTopOf="@id/btn_save_problem"
         app:tint="#C1A467" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
