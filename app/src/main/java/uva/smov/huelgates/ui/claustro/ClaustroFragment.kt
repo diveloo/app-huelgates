@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.claustro
 
+import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -39,6 +40,9 @@ class ClaustroFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Inicializamos lógica de pistas
+        viewModel.checkHintState()
+
         setupInitialScroll() // Lógica puramente visual
         setupClickListeners()
         setupObservers()
@@ -74,6 +78,25 @@ class ClaustroFragment : Fragment() {
         binding.tierraArea2.setOnClickListener {
             viewModel.onTierraDerechaClicked()
         }
+        
+        // ★ Listener del Botón de Pista
+        binding.btnHintClaustro.setOnClickListener {
+            showHintDialog()
+        }
+    }
+
+    private fun showHintDialog() {
+        val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("Pista")
+            .setIcon(R.drawable.ic_pista)
+            .setMessage(currentHint)
+            .setPositiveButton("Entendido") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .create()
+            .show()
     }
 
     private fun setupObservers() {
@@ -104,6 +127,11 @@ class ClaustroFragment : Fragment() {
                 Toast.makeText(requireContext(), it, Toast.LENGTH_LONG).show()
                 viewModel.onMessageHandled()
             }
+        }
+
+        // 3. Visibilidad del Botón de Pista
+        viewModel.isHintVisible.observe(viewLifecycleOwner) { isVisible ->
+            binding.btnHintClaustro.visibility = if (isVisible) View.VISIBLE else View.GONE
         }
     }
 

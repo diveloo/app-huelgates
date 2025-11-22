@@ -14,7 +14,7 @@ sealed class PasilloNavigationEvent {
     object ToCamino : PasilloNavigationEvent()
     object ToPiano : PasilloNavigationEvent()
     object ToCapitular : PasilloNavigationEvent()
-    object ToIglesia : PasilloNavigationEvent() // ✅ Objetivo protegido
+    object ToIglesia : PasilloNavigationEvent()
     object ToSotano : PasilloNavigationEvent()
     object ToClaustro : PasilloNavigationEvent()
     object ToCajonIzquierdo : PasilloNavigationEvent()
@@ -38,34 +38,43 @@ class PasilloViewModel(
     private val _messageEvent = MutableLiveData<String?>()
     val messageEvent: LiveData<String?> = _messageEvent
 
+    // ★ NUEVO: LiveData para el texto de la pista
+    private val _hintText = MutableLiveData<String>()
+    val hintText: LiveData<String> = _hintText
+
     // --- VARIABLES PARA CONTROL DE COOLDOWN (Anti-Spam) ---
     private var lastMessageTime: Long = 0
     private val MESSAGE_COOLDOWN = 2000L // 2 segundos de espera
 
+    // ★ NUEVO: Lógica de Inicialización
+    fun checkInitialState() {
+        val hasPartitura = gameViewModel.hasItem("PARTITURA")
+        updateHintText(hasPartitura)
+    }
+
+    // ★ Función auxiliar para decidir el texto
+    private fun updateHintText(hasPartitura: Boolean) {
+        if (hasPartitura) {
+            _hintText.value = "Explora las distintas puertas del monasterio"
+        } else {
+            _hintText.value = "Revisa en los muebles"
+        }
+    }
+
     // --- ACCIONES DE LAS PUERTAS ---
 
     fun onPuertaIglesiaClicked() {
-        // ✅ LÓGICA DE LA LLAVE
         if (gameViewModel.hasItem("LLAVE")) {
-            // CASO A: TIENE LLAVE
-            // Sonido de abrir y navegar inmediatamente
             _soundEvent.value = R.raw.abrir_puerta
             locationViewModel.updateLocation("IGLESIA")
             _navigationEvent.value = PasilloNavigationEvent.ToIglesia
         } else {
-            // CASO B: NO TIENE LLAVE
-            // Comprobamos si ha pasado suficiente tiempo desde el último mensaje
             val currentTime = System.currentTimeMillis()
-
             if (currentTime - lastMessageTime > MESSAGE_COOLDOWN) {
-                // Si han pasado más de 2 segundos, mostramos el mensaje y reproducimos sonido
                 _soundEvent.value = R.raw.puerta_cerrada
                 _messageEvent.value = "La puerta está cerrada con llave."
-
-                // Actualizamos la marca de tiempo
                 lastMessageTime = currentTime
             }
-            // Si NO ha pasado el tiempo, no hacemos nada (ignoramos el click)
         }
     }
 
@@ -114,7 +123,7 @@ class PasilloViewModel(
     fun onMessageHandled() { _messageEvent.value = null }
 }
 
-// Factory
+// Factory (Sin cambios, solo se incluye para completitud)
 class PasilloViewModelFactory(
     private val gameViewModel: GameViewModel,
     private val locationViewModel: LocationViewModel
