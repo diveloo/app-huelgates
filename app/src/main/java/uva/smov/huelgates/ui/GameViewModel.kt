@@ -64,6 +64,11 @@ class GameViewModel : ViewModel() {
 
     // TIEMPO INICIAL: 50 Minutos (en milisegundos)
     private val TIEMPO_INICIAL_MS = 50 * 60 * 1000L
+    private val DEFAULT_TEMPLATE_ID = "sBmVIRrlyWfR0gONDafn"
+    private val _currentTemplateId = MutableLiveData<String>(DEFAULT_TEMPLATE_ID)
+    val currentTemplateId: LiveData<String> = _currentTemplateId
+
+
 
     private val _juegoGanado = MutableLiveData<Boolean>()
     val juegoGanado: LiveData<Boolean> get() = _juegoGanado

@@ -1,26 +1,36 @@
 package uva.smov.huelgates.data
 
 import com.google.firebase.firestore.Exclude
+import com.google.firebase.firestore.IgnoreExtraProperties
+import com.google.firebase.firestore.PropertyName
 
-/**
- * Representa un documento de la subcolección 'Problems' dentro de un 'Template'.
- */
+@IgnoreExtraProperties // Importante: Evita crashes si hay campos extra en la BD
 data class Problem(
-    val problemId: String = "",
+    @get:PropertyName("problemID") @set:PropertyName("problemID")
+    var problemId: String = "",
+
     val enunciado: String = "",
-    val solucion: Any = "",
+    val solucion: String = "",
     val pista: String = "",
-    val orden: Any = 0 // Acepta cualquier tipo para evitar crashes
+
+    // TRUCO: Cámbialo a Any (Cualquiera) temporalmente.
+    // Esto "se come" lo que sea que venga de Firebase (Number o String) sin explotar.
+    val orden: Any? = 0,
+
+    val activa: Boolean = true,
+    val opciones: List<String> = emptyList()
 ) {
-    /**
-     * Devuelve el valor de 'orden' como un Int de forma segura,
-     * sea cual sea su tipo original en Firestore (String, Long, etc.).
-     */
+    // Constructor vacío OBLIGATORIO para Firebase
+    constructor() : this("", "", "", "", 0, true, emptyList())
+
+    // Propiedad auxiliar para usar el número limpio en tu código
     @get:Exclude
     val ordenInt: Int
-        get() = when (orden) {
-            is Number -> orden.toInt()
-            is String -> orden.toIntOrNull() ?: 0
-            else -> 0
+        get() {
+            return when (orden) {
+                is Number -> orden.toInt()
+                is String -> orden.toIntOrNull() ?: 0
+                else -> 0
+            }
         }
 }

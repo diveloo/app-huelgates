@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
 import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
+import uva.smov.huelgates.data.ProblemOrder
 import uva.smov.huelgates.ui.GameViewModel
 
 class ClaustroCajaViewModel(
@@ -98,15 +99,18 @@ class ClaustroCajaViewModel(
     // --- CARGA DESDE FIREBASE (Igual que en Piano) ---
     private fun loadFirebaseProblem() {
         _isLoading.value = true
+        val templateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
 
         // 2. Llamamos al repositorio
         repository.getProblemsForTemplate(
-            templateId = "YcZakxEOCRAbiyHG3t6Q",
+            templateId = templateId,
             onUpdate = { problemsList ->
                 _isLoading.value = false
 
-                // 3. Buscamos el problema específico "problema_claustro"
-                val claustroProblem = problemsList.find { it.problemId == "problema_claustro" }
+                // CAMBIO: En lugar de buscar el primero (.find), filtramos todos y cogemos uno al azar
+                val claustroProblem = problemsList
+                    .filter { it.ordenInt == ProblemOrder.CLAUSTRO.id } // 1. Cogemos todos los del claustro
+                    .randomOrNull() // 2. Elegimos uno aleatorio
 
                 if (claustroProblem != null) {
                     // Actualizamos datos internos

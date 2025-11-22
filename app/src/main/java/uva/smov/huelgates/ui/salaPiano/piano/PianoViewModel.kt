@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
 import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
+import uva.smov.huelgates.data.ProblemOrder
 import uva.smov.huelgates.ui.GameViewModel
 
 class PianoViewModel(
@@ -41,9 +42,6 @@ class PianoViewModel(
     // --- Variables Internas ---
     private var inputActual = ""
     private var respuestaCorrecta = "1500" // Valor por defecto
-
-    // TODO: Esto debería venir dinámicamente de la sesión de juego elegida
-    private val TEMPLATE_ID = "YcZakxEOCRAbiyHG3t6Q"
 
     // Control de spam de mensajes
     private var lastMessageTime: Long = 0
@@ -82,15 +80,18 @@ class PianoViewModel(
     // --- CARGA DESDE FIREBASE (Reutilizando tu función) ---
     private fun loadFirebaseProblem() {
         _isLoading.value = true
+        val templateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
 
         // Usamos tu función existente getProblemsForTemplate
         repository.getProblemsForTemplate(
-            templateId = TEMPLATE_ID,
+            templateId = templateId,
             onUpdate = { problemsList ->
                 _isLoading.value = false
 
                 // Filtramos la lista localmente para encontrar el piano
-                val pianoProblem = problemsList.find { it.problemId == "problema_piano" }
+                val pianoProblem = problemsList
+                    .filter { it.ordenInt == ProblemOrder.PIANO.id } // 1. Cogemos todos los del claustro
+                    .randomOrNull() // 2. Elegimos uno aleatorio
 
                 if (pianoProblem != null) {
                     // Éxito: Actualizamos datos
