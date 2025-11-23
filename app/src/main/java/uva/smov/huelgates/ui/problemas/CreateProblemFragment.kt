@@ -132,7 +132,7 @@ class CreateProblemFragment : Fragment() {
             return
         }
 
-        var opciones: List<String>? = null
+        var opciones: List<String> = emptyList()
         if (orden == 5 || orden == 4) {
             opciones = mutableListOf()
             for (i in 0 until binding.optionsContainerCreator.childCount) {

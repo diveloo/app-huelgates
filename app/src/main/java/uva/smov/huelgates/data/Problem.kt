@@ -10,9 +10,10 @@ data class Problem(
     @get:PropertyName("problemID") @set:PropertyName("problemID")
     var problemId: String = "",
 
+    var documentId: String = "",
     val enunciado: String = "",
     val solucion: String = "",
-    val pista: String = "",
+    val pista: String? = "",
 
     // TRUCO: Cámbialo a Any (Cualquiera) temporalmente.
     // Esto "se come" lo que sea que venga de Firebase (Number o String) sin explotar.
@@ -22,7 +23,7 @@ data class Problem(
     val opciones: List<String> = emptyList()
 ) {
     // Constructor vacío OBLIGATORIO para Firebase
-    constructor() : this("", "", "", "", 0, true, emptyList())
+    constructor() : this("", "", "", "", "", 0, true, emptyList())
 
     // Propiedad auxiliar para usar el número limpio en tu código
     @get:Exclude
