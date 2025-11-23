@@ -4,7 +4,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentCodigoJuegoBinding
@@ -13,6 +15,8 @@ class CodigoJuegoFragment : Fragment() {
 
     private var _binding: FragmentCodigoJuegoBinding? = null
     private val binding get() = _binding!!
+
+    private val viewModel: CodigoJuegoViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -26,19 +30,38 @@ class CodigoJuegoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        setupObservers()
+
         // Lógica del botón "Comenzar"
         binding.buttonComenzarCodigo.setOnClickListener {
-            // Aquí podrías añadir lógica para validar si el EditText no está vacío
-            // val codigo = binding.edittextCodigo.text.toString()
-
-            // Navegar a la siguiente pantalla (Narrativa)
-            findNavController().navigate(R.id.action_codigoJuego_to_nav_narrativa)
+            val codigo = binding.edittextCodigo.text.toString().trim()
+            viewModel.verificarCodigo(codigo)
         }
 
         // Lógica del botón "Atrás" (Flecha)
         binding.buttonBackCodigo.setOnClickListener {
             // Vuelve a la pantalla anterior (Home)
             findNavController().navigateUp()
+        }
+    }
+
+    private fun setupObservers() {
+        viewModel.navigateToNarrativa.observe(viewLifecycleOwner) { navigate ->
+            if (navigate) {
+                findNavController().navigate(R.id.action_codigoJuego_to_nav_narrativa)
+                viewModel.onNavigationDone()
+            }
+        }
+
+        viewModel.errorMessage.observe(viewLifecycleOwner) { error ->
+            if (error != null) {
+                Toast.makeText(context, error, Toast.LENGTH_SHORT).show()
+                viewModel.onErrorShown()
+            }
+        }
+
+        viewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
+            binding.buttonComenzarCodigo.isEnabled = !isLoading
         }
     }
 
