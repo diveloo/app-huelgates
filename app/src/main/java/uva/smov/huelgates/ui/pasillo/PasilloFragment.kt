@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.pasillo
 
+import android.app.AlertDialog // ★ Importante añadir
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -20,11 +21,9 @@ class PasilloFragment : Fragment() {
     private var _binding: FragmentPasilloBinding? = null
     private val binding get() = _binding!!
 
-    // 1. ViewModels Compartidos
     private val sharedGameViewModel: GameViewModel by activityViewModels()
     private val sharedLocationViewModel: LocationViewModel by activityViewModels()
 
-    // 2. ViewModel Local con Factory
     private val viewModel: PasilloViewModel by viewModels {
         PasilloViewModelFactory(sharedGameViewModel, sharedLocationViewModel)
     }
@@ -39,6 +38,9 @@ class PasilloFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // ★ Inicializamos el estado de la pista
+        viewModel.checkInitialState()
 
         setupInitialScroll()
         setupClickListeners()
@@ -57,25 +59,38 @@ class PasilloFragment : Fragment() {
     }
 
     private fun setupClickListeners() {
-        // Botón Volver
         binding.buttonBackToCamino.setOnClickListener {
             viewModel.onBackClicked()
         }
 
-        // ✅ Puerta Iglesia (La lógica está en el VM)
-        binding.clickAreaPuertaIglesia.setOnClickListener {
-            viewModel.onPuertaIglesiaClicked()
+        // ★ Listener para el botón de pista
+        binding.btnHintPasillo.setOnClickListener {
+            showHintDialog()
         }
 
-        // Resto de puertas
+        // Resto de listeners...
+        binding.clickAreaPuertaIglesia.setOnClickListener { viewModel.onPuertaIglesiaClicked() }
         binding.clickAreaPuertaPiano.setOnClickListener { viewModel.onPuertaPianoClicked() }
         binding.clickAreaPuertaCapitular.setOnClickListener { viewModel.onPuertaCapitularClicked() }
         binding.clickAreaPuertaSotano.setOnClickListener { viewModel.onPuertaSotanoClicked() }
         binding.clickAreaPuertaClaustro.setOnClickListener { viewModel.onPuertaClaustroClicked() }
-
-        // Cajones
         binding.clickAreaCajonIzquierdo.setOnClickListener { viewModel.onCajonIzquierdoClicked() }
         binding.clickAreaCajonDerecho.setOnClickListener { viewModel.onCajonDerechoClicked() }
+    }
+
+    // ★ Función para mostrar el diálogo
+    private fun showHintDialog() {
+        val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("Pista")
+            .setIcon(R.drawable.ic_pista)
+            .setMessage(currentHint)
+            .setPositiveButton("Entendido") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .create()
+            .show()
     }
 
     private fun setupObservers() {
@@ -99,30 +114,14 @@ class PasilloFragment : Fragment() {
         viewModel.navigationEvent.observe(viewLifecycleOwner) { event ->
             event?.let {
                 when (it) {
-                    is PasilloNavigationEvent.ToCamino -> {
-                        findNavController().popBackStack()
-                    }
-                    is PasilloNavigationEvent.ToIglesia -> {
-                        findNavController().navigate(R.id.action_pasilloFragment_to_iglesiaFragment)
-                    }
-                    is PasilloNavigationEvent.ToPiano -> {
-                        findNavController().navigate(R.id.action_pasilloFragment_to_salaPianoFragment)
-                    }
-                    is PasilloNavigationEvent.ToCapitular -> {
-                        findNavController().navigate(R.id.action_pasilloFragment_to_salaCapitularFragment)
-                    }
-                    is PasilloNavigationEvent.ToSotano -> {
-                        findNavController().navigate(R.id.action_pasilloFragment_to_sotanoFragment)
-                    }
-                    is PasilloNavigationEvent.ToClaustro -> {
-                        findNavController().navigate(R.id.action_pasilloFragment_to_claustroFragment)
-                    }
-                    is PasilloNavigationEvent.ToCajonIzquierdo -> {
-                        findNavController().navigate(R.id.action_pasilloFragment_to_cajonIzquierdoFragment)
-                    }
-                    is PasilloNavigationEvent.ToCajonDerecho -> {
-                        findNavController().navigate(R.id.action_pasilloFragment_to_cajonDerechoFragment)
-                    }
+                    is PasilloNavigationEvent.ToCamino -> findNavController().popBackStack()
+                    is PasilloNavigationEvent.ToIglesia -> findNavController().navigate(R.id.action_pasilloFragment_to_iglesiaFragment)
+                    is PasilloNavigationEvent.ToPiano -> findNavController().navigate(R.id.action_pasilloFragment_to_salaPianoFragment)
+                    is PasilloNavigationEvent.ToCapitular -> findNavController().navigate(R.id.action_pasilloFragment_to_salaCapitularFragment)
+                    is PasilloNavigationEvent.ToSotano -> findNavController().navigate(R.id.action_pasilloFragment_to_sotanoFragment)
+                    is PasilloNavigationEvent.ToClaustro -> findNavController().navigate(R.id.action_pasilloFragment_to_claustroFragment)
+                    is PasilloNavigationEvent.ToCajonIzquierdo -> findNavController().navigate(R.id.action_pasilloFragment_to_cajonIzquierdoFragment)
+                    is PasilloNavigationEvent.ToCajonDerecho -> findNavController().navigate(R.id.action_pasilloFragment_to_cajonDerechoFragment)
                 }
                 viewModel.onNavigationHandled()
             }

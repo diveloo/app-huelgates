@@ -64,7 +64,8 @@ class GameViewModel : ViewModel() {
 
     // TIEMPO INICIAL: 50 Minutos (en milisegundos)
     private val TIEMPO_INICIAL_MS = 50 * 60 * 1000L
-
+    private val _currentTemplateId = MutableLiveData<String>()
+    val currentTemplateId: LiveData<String> = _currentTemplateId
     private val _juegoGanado = MutableLiveData<Boolean>()
     val juegoGanado: LiveData<Boolean> get() = _juegoGanado
 
@@ -117,6 +118,9 @@ class GameViewModel : ViewModel() {
             return _inventoryItems.value?.contains(itemId) == true
         }
 
+        fun setTemplateId(id: String){
+            _currentTemplateId.value = id
+        }
         fun setClaustroChestDugUp(isDug: Boolean) {
             _isClaustroChestDugUp.value = isDug
         }

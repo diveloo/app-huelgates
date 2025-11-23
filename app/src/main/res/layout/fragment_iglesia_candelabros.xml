@@ -20,7 +20,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- 2. Botón invisible para abrir el libro (Sobre el dibujo del libro) -->
+    <!-- 2. Botón invisible para abrir el libro -->
     <ImageButton
         android:id="@+id/btn_libro_costes"
         android:layout_width="0dp"
@@ -34,7 +34,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- 3. Botón Volver (visible cuando no estás en el quiz) -->
+    <!-- 3. Botón Volver -->
     <ImageButton
         android:id="@+id/button_back_to_altar"
         android:layout_width="64dp"
@@ -62,9 +62,10 @@
         tools:visibility="visible">
 
         <!-- Panel del Libro Abierto (Papel) -->
+        <!-- Le damos altura fija o match constraints para controlar el scroll -->
         <androidx.cardview.widget.CardView
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:layout_margin="32dp"
             app:cardBackgroundColor="#FFF8E1"
             app:cardCornerRadius="12dp"
@@ -72,14 +73,16 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintDimensionRatio="3:4"> <!-- Mantiene proporción de hoja -->
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:orientation="vertical"
                 android:padding="24dp">
 
+                <!-- CABECERA FIJA -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -102,25 +105,42 @@
                     android:layout_width="match_parent"
                     android:layout_height="2dp"
                     android:background="#3E2723"
-                    android:layout_marginVertical="16dp"/>
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"/>
 
-                <!-- Pregunta -->
-                <TextView
-                    android:id="@+id/text_quiz_question"
+                <!-- ZONA DE SCROLL PARA EL ENUNCIADO -->
+                <!-- layout_weight="1" hace que ocupe todo el espacio vertical disponible -->
+                <ScrollView
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Alquiler mensual del local"
-                    android:textSize="20sp"
-                    android:textAlignment="center"
-                    android:textColor="#000000"
-                    android:layout_marginBottom="32dp"/>
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:fillViewport="true">
 
-                <!-- Botones de Respuesta -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/text_quiz_question"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Alquiler mensual del local. Texto largo para probar el scroll..."
+                            android:textSize="20sp"
+                            android:textAlignment="center"
+                            android:textColor="#000000"
+                            android:layout_marginVertical="16dp"/>
+                    </LinearLayout>
+                </ScrollView>
+
+                <!-- BOTONES FIJOS AL FINAL -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:gravity="center">
+                    android:gravity="center"
+                    android:paddingTop="16dp">
 
                     <Button
                         android:id="@+id/btn_fijo"

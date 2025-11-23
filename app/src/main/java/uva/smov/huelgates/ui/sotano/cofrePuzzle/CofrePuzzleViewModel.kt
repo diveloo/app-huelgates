@@ -6,11 +6,16 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
 import uva.smov.huelgates.R
+import uva.smov.huelgates.data.FirestoreRepository
+import uva.smov.huelgates.data.ProblemOrder
 import uva.smov.huelgates.ui.GameViewModel
+import kotlin.math.abs
 
 class CofrePuzzleViewModel(
     private val gameViewModel: GameViewModel
 ) : ViewModel() {
+
+    private val repository = FirestoreRepository()
 
     // --- LIVEDATA ---
     private val _backgroundImage = MutableLiveData<Int>()
@@ -31,8 +36,18 @@ class CofrePuzzleViewModel(
     private val _navigateBack = MutableLiveData<Boolean>()
     val navigateBack: LiveData<Boolean> = _navigateBack
 
-    // El código correcto según el problema económico
-    private val CORRECT_CODE = "70000"
+    // --- LIVEDATA DE FIREBASE ---
+    private val _problemEnunciado = MutableLiveData<String>()
+    val problemEnunciado: LiveData<String> = _problemEnunciado
+
+    private val _problemPista = MutableLiveData<String>()
+    val problemPista: LiveData<String> = _problemPista
+
+    private val _isLoading = MutableLiveData<Boolean>(false)
+    val isLoading: LiveData<Boolean> = _isLoading
+
+    // Variable para guardar el código correcto dinámicamente (por defecto uno de seguridad)
+    private var correctCode = "70000"
 
     // --- INICIALIZACIÓN ---
     fun checkInitialState() {
@@ -56,23 +71,64 @@ class CofrePuzzleViewModel(
             _backgroundImage.value = R.drawable.cerradura_cofre
             _isPuzzleVisible.value = true
             _isGemVisible.value = false
+
+            // Cargamos el problema de Orden 3
+            loadFirebaseProblem()
         }
+    }
+
+    // --- CARGA DESDE FIREBASE ---
+    private fun loadFirebaseProblem() {
+        _isLoading.value = true
+        val templateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
+
+        repository.getProblemsForTemplate(
+            templateId = templateId,
+            onUpdate = { problemsList ->
+                _isLoading.value = false
+
+                // 1. FILTRAR POR ORDEN 3 (SÓTANO)
+                val sotanoProblem = problemsList
+                    .filter {it.ordenInt == ProblemOrder.SOTANO.id}
+                    .randomOrNull() //}
+
+                if (sotanoProblem != null) {
+                    // 2. Guardamos la solución correcta
+                    correctCode = sotanoProblem.solucion.trim()
+
+                    // 3. Actualizamos la UI con el enunciado y la pista
+                    _problemEnunciado.value = sotanoProblem.enunciado
+                    _problemPista.value = sotanoProblem.pista // Ej: "F-E"
+                } else {
+                    // Fallback si no hay problemas en la BBDD
+                    _problemEnunciado.value = "Error: No se encontraron datos del problema."
+                    correctCode = "70000"
+                }
+            },
+            onError = {
+                _isLoading.value = false
+                _problemEnunciado.value = "Error de conexión. Código manual requerido."
+                correctCode = "70000"
+            }
+        )
     }
 
     // --- ACCIONES ---
 
     fun onVerifyCode(input: String) {
-        if (input == CORRECT_CODE) {
+        // Comparamos con la variable dinámica 'correctCode'
+        if (input.trim() == correctCode) {
             // 1. Guardar estado global
             gameViewModel.setSotanoPuzzleSolved(true)
 
             // 2. Feedback
-            _soundEvent.value = R.raw.abrir_monasterio // O sonido de cofre
+            _soundEvent.value = R.raw.abrir_monasterio // Sonido de éxito
             _messageEvent.value = "¡Código correcto! El cofre se ha abierto."
 
             // 3. Actualizar UI
             checkInitialState()
         } else {
+            _soundEvent.value = R.raw.puerta_cerrada // Sonido de fallo
             _messageEvent.value = "Código incorrecto. Revisa tus cálculos."
         }
     }

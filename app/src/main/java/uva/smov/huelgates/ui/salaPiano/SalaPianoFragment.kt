@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.salaPiano
 
+import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -20,13 +21,13 @@ class SalaPianoFragment : Fragment() {
     private var _binding: FragmentSalaPianoBinding? = null
     private val binding get() = _binding!!
 
-    // 1. Shared ViewModels
-    private val locationViewModel: LocationViewModel by activityViewModels()
+    // ViewModels Compartidos
     private val sharedGameViewModel: GameViewModel by activityViewModels()
+    private val sharedLocationViewModel: LocationViewModel by activityViewModels()
 
-    // 2. ViewModel Local con Factory
+    // ViewModel Local con Factory
     private val viewModel: SalaPianoViewModel by viewModels {
-        SalaPianoViewModelFactory(sharedGameViewModel)
+        SalaPianoViewModelFactory(sharedGameViewModel, sharedLocationViewModel)
     }
 
     override fun onCreateView(
@@ -40,15 +41,15 @@ class SalaPianoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Comprueba si el piano ya se resolvió para mostrar la gema
-        viewModel.checkInitialState()
+        // Inicializar estado de la pista y objetos
+        viewModel.checkHintState()
 
-        setupInitialScroll()
-        setupClickListeners()
+        setupScroll()
+        setupListeners()
         setupObservers()
     }
 
-    private fun setupInitialScroll() {
+    private fun setupScroll() {
         binding.horizontalScrollViewPiano.post {
             val imageWidth = binding.salaPianoBackgroundImage.width
             val screenWidth = binding.horizontalScrollViewPiano.width
@@ -59,44 +60,64 @@ class SalaPianoFragment : Fragment() {
         }
     }
 
-    private fun setupClickListeners() {
-        // Ir al zoom del piano
-        binding.buttonPartitura.setOnClickListener {
-            findNavController().navigate(R.id.action_salaPianoFragment_to_pianoFragment)
-        }
-
-        // Volver al pasillo
+    private fun setupListeners() {
         binding.buttonBackToPasillo.setOnClickListener {
-            locationViewModel.updateLocation("PASILLO")
-            findNavController().popBackStack()
+            viewModel.onBackClicked()
         }
 
-        // Abrir cajón
-        binding.buttonAbrirCajonPiano.setOnClickListener {
-            findNavController().navigate(R.id.action_salaPianoFragment_to_cajonPianoFragment)
+        // Listener del Botón de Pista
+        binding.btnHintPiano.setOnClickListener {
+            showHintDialog()
         }
 
-        // --- ESTO ES LO QUE FALTABA ---
-        // Click en la Gema Morada
-        binding.buttonGemaMorada.setOnClickListener {
-            viewModel.onGemaMoradaClicked()
-        }
+        // Listeners de interacción
+        binding.buttonPartitura.setOnClickListener { viewModel.onPartituraClicked() }
+        binding.buttonAbrirCajonPiano.setOnClickListener { viewModel.onCajonPianoClicked() }
+        binding.buttonGemaMorada.setOnClickListener { viewModel.onGemaMoradaClicked() }
+    }
+
+    private fun showHintDialog() {
+        val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("Pista")
+            .setIcon(R.drawable.ic_pista)
+            .setMessage(currentHint)
+            .setPositiveButton("Entendido") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .create()
+            .show()
     }
 
     private fun setupObservers() {
-        // Observar imagen de fondo
-        viewModel.salaImage.observe(viewLifecycleOwner) { resId ->
-            binding.salaPianoBackgroundImage.setImageResource(resId)
+        // 1. Navegación
+        viewModel.navigationEvent.observe(viewLifecycleOwner) { destination ->
+            destination?.let {
+                when (it) {
+                    "PASILLO" -> findNavController().popBackStack()
+                    "PIANO" -> findNavController().navigate(R.id.action_salaPianoFragment_to_pianoFragment)
+                    "CAJON_PIANO" -> findNavController().navigate(R.id.action_salaPianoFragment_to_cajonPianoFragment)
+                }
+                viewModel.onNavigationHandled()
+            }
         }
 
-        // --- ESTO TAMBIÉN FALTABA ---
-        // Observar visibilidad de la gema
-        viewModel.isGemaMoradaVisible.observe(viewLifecycleOwner) { isVisible ->
+        // 2. Sonidos
+        viewModel.soundEvent.observe(viewLifecycleOwner) { soundResId ->
+            soundResId?.let {
+                SoundManager.playSound(requireContext(), it)
+                viewModel.onSoundHandled()
+            }
+        }
+
+        // 3. Visibilidad Gema Morada
+        viewModel.isGemaVisible.observe(viewLifecycleOwner) { isVisible ->
             binding.buttonGemaMorada.visibility = if (isVisible) View.VISIBLE else View.GONE
             binding.buttonGemaMorada.isEnabled = isVisible
         }
 
-        // Observar mensajes
+        // 4. Mensajes (Toasts)
         viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
             msg?.let {
                 Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
@@ -104,12 +125,14 @@ class SalaPianoFragment : Fragment() {
             }
         }
 
-        // Observar sonidos
-        viewModel.soundEvent.observe(viewLifecycleOwner) { soundId ->
-            soundId?.let {
-                SoundManager.playSound(requireContext(), it)
-                viewModel.onSoundHandled()
-            }
+        // 5. Visibilidad del Botón de Pista
+        viewModel.isHintVisible.observe(viewLifecycleOwner) { isVisible ->
+            binding.btnHintPiano.visibility = if (isVisible) View.VISIBLE else View.GONE
+        }
+
+        // ★ 6. Imagen de Fondo (Sala Piano con/sin partitura)
+        viewModel.backgroundRes.observe(viewLifecycleOwner) { resId ->
+            binding.salaPianoBackgroundImage.setImageResource(resId)
         }
     }
 

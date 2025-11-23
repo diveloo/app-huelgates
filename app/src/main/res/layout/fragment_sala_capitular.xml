@@ -17,7 +17,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- 2. CONTENIDO SCROLLEABLE -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="wrap_content"
             android:layout_height="match_parent">
@@ -59,7 +58,7 @@
                 app:layout_constraintStart_toStartOf="@+id/guideline_horizontal_70"
                 app:layout_constraintTop_toTopOf="@+id/guideline_vertical_55" />
 
-            <!-- ✅ NUEVO: ÁREA CLICABLE SILLA DERECHA -->
+            <!-- SILLA DERECHA -->
             <ImageButton
                 android:id="@+id/clickable_silla_derecha"
                 android:layout_width="0dp"
@@ -71,7 +70,7 @@
                 app:layout_constraintStart_toStartOf="@id/guide_silla_left"
                 app:layout_constraintEnd_toEndOf="@id/guide_silla_right" />
 
-            <!-- GUÍAS EXISTENTES -->
+            <!-- GUÍAS -->
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_horizontal_20"
                 android:layout_width="wrap_content"
@@ -114,8 +113,7 @@
                 android:orientation="horizontal"
                 app:layout_constraintGuide_percent="0.86" />
 
-            <!-- ✅ NUEVAS GUÍAS PARA LA SILLA DERECHA -->
-            <!-- Ajusta estos porcentajes (0.XX) para cuadrar con la silla en tu imagen -->
+            <!-- GUÍAS SILLA -->
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guide_silla_top"
                 android:layout_width="wrap_content"
@@ -145,10 +143,9 @@
                 app:layout_constraintGuide_percent="1" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-
     </HorizontalScrollView>
 
-    <!-- 3. BOTÓN VOLVER (FUERA DEL SCROLL) -->
+    <!-- 2. BOTÓN VOLVER -->
     <ImageButton
         android:id="@+id/button_back_to_pasillo_from_capitular"
         android:layout_width="64dp"
@@ -163,5 +160,22 @@
         app:tint="@color/light2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- 3. BOTÓN DE PISTA (Igual que en Pasillo) -->
+    <ImageButton
+        android:id="@+id/btn_hint_sala_capitular"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_boton_pista"
+        android:padding="10dp"
+        android:elevation="6dp"
+        android:src="@drawable/ic_pista"
+        android:scaleType="fitCenter"
+        android:contentDescription="Mostrar pista"
+        app:tint="@android:color/black"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

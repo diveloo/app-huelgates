@@ -70,6 +70,9 @@ class CofrePuzzleFragment : Fragment() {
             binding.cardPuzzleContainer.visibility = if (isVisible) View.VISIBLE else View.GONE
         }
 
+        viewModel.problemEnunciado.observe(viewLifecycleOwner) { enunciado ->
+            binding.puzzleText.text = enunciado // O HtmlCompat.fromHtml(enunciado...)
+        }
         // Visibilidad de la Gema
         viewModel.isGemVisible.observe(viewLifecycleOwner) { isVisible ->
             binding.buttonGemaVerde.visibility = if (isVisible) View.VISIBLE else View.GONE

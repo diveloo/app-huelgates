@@ -96,7 +96,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.4"
         tools:visibility="visible">
 
         <LinearLayout
@@ -133,9 +132,9 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif"
                     android:lineSpacingExtra="4dp"
-                    android:text="Una sociedad tiene unos costes fijos de 100.000€. Efectúa ventas de 8.500 unidades a un precio de 50 €/unidad y tiene unos costes variables de 30 €/unidad.\n\nCalcula el beneficio.\nEl resultado es el código."
+                    android:text="Cargando enunciado..."
                     android:textColor="#3E2723"
-                    android:textSize="16sp" />
+                    android:textSize="12sp" />
             </ScrollView>
 
             <!-- INPUT TEXT (Teclado del móvil) -->
@@ -154,8 +153,8 @@
                     android:gravity="center"
                     android:imeOptions="actionDone"
                     android:inputType="number"
-                    android:maxLength="3"
-                    android:textSize="24sp"
+                    android:maxLength="10"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
             </com.google.android.material.textfield.TextInputLayout>
 

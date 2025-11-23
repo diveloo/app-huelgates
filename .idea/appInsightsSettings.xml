@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="uva.smov.huelgates" />
+                  <option name="mobileSdkAppId" value="1:38972204714:android:b42d5613a527b7d3e9d2d3" />
+                  <option name="projectId" value="huelgatesapp" />
+                  <option name="projectNumber" value="38972204714" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
