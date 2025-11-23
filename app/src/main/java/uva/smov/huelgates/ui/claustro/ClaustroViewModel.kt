@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
 import uva.smov.huelgates.LocationViewModel
+import uva.smov.huelgates.R
 import uva.smov.huelgates.ui.GameViewModel
 
 // Eventos de navegación del Claustro
@@ -33,11 +34,27 @@ class ClaustroViewModel(
     private val _hintText = MutableLiveData<String>()
     val hintText: LiveData<String> = _hintText
 
+    private val _claustroImage = MutableLiveData<Int>()
+    val claustroImage: LiveData<Int> = _claustroImage
+
     // ★ NUEVO: LiveData para la visibilidad del botón de pista
     private val _isHintVisible = MutableLiveData<Boolean>(true)
     val isHintVisible: LiveData<Boolean> = _isHintVisible
 
     // --- Inicialización de Estado ---
+
+    fun checkVisualState(){
+        val isDugUp = gameViewModel.isClaustroChestDugUp.value == true
+
+        if (isDugUp) {
+            // Si ya se desenterró, mostramos la imagen con el agujero/cofre
+            _claustroImage.value = R.drawable.claustro_desenterrado
+        } else {
+            // Si no, mostramos la imagen normal del claustro
+            // CAMBIA 'claustro_normal' POR EL NOMBRE REAL DE TU IMAGEN ORIGINAL
+            _claustroImage.value = R.drawable.claustro
+        }
+    }
     fun checkHintState() {
         val hasBlueGem = gameViewModel.hasItem("GEMA_AZUL")
         

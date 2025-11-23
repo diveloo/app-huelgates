@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.claustro.claustroCaja
 
+import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -9,6 +10,7 @@ import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.data.ProblemOrder
 import uva.smov.huelgates.ui.GameViewModel
+import uva.smov.huelgates.ui.SoundManager
 
 class ClaustroCajaViewModel(
     private val gameViewModel: GameViewModel,
@@ -80,6 +82,7 @@ class ClaustroCajaViewModel(
         if (gameViewModel.hasItem("PALA")) {
             gameViewModel.setClaustroChestDugUp(true)
             checkInitialState()
+            _soundEvent.value = R.raw.excavar
             showMessageWithDelay("Has desenterrado un cofre antiguo.")
         } else {
             showMessageWithDelay("La tierra está muy dura. Necesito una herramienta.")

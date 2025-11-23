@@ -43,6 +43,8 @@ class ClaustroFragment : Fragment() {
         // Inicializamos lógica de pistas
         viewModel.checkHintState()
 
+        viewModel.checkVisualState()
+
         setupInitialScroll() // Lógica puramente visual
         setupClickListeners()
         setupObservers()
@@ -132,6 +134,11 @@ class ClaustroFragment : Fragment() {
         // 3. Visibilidad del Botón de Pista
         viewModel.isHintVisible.observe(viewLifecycleOwner) { isVisible ->
             binding.btnHintClaustro.visibility = if (isVisible) View.VISIBLE else View.GONE
+        }
+
+        viewModel.claustroImage.observe(viewLifecycleOwner) { resourceId ->
+            // Asegúrate de que el ID de tu ImageView en el XML sea correcto (ej: backgroundImage)
+            binding.claustroBackgroundImage.setImageResource(resourceId)
         }
     }
 
