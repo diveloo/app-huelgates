@@ -49,7 +49,7 @@
         android:background="@drawable/bg_edittext_rounded"
         android:fontFamily="@font/crimson_text_bold"
         android:hint="Código de partida"
-        android:inputType="textCapCharacters"
+        android:inputType="textCapSentences"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
         android:textColor="@color/dark2"
