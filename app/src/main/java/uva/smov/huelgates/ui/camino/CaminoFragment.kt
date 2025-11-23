@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.camino
 
+import android.app.AlertDialog // Import necesario para el diálogo
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -42,21 +43,42 @@ class CaminoFragment : Fragment() {
         // Inicialización: El VM decide qué mostrar
         viewModel.checkInitialState()
 
-        // A) LISTENERS: El fragmento solo pasa el evento de click, nada más.
+        // A) LISTENERS
         binding.buttonBackToArco.setOnClickListener {
             viewModel.onBackClicked()
         }
 
         binding.clickAreaCarretilla.setOnClickListener {
-            viewModel.onCarretillaClicked() // ¡Ya no pasamos argumentos! El VM ya lo sabe.
+            viewModel.onCarretillaClicked()
         }
 
         binding.clickAreaPuertaMonasterio.setOnClickListener {
             viewModel.onPuertaMonasterioClicked()
         }
 
-        // B) OBSERVERS: Solo actualizamos la UI
+        // ★ Listener para el botón de pista
+        binding.btnHintCamino.setOnClickListener {
+            showHintDialog()
+        }
+
+        // B) OBSERVERS
         setupObservers()
+    }
+
+    // ★ Función para mostrar el diálogo de pista
+    private fun showHintDialog() {
+        // Obtenemos el valor actual del LiveData de la pista
+        val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("Pista")
+            .setIcon(R.drawable.ic_pista) // Tu icono en el título
+            .setMessage(currentHint)
+            .setPositiveButton("Entendido") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .create()
+            .show()
     }
 
     private fun setupObservers() {
@@ -79,7 +101,7 @@ class CaminoFragment : Fragment() {
             }
         }
 
-        // 3. Navegación (El Fragmento solo ejecuta la orden final de Android Navigation)
+        // 3. Navegación
         viewModel.navigationEvent.observe(viewLifecycleOwner) { event ->
             event?.let {
                 when (it) {

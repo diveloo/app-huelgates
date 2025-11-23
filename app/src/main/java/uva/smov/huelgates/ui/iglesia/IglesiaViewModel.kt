@@ -22,6 +22,10 @@ class IglesiaViewModel(
     private val _soundEvent = MutableLiveData<Int?>()
     val soundEvent: LiveData<Int?> = _soundEvent
 
+    // ★ NUEVO: LiveData para el texto de la pista
+    private val _hintText = MutableLiveData<String>()
+    val hintText: LiveData<String> = _hintText
+
     fun checkInitialState() {
         // Aparece si: Puzzle Candelabros resuelto Y NO tenemos la gema
         val isSolved = gameViewModel.isCandelabrosPuzzleSolved.value == true
@@ -32,6 +36,13 @@ class IglesiaViewModel(
         } else {
             _isGemaNaranjaVisible.value = false
         }
+
+        // Lógica de Pistas
+        if (hasGema) {
+            _hintText.value = "Parece que hay una puerta lateral..."
+        } else {
+            _hintText.value = "¿Qué habrá en el altar?"
+        }
     }
 
     fun onGemaClicked() {
@@ -39,6 +50,9 @@ class IglesiaViewModel(
         _isGemaNaranjaVisible.value = false
         _soundEvent.value = R.raw.item_pickup
         _messageEvent.value = "¡Has conseguido la GEMA NARANJA de la corona!"
+
+        // Actualizar pista al coger la gema
+        _hintText.value = "Parece que hay una puerta lateral..."
     }
 
     fun onMessageHandled() { _messageEvent.value = null }

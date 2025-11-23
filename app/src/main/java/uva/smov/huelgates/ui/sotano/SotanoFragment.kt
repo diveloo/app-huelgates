@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.sotano
 
+import android.app.AlertDialog // ★ Importante
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -41,8 +42,20 @@ class SotanoFragment : Fragment() {
         // Inicializar lógica (¿Oscuro? ¿Interruptor? ¿Luz?)
         viewModel.checkInitialState()
 
+        setupInitialScroll()
         setupClickListeners()
         setupObservers()
+    }
+
+    private fun setupInitialScroll() {
+        binding.horizontalScrollViewSotano.post {
+            val imageWidth = binding.sotanoBackgroundImage.width
+            val screenWidth = binding.horizontalScrollViewSotano.width
+            if (imageWidth > screenWidth) {
+                val scrollTo = (imageWidth - screenWidth) / 2
+                binding.horizontalScrollViewSotano.scrollTo(scrollTo, 0)
+            }
+        }
     }
 
     private fun setupClickListeners() {
@@ -65,6 +78,26 @@ class SotanoFragment : Fragment() {
         binding.sotanoBackgroundImage.setOnClickListener {
             viewModel.onScreenClickedEnOscuridad()
         }
+
+        // ★ 5. Listener para el botón de pista
+        binding.btnHintSotano.setOnClickListener {
+            showHintDialog()
+        }
+    }
+
+    // ★ Función para mostrar el diálogo de pista
+    private fun showHintDialog() {
+        val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("Pista")
+            .setIcon(R.drawable.ic_pista)
+            .setMessage(currentHint)
+            .setPositiveButton("Entendido") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .create()
+            .show()
     }
 
     private fun setupObservers() {
@@ -117,6 +150,11 @@ class SotanoFragment : Fragment() {
                 findNavController().popBackStack()
                 viewModel.onNavigationHandled()
             }
+        }
+
+        // H. Visibilidad del botón de pista
+        viewModel.isHintVisible.observe(viewLifecycleOwner) { isVisible ->
+            binding.btnHintSotano.visibility = if (isVisible) View.VISIBLE else View.GONE
         }
     }
 
