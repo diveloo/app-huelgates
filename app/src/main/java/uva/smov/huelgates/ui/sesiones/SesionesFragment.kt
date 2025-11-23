@@ -14,6 +14,7 @@ import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.ktx.Firebase
 import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
+import uva.smov.huelgates.data.Template
 import uva.smov.huelgates.databinding.FragmentSesionesBinding
 
 class SesionesFragment : Fragment() {
@@ -80,12 +81,7 @@ class SesionesFragment : Fragment() {
                 findNavController().navigate(R.id.action_sesiones_to_problem_list, bundle)
             },
             onActivateClick = { template ->
-                firestoreRepository.toggleTemplateActivation(template, {
-                    // No es necesario hacer nada aquí, el listener de Firestore se encarga de actualizar la UI
-                }, {
-                    error ->
-                    Log.e("SesionesFragment", "Error al cambiar el estado de la sesión", error)
-                })
+                handleActivationToggle(template)
             },
             onDeleteClick = { template ->
                 firestoreRepository.deleteTemplate(template.templateId) { success, error ->
@@ -102,6 +98,35 @@ class SesionesFragment : Fragment() {
             layoutManager = LinearLayoutManager(context)
             adapter = sesionesAdapter
         }
+    }
+
+    private fun handleActivationToggle(template: Template) {
+        // Si la sesión ya está activa, la desactivamos sin comprobaciones
+        if (template.activa) {
+            firestoreRepository.toggleTemplateActivation(template, {},
+                { error -> Log.e("SesionesFragment", "Error al desactivar", error) })
+            return
+        }
+
+        // Si se va a activar, comprobamos que esté completa
+        firestoreRepository.getAllProblemsForTemplateOnce(template.templateId, {
+            problems ->
+            if (!isAdded) return@getAllProblemsForTemplateOnce
+
+            val categoriesFound = problems.map { it.ordenInt }.toSet()
+            val allCategoriesPresent = (1..5).all { it in categoriesFound }
+
+            if (allCategoriesPresent) {
+                firestoreRepository.toggleTemplateActivation(template, {},
+                    { error -> Log.e("SesionesFragment", "Error al activar", error) })
+            } else {
+                Toast.makeText(context, "No se puede activar. Faltan problemas en una o más categorías.", Toast.LENGTH_LONG).show()
+            }
+        }, {
+            error ->
+            if (!isAdded) return@getAllProblemsForTemplateOnce
+            Toast.makeText(context, "Error al comprobar los problemas: ${error.message}", Toast.LENGTH_LONG).show()
+        })
     }
 
     override fun onDestroyView() {

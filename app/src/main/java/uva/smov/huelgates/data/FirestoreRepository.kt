@@ -238,4 +238,19 @@ class FirestoreRepository {
                 onResult(false) // Asumir que no es único si hay un error
             }
     }
+
+    fun getAllProblemsForTemplateOnce(templateId: String, onResult: (List<Problem>) -> Unit, onError: (Exception) -> Unit) {
+        db.collection("Templates").document(templateId)
+            .collection("Problems")
+            .get()
+            .addOnSuccessListener { snapshot ->
+                val problems = snapshot.documents.mapNotNull { doc ->
+                    doc.toObject(Problem::class.java)?.copy(documentId = doc.id)
+                }
+                onResult(problems)
+            }
+            .addOnFailureListener { e ->
+                onError(e)
+            }
+    }
 }
