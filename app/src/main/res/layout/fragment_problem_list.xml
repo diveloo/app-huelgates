@@ -8,58 +8,140 @@
     android:background="#F5F0E6"
     tools:context=".ui.sesiones.ProblemListFragment">
 
-    <!-- TÍTULO DINÁMICO: Nombre de la sesión -->
-    <TextView
-        android:id="@+id/text_titulo_problem_list"
+    <!-- CAMPO DE NOMBRE DE SESIÓN (EDITABLE) -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_layout_nombre_sesion"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="20dp"
-        android:fontFamily="@font/cinzel_decorative_regular"
-        android:textColor="#5D4037"
-        android:textSize="32sp"
-        android:textStyle="bold"
+        android:hint="Nombre de la Sesión"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:text="Sesión 4º ESO" />
+        app:layout_constraintTop_toTopOf="parent">
 
-    <!-- Línea divisoria -->
-    <View
-        android:id="@+id/divider_problem_list"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_text_nombre_sesion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- CAMPO DE TIEMPO LÍMITE -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_layout_tiempo"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="5dp"
-        android:background="#BCAAA4"
-        app:layout_constraintTop_toBottomOf="@+id/text_titulo_problem_list" />
+        android:layout_marginTop="8dp"
+        android:hint="Tiempo Límite (min)"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/input_layout_nombre_sesion">
 
-    <!-- LISTA DE CATEGORÍAS DE PROBLEMAS (RecyclerView) -->
-    <!-- Un poco menos de padding inferior -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recycler_problem_categories"
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_text_tiempo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- CAMPO DE CÓDIGO DE ACCESO -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_layout_codigo"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="8dp"
+        android:hint="Código de Acceso"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/input_layout_tiempo">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_text_codigo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- ScrollView for RecyclerView and Button -->
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="16dp"
         android:clipToPadding="false"
         android:paddingBottom="80dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/divider_problem_list"
-        tools:listitem="@layout/item_problem_category" />
+        app:layout_constraintTop_toBottomOf="@+id/input_layout_codigo"
+        app:layout_constraintBottom_toBottomOf="parent">
 
-    <!-- Botón Atrás -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- LISTA DE CATEGORÍAS DE PROBLEMAS (RecyclerView) -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_problem_categories"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:layout_marginBottom="40dp"
+                tools:listitem="@layout/item_problem_category" />
+
+            <!-- Botón Crear Problema (Inside scroll) -->
+            <Button
+                android:id="@+id/btn_crear_problema"
+                android:layout_width="wrap_content"
+                android:layout_height="60dp"
+                android:layout_gravity="center_horizontal"
+                android:backgroundTint="#805E2E"
+                android:fontFamily="@font/crimson_text_bold"
+                android:text="Añadir problema"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:textSize="18sp"
+                app:cornerRadius="10dp" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- BOTÓN GUARDAR (Abajo centrado) -->
+    <Button
+        android:id="@+id/btn_guardar_sesion"
+        android:layout_width="200dp"
+        android:layout_height="60dp"
+        android:layout_marginBottom="20dp"
+        android:backgroundTint="#C1A467"
+        android:fontFamily="@font/crimson_text_bold"
+        android:text="Guardar"
+        android:textAllCaps="false"
+        android:textColor="@android:color/white"
+        android:textSize="18sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Botón Atrás (Abajo a la izquierda) -->
     <ImageButton
         android:id="@+id/btn_back_problem_list"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:layout_marginStart="20dp"
-        android:layout_marginBottom="20dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="Volver"
-        android:src="@drawable/ic_arrow_back"
-        app:tint="#C1A467"
         android:scaleType="fitCenter"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        android:src="@drawable/ic_arrow_back"
+        app:layout_constraintBottom_toBottomOf="@id/btn_guardar_sesion"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btn_guardar_sesion"
+        app:tint="#C1A467" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

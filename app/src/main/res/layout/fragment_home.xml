@@ -36,7 +36,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageView" />
 
-    <!-- BOTÓN 1 (Comenzar la Aventura) -->
+    <!-- BOTÓN 1 (Comenzar Aventura) -->
     <Button
         android:id="@+id/button"
         android:layout_width="250dp"
@@ -44,7 +44,7 @@
         android:layout_marginTop="60dp"
         android:backgroundTint="@color/light4"
         android:fontFamily="@font/crimson_text_bold"
-        android:text="@string/start_button_text"
+        android:text="Comenzar Aventura"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textColor="@color/light1"
@@ -54,7 +54,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/text_home" />
 
-    <!-- BOTÓN 2 (Crear Aventura) -->
+    <!-- BOTÓN 2 (Gestionar Aventuras) -->
     <Button
         android:id="@+id/button_create_adventure"
         android:layout_width="250dp"
@@ -62,7 +62,7 @@
         android:layout_marginTop="20dp"
         android:backgroundTint="@color/light4"
         android:fontFamily="@font/crimson_text_bold"
-        android:text="Crear Aventura"
+        android:text="Gestionar Aventuras"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textColor="@color/light1"

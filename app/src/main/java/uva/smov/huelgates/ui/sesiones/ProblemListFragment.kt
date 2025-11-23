@@ -5,11 +5,14 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.firebase.auth.ktx.auth
+import com.google.firebase.ktx.Firebase
+import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
-import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.databinding.FragmentProblemListBinding
 
 class ProblemListFragment : Fragment() {
@@ -18,9 +21,17 @@ class ProblemListFragment : Fragment() {
     private val binding get() = _binding!!
 
     private lateinit var firestoreRepository: FirestoreRepository
-    private lateinit var categoryAdapter: ProblemCategoryAdapter // Tu adaptador
+    private lateinit var categoryAdapter: ProblemCategoryAdapter
     private var templateId: String? = null
-    private var sessionName: String? = null
+
+    // Lista de nombres de categorías para pasar al siguiente fragmento
+    private val categoryNames = arrayListOf(
+        "1 - Sala Piano (resultado numerico)",
+        "2 - Claustro (resultado numerico)",
+        "3 - Sótano (resultado numerico 4 cifras)",
+        "4 - Iglesia (V o F)",
+        "5 - Sala Capitular (tipo test)"
+    )
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -37,29 +48,52 @@ class ProblemListFragment : Fragment() {
 
         arguments?.let {
             templateId = it.getString("templateId")
-            sessionName = it.getString("sessionName")
         }
 
-        binding.textTituloProblemList.text = sessionName ?: "Editar Sesión"
-
         setupRecyclerView()
+        setupButtons()
 
+        val localTemplateId = templateId
+        if (localTemplateId != null) {
+            loadProblems(localTemplateId)
+            loadTemplateDetails(localTemplateId)
+        } else {
+            Log.e("ProblemListFragment", "templateId es null. No se pueden cargar los datos.")
+        }
+    }
+
+    private fun setupButtons() {
         binding.btnBackProblemList.setOnClickListener {
             findNavController().navigateUp()
         }
 
-        if (templateId != null) {
-            loadProblems(templateId!!)
-        } else {
-            Log.e("ProblemListFragment", "templateId es null. No se pueden cargar los problemas.")
+        binding.btnGuardarSesion.setOnClickListener {
+            saveSessionDetails()
+        }
+
+        binding.btnCrearProblema.setOnClickListener {
+            val bundle = Bundle().apply {
+                putString("templateId", templateId)
+                putStringArrayList("categories", categoryNames)
+            }
+            findNavController().navigate(R.id.action_problemListFragment_to_createProblemFragment, bundle)
         }
     }
 
     private fun setupRecyclerView() {
-        // Inicializamos tu adaptador, pasándole el listener para el clic.
-        categoryAdapter = ProblemCategoryAdapter { categoryOrder ->
-            // Más adelante, aquí gestionaremos el clic en una categoría.
-            Log.d("ProblemListFragment", "Has hecho clic en la categoría con orden: $categoryOrder")
+        categoryAdapter = ProblemCategoryAdapter(categoryNames) { categoryOrder ->
+            val categoryName = if (categoryOrder > 0 && categoryOrder <= categoryNames.size) {
+                categoryNames[categoryOrder - 1]
+            } else {
+                "Problemas"
+            }
+
+            val bundle = Bundle().apply {
+                putString("templateId", templateId)
+                putInt("categoryOrder", categoryOrder)
+                putString("categoryName", categoryName)
+            }
+            findNavController().navigate(R.id.action_problemListFragment_to_problemViewerFragment, bundle)
         }
         binding.recyclerProblemCategories.apply {
             layoutManager = LinearLayoutManager(context)
@@ -68,17 +102,73 @@ class ProblemListFragment : Fragment() {
     }
 
     private fun loadProblems(templateId: String) {
-        // Obtenemos los problemas desde Firestore.
         firestoreRepository.getProblemsForTemplate(templateId,
             onUpdate = { problems ->
-                // Le pasamos la lista de problemas directamente a tu adaptador.
-                // Tu adaptador se encargará de contar y mostrar todo como ya has definido.
+                if (_binding == null) return@getProblemsForTemplate
                 categoryAdapter.updateProblems(problems)
             },
             onError = { error ->
+                if (_binding == null) return@getProblemsForTemplate
                 Log.e("ProblemListFragment", "Error al cargar los problemas", error)
+                categoryAdapter.updateProblems(emptyList())
             }
         )
+    }
+
+    private fun loadTemplateDetails(templateId: String) {
+        firestoreRepository.getTemplateById(templateId, {
+            template ->
+            if (_binding == null) return@getTemplateById
+            if (template != null) {
+                binding.editTextNombreSesion.setText(template.nombreSesion)
+                binding.editTextTiempo.setText(template.tiempoLimiteMin.toString())
+                binding.editTextCodigo.setText(template.codigoAcceso)
+            }
+        }, {
+            error ->
+            Log.e("ProblemListFragment", "Error al cargar los detalles de la sesión", error)
+        })
+    }
+
+    private fun saveSessionDetails() {
+        val nombre = binding.editTextNombreSesion.text.toString().trim()
+        val tiempoStr = binding.editTextTiempo.text.toString().trim()
+        val codigo = binding.editTextCodigo.text.toString().trim()
+
+        if (nombre.isBlank() || tiempoStr.isBlank() || codigo.isBlank()) {
+            Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val tiempo = tiempoStr.toIntOrNull()
+        if (tiempo == null || tiempo <= 0) {
+            Toast.makeText(context, "El tiempo debe ser un número positivo", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val creatorId = Firebase.auth.currentUser?.uid
+        val localTemplateId = templateId
+
+        if (localTemplateId != null && creatorId != null) {
+            firestoreRepository.isTemplateDataUnique(creatorId, localTemplateId, nombre, codigo) { isNameUnique, isCodeUnique ->
+                if (!isNameUnique) {
+                    Toast.makeText(context, "Ya tienes una sesión con este nombre.", Toast.LENGTH_SHORT).show()
+                    return@isTemplateDataUnique
+                }
+                if (!isCodeUnique) {
+                    Toast.makeText(context, "El código de acceso ya existe. Elige otro.", Toast.LENGTH_SHORT).show()
+                    return@isTemplateDataUnique
+                }
+
+                firestoreRepository.updateTemplateDetails(localTemplateId, nombre, tiempo, codigo, {
+                    Toast.makeText(context, "Sesión guardada correctamente", Toast.LENGTH_SHORT).show()
+                    findNavController().navigateUp()
+                }, {
+                    error ->
+                    Toast.makeText(context, "Error al guardar: ${error.message}", Toast.LENGTH_SHORT).show()
+                })
+            }
+        }
     }
 
     override fun onDestroyView() {

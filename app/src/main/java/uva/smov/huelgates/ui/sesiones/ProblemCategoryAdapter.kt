@@ -7,16 +7,9 @@ import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.databinding.ItemProblemCategoryBinding
 
 class ProblemCategoryAdapter(
+    private val categoryNames: List<String>, // Lista de nombres de categorías
     private val onCategoryClick: (Int) -> Unit
 ) : RecyclerView.Adapter<ProblemCategoryAdapter.CategoryViewHolder>() {
-
-    private val categories = listOf(
-        "Sala Piano (resultado numerico)",
-        "Claustro (resultado numerico)",
-        "Sótano (resultado numerico 4 cifras)",
-        "Sala Capitular (tipo test)",
-        "Iglesia (V o F)"
-    )
 
     private var problems: List<Problem> = emptyList()
 
@@ -25,7 +18,7 @@ class ProblemCategoryAdapter(
             binding.textCategoryTitle.text = categoryTitle
             
             // Contar cuántos problemas hay para esta categoría (orden)
-            val count = problems.count { it.orden == categoryOrder } // Usando el getter seguro
+            val count = problems.count { it.ordenInt == categoryOrder }
             binding.textProblemCount.text = when (count) {
                 0 -> "Sin problemas definidos"
                 1 -> "1 problema definido"
@@ -46,10 +39,10 @@ class ProblemCategoryAdapter(
 
     override fun onBindViewHolder(holder: CategoryViewHolder, position: Int) {
         // El 'orden' en la BBDD es 1-5, la posición en la lista es 0-4
-        holder.bind(categories[position], position + 1)
+        holder.bind(categoryNames[position], position + 1)
     }
 
-    override fun getItemCount(): Int = categories.size
+    override fun getItemCount(): Int = categoryNames.size
 
     fun updateProblems(newProblems: List<Problem>) {
         problems = newProblems

@@ -1,6 +1,7 @@
 package uva.smov.huelgates.ui.login
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -67,11 +68,15 @@ class InicioSesionFragment : Fragment() {
 
         auth.signInWithEmailAndPassword(email, contrasena)
             .addOnCompleteListener(requireActivity()) { task ->
+                // Añadimos esta comprobación para evitar el crash
+                if (!isAdded) return@addOnCompleteListener
+
                 if (task.isSuccessful) {
                     Toast.makeText(requireContext(), "Inicio de sesión exitoso.", Toast.LENGTH_SHORT).show()
                     // Navegar a la pantalla de Sesiones
                     findNavController().navigate(R.id.action_login_to_sesiones)
                 } else {
+                    Log.e("InicioSesion", "Error en el inicio de sesión", task.exception)
                     Toast.makeText(requireContext(), "Fallo en el inicio de sesión: ${task.exception?.message}", Toast.LENGTH_LONG).show()
                 }
             }

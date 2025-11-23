@@ -85,6 +85,10 @@
         <action
             android:id="@+id/action_sesiones_to_problem_list"
             app:destination="@id/nav_problem_list" />
+
+        <action
+            android:id="@+id/action_sesiones_to_create_sesion"
+            app:destination="@id/nav_create_sesion" />
     </fragment>
 
     <fragment
@@ -98,7 +102,62 @@
         <argument
             android:name="nombreSesion"
             app:argType="string" />
+        <action
+            android:id="@+id/action_problemListFragment_to_problemViewerFragment"
+            app:destination="@id/nav_problem_viewer" />
+        <action
+            android:id="@+id/action_problemListFragment_to_createProblemFragment"
+            app:destination="@id/nav_create_problem" />
     </fragment>
+
+    <fragment
+        android:id="@+id/nav_problem_viewer"
+        android:name="uva.smov.huelgates.ui.problemas.ProblemViewerFragment"
+        android:label="{categoryName}"
+        tools:layout="@layout/fragment_problem_viewer">
+        <argument
+            android:name="templateId"
+            app:argType="string" />
+        <argument
+            android:name="categoryOrder"
+            app:argType="integer" />
+        <argument
+            android:name="categoryName"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_problemViewerFragment_to_editProblemFragment"
+            app:destination="@id/nav_edit_problem" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_edit_problem"
+        android:name="uva.smov.huelgates.ui.problemas.EditProblemFragment"
+        android:label="Editar Problema"
+        tools:layout="@layout/fragment_edit_problem">
+        <argument
+            android:name="templateId"
+            app:argType="string" />
+        <argument
+            android:name="documentId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_create_problem"
+        android:name="uva.smov.huelgates.ui.problemas.CreateProblemFragment"
+        android:label="Crear Problema"
+        tools:layout="@layout/fragment_create_problem">
+        <argument
+            android:name="templateId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_create_sesion"
+        android:name="uva.smov.huelgates.ui.sesiones.CreateSesionFragment"
+        android:label="Crear Sesión"
+        tools:layout="@layout/fragment_create_sesion" />
+
     <fragment
         android:id="@+id/nav_crear_equipo"
         android:name="uva.smov.huelgates.ui.crearequipo.CrearEquipoFragment"

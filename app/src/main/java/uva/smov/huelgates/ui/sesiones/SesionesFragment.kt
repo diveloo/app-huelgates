@@ -9,8 +9,8 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.auth
+import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.ktx.Firebase
 import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
@@ -22,9 +22,9 @@ class SesionesFragment : Fragment() {
     private var _binding: FragmentSesionesBinding? = null
     private val binding get() = _binding!!
 
-    private lateinit var auth: FirebaseAuth
     private lateinit var firestoreRepository: FirestoreRepository
     private lateinit var sesionesAdapter: SesionesAdapter
+    private var templatesListener: ListenerRegistration? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -37,51 +37,14 @@ class SesionesFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        auth = Firebase.auth
         firestoreRepository = FirestoreRepository()
-
-        if (auth.currentUser == null) {
-            findNavController().navigateUp()
-            return
-        }
-
         setupRecyclerView()
-        loadTemplates()
 
-        binding.btnNuevaSesion.setOnClickListener {
-            Toast.makeText(context, "Crear nueva sesión...", Toast.LENGTH_SHORT).show()
-        }
-
-        binding.btnBackSesiones.setOnClickListener {
-            findNavController().navigateUp()
-        }
-    }
-
-    private fun setupRecyclerView() {
-        sesionesAdapter = SesionesAdapter(
-            templates = emptyList(),
-            onEditClick = { template ->
-                val bundle = Bundle().apply {
-                    putString("templateId", template.templateId)
-                    putString("sessionName", template.nombreSesion)
-                }
-                findNavController().navigate(R.id.action_sesiones_to_problem_list, bundle)
-            },
-            onActivateClick = { template ->
-                toggleSessionActivation(template)
-            }
-        )
-        binding.recyclerSesiones.apply {
-            layoutManager = LinearLayoutManager(context)
-            adapter = sesionesAdapter
-        }
-    }
-
-    private fun loadTemplates() {
-        val creatorId = auth.currentUser!!.uid
-        firestoreRepository.getTemplatesForUser(creatorId,
-            onUpdate = { templates ->
-                if (_binding == null) return@getTemplatesForUser // Evita el crash si la vista se destruye
+        val userId = Firebase.auth.currentUser?.uid
+        if (userId != null) {
+            templatesListener = firestoreRepository.getTemplatesForUser(userId, {
+                templates ->
+                if (!isAdded) return@getTemplatesForUser // Evita el crash
                 if (templates.isEmpty()) {
                     binding.recyclerSesiones.visibility = View.GONE
                     binding.textNoSesiones.visibility = View.VISIBLE
@@ -90,31 +53,85 @@ class SesionesFragment : Fragment() {
                     binding.textNoSesiones.visibility = View.GONE
                     sesionesAdapter.updateTemplates(templates)
                 }
-            },
-            onError = { error ->
-                if (_binding == null) return@getTemplatesForUser // Evita el crash si la vista se destruye
-                Log.w("SesionesFragment", "Error escuchando los documentos.", error)
-                binding.recyclerSesiones.visibility = View.GONE
-                binding.textNoSesiones.text = "Error al cargar las sesiones."
-                binding.textNoSesiones.visibility = View.VISIBLE
-            }
-        )
+            }, {
+                error ->
+                Log.e("SesionesFragment", "Error al cargar las sesiones", error)
+            })
+        } else {
+            Log.e("SesionesFragment", "No se pudo obtener el ID del usuario actual.")
+        }
+
+        binding.btnBackSesiones.setOnClickListener {
+            findNavController().navigateUp()
+        }
+
+        binding.btnNuevaSesion.setOnClickListener {
+            findNavController().navigate(R.id.action_sesiones_to_create_sesion)
+        }
     }
 
-    private fun toggleSessionActivation(template: Template) {
-        firestoreRepository.toggleTemplateActivation(template,
-            onSuccess = { newState ->
-                val actionText = if (newState) "activada" else "desactivada"
-                Toast.makeText(context, "\'${template.nombreSesion}\' ha sido $actionText.", Toast.LENGTH_SHORT).show()
+    private fun setupRecyclerView() {
+        sesionesAdapter = SesionesAdapter(
+            emptyList(),
+            onEditClick = { template ->
+                val bundle = Bundle().apply {
+                    putString("templateId", template.templateId)
+                    putString("nombreSesion", template.nombreSesion)
+                }
+                findNavController().navigate(R.id.action_sesiones_to_problem_list, bundle)
             },
-            onFailure = { e ->
-                Toast.makeText(context, "Error al actualizar: ${e.message}", Toast.LENGTH_SHORT).show()
+            onActivateClick = { template ->
+                handleActivationToggle(template)
+            },
+            onDeleteClick = { template ->
+                firestoreRepository.deleteTemplate(template.templateId) { success, error ->
+                    if (success) {
+                        Toast.makeText(context, "Sesión eliminada", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(context, "Error al eliminar la sesión: ${error?.message}", Toast.LENGTH_LONG).show()
+                    }
+                }
             }
         )
+
+        binding.recyclerSesiones.apply {
+            layoutManager = LinearLayoutManager(context)
+            adapter = sesionesAdapter
+        }
+    }
+
+    private fun handleActivationToggle(template: Template) {
+        // Si la sesión ya está activa, la desactivamos sin comprobaciones
+        if (template.activa) {
+            firestoreRepository.toggleTemplateActivation(template, {},
+                { error -> Log.e("SesionesFragment", "Error al desactivar", error) })
+            return
+        }
+
+        // Si se va a activar, comprobamos que esté completa
+        firestoreRepository.getAllProblemsForTemplateOnce(template.templateId, {
+            problems ->
+            if (!isAdded) return@getAllProblemsForTemplateOnce
+
+            val categoriesFound = problems.map { it.ordenInt }.toSet()
+            val allCategoriesPresent = (1..5).all { it in categoriesFound }
+
+            if (allCategoriesPresent) {
+                firestoreRepository.toggleTemplateActivation(template, {},
+                    { error -> Log.e("SesionesFragment", "Error al activar", error) })
+            } else {
+                Toast.makeText(context, "No se puede activar. Faltan problemas en una o más categorías.", Toast.LENGTH_LONG).show()
+            }
+        }, {
+            error ->
+            if (!isAdded) return@getAllProblemsForTemplateOnce
+            Toast.makeText(context, "Error al comprobar los problemas: ${error.message}", Toast.LENGTH_LONG).show()
+        })
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
+        templatesListener?.remove() // Cancela la suscripción a los cambios
         _binding = null
     }
 }
