@@ -114,10 +114,7 @@ class ArmarioIzqViewModel(
                         // 1. Convertimos "1", "2", "3"... a Int
                         val solucionNum = problem.solucion.toIntOrNull()
                         print(solucionNum)
-                        if (solucionNum != null) {
-                            // 2. Restamos 1 para convertir a índice de lista (Base 0)
-                            // "1" -> index 0
-                            // "2" -> index 1
+                        if (solucionNum != null){
                             val correctIndex = solucionNum
 
                             // 3. Verificamos que el índice sea válido para evitar crashes
