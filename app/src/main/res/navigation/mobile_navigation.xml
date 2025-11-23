@@ -85,6 +85,10 @@
         <action
             android:id="@+id/action_sesiones_to_problem_list"
             app:destination="@id/nav_problem_list" />
+
+        <action
+            android:id="@+id/action_sesiones_to_create_sesion"
+            app:destination="@id/nav_create_sesion" />
     </fragment>
 
     <fragment
@@ -147,6 +151,12 @@
             android:name="templateId"
             app:argType="string" />
     </fragment>
+
+    <fragment
+        android:id="@+id/nav_create_sesion"
+        android:name="uva.smov.huelgates.ui.sesiones.CreateSesionFragment"
+        android:label="Crear Sesión"
+        tools:layout="@layout/fragment_create_sesion" />
 
     <fragment
         android:id="@+id/nav_crear_equipo"

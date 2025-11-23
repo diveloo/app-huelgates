@@ -5,6 +5,7 @@ import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.Query
+import com.google.firebase.firestore.WriteBatch
 
 class FirestoreRepository {
 
@@ -22,8 +23,8 @@ class FirestoreRepository {
             .addOnFailureListener { e -> onFailure(e) }
     }
 
-    fun getTemplatesForUser(creatorId: String, onUpdate: (List<Template>) -> Unit, onError: (Exception) -> Unit) {
-        db.collection("Templates")
+    fun getTemplatesForUser(creatorId: String, onUpdate: (List<Template>) -> Unit, onError: (Exception) -> Unit): ListenerRegistration {
+        return db.collection("Templates")
             .whereEqualTo("creadorId", creatorId)
             .orderBy("fechaCreacion", Query.Direction.DESCENDING)
             .addSnapshotListener { snapshot, error ->
@@ -192,5 +193,49 @@ class FirestoreRepository {
             .delete()
             .addOnSuccessListener { onComplete(true, null) }
             .addOnFailureListener { e -> onComplete(false, e) }
+    }
+
+    fun createTemplate(data: Map<String, Any>, onComplete: (Boolean, Exception?) -> Unit) {
+        db.collection("Templates")
+            .add(data)
+            .addOnSuccessListener {
+                onComplete(true, null)
+            }
+            .addOnFailureListener { e ->
+                onComplete(false, e)
+            }
+    }
+
+    fun deleteTemplate(templateId: String, onComplete: (Boolean, Exception?) -> Unit) {
+        val templateRef = db.collection("Templates").document(templateId)
+        val problemsRef = templateRef.collection("Problems")
+
+        // 1. Borra todos los documentos de la subcolección 'Problems'
+        problemsRef.get().addOnSuccessListener { snapshot ->
+            val batch = db.batch()
+            for (document in snapshot.documents) {
+                batch.delete(document.reference)
+            }
+
+            // 2. Una vez que se han borrado los problemas, borra el template
+            batch.commit().addOnSuccessListener {
+                templateRef.delete()
+                    .addOnSuccessListener { onComplete(true, null) }
+                    .addOnFailureListener { e -> onComplete(false, e) }
+            }.addOnFailureListener { e -> onComplete(false, e) }
+        }.addOnFailureListener { e -> onComplete(false, e) }
+    }
+
+    fun isCodigoAccesoUnique(codigo: String, onResult: (Boolean) -> Unit) {
+        db.collection("Templates")
+            .whereEqualTo("codigoAcceso", codigo)
+            .limit(1)
+            .get()
+            .addOnSuccessListener { documents ->
+                onResult(documents.isEmpty)
+            }
+            .addOnFailureListener {
+                onResult(false) // Asumir que no es único si hay un error
+            }
     }
 }

@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.sesiones
 
+import android.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -9,7 +10,8 @@ import uva.smov.huelgates.databinding.ItemSesionBinding
 class SesionesAdapter(
     private var templates: List<Template>,
     private val onEditClick: (Template) -> Unit,
-    private val onActivateClick: (Template) -> Unit
+    private val onActivateClick: (Template) -> Unit,
+    private val onDeleteClick: (Template) -> Unit // Nuevo listener
 ) : RecyclerView.Adapter<SesionesAdapter.SesionViewHolder>() {
 
     /**
@@ -25,7 +27,6 @@ class SesionesAdapter(
             // Cambiar el texto del botón según el estado de la sesión
             if (template.activa) {
                 binding.btnActivar.text = "Desactivar"
-                // Aquí podrías cambiar también el color si quisieras
             } else {
                 binding.btnActivar.text = "Activar"
             }
@@ -38,6 +39,18 @@ class SesionesAdapter(
             // Asignar el listener de activación solo al botón
             binding.btnActivar.setOnClickListener {
                 onActivateClick(template)
+            }
+
+            // Asignar el listener de eliminación al botón de la papelera
+            binding.btnDeleteSesion.setOnClickListener {
+                AlertDialog.Builder(itemView.context)
+                    .setTitle("Eliminar Sesión")
+                    .setMessage("¿Estás seguro de que quieres eliminar esta sesión y todos sus problemas? Esta acción es irreversible.")
+                    .setPositiveButton("Eliminar") { _, _ ->
+                        onDeleteClick(template)
+                    }
+                    .setNegativeButton("Cancelar", null)
+                    .show()
             }
         }
     }
@@ -58,6 +71,6 @@ class SesionesAdapter(
      */
     fun updateTemplates(newTemplates: List<Template>) {
         templates = newTemplates
-        notifyDataSetChanged() // Notifica al RecyclerView que los datos han cambiado
+        notifyDataSetChanged()
     }
 }

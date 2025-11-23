@@ -9,12 +9,12 @@ import java.util.Date
  */
 data class Template(
     @DocumentId
-    val templateId: String = "",
-    val creadorId: String = "",
-    val nombreSesion: String = "",
-    val tiempoLimiteMin: Int = 0,
-    val codigoAcceso: String = "",
-    val activa: Boolean = false,
+    var templateId: String = "", // DEBE ser 'var' y SIN @get:Exclude
+    var creadorId: String = "",
+    var nombreSesion: String = "",
+    var tiempoLimiteMin: Int = 0,
+    var codigoAcceso: String = "",
+    var activa: Boolean = false,
     @ServerTimestamp
-    val fechaCreacion: Date? = null // Se inicializa a null, Firebase lo establece en el servidor
+    var fechaCreacion: Date? = null // DEBE ser 'var' para que @ServerTimestamp funcione
 )
