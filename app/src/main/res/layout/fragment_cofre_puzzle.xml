@@ -36,14 +36,17 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginBottom="40dp"/>
-    <!-- Ajusta el marginBottom si necesitas que la gema esté más arriba o abajo dentro del cofre -->
 
-    <!-- 3. CONTENEDOR DEL PUZLE (Solo visible si no está resuelto) -->
+    <!-- 3. CONTENEDOR DEL PUZLE -->
+    <!-- Usamos layout_height="0dp" (match_constraints) con márgenes verticales
+         para que la tarjeta ocupe un espacio fijo y permita el scroll interno -->
     <androidx.cardview.widget.CardView
         android:id="@+id/card_puzzle_container"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="48dp"
+        android:layout_marginBottom="100dp"
         app:cardBackgroundColor="#E6DED5"
         app:cardCornerRadius="20dp"
         app:cardElevation="8dp"
@@ -54,48 +57,77 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:orientation="vertical"
             android:padding="24dp">
 
-            <!-- Enunciado -->
+            <!-- TÍTULO / PISTA (Opcional, útil para mostrar "F-E") -->
             <TextView
-                android:id="@+id/puzzle_text"
+                android:id="@+id/puzzle_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:text="Introduce el código"
                 android:gravity="center"
-                android:text="Una sociedad tiene unos costes fijos de 100.000€. Efectúa ventas de 8.500 unidades a un precio de 50 €/unidad y tiene unos costes variables de 30 €/unidad.\n\nCalcula el beneficio.\nEl resultado es el código."
-                android:textColor="#5D4037"
-                android:textSize="16sp"
-                android:layout_marginBottom="16dp"/>
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:textColor="#3E2723"
+                android:layout_marginBottom="12dp"/>
 
-            <!-- INPUT para escribir el código -->
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            <!-- SCROLLVIEW PARA EL ENUNCIADO LARGO -->
+            <!-- layout_weight="1" hace que ocupe todo el espacio disponible verticalmente -->
+            <ScrollView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Introduce el beneficio">
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fillViewport="true"
+                android:layout_marginBottom="16dp"
+                android:background="#F5F5F5"
+                android:padding="8dp"> <!-- Fondo ligero para distinguir el área de texto -->
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_text_code"
+                <TextView
+                    android:id="@+id/puzzle_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="number"
-                    android:gravity="center"
-                    android:textSize="24sp"
+                    android:gravity="start|top"
                     android:fontFamily="monospace"
-                    android:textColor="#5D4037"/>
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:text="Cargando problema..."
+                    android:textColor="#5D4037"
+                    android:textSize="15sp"
+                    android:lineSpacingExtra="4dp"/>
+            </ScrollView>
 
-            <!-- Botón Verificar -->
-            <Button
-                android:id="@+id/btn_verify"
+            <!-- ÁREA DE RESPUESTA (Fija abajo) -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="ABRIR COFRE"
-                android:backgroundTint="#5D4037"
-                android:textColor="#FFFFFF"/>
+                android:orientation="vertical">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Respuesta">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_text_code"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:gravity="center"
+                        android:textSize="20sp"
+                        android:fontFamily="monospace"
+                        android:textColor="#5D4037"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <Button
+                    android:id="@+id/btn_verify"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="ABRIR COFRE"
+                    android:backgroundTint="#5D4037"
+                    android:textColor="#FFFFFF"/>
+            </LinearLayout>
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>
@@ -111,6 +143,7 @@
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
+        android:elevation="10dp"
         app:tint="@color/light2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"/>

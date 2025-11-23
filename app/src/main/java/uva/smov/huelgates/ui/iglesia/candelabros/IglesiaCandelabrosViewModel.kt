@@ -5,16 +5,17 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
+import uva.smov.huelgates.data.FirestoreRepository
+import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.ui.GameViewModel
-
-// Movemos la data class aquí o la importamos si está fuera
-data class CostQuestion(val concept: String, val type: Int)
 
 class CandelabrosViewModel(
     private val gameViewModel: GameViewModel
 ) : ViewModel() {
 
-    // --- LIVEDATA (Estados de la Vista) ---
+    private val repository = FirestoreRepository() // Instancia del repositorio
+
+    // --- LIVEDATA ---
     private val _isQuizVisible = MutableLiveData<Boolean>(false)
     val isQuizVisible: LiveData<Boolean> = _isQuizVisible
 
@@ -30,37 +31,78 @@ class CandelabrosViewModel(
     private val _navigateBack = MutableLiveData<Boolean>()
     val navigateBack: LiveData<Boolean> = _navigateBack
 
+    // Estado de carga (opcional pero recomendado)
+    private val _isLoading = MutableLiveData<Boolean>(false)
+    val isLoading: LiveData<Boolean> = _isLoading
+
     // --- LÓGICA INTERNA ---
     private var currentQuestionIndex = 0
     private var correctAnswersCount = 0
-    private val TOTAL_QUESTIONS = 6
 
-    // Constantes
-    val TYPE_FIJO = 0
-    val TYPE_VARIABLE = 1
+    // Ya no es fijo 6, dependerá de cuántos bajemos de la BBDD
+    private var TOTAL_QUESTIONS_TO_WIN = 5
 
-    // --- NUEVO: Variables para el control de tiempo (Delay) ---
+    // Constantes para mapear los botones de la UI
+    val TYPE_FIJO = 0     // Botón Izquierdo
+    val TYPE_VARIABLE = 1 // Botón Derecho
+
+    // Variables para control de delay (anti-spam)
     private var lastMessageTime: Long = 0
-    private val MESSAGE_DELAY = 1500L // 1.5 segundos de espera (ajustable)
+    private val MESSAGE_DELAY = 1500L
 
-    private val questionsList = listOf(
-        CostQuestion("Alquiler mensual del local", TYPE_FIJO),
-        CostQuestion("Materia prima (harina para pan)", TYPE_VARIABLE),
-        CostQuestion("Salario del personal de seguridad", TYPE_FIJO),
-        CostQuestion("Comisiones de venta por producto", TYPE_VARIABLE),
-        CostQuestion("Seguro anual contra incendios", TYPE_FIJO),
-        CostQuestion("Gastos de envío de pedidos", TYPE_VARIABLE)
-    )
+    // Lista mutable que llenaremos desde Firebase
+    private var questionsList: MutableList<Problem> = mutableListOf()
+
+    // --- INICIALIZACIÓN ---
+
+    // Llamamos a esto cuando se pulsa el libro o al iniciar si quieres precargar
+    private fun loadQuestionsFromFirebase() {
+        _isLoading.value = true
+        val templateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
+
+        repository.getProblemsForTemplate(
+            templateId = templateId,
+            onUpdate = { problems ->
+                _isLoading.value = false
+
+                // 1. FILTRADO: Según tu imagen, el orden es 4
+                val candelabrosProblems = problems.filter { it.ordenInt == 4 }
+
+                if (candelabrosProblems.isNotEmpty()) {
+                    questionsList.clear()
+                    // Barajamos para que el orden sea distinto cada vez
+                    questionsList.addAll(candelabrosProblems.shuffled())
+
+                    // Ajustamos el objetivo según disponibilidad (ej: ganar con 5 aciertos o el total que haya)
+                    TOTAL_QUESTIONS_TO_WIN = if (questionsList.size < 5) questionsList.size else 5
+
+                    // Si ya estaba el quiz visible, actualizamos la primera pregunta
+                    if (_isQuizVisible.value == true) {
+                        loadQuestion()
+                    }
+                }
+            },
+            onError = {
+                _isLoading.value = false
+                showMessageWithDelay("Error conectando con la memoria de la iglesia.")
+            }
+        )
+    }
 
     // --- ACCIONES ---
 
     fun onLibroClicked() {
         val isSolved = gameViewModel.isCandelabrosPuzzleSolved.value == true
         if (isSolved) {
-            // Usamos delay para evitar spam si le dan muchas veces al libro
             showMessageWithDelay("Ya has completado este puzzle.")
         } else {
-            startQuiz()
+            // Si la lista está vacía, intentamos cargarla antes de empezar
+            if (questionsList.isEmpty()) {
+                loadQuestionsFromFirebase()
+                startQuiz()
+            } else {
+                startQuiz()
+            }
         }
     }
 
@@ -76,37 +118,58 @@ class CandelabrosViewModel(
         _isQuizVisible.value = true
         currentQuestionIndex = 0
         correctAnswersCount = 0
-        loadQuestion()
-    }
 
-    private fun loadQuestion() {
-        if (currentQuestionIndex < questionsList.size) {
-            val q = questionsList[currentQuestionIndex]
-            _progressText.value = "Pregunta ${currentQuestionIndex + 1}/$TOTAL_QUESTIONS"
-            _questionText.value = q.concept
+        // Si estamos cargando, el usuario verá un spinner o texto vacío hasta que llegue la data
+        if (questionsList.isNotEmpty()) {
+            loadQuestion()
         }
     }
 
+    private fun loadQuestion() {
+        if (questionsList.isEmpty()) return
+
+        if (currentQuestionIndex < questionsList.size) {
+            val q = questionsList[currentQuestionIndex]
+            _progressText.value = "Pregunta ${correctAnswersCount + 1}/$TOTAL_QUESTIONS_TO_WIN"
+            _questionText.value = q.enunciado
+        }
+    }
+
+    // Aquí ocurre la magia de comparar lo que pulsa el usuario con la BBDD
     fun checkAnswer(selectedType: Int) {
+        if (questionsList.isEmpty()) return
+
         val currentQ = questionsList[currentQuestionIndex]
 
-        if (selectedType == currentQ.type) {
+        // TRADUCCIÓN: Convertimos el int del botón (0/1) a String de la BBDD ("F"/"V")
+        // Nota: Asumimos que en BBDD "F" es Fijo y "V" es Variable.
+        val userRespuesta = if (selectedType == TYPE_FIJO) "F" else "V"
+
+        // Comparamos (ignorando mayúsculas por seguridad)
+        val isCorrect = currentQ.solucion.trim().equals(userRespuesta, ignoreCase = true)
+
+        if (isCorrect) {
             // ACIERTO
             correctAnswersCount++
-
-            // Usamos delay para el feedback intermedio
             showMessageWithDelay("¡Correcto!")
 
+            // Avanzamos en la lista (usamos currentQuestionIndex para recorrer el array)
             currentQuestionIndex++
 
-            if (currentQuestionIndex >= TOTAL_QUESTIONS) {
+            // Condición de victoria: Hemos acertado el número requerido
+            if (correctAnswersCount >= TOTAL_QUESTIONS_TO_WIN) {
                 finishQuiz(true)
             } else {
+                // Si se nos acaban las preguntas de la lista antes de llegar al objetivo (caso raro)
+                if (currentQuestionIndex >= questionsList.size) {
+                    // Reiniciamos índices o acabamos el juego (aquí opto por barajar y seguir si faltan aciertos)
+                    questionsList.shuffle()
+                    currentQuestionIndex = 0
+                }
                 loadQuestion()
             }
         } else {
             // FALLO
-            // Usamos delay para evitar que salga muchas veces si pulsan rápido
             showMessageWithDelay("Incorrecto. ¡Debes empezar de nuevo!")
             restartQuiz()
         }
@@ -115,6 +178,7 @@ class CandelabrosViewModel(
     private fun restartQuiz() {
         currentQuestionIndex = 0
         correctAnswersCount = 0
+        questionsList.shuffle() // Rebarajar para que no se aprendan el orden
         loadQuestion()
     }
 
@@ -122,25 +186,20 @@ class CandelabrosViewModel(
         _isQuizVisible.value = false
 
         if (success) {
-            // 1. GUARDAR ESTADO GLOBAL (Aquí activamos la Gema)
             gameViewModel.setCandelabrosPuzzleSolved(true)
-
-            // El mensaje de victoria lo mostramos DIRECTO (sin delay) para asegurar que se ve al terminar
+            // Mensaje directo sin delay para asegurar visibilidad
             _messageEvent.value = "¡Excelente! Parece que ha aparecido algo en el pasillo..."
         }
     }
 
-    // --- NUEVO: Función auxiliar para controlar el spam de mensajes ---
     private fun showMessageWithDelay(message: String) {
         val currentTime = System.currentTimeMillis()
-        // Si ha pasado más tiempo que el delay definido, mostramos el mensaje
         if (currentTime - lastMessageTime > MESSAGE_DELAY) {
             _messageEvent.value = message
             lastMessageTime = currentTime
         }
     }
 
-    // Limpieza
     fun onMessageHandled() { _messageEvent.value = null }
     fun onNavigationHandled() { _navigateBack.value = false }
 }

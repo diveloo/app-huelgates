@@ -64,6 +64,7 @@ class ArmarioIzqAbiertoFragment : Fragment() {
         binding.btnOption1.setOnClickListener { viewModel.onAnswerSelected(0) }
         binding.btnOption2.setOnClickListener { viewModel.onAnswerSelected(1) }
         binding.btnOption3.setOnClickListener { viewModel.onAnswerSelected(2) }
+        binding.btnOption4.setOnClickListener { viewModel.onAnswerSelected(3) }
     }
 
     private fun setupObservers() {
@@ -84,10 +85,32 @@ class ArmarioIzqAbiertoFragment : Fragment() {
 
         // 4. Datos de la Pregunta
         viewModel.currentQuestion.observe(viewLifecycleOwner) { question ->
-            binding.textQuizQuestion.text = question.text
-            binding.btnOption1.text = question.options[0]
-            binding.btnOption2.text = question.options[1]
-            binding.btnOption3.text = question.options[2]
+            // 1. Asignar el texto de la pregunta
+                binding.textQuizQuestion.text = question.text
+
+            // 2. Lista de botones de opción (asegúrate de tenerlos referenciados)
+            val optionButtons = listOf(
+                binding.btnOption1,
+                binding.btnOption2,
+                binding.btnOption3,
+                binding.btnOption4
+            )
+
+            // 3. Iterar sobre los botones para asignar texto o ocultarlos
+            optionButtons.forEachIndexed { index, button ->
+                if (index < question.options.size) {
+                    // Si hay opción para este botón, la mostramos
+                    button.text = question.options[index]
+                    button.visibility = View.VISIBLE
+                    button.isEnabled = true
+
+                    // Resetear color si es necesario (por si quedó rojo/verde de la anterior)
+                    // button.setBackgroundColor(...)
+                } else {
+                    // Si la pregunta tiene menos opciones (ej: solo 2), ocultamos el botón sobrante
+                    button.visibility = View.GONE
+                }
+            }
         }
 
         // 5. Progreso del Quiz
