@@ -6,10 +6,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentCodigoJuegoBinding
+import uva.smov.huelgates.ui.GameViewModel
 
 class CodigoJuegoFragment : Fragment() {
 
@@ -17,6 +19,7 @@ class CodigoJuegoFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: CodigoJuegoViewModel by viewModels()
+    private val gameViewModel: GameViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -46,8 +49,9 @@ class CodigoJuegoFragment : Fragment() {
     }
 
     private fun setupObservers() {
-        viewModel.navigateToNarrativa.observe(viewLifecycleOwner) { navigate ->
-            if (navigate) {
+        viewModel.navigateToNarrativa.observe(viewLifecycleOwner) { templateId ->
+            if (templateId != null) {
+                gameViewModel.setTemplateId(templateId)
                 findNavController().navigate(R.id.action_codigoJuego_to_nav_narrativa)
                 viewModel.onNavigationDone()
             }

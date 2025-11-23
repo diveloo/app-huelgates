@@ -9,8 +9,8 @@ class CodigoJuegoViewModel : ViewModel() {
 
     private val db = FirebaseFirestore.getInstance()
 
-    private val _navigateToNarrativa = MutableLiveData<Boolean>()
-    val navigateToNarrativa: LiveData<Boolean> get() = _navigateToNarrativa
+    private val _navigateToNarrativa = MutableLiveData<String?>()
+    val navigateToNarrativa: LiveData<String?> get() = _navigateToNarrativa
 
     private val _errorMessage = MutableLiveData<String?>()
     val errorMessage: LiveData<String?> get() = _errorMessage
@@ -32,8 +32,11 @@ class CodigoJuegoViewModel : ViewModel() {
             .addOnSuccessListener { documents ->
                 _isLoading.value = false
                 if (!documents.isEmpty) {
+                    val doc = documents.documents[0]
+
+                    val templateId = doc.id
                     // Código válido y sesión activa
-                    _navigateToNarrativa.value = true
+                    _navigateToNarrativa.value = templateId
                 } else {
                     _errorMessage.value = "Código incorrecto o sesión no activa."
                 }
@@ -45,7 +48,7 @@ class CodigoJuegoViewModel : ViewModel() {
     }
 
     fun onNavigationDone() {
-        _navigateToNarrativa.value = false
+        _navigateToNarrativa.value = null
     }
 
     fun onErrorShown() {
