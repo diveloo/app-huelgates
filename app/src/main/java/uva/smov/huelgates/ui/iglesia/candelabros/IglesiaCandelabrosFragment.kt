@@ -9,12 +9,12 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import uva.smov.huelgates.databinding.FragmentIglesiaCandelabrosBinding // <--- CAMBIO MANUAL AQUÍ
+import uva.smov.huelgates.databinding.FragmentIglesiaCandelabrosBinding
 import uva.smov.huelgates.ui.GameViewModel
 
 class IglesiaCandelabrosFragment : Fragment() {
 
-    private var _binding: FragmentIglesiaCandelabrosBinding? = null // <--- CAMBIO MANUAL AQUÍ
+    private var _binding: FragmentIglesiaCandelabrosBinding? = null
     private val binding get() = _binding!!
 
     private val sharedGameViewModel: GameViewModel by activityViewModels()
@@ -23,7 +23,6 @@ class IglesiaCandelabrosFragment : Fragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        // <--- CAMBIO MANUAL AQUÍ: Usa la nueva clase infladora
         _binding = FragmentIglesiaCandelabrosBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -34,13 +33,14 @@ class IglesiaCandelabrosFragment : Fragment() {
         setupObservers()
     }
 
-    // ... (resto del código igual: setupListeners, setupObservers, onDestroyView) ...
     private fun setupListeners() {
         binding.buttonBackToAltar.setOnClickListener { viewModel.onBackClicked() }
         binding.btnLibroCostes.setOnClickListener { viewModel.onLibroClicked() }
         binding.btnCerrarQuiz.setOnClickListener { viewModel.onCloseQuizClicked() }
-        binding.btnFijo.setOnClickListener { viewModel.checkAnswer(viewModel.TYPE_FIJO) }
-        binding.btnVariable.setOnClickListener { viewModel.checkAnswer(viewModel.TYPE_VARIABLE) }
+        
+        // CORREGIDO: Usamos OPTION_INDEX_0 y OPTION_INDEX_1 definidos en el ViewModel
+        binding.btnFijo.setOnClickListener { viewModel.checkAnswer(viewModel.OPTION_INDEX_0) }
+        binding.btnVariable.setOnClickListener { viewModel.checkAnswer(viewModel.OPTION_INDEX_1) }
     }
 
     private fun setupObservers() {
@@ -50,6 +50,15 @@ class IglesiaCandelabrosFragment : Fragment() {
         }
         viewModel.questionText.observe(viewLifecycleOwner) { text -> binding.textQuizQuestion.text = text }
         viewModel.progressText.observe(viewLifecycleOwner) { text -> binding.textQuizProgress.text = text }
+        
+        // Nuevo Observer para actualizar los textos de los botones
+        viewModel.answerOptions.observe(viewLifecycleOwner) { options ->
+            if (options.size >= 2) {
+                binding.btnFijo.text = options[0]
+                binding.btnVariable.text = options[1]
+            }
+        }
+
         viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
             msg?.let {
                 Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
