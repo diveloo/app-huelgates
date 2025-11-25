@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.iglesia.candelabros
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -59,13 +60,23 @@ class CandelabrosViewModel(
         _isLoading.value = true
         val templateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
 
+        Log.d("IglesiaDebug", "Requesting problems for template: $templateId")
+
         repository.getProblemsForTemplate(
             templateId = templateId,
             onUpdate = { problems ->
                 _isLoading.value = false
 
+                // ★ LOGS DE DEPURACIÓN PARA VER QUÉ LLEGA DE FIREBASE ★
+                Log.d("IglesiaDebug", "Total problems fetched: ${problems.size}")
+                problems.forEach { p ->
+                    Log.d("IglesiaDebug", "Problem RAW: ID=${p.problemId}, Orden=${p.orden} (${p.ordenInt}), Solucion='${p.solucion}', Opciones=${p.opciones}")
+                }
+
                 // Filtramos por orden 4 (IGLESIA)
                 val candelabrosProblems = problems.filter { it.ordenInt == ProblemOrder.IGLESIA.id }
+                
+                Log.d("IglesiaDebug", "Filtered problems (Order 4): ${candelabrosProblems.size}")
 
                 if (candelabrosProblems.isNotEmpty()) {
                     questionsList.clear()
@@ -77,11 +88,13 @@ class CandelabrosViewModel(
                         loadQuestion()
                     }
                 } else {
+                    Log.w("IglesiaDebug", "No problems found for Iglesia (Order 4)")
                     showMessageWithDelay("No se encontraron problemas para la iglesia.")
                 }
             },
-            onError = {
+            onError = { error ->
                 _isLoading.value = false
+                Log.e("IglesiaDebug", "Error loading problems", error)
                 showMessageWithDelay("Error conectando con la memoria de la iglesia.")
             }
         )
@@ -127,6 +140,9 @@ class CandelabrosViewModel(
 
         if (currentQuestionIndex < questionsList.size) {
             val q = questionsList[currentQuestionIndex]
+            
+            Log.d("IglesiaDebug", "Loading question index $currentQuestionIndex: $q")
+
             _progressText.value = "Pregunta ${correctAnswersCount + 1}/$TOTAL_QUESTIONS_TO_WIN"
             
             val rawText = q.enunciado
@@ -148,6 +164,8 @@ class CandelabrosViewModel(
         val currentQ = questionsList[currentQuestionIndex]
         var isCorrect = false
 
+        Log.d("IglesiaDebug", "Checking answer. SelectedIndex: $selectedIndex, Solution: '${currentQ.solucion}'")
+
         // 1. Comprobación por ÍNDICE (Caso "solucion": "1")
         // Intentamos convertir la solución a entero. Si es un número válido, lo tratamos como índice.
         val solutionIndex = currentQ.solucion.trim().toIntOrNull()
@@ -155,6 +173,7 @@ class CandelabrosViewModel(
         if (solutionIndex != null) {
             // Si solutionIndex es 0 o 1, comparamos con el índice del botón pulsado
             isCorrect = (selectedIndex == solutionIndex)
+            Log.d("IglesiaDebug", "Checked by Index: $selectedIndex == $solutionIndex -> $isCorrect")
         } else {
             // 2. Comprobación por TEXTO (Fallback)
             // Obtenemos el texto de la opción pulsada
@@ -167,11 +186,13 @@ class CandelabrosViewModel(
 
             // Comparamos el texto seleccionado con la solución almacenada
             isCorrect = currentQ.solucion.trim().equals(selectedText, ignoreCase = true)
+            Log.d("IglesiaDebug", "Checked by Text: '$selectedText' == '${currentQ.solucion}' -> $isCorrect")
             
             // 3. Fallback Legacy: Si falló arriba y no había opciones, probamos F/V explícitamente
             if (!isCorrect && currentQ.opciones.isEmpty()) {
                 val legacyCode = if (selectedIndex == OPTION_INDEX_0) "F" else "V"
                 isCorrect = currentQ.solucion.trim().equals(legacyCode, ignoreCase = true)
+                Log.d("IglesiaDebug", "Checked by Legacy (F/V): '$legacyCode' == '${currentQ.solucion}' -> $isCorrect")
             }
         }
 
