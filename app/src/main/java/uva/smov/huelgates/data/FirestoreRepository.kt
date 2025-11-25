@@ -253,4 +253,16 @@ class FirestoreRepository {
                 onError(e)
             }
     }
+    
+    // CORREGIDO: Cambiado "Games" -> "Game" para coincidir con las reglas de Firestore
+    fun createGame(game: Game, onSuccess: (String) -> Unit, onFailure: (Exception) -> Unit) {
+        db.collection("Game")
+            .add(game)
+            .addOnSuccessListener { documentReference ->
+                onSuccess(documentReference.id)
+            }
+            .addOnFailureListener { e ->
+                onFailure(e)
+            }
+    }
 }
