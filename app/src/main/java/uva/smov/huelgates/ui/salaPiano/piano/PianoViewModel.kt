@@ -97,7 +97,8 @@ class PianoViewModel(
 
                 if (pianoProblem != null) {
                     // Éxito: Actualizamos datos
-                    respuestaCorrecta = pianoProblem.solucion.toString()
+                    // Usamos toString() y trim() para manejar cualquier tipo de dato (String o Number)
+                    respuestaCorrecta = pianoProblem.solucion.toString().trim()
                     _problemEnunciado.value = pianoProblem.enunciado
 
                     // Mostramos UI del Puzle
@@ -107,8 +108,6 @@ class PianoViewModel(
 
                     // === CAMBIO IMPORTANTE ===
                     // Forzamos la imagen del puzzle (Zoom de la partitura).
-                    // Asegúrate de que 'partitura_piano' es tu imagen de zoom.
-                    // Si quieres la imagen normal con partitura usa 'piano_partitura'
                     _pianoImage.value = R.drawable.piano_partitura
                 } else {
                     showMessageWithDelay("No se encontró el problema del piano en este nivel.")
@@ -144,7 +143,6 @@ class PianoViewModel(
 
         // === CAMBIO IMPORTANTE ===
         // Al cerrar el puzzle, DEBEMOS restaurar la imagen del piano con partitura
-        // (porque para entrar aquí, la partitura tuvo que estar puesta obligatoriamente)
         _pianoImage.value = R.drawable.piano_partitura
     }
 

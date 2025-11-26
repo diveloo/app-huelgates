@@ -117,7 +117,8 @@ class ClaustroCajaViewModel(
 
                 if (claustroProblem != null) {
                     // Actualizamos datos internos
-                    correctCode = claustroProblem.solucion.toString()
+                    // Usamos toString() y trim() para evitar crashes con números
+                    correctCode = claustroProblem.solucion.toString().trim()
                     _problemEnunciado.value = claustroProblem.enunciado
                 } else {
                     showMessageWithDelay("No se encontró el problema del claustro. Usando código por defecto.")

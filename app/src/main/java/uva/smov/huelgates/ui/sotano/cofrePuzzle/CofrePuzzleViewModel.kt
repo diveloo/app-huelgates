@@ -94,7 +94,8 @@ class CofrePuzzleViewModel(
 
                 if (sotanoProblem != null) {
                     // 2. Guardamos la solución correcta
-                    correctCode = sotanoProblem.solucion.trim()
+                    // Usamos toString() por si viene como número desde Firebase
+                    correctCode = sotanoProblem.solucion.toString().trim()
 
                     // 3. Actualizamos la UI con el enunciado y la pista
                     _problemEnunciado.value = sotanoProblem.enunciado
