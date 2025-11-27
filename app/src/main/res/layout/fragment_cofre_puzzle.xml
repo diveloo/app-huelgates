@@ -38,14 +38,12 @@
         android:layout_marginBottom="40dp"/>
 
     <!-- 3. CONTENEDOR DEL PUZLE -->
-    <!-- Usamos layout_height="0dp" (match_constraints) con márgenes verticales
-         para que la tarjeta ocupe un espacio fijo y permita el scroll interno -->
     <androidx.cardview.widget.CardView
         android:id="@+id/card_puzzle_container"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginHorizontal="24dp"
-        android:layout_marginTop="48dp"
+        android:layout_marginTop="80dp" 
         android:layout_marginBottom="100dp"
         app:cardBackgroundColor="#E6DED5"
         app:cardCornerRadius="20dp"
@@ -74,7 +72,6 @@
                 android:layout_marginBottom="12dp"/>
 
             <!-- SCROLLVIEW PARA EL ENUNCIADO LARGO -->
-            <!-- layout_weight="1" hace que ocupe todo el espacio disponible verticalmente -->
             <ScrollView
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
@@ -82,7 +79,7 @@
                 android:fillViewport="true"
                 android:layout_marginBottom="16dp"
                 android:background="#F5F5F5"
-                android:padding="8dp"> <!-- Fondo ligero para distinguir el área de texto -->
+                android:padding="8dp">
 
                 <TextView
                     android:id="@+id/puzzle_text"
@@ -147,5 +144,23 @@
         app:tint="@color/light2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- BOTÓN DE PISTA -->
+    <ImageButton
+        android:id="@+id/btn_hint_puzzle_sotano"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_boton_pista"
+        android:contentDescription="Mostrar pista del puzle"
+        android:elevation="13dp"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_pista"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@android:color/black"
+        tools:visibility="visible" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

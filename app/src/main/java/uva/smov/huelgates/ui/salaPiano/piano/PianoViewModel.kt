@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
 import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
+import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.data.ProblemOrder
 import uva.smov.huelgates.ui.GameViewModel
 
@@ -40,9 +41,14 @@ class PianoViewModel(
     private val _puzzleSolvedEvent = MutableLiveData<Boolean>()
     val puzzleSolvedEvent: LiveData<Boolean> = _puzzleSolvedEvent
 
+    // LiveData para la visibilidad del botón de pista
+    private val _isHintAvailable = MutableLiveData<Boolean>(false)
+    val isHintAvailable: LiveData<Boolean> = _isHintAvailable
+
     // --- Variables Internas ---
     private var inputActual = ""
     private var respuestaCorrecta = "1500" // Valor por defecto
+    private var pistaProblema: String? = null
 
     // Control de spam de mensajes
     private var lastMessageTime: Long = 0
@@ -51,7 +57,6 @@ class PianoViewModel(
     // --- Inicialización ---
     fun checkInitialState() {
         val isPlaced = gameViewModel.isPartituraPlaced.value == true
-        // Estado base: Si está puesta, mostramos piano con partitura, si no, vacío
         _pianoImage.value = if (isPlaced) R.drawable.piano_partitura else R.drawable.piano_vacio
         _isPuzzleVisible.value = false
     }
@@ -67,7 +72,6 @@ class PianoViewModel(
         }
 
         if (isPlaced) {
-            // Si la partitura está puesta, cargamos el problema
             loadFirebaseProblem()
         } else {
             if (gameViewModel.hasItem("PARTITURA")) {
@@ -90,34 +94,41 @@ class PianoViewModel(
             onUpdate = { problemsList ->
                 _isLoading.value = false
 
-                // Filtramos la lista localmente para encontrar el piano (Orden 1, PIANO)
                 val pianoProblem = problemsList
                     .filter { it.ordenInt == ProblemOrder.PIANO.id }
                     .randomOrNull()
 
                 if (pianoProblem != null) {
-                    // Éxito: Actualizamos datos
-                    // Usamos toString() y trim() para manejar cualquier tipo de dato (String o Number)
                     respuestaCorrecta = pianoProblem.solucion.toString().trim()
                     _problemEnunciado.value = pianoProblem.enunciado
+                    pistaProblema = pianoProblem.pista
 
-                    // Mostramos UI del Puzle
+                    _isHintAvailable.value = !pistaProblema.isNullOrEmpty()
+
                     _isPuzzleVisible.value = true
                     inputActual = ""
                     _puzzleDisplayText.value = ""
 
-                    // === CAMBIO IMPORTANTE ===
-                    // Forzamos la imagen del puzzle (Zoom de la partitura).
                     _pianoImage.value = R.drawable.piano_partitura
                 } else {
+                    _isHintAvailable.value = false
                     showMessageWithDelay("No se encontró el problema del piano en este nivel.")
                 }
             },
             onError = { exception ->
                 _isLoading.value = false
+                _isHintAvailable.value = false
                 showMessageWithDelay("Error de conexión: ${exception.message}")
             }
         )
+    }
+
+    fun onHintClicked() {
+        if (!pistaProblema.isNullOrEmpty()) {
+            showMessageWithDelay("Pista: $pistaProblema")
+        } else {
+            showMessageWithDelay("No hay pistas disponibles para este problema.")
+        }
     }
 
     // --- Lógica del Puzzle ---
@@ -126,9 +137,8 @@ class PianoViewModel(
             gameViewModel.setPianoPuzzleSolved(true)
             _puzzleSolvedEvent.value = true
             _isPuzzleVisible.value = false
+            _isHintAvailable.value = false
             _messageEvent.value = "¡Melodía Correcta!"
-
-            // Al resolver, volvemos a la vista del piano (con partitura puesta)
             _pianoImage.value = R.drawable.piano_partitura
         } else {
             showMessageWithDelay("Melodía incorrecta")
@@ -137,12 +147,9 @@ class PianoViewModel(
         }
     }
 
-    // --- Cerrar Puzzle (X) ---
     fun onClosePuzzleClicked() {
         _isPuzzleVisible.value = false
-
-        // === CAMBIO IMPORTANTE ===
-        // Al cerrar el puzzle, DEBEMOS restaurar la imagen del piano con partitura
+        _isHintAvailable.value = false
         _pianoImage.value = R.drawable.piano_partitura
     }
 

@@ -36,15 +36,18 @@ class ClaustroCajaViewModel(
     private val _soundEvent = MutableLiveData<Int?>()
     val soundEvent: LiveData<Int?> = _soundEvent
 
-    // --- NUEVO: LiveData para estado de carga y enunciado (Igual que en Piano) ---
     private val _isLoading = MutableLiveData<Boolean>(false)
     val isLoading: LiveData<Boolean> = _isLoading
 
     private val _problemEnunciado = MutableLiveData<String>()
     val problemEnunciado: LiveData<String> = _problemEnunciado
 
-    // --- NUEVO: Variable interna para el código correcto ---
+    private val _isHintAvailable = MutableLiveData<Boolean>(false)
+    val isHintAvailable: LiveData<Boolean> = _isHintAvailable
+
+    // --- Variables internas ---
     private var correctCode = "735" // Valor por defecto por seguridad
+    private var pistaProblema: String? = null
 
     // Control de spam de mensajes
     private var lastMessageTime: Long = 0
@@ -94,42 +97,38 @@ class ClaustroCajaViewModel(
         val isSolved = gameViewModel.isClaustroPuzzleSolved.value == true
 
         if (isDugUp && !isSolved) {
-            // AQUÍ ES EL CAMBIO: Cargamos datos antes de mostrar el puzzle
             loadFirebaseProblem()
         }
     }
 
-    // --- CARGA DESDE FIREBASE (Igual que en Piano) ---
     private fun loadFirebaseProblem() {
         _isLoading.value = true
         val templateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
 
-        // 2. Llamamos al repositorio
         repository.getProblemsForTemplate(
             templateId = templateId,
             onUpdate = { problemsList ->
                 _isLoading.value = false
 
-                // CAMBIO: En lugar de buscar el primero (.find), filtramos todos y cogemos uno al azar
                 val claustroProblem = problemsList
-                    .filter { it.ordenInt == ProblemOrder.CLAUSTRO.id } // 1. Cogemos todos los del claustro
-                    .randomOrNull() // 2. Elegimos uno aleatorio
+                    .filter { it.ordenInt == ProblemOrder.CLAUSTRO.id }
+                    .randomOrNull()
 
                 if (claustroProblem != null) {
-                    // Actualizamos datos internos
-                    // Usamos toString() y trim() para evitar crashes con números
                     correctCode = claustroProblem.solucion.toString().trim()
                     _problemEnunciado.value = claustroProblem.enunciado
+                    pistaProblema = claustroProblem.pista
+                    _isHintAvailable.value = !pistaProblema.isNullOrEmpty()
                 } else {
+                    _isHintAvailable.value = false
                     showMessageWithDelay("No se encontró el problema del claustro. Usando código por defecto.")
                 }
 
-                // 4. Abrimos el puzzle (con datos nuevos o viejos)
                 _showPuzzle.value = true
             },
             onError = {
                 _isLoading.value = false
-                // En caso de error, abrimos el puzzle igual para no bloquear al usuario
+                _isHintAvailable.value = false
                 _showPuzzle.value = true
                 showMessageWithDelay("Error de conexión. Usando sistema de respaldo.")
             }
@@ -143,12 +142,20 @@ class ClaustroCajaViewModel(
         checkInitialState()
     }
 
+    fun onHintClicked() {
+        if (!pistaProblema.isNullOrEmpty()) {
+            showMessageWithDelay("Pista: $pistaProblema")
+        } else {
+            showMessageWithDelay("No hay pistas disponibles.")
+        }
+    }
+
     // --- LÓGICA DEL PUZZLE ---
     fun onPuzzleSubmitClicked(code: String) {
-        // Comparamos con la variable correctCode que vino de Firebase
         if (code == correctCode) {
             gameViewModel.setClaustroPuzzleSolved(true)
             _showPuzzle.value = false
+            _isHintAvailable.value = false
             _soundEvent.value = R.raw.abrir_monasterio
             _messageEvent.value = "¡El cofre se ha abierto!"
             checkInitialState()
@@ -159,6 +166,7 @@ class ClaustroCajaViewModel(
 
     fun onPuzzleCancelClicked() {
         _showPuzzle.value = false
+        _isHintAvailable.value = false
     }
 
     private fun showMessageWithDelay(message: String) {
@@ -173,11 +181,9 @@ class ClaustroCajaViewModel(
     fun onSoundHandled() { _soundEvent.value = null }
 }
 
-// --- FACTORY ACTUALIZADA ---
 class ClaustroCajaViewModelFactory(private val gameViewModel: GameViewModel) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
-        // Creamos el repositorio igual que en PianoViewModelFactory
         val repository = FirestoreRepository()
         return ClaustroCajaViewModel(gameViewModel, repository) as T
     }

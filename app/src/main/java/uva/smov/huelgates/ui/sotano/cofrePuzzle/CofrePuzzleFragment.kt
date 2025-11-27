@@ -9,7 +9,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-// Asegúrate de que el binding coincida con el nombre de tu XML
 import uva.smov.huelgates.databinding.FragmentCofrePuzzleBinding
 import uva.smov.huelgates.ui.GameViewModel
 import uva.smov.huelgates.ui.SoundManager
@@ -38,12 +37,8 @@ class CofrePuzzleFragment : Fragment() {
     }
 
     private fun setupListeners() {
-        // Botón Volver
-        binding.buttonBackToCofre.setOnClickListener {
-            viewModel.onBackClicked()
-        }
+        binding.buttonBackToCofre.setOnClickListener { viewModel.onBackClicked() }
 
-        // Botón Verificar Código
         binding.btnVerify.setOnClickListener {
             val input = binding.editTextCode.text.toString().trim()
             if (input.isNotEmpty()) {
@@ -53,32 +48,32 @@ class CofrePuzzleFragment : Fragment() {
             }
         }
 
-        // Botón Gema Verde
-        binding.buttonGemaVerde.setOnClickListener {
-            viewModel.onGemClicked()
-        }
+        binding.buttonGemaVerde.setOnClickListener { viewModel.onGemClicked() }
+
+        binding.btnHintPuzzleSotano.setOnClickListener { viewModel.onHintClicked() }
     }
 
     private fun setupObservers() {
-        // Fondo (Cerradura vs Cofre Abierto)
         viewModel.backgroundImage.observe(viewLifecycleOwner) { resId ->
             binding.cofreBackground.setImageResource(resId)
         }
 
-        // Visibilidad del Panel del Puzzle
         viewModel.isPuzzleVisible.observe(viewLifecycleOwner) { isVisible ->
             binding.cardPuzzleContainer.visibility = if (isVisible) View.VISIBLE else View.GONE
         }
 
         viewModel.problemEnunciado.observe(viewLifecycleOwner) { enunciado ->
-            binding.puzzleText.text = enunciado // O HtmlCompat.fromHtml(enunciado...)
+            binding.puzzleText.text = enunciado
         }
-        // Visibilidad de la Gema
+
+        viewModel.isHintAvailable.observe(viewLifecycleOwner) { isAvailable ->
+            binding.btnHintPuzzleSotano.visibility = if (isAvailable) View.VISIBLE else View.GONE
+        }
+
         viewModel.isGemVisible.observe(viewLifecycleOwner) { isVisible ->
             binding.buttonGemaVerde.visibility = if (isVisible) View.VISIBLE else View.GONE
         }
 
-        // Mensajes
         viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
             msg?.let {
                 Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
@@ -86,7 +81,6 @@ class CofrePuzzleFragment : Fragment() {
             }
         }
 
-        // Sonidos
         viewModel.soundEvent.observe(viewLifecycleOwner) { sound ->
             sound?.let {
                 SoundManager.playSound(requireContext(), it)
@@ -94,7 +88,6 @@ class CofrePuzzleFragment : Fragment() {
             }
         }
 
-        // Navegación
         viewModel.navigateBack.observe(viewLifecycleOwner) { navigate ->
             if (navigate) {
                 findNavController().popBackStack()
