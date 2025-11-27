@@ -53,9 +53,6 @@
         tools:visibility="visible">
 
         <!-- 3.1. FONDO DEL PUZLE -->
-        <!-- CAMBIO AQUÍ: Antes ponía piano_vacio. Ahora ponemos la partitura.
-             Si tu imagen de zoom se llama 'partitura_piano', pon esa.
-             Si no, pon 'piano_partitura'. -->
         <ImageView
             android:id="@+id/bg_blur"
             android:layout_width="match_parent"
@@ -64,13 +61,28 @@
             android:src="@drawable/piano_partitura"
             android:contentDescription="Fondo del puzle" />
 
-        <!-- 3.2. CAPA OSCURA (Opcional, bájale el alpha si quieres ver más la partitura) -->
+        <!-- 3.2. CAPA OSCURA -->
         <View
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@color/light7"
-            android:alpha="0.6"/> <!-- He bajado un poco la opacidad -->
+            android:alpha="0.6"/>
 
+        <!-- Botón Pista -->
+        <ImageButton
+            android:id="@+id/btn_hint_puzzle"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_boton_pista"
+            android:padding="10dp"
+            android:elevation="6dp"
+            android:src="@drawable/ic_pista"
+            android:scaleType="fitCenter"
+            android:contentDescription="Mostrar pista del puzle"
+            app:tint="@android:color/black"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_margin="16dp" />
 
         <!-- Botón Cerrar Puzle (X) -->
         <ImageButton
@@ -80,9 +92,9 @@
             android:background="@android:color/transparent"
             android:src="@android:drawable/ic_menu_close_clear_cancel"
             app:tint="@android:color/white"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:layout_margin="16dp"/> <!-- Añadido margen para que no se pegue al borde -->
+            android:layout_margin="16dp"/>
 
         <!-- Enunciado -->
         <ScrollView
@@ -186,72 +198,42 @@
                 <Button style="@style/PianoKey" android:id="@+id/btn_0" android:text="0"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"/>
-
                 <Button style="@style/PianoKey" android:id="@+id/btn_1" android:text="1"
                     app:layout_constraintStart_toEndOf="@id/btn_0"
                     app:layout_constraintTop_toTopOf="parent"/>
-
                 <Button style="@style/PianoKey" android:id="@+id/btn_2" android:text="2"
                     app:layout_constraintStart_toEndOf="@id/btn_1"
                     app:layout_constraintTop_toTopOf="parent"/>
-
                 <Button style="@style/PianoKey" android:id="@+id/btn_3" android:text="3"
                     app:layout_constraintStart_toEndOf="@id/btn_2"
                     app:layout_constraintTop_toTopOf="parent"/>
-
                 <Button style="@style/PianoKey" android:id="@+id/btn_4" android:text="4"
                     app:layout_constraintStart_toEndOf="@id/btn_3"
                     app:layout_constraintTop_toTopOf="parent"/>
-
                 <Button style="@style/PianoKey" android:id="@+id/btn_5" android:text="5"
                     app:layout_constraintStart_toEndOf="@id/btn_4"
                     app:layout_constraintTop_toTopOf="parent"/>
-
                 <Button style="@style/PianoKey" android:id="@+id/btn_6" android:text="6"
                     app:layout_constraintStart_toEndOf="@id/btn_5"
                     app:layout_constraintTop_toTopOf="parent"/>
-
                 <Button style="@style/PianoKey" android:id="@+id/btn_7" android:text="7"
                     app:layout_constraintStart_toEndOf="@id/btn_6"
                     app:layout_constraintTop_toTopOf="parent"/>
-
                 <Button style="@style/PianoKey" android:id="@+id/btn_8" android:text="8"
                     app:layout_constraintStart_toEndOf="@id/btn_7"
                     app:layout_constraintTop_toTopOf="parent"/>
-
                 <Button style="@style/PianoKey" android:id="@+id/btn_9" android:text="9"
                     app:layout_constraintStart_toEndOf="@id/btn_8"
                     app:layout_constraintTop_toTopOf="parent"/>
 
-
                 <!-- CAPA 2: TECLAS NEGRAS (Decorativas) -->
-                <Button style="@style/PianoBlackKey"
-                    android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false"
-                    app:layout_constraintStart_toEndOf="@id/btn_0" app:layout_constraintEnd_toEndOf="@id/btn_0" app:layout_constraintTop_toTopOf="parent" />
-
-                <Button style="@style/PianoBlackKey"
-                    android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false"
-                    app:layout_constraintStart_toEndOf="@id/btn_1" app:layout_constraintEnd_toEndOf="@id/btn_1" app:layout_constraintTop_toTopOf="parent" />
-
-                <Button style="@style/PianoBlackKey"
-                    android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false"
-                    app:layout_constraintStart_toEndOf="@id/btn_3" app:layout_constraintEnd_toEndOf="@id/btn_3" app:layout_constraintTop_toTopOf="parent" />
-
-                <Button style="@style/PianoBlackKey"
-                    android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false"
-                    app:layout_constraintStart_toEndOf="@id/btn_4" app:layout_constraintEnd_toEndOf="@id/btn_4" app:layout_constraintTop_toTopOf="parent" />
-
-                <Button style="@style/PianoBlackKey"
-                    android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false"
-                    app:layout_constraintStart_toEndOf="@id/btn_5" app:layout_constraintEnd_toEndOf="@id/btn_5" app:layout_constraintTop_toTopOf="parent" />
-
-                <Button style="@style/PianoBlackKey"
-                    android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false"
-                    app:layout_constraintStart_toEndOf="@id/btn_7" app:layout_constraintEnd_toEndOf="@id/btn_7" app:layout_constraintTop_toTopOf="parent" />
-
-                <Button style="@style/PianoBlackKey"
-                    android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false"
-                    app:layout_constraintStart_toEndOf="@id/btn_8" app:layout_constraintEnd_toEndOf="@id/btn_8" app:layout_constraintTop_toTopOf="parent" />
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_0" app:layout_constraintEnd_toEndOf="@id/btn_0" app:layout_constraintTop_toTopOf="parent" />
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_1" app:layout_constraintEnd_toEndOf="@id/btn_1" app:layout_constraintTop_toTopOf="parent" />
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_3" app:layout_constraintEnd_toEndOf="@id/btn_3" app:layout_constraintTop_toTopOf="parent" />
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_4" app:layout_constraintEnd_toEndOf="@id/btn_4" app:layout_constraintTop_toTopOf="parent" />
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_5" app:layout_constraintEnd_toEndOf="@id/btn_5" app:layout_constraintTop_toTopOf="parent" />
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_7" app:layout_constraintEnd_toEndOf="@id/btn_7" app:layout_constraintTop_toTopOf="parent" />
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_8" app:layout_constraintEnd_toEndOf="@id/btn_8" app:layout_constraintTop_toTopOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </HorizontalScrollView>
