@@ -1,6 +1,7 @@
 // Archivo: /app/src/main/java/uva/smov/huelgates/ui/crearEquipo/CrearEquipoViewModel.kt
 
-package uva.smov.huelgates.ui.crearequipo
+// VERIFICADO: El paquete es 'crearEquipo'
+package uva.smov.huelgates.ui.crearEquipo
 
 import android.util.Log
 import androidx.lifecycle.LiveData

@@ -160,7 +160,7 @@
 
     <fragment
         android:id="@+id/nav_crear_equipo"
-        android:name="uva.smov.huelgates.ui.crearequipo.CrearEquipoFragment"
+        android:name="uva.smov.huelgates.ui.crearEquipo.CrearEquipoFragment"
         android:label="Crear Equipo"
         tools:layout="@layout/fragment_crear_equipo">
         <action
