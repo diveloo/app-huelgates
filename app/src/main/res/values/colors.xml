@@ -16,4 +16,13 @@
     <color name="background_cream">#F5F0E6</color>
     <color name="dark2_transparente">#804A4A4A</color>
 
+    <!-- Colores para el Ranking -->
+    <color name="ranking_gold">#BFA13A</color>
+    <color name="ranking_silver">#A8A8A8</color>
+    <color name="ranking_bronze">#A97142</color>
+    <color name="ranking_default">#8D8170</color>
+    <color name="ranking_card_background">#ECE5D8</color>
+    <color name="ranking_team_name">#5D4037</color>
+    <color name="ranking_score">#756658</color>
+
 </resources>
