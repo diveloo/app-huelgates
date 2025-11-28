@@ -58,6 +58,7 @@ class CaminoFragment : Fragment() {
 
         // ★ Listener para el botón de pista
         binding.btnHintCamino.setOnClickListener {
+            viewModel.onHintRequested()
             showHintDialog()
         }
 

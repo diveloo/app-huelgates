@@ -55,6 +55,9 @@ class ClaustroViewModel(
             _claustroImage.value = R.drawable.claustro
         }
     }
+    fun onHintRequested() {
+        gameViewModel.applyPenaltyLocationHint()
+    }
     fun checkHintState() {
         val hasBlueGem = gameViewModel.hasItem("GEMA_AZUL")
         

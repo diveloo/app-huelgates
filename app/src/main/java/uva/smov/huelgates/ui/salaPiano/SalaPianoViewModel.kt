@@ -40,6 +40,9 @@ class SalaPianoViewModel(
     private val _messageEvent = MutableLiveData<String?>()
     val messageEvent: LiveData<String?> = _messageEvent
 
+    fun onHintRequested() {
+        gameViewModel.applyPenaltyLocationHint()
+    }
 
     // --- Lógica de Inicialización ---
     fun checkHintState() {

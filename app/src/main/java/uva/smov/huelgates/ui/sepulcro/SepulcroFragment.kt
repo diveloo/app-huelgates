@@ -43,18 +43,25 @@ class SepulcroFragment : Fragment(R.layout.fragment_sala_sepulcro) {
             "GEMA_VERDE"
         )
 
-        // Obtenemos el inventario actual (puede ser null o vacío, por eso el orEmpty)
         val itemsActuales = gameViewModel.inventoryItems.value.orEmpty()
-
-        // Calculamos cuántas gemas tenemos
-        // Intersectamos el set de necesarias con el actual para ver cuáles coinciden
         val gemasConseguidas = itemsActuales.intersect(gemasNecesarias)
         val cantidadFaltante = gemasNecesarias.size - gemasConseguidas.size
 
         if (cantidadFaltante == 0) {
             // ¡TIENE TODAS! -> VICTORIA
+
+            // 1. Actualizamos el estado en el ViewModel y Firestore
             gameViewModel.completarMisionConExito()
-            // La navegación a GameOver la maneja el GameHostFragment al observar juegoGanado
+
+            // 2. Preparamos el argumento para indicar que ha ganado
+            val bundle = Bundle().apply {
+                putBoolean("hasWon", true)
+            }
+
+            // 3. NAVEGACIÓN EXPLÍCITA: Vamos directamente al Game Over
+            // Asegúrate de que esta acción exista en tu nav_graph.xml (ver nota abajo)
+            findNavController().navigate(R.id.action_sepulcro_to_gameOver, bundle)
+
         } else {
             // Faltan gemas
             val mensaje = if (cantidadFaltante == 1) {

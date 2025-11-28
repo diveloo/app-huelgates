@@ -67,6 +67,7 @@ class SalaPianoFragment : Fragment() {
 
         // Listener del Botón de Pista
         binding.btnHintPiano.setOnClickListener {
+            viewModel.onHintRequested()
             showHintDialog()
         }
 

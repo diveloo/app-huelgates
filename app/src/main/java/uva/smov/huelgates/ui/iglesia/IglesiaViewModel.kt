@@ -45,6 +45,9 @@ class IglesiaViewModel(
         }
     }
 
+    fun onHintRequested() {
+        gameViewModel.applyPenaltyLocationHint()
+    }
     fun onGemaClicked() {
         gameViewModel.addItem("GEMA_NARANJA")
         _isGemaNaranjaVisible.value = false

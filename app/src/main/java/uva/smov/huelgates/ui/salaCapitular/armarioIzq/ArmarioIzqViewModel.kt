@@ -213,6 +213,7 @@ class ArmarioIzqViewModel(
             }
         } else {
             // FALLO
+            gameViewModel.applyPenaltyWrongAnswer()
             _messageEvent.value = "Incorrecto. ¡Debes empezar de nuevo!"
             _soundEvent.value = R.raw.puerta_cerrada
             restartQuiz()
