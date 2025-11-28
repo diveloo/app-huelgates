@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.firestore.ListenerRegistration
 import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
+import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.databinding.FragmentProblemViewerBinding
 
 class ProblemViewerFragment : Fragment() {
@@ -72,23 +73,44 @@ class ProblemViewerFragment : Fragment() {
                 findNavController().navigate(R.id.action_problemViewerFragment_to_editProblemFragment, bundle)
             },
             onDeleteClick = { problem ->
-                templateId?.let { tid ->
-                    problem.documentId?.let { pid ->
-                        firestoreRepository.deleteProblem(tid, pid) { success, error ->
-                            if (success) {
-                                Toast.makeText(context, "Problema eliminado", Toast.LENGTH_SHORT).show()
-                                findNavController().navigateUp()
-                            } else {
-                                Toast.makeText(context, "Error al eliminar: ${error?.message}", Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                    }
-                }
+                deleteProblem(problem)
             }
         )
         binding.recyclerProblems.apply {
             layoutManager = LinearLayoutManager(context)
             adapter = problemAdapter
+        }
+    }
+
+    private fun deleteProblem(problem: Problem) {
+        val imageUrl = problem.urlImagenAdjunta
+        if (imageUrl.isNotEmpty()) {
+            firestoreRepository.deleteImage(imageUrl) { success, error ->
+                if (!success) {
+                    Log.w("ProblemViewerFragment", "No se pudo eliminar la imagen: ${error?.message}")
+                    // Opcional: podrías mostrar un Toast aquí, pero por UX es mejor continuar
+                }
+                // Proceder a eliminar el problema de Firestore independientemente del resultado del borrado de la imagen
+                deleteProblemFromFirestore(problem)
+            }
+        } else {
+            // Si no hay imagen, eliminar directamente de Firestore
+            deleteProblemFromFirestore(problem)
+        }
+    }
+
+    private fun deleteProblemFromFirestore(problem: Problem) {
+        templateId?.let { tid ->
+            problem.documentId?.let { pid ->
+                firestoreRepository.deleteProblem(tid, pid) { success, error ->
+                    if (success) {
+                        Toast.makeText(context, "Problema eliminado", Toast.LENGTH_SHORT).show()
+                        // No es necesario el navigateUp si la lista se actualiza sola
+                    } else {
+                        Toast.makeText(context, "Error al eliminar: ${error?.message}", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
         }
     }
 
