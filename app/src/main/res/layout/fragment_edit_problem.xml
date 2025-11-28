@@ -149,6 +149,32 @@
                 app:layout_constraintStart_toStartOf="@+id/options_container_editor"
                 tools:visibility="visible"/>
 
+            <!-- INICIO: Contenido para adjuntar imagen -->
+            <Button
+                android:id="@+id/btn_adjuntar_imagen_edit"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="24dp"
+                android:text="Adjuntar Imagen"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btn_add_option_edit" />
+
+            <ImageView
+                android:id="@+id/image_preview_edit"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_marginTop="16dp"
+                android:scaleType="centerCrop"
+                android:src="@android:drawable/ic_menu_gallery"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btn_adjuntar_imagen_edit"
+                tools:visibility="visible" />
+            <!-- FIN: Contenido para adjuntar imagen -->
+
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 
@@ -184,5 +210,18 @@
         app:layout_constraintTop_toTopOf="@id/btn_save_problem_edit"
         app:layout_constraintEnd_toStartOf="@id/btn_save_problem_edit"
         app:layout_constraintHorizontal_bias="0.2"/>
+
+    <!-- BARRA DE PROGRESO -->
+    <ProgressBar
+        android:id="@+id/progress_bar_edit"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
