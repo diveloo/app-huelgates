@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import com.bumptech.glide.Glide
 import uva.smov.huelgates.databinding.FragmentCofrePuzzleBinding
 import uva.smov.huelgates.ui.GameViewModel
 import uva.smov.huelgates.ui.SoundManager
@@ -64,6 +65,17 @@ class CofrePuzzleFragment : Fragment() {
 
         viewModel.problemEnunciado.observe(viewLifecycleOwner) { enunciado ->
             binding.puzzleText.text = enunciado
+        }
+
+        viewModel.problemImageUrl.observe(viewLifecycleOwner) { imageUrl ->
+            if (!imageUrl.isNullOrEmpty()) {
+                binding.imagenAdjuntaProblemaSotano.visibility = View.VISIBLE
+                Glide.with(this)
+                    .load(imageUrl)
+                    .into(binding.imagenAdjuntaProblemaSotano)
+            } else {
+                binding.imagenAdjuntaProblemaSotano.visibility = View.GONE
+            }
         }
 
         viewModel.isHintAvailable.observe(viewLifecycleOwner) { isAvailable ->

@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:contentDescription="Vista del cofre"
-        android:scaleType="centerCrop"
+        android:scaleType="fitCenter"
         android:src="@drawable/cofre_claustro_abierto"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -136,6 +136,17 @@
                     android:textColor="#3E2723"
                     android:textSize="14sp" />
             </ScrollView>
+
+            <ImageView
+                android:id="@+id/imagen_adjunta_problema_claustro"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:layout_marginTop="8dp"
+                android:scaleType="fitCenter"
+                android:visibility="gone"
+                tools:src="@drawable/ic_launcher_background"
+                tools:visibility="visible"
+                />
 
             <!-- INPUT TEXT (Teclado del móvil) -->
             <com.google.android.material.textfield.TextInputLayout

@@ -26,6 +26,9 @@ class PianoViewModel(
     private val _problemEnunciado = MutableLiveData<String>()
     val problemEnunciado: LiveData<String> = _problemEnunciado
 
+    private val _problemImageUrl = MutableLiveData<String?>()
+    val problemImageUrl: LiveData<String?> = _problemImageUrl
+
     private val _puzzleDisplayText = MutableLiveData<String>("")
     val puzzleDisplayText: LiveData<String> = _puzzleDisplayText
 
@@ -101,6 +104,7 @@ class PianoViewModel(
                 if (pianoProblem != null) {
                     respuestaCorrecta = pianoProblem.solucion.toString().trim()
                     _problemEnunciado.value = pianoProblem.enunciado
+                    _problemImageUrl.value = pianoProblem.urlImagenAdjunta
                     pistaProblema = pianoProblem.pista
 
                     _isHintAvailable.value = !pistaProblema.isNullOrEmpty()
@@ -112,6 +116,7 @@ class PianoViewModel(
                     _pianoImage.value = R.drawable.piano_partitura
                 } else {
                     _isHintAvailable.value = false
+                    _problemImageUrl.value = null
                     showMessageWithDelay("No se encontró el problema del piano en este nivel.")
                 }
             },
