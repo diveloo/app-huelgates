@@ -107,6 +107,7 @@ class EditProblemFragment : Fragment() {
                 binding.editTextProblemIdEdit.setText(problem.problemId)
                 binding.editTextEnunciadoEdit.setText(problem.enunciado)
                 binding.editTextSolucionEdit.setText(problem.solucion?.toString() ?: "")
+                binding.editTextPistaEdit.setText(problem.pista ?: "")
 
                 if (problem.urlImagenAdjunta.isNotEmpty()) {
                     binding.imagePreviewEdit.visibility = View.VISIBLE
@@ -161,6 +162,7 @@ class EditProblemFragment : Fragment() {
         val nuevoProblemId = binding.editTextProblemIdEdit.text.toString().trim()
         val nuevoEnunciado = binding.editTextEnunciadoEdit.text.toString().trim()
         val nuevaSolucion = binding.editTextSolucionEdit.text.toString().trim()
+        val nuevaPista = binding.editTextPistaEdit.text.toString().trim()
 
         if (nuevoProblemId.isEmpty() || nuevoEnunciado.isEmpty() || nuevaSolucion.isEmpty()) {
             Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
@@ -193,6 +195,13 @@ class EditProblemFragment : Fragment() {
         }
 
         binding.progressBarEdit.isVisible = true
+        val problemUpdates = mutableMapOf<String, Any?>(
+            "problemId" to nuevoProblemId,
+            "enunciado" to nuevoEnunciado,
+            "solucion" to nuevaSolucion,
+            "pista" to nuevaPista,
+            "opciones" to nuevasOpciones
+        )
 
         if (selectedImageUri != null) {
             uploadImageAndUpdateProblem(nuevoProblemId, nuevoEnunciado, nuevaSolucion, nuevasOpciones)

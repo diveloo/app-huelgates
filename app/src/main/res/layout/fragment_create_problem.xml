@@ -261,7 +261,7 @@
         android:contentDescription="Volver sin guardar"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
-        app:layout_constraintBottom_toBottomOf="@+id/btn_create_problem_confirm"
+        app:layout_constraintBottom_toTopOf="@+id/btn_create_problem_confirm"
         app:layout_constraintEnd_toStartOf="@+id/btn_create_problem_confirm"
         app:layout_constraintHorizontal_bias="0.2"
         app:layout_constraintStart_toStartOf="parent"

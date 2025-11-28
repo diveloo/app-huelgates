@@ -33,6 +33,12 @@ class ProblemAdapter(
             } else {
                 binding.imageProblem.visibility = View.GONE
             }
+            if (!problem.pista.isNullOrEmpty()) {
+                binding.textProblemHint.visibility = View.VISIBLE
+                binding.textProblemHint.text = "Pista: ${problem.pista}"
+            } else {
+                binding.textProblemHint.visibility = View.GONE
+            }
 
             // Configurar el listener para el botón de edición
             binding.btnEditProblem.setOnClickListener {

@@ -1,4 +1,7 @@
-package uva.smov.huelgates.ui.crearequipo
+// Archivo: /app/src/main/java/uva/smov/huelgates/ui/crearEquipo/CrearEquipoFragment.kt
+
+// VERIFICADO: El paquete es 'crearEquipo'
+package uva.smov.huelgates.ui.crearEquipo
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -19,8 +22,8 @@ class CrearEquipoFragment : Fragment() {
     private var _binding: FragmentCrearEquipoBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: CrearEquipoViewModel by viewModels()
     private val gameViewModel: GameViewModel by activityViewModels()
+    private val crearEquipoViewModel: CrearEquipoViewModel by viewModels()
 
     private lateinit var playerFields: List<TextInputLayout>
     private var currentPlayerCount = 1
@@ -35,8 +38,8 @@ class CrearEquipoFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         setupUI()
+        setupListeners()
         setupObservers()
     }
 
@@ -47,55 +50,68 @@ class CrearEquipoFragment : Fragment() {
             binding.jugador3Layout,
             binding.jugador4Layout
         )
+    }
 
-        binding.addPlayerButton.setOnClickListener { addPlayerField() }
-
+    private fun setupListeners() {
+        binding.startAdventureButton.setOnClickListener {
+            crearPartidaYEmpezar()
+        }
+        binding.addPlayerButton.setOnClickListener {
+            addPlayerField()
+        }
         for (i in playerFields.indices) {
             playerFields[i].setEndIconOnClickListener { removePlayerField(i) }
-        }
-
-        binding.startAdventureButton.setOnClickListener {
-            val teamName = binding.equipoNameEditText.text.toString().trim()
-            
-            // Recopilar nombres de jugadores visibles y no vacíos
-            val players = mutableListOf<String>()
-            for (i in 0 until currentPlayerCount) {
-                val name = playerFields[i].editText?.text.toString().trim()
-                if (name.isNotEmpty()) {
-                    players.add(name)
-                }
-            }
-
-            val currentTemplateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
-            viewModel.startGame(teamName, players, currentTemplateId)
         }
     }
 
     private fun setupObservers() {
-        viewModel.errorText.observe(viewLifecycleOwner) { error ->
-            error?.let {
-                Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
-                viewModel.onErrorShown()
+        crearEquipoViewModel.gameCreatedEvent.observe(viewLifecycleOwner) { gameId ->
+            if (gameId != null) {
+                gameViewModel.setCurrentGameId(gameId)
+                findNavController().navigate(R.id.action_crearEquipo_to_game)
+                crearEquipoViewModel.onGameCreationHandled()
             }
+        }
+        crearEquipoViewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
+            binding.startAdventureButton.isEnabled = !isLoading
+        }
+        crearEquipoViewModel.error.observe(viewLifecycleOwner) { errorMessage ->
+            if (errorMessage != null) {
+                Toast.makeText(context, errorMessage, Toast.LENGTH_LONG).show()
+                crearEquipoViewModel.onErrorHandled()
+            }
+        }
+    }
+
+    private fun crearPartidaYEmpezar() {
+        val teamName = binding.equipoNameLayout.editText?.text.toString().trim()
+        if (teamName.isEmpty()) {
+            binding.equipoNameLayout.error = "Este campo es obligatorio"
+            Toast.makeText(context, "El nombre del equipo es obligatorio.", Toast.LENGTH_SHORT).show()
+            return
+        } else {
+            binding.equipoNameLayout.error = null
         }
 
-        viewModel.navigateToGame.observe(viewLifecycleOwner) { gameId ->
-            gameId?.let {
-                // Aquí podrías guardar el ID de la partida en el GameViewModel si fuera necesario
-                // gameViewModel.setGameId(it)
-                
-                // Iniciar la aventura (cronómetro, etc.)
-                gameViewModel.iniciarAventura()
-                
-                findNavController().navigate(R.id.action_crearEquipo_to_game)
-                viewModel.onNavigationHandled()
-            }
+        val playerNames = playerFields.take(currentPlayerCount)
+            .map { it.editText?.text.toString().trim() }
+            .filter { it.isNotEmpty() }
+
+        if (playerNames.isEmpty()) {
+            binding.jugador1Layout.error = "Este campo es obligatorio"
+            Toast.makeText(context, "Debes añadir al menos un jugador.", Toast.LENGTH_SHORT).show()
+            return
+        } else {
+            binding.jugador1Layout.error = null
         }
-        
-        viewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
-             binding.startAdventureButton.isEnabled = !isLoading
-             binding.addPlayerButton.isEnabled = !isLoading
+
+        val templateId = gameViewModel.currentTemplateId.value
+        if (templateId == null) {
+            Toast.makeText(context, "Error: No se pudo identificar el juego. Vuelve a intentarlo.", Toast.LENGTH_LONG).show()
+            return
         }
+
+        crearEquipoViewModel.crearNuevaPartida(templateId, teamName, playerNames)
     }
 
     private fun addPlayerField() {
@@ -122,12 +138,7 @@ class CrearEquipoFragment : Fragment() {
     }
 
     private fun refreshAddButtonState() {
-        if (currentPlayerCount >= playerFields.size) {
-            binding.addPlayerButton.visibility = View.GONE
-        } else {
-            binding.addPlayerButton.visibility = View.VISIBLE
-            binding.addPlayerButton.isEnabled = true
-        }
+        binding.addPlayerButton.visibility = if (currentPlayerCount >= playerFields.size) View.GONE else View.VISIBLE
     }
 
     override fun onDestroyView() {

@@ -61,6 +61,12 @@ class PasilloViewModel(
         }
     }
 
+    fun onHintRequested() {
+        // <<-- CAMBIO PRINCIPAL: APLICA LA PENALIZACIÓN -->>
+        // Llama al GameViewModel para que reste los puntos y actualice Firestore.
+        gameViewModel.applyPenaltyLocationHint()
+    }
+
     // --- ACCIONES DE LAS PUERTAS ---
 
     fun onPuertaIglesiaClicked() {

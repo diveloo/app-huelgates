@@ -98,6 +98,20 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
+        <!-- Pista del Problema -->
+        <TextView
+            android:id="@+id/text_problem_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/crimson_text_bold"
+            android:textStyle="italic"
+            android:textColor="#455A64"
+            android:textSize="16sp"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@+id/options_container"
+            tools:text="Pista: Esta es una pista de ejemplo." />
+
         <!-- Solución del Problema -->
         <TextView
             android:id="@+id/text_problem_solution"
@@ -111,7 +125,7 @@
             android:textSize="16sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/options_container"
+            app:layout_constraintTop_toBottomOf="@+id/text_problem_hint"
             tools:text="Solución: 42" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

@@ -2,6 +2,7 @@ package uva.smov.huelgates.data
 
 import android.util.Log
 import com.google.firebase.firestore.FieldPath
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.Query
@@ -12,6 +13,32 @@ class FirestoreRepository {
 
     private val db = FirebaseFirestore.getInstance()
     private val storage = FirebaseStorage.getInstance()
+
+    fun createGame(templateId: String, teamName: String, integrantes: List<String>,
+                   onSuccess: (String) -> Unit, onFailure: (Exception) -> Unit) {
+
+        val gameData = hashMapOf(
+            "templateId" to templateId,
+            "nombreEquipo" to teamName,
+            "integrantes" to integrantes,
+            "puntuacion" to 0.0,
+            "pistasFormula" to 0,
+            "pistasResultado" to 0,
+            "pistasUbicacion" to 0,
+            "tiempoEmpleadoSeg" to 0,
+            "timestampInicio" to FieldValue.serverTimestamp()
+        )
+
+        db.collection("Game")
+            .add(gameData)
+            .addOnSuccessListener { documentReference ->
+                // Éxito: Devolvemos el ID del nuevo documento
+                onSuccess(documentReference.id)
+            }
+            .addOnFailureListener { e ->
+                onFailure(e)
+            }
+    }
 
     fun createUser(userId: String, nombreUsuario: String, onSuccess: () -> Unit, onFailure: (Exception) -> Unit) {
         val user = hashMapOf(
@@ -275,13 +302,73 @@ class FirestoreRepository {
                 onError(e)
             }
     }
-    
-    // CORREGIDO: Cambiado "Games" -> "Game" para coincidir con las reglas de Firestore
-    fun createGame(game: Game, onSuccess: (String) -> Unit, onFailure: (Exception) -> Unit) {
+
+    fun getLeaderboardForTemplate(templateId: String, onResult: (List<Game>) -> Unit, onError: (Exception) -> Unit) {
         db.collection("Game")
-            .add(game)
-            .addOnSuccessListener { documentReference ->
-                onSuccess(documentReference.id)
+            .whereEqualTo("templateId", templateId)
+            .orderBy("puntuacion", Query.Direction.DESCENDING) // Ordenar de mayor a menor
+            .get()
+            .addOnSuccessListener { snapshot ->
+                // Mapeamos los documentos a nuestra data class 'Game'
+                val games = snapshot.toObjects(Game::class.java)
+                onResult(games)
+            }
+            .addOnFailureListener { exception ->
+                onError(exception)
+            }
+    }
+
+    /**
+     * Actualiza la puntuación y/o un contador de pistas de forma atómica.
+     * Es la función que se usará durante la partida para sumar y restar puntos.
+     */
+    fun updateScoreAndHintCount(gameId: String, scoreChange: Double, hintField: String? = null) {
+        val gameRef = db.collection("Game").document(gameId)
+        val updates = mutableMapOf<String, Any>()
+
+        // FieldValue.increment es la forma segura de sumar/restar valores en Firestore.
+        updates["puntuacion"] = FieldValue.increment(scoreChange)
+
+        // Si se usó una pista, también incrementamos su contador.
+        if (hintField != null) {
+            updates[hintField] = FieldValue.increment(1)
+        }
+
+        gameRef.update(updates).addOnFailureListener { e ->
+            Log.e("FirestoreRepo", "Error al actualizar puntuación para gameId: $gameId", e)
+        }
+    }
+
+    /**
+     * Guarda los datos finales cuando una partida termina con victoria.
+     * Establece la puntuación y el tiempo final de forma explícita.
+     */
+    fun finalizeGameWin(gameId: String, finalScore: Double, timeInSeconds: Int) {
+        val gameRef = db.collection("Game").document(gameId)
+        val finalData = mapOf(
+            "puntuacion" to finalScore,
+            "tiempoEmpleadoSeg" to timeInSeconds
+        )
+
+        gameRef.update(finalData).addOnFailureListener { e ->
+            Log.e("FirestoreRepo", "Error al finalizar la partida para gameId: $gameId", e)
+        }
+    }
+
+    /**
+     * Obtiene un juego específico por su ID.
+     * Necesario para mostrar las estadísticas detalladas en el Game Over.
+     */
+    fun getGameById(gameId: String, onSuccess: (Game?) -> Unit, onFailure: (Exception) -> Unit) {
+        db.collection("Game").document(gameId)
+            .get()
+            .addOnSuccessListener { document ->
+                if (document != null && document.exists()) {
+                    val game = document.toObject(Game::class.java)
+                    onSuccess(game)
+                } else {
+                    onSuccess(null)
+                }
             }
             .addOnFailureListener { e ->
                 onFailure(e)

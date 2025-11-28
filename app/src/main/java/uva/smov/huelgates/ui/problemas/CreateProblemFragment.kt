@@ -154,16 +154,10 @@ class CreateProblemFragment : Fragment() {
         val enunciado = binding.editTextEnunciado.text.toString().trim()
         val solucion = binding.editTextSolucion.text.toString().trim()
         val pista = binding.editTextPista.text.toString().trim()
-        val categoriaSeleccionada = binding.spinnerCategoria.selectedItem.toString()
+        val orden = binding.spinnerCategoria.selectedItemPosition + 1
 
-        if (problemId.isEmpty() || enunciado.isEmpty() || solucion.isEmpty() || categoriaSeleccionada.isEmpty()) {
+        if (problemId.isEmpty() || enunciado.isEmpty() || solucion.isEmpty()) {
             Toast.makeText(context, "Por favor, completa los campos obligatorios", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        val orden = categoriaSeleccionada.substringBefore(" ").toIntOrNull()
-        if (orden == null) {
-            Toast.makeText(context, "La categoría seleccionada no es válida", Toast.LENGTH_SHORT).show()
             return
         }
 
