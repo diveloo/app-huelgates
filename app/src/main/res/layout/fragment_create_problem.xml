@@ -24,7 +24,6 @@
             android:paddingBottom="16dp">
 
             <!-- TÍTULO -->
-            <!-- ACCESIBILIDAD: Se marca como encabezado para navegación por títulos -->
             <TextView
                 android:id="@+id/text_titulo_create_problem"
                 android:layout_width="0dp"
@@ -55,7 +54,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/text_titulo_create_problem">
 
-                <!-- ACCESIBILIDAD: imeOptions="actionNext" para ir al siguiente campo -->
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edit_text_problem_id"
                     android:layout_width="match_parent"
@@ -78,7 +76,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/input_layout_problem_id">
 
-                <!-- Nota: En multiline no solemos poner actionNext para permitir saltos de línea -->
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edit_text_enunciado"
                     android:layout_width="match_parent"
@@ -123,7 +120,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/input_layout_solucion">
 
-                <!-- actionDone porque el siguiente es un spinner (que rompe el flujo de texto) -->
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edit_text_pista"
                     android:layout_width="match_parent"
@@ -134,7 +130,6 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- CATEGORÍA -->
-            <!-- ACCESIBILIDAD: labelFor asocia este texto con el Spinner -->
             <TextView
                 android:id="@+id/label_categoria"
                 android:layout_width="wrap_content"
@@ -147,7 +142,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/input_layout_pista" />
 
-            <!-- ACCESIBILIDAD: minHeight de 48dp para touch target size -->
             <Spinner
                 android:id="@+id/spinner_categoria"
                 android:layout_width="0dp"
@@ -169,7 +163,7 @@
                 android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="@+id/input_layout_pista"
                 app:layout_constraintStart_toStartOf="@+id/input_layout_pista"
-                app:layout_constraintTop_toBottomOf="@+id/spinner_categoria"
+                app:layout_constraintTop_toBottomOf="@id/spinner_categoria"
                 tools:visibility="visible">
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -201,7 +195,6 @@
 
             </LinearLayout>
 
-            <!-- ACCESIBILIDAD: minHeight 48dp para el botón pequeño -->
             <Button
                 android:id="@+id/btn_add_option"
                 android:layout_width="wrap_content"
@@ -224,7 +217,7 @@
                 android:text="Adjuntar Imagen"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/btn_add_option" />
+                app:layout_constraintTop_toBottomOf="@id/btn_add_option" />
 
             <ImageView
                 android:id="@+id/image_preview_create"
@@ -238,7 +231,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/btn_adjuntar_imagen_create"
                 tools:visibility="visible" />
-            <!-- FIN: Contenido para adjuntar imagen -->
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
@@ -261,7 +253,6 @@
         app:layout_constraintStart_toStartOf="parent" />
 
     <!-- BOTÓN ATRÁS -->
-    <!-- ACCESIBILIDAD: Ya tenías contentDescription, excelente. -->
     <ImageButton
         android:id="@+id/btn_back_create_problem"
         android:layout_width="50dp"
@@ -276,5 +267,18 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/btn_create_problem_confirm"
         app:tint="#C1A467" />
+
+    <!-- BARRA DE PROGRESO -->
+    <ProgressBar
+        android:id="@+id/progress_bar_create"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
