@@ -137,6 +137,17 @@
                     android:textSize="14sp" />
             </ScrollView>
 
+            <ImageView
+                android:id="@+id/imagen_adjunta_problema_claustro"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginTop="8dp"
+                android:scaleType="fitCenter"
+                android:visibility="gone"
+                tools:src="@drawable/ic_launcher_background"
+                tools:visibility="visible"
+                />
+
             <!-- INPUT TEXT (Teclado del móvil) -->
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"

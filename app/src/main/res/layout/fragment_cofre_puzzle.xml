@@ -93,6 +93,17 @@
                     android:lineSpacingExtra="4dp"/>
             </ScrollView>
 
+            <ImageView
+                android:id="@+id/imagen_adjunta_problema_sotano"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginTop="8dp"
+                android:scaleType="fitCenter"
+                android:visibility="gone"
+                tools:src="@drawable/ic_launcher_background"
+                tools:visibility="visible"
+                />
+
             <!-- ÁREA DE RESPUESTA (Fija abajo) -->
             <LinearLayout
                 android:layout_width="match_parent"

@@ -40,6 +40,9 @@ class CofrePuzzleViewModel(
     private val _problemEnunciado = MutableLiveData<String>()
     val problemEnunciado: LiveData<String> = _problemEnunciado
 
+    private val _problemImageUrl = MutableLiveData<String?>()
+    val problemImageUrl: LiveData<String?> = _problemImageUrl
+
     private val _isHintAvailable = MutableLiveData<Boolean>(false)
     val isHintAvailable: LiveData<Boolean> = _isHintAvailable
 
@@ -89,10 +92,12 @@ class CofrePuzzleViewModel(
                     correctCode = sotanoProblem.solucion.toString().trim()
                     _problemEnunciado.value = sotanoProblem.enunciado
                     pistaProblema = sotanoProblem.pista
+                    _problemImageUrl.value = sotanoProblem.urlImagenAdjunta
                     _isHintAvailable.value = !pistaProblema.isNullOrEmpty()
                 } else {
                     _problemEnunciado.value = "Error: No se encontraron datos del problema."
                     correctCode = "70000"
+                    _problemImageUrl.value = null
                     _isHintAvailable.value = false
                 }
             },
@@ -100,6 +105,7 @@ class CofrePuzzleViewModel(
                 _isLoading.value = false
                 _problemEnunciado.value = "Error de conexión. Código manual requerido."
                 correctCode = "70000"
+                _problemImageUrl.value = null
                 _isHintAvailable.value = false
             }
         )

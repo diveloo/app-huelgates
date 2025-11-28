@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import com.bumptech.glide.Glide
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentPianoBinding
 import uva.smov.huelgates.ui.GameViewModel
@@ -127,6 +128,17 @@ class PianoFragment : Fragment() {
 
         viewModel.isHintAvailable.observe(viewLifecycleOwner) { isAvailable ->
             binding.btnHintPuzzle.visibility = if (isAvailable) View.VISIBLE else View.GONE
+        }
+
+        viewModel.problemImageUrl.observe(viewLifecycleOwner) { imageUrl ->
+            if (!imageUrl.isNullOrEmpty()) {
+                binding.imagenAdjuntaProblema.visibility = View.VISIBLE
+                Glide.with(this)
+                    .load(imageUrl)
+                    .into(binding.imagenAdjuntaProblema)
+            } else {
+                binding.imagenAdjuntaProblema.visibility = View.GONE
+            }
         }
     }
 

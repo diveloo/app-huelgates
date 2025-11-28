@@ -100,7 +100,7 @@
         <ScrollView
             android:id="@+id/scroll_enunciado"
             android:layout_width="0dp"
-            android:layout_height="0dp"
+            android:layout_height="wrap_content"
             android:layout_marginHorizontal="24dp"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="8dp"
@@ -108,7 +108,8 @@
             android:padding="12dp"
             android:scrollbars="vertical"
             android:fadeScrollbars="false"
-            app:layout_constraintBottom_toTopOf="@+id/text_display_numeros"
+            app:layout_constrainedHeight="true"
+            app:layout_constraintBottom_toTopOf="@+id/imagen_adjunta_problema"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/btn_cerrar_puzle">
@@ -117,14 +118,30 @@
                 android:id="@+id/text_enunciado_piano"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:justificationMode="inter_word"
                 android:gravity="fill_horizontal"
+                android:justificationMode="inter_word"
+                android:lineSpacingExtra="4dp"
                 android:text="Cargando enunciado..."
                 android:textColor="@android:color/white"
                 android:textSize="16sp"
-                android:textStyle="bold"
-                android:lineSpacingExtra="4dp" />
+                android:textStyle="bold" />
         </ScrollView>
+
+        <!-- Imagen Adjunta al Problema -->
+        <ImageView
+            android:id="@+id/imagen_adjunta_problema"
+            android:layout_width="0dp"
+            android:layout_height="200dp"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="8dp"
+            android:scaleType="fitCenter"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@+id/text_display_numeros"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/scroll_enunciado"
+            tools:src="@drawable/ic_launcher_background"
+            tools:visibility="visible" />
 
         <!-- Pantalla Display -->
         <TextView
@@ -145,7 +162,7 @@
             app:layout_constraintBottom_toTopOf="@+id/layout_controls"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/scroll_enunciado" />
+            app:layout_constraintTop_toBottomOf="@+id/imagen_adjunta_problema" />
 
         <!-- Controles (Borrar y OK) -->
         <LinearLayout
