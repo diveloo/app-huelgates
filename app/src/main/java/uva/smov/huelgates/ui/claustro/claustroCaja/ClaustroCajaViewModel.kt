@@ -42,6 +42,9 @@ class ClaustroCajaViewModel(
     private val _problemEnunciado = MutableLiveData<String>()
     val problemEnunciado: LiveData<String> = _problemEnunciado
 
+    private val _problemImageUrl = MutableLiveData<String?>()
+    val problemImageUrl: LiveData<String?> = _problemImageUrl
+
     private val _isHintAvailable = MutableLiveData<Boolean>(false)
     val isHintAvailable: LiveData<Boolean> = _isHintAvailable
 
@@ -118,9 +121,11 @@ class ClaustroCajaViewModel(
                     correctCode = claustroProblem.solucion.toString().trim()
                     _problemEnunciado.value = claustroProblem.enunciado
                     pistaProblema = claustroProblem.pista
+                    _problemImageUrl.value = claustroProblem.urlImagenAdjunta
                     _isHintAvailable.value = !pistaProblema.isNullOrEmpty()
                 } else {
                     _isHintAvailable.value = false
+                    _problemImageUrl.value = null
                     showMessageWithDelay("No se encontró el problema del claustro. Usando código por defecto.")
                 }
 

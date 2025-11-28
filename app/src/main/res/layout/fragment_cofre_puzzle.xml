@@ -13,7 +13,7 @@
         android:id="@+id/cofre_background"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scaleType="centerCrop"
+        android:scaleType="fitCenter"
         android:src="@drawable/cerradura_cofre"
         android:contentDescription="Fondo del cofre"
         app:layout_constraintTop_toTopOf="parent"
@@ -92,6 +92,17 @@
                     android:textSize="15sp"
                     android:lineSpacingExtra="4dp"/>
             </ScrollView>
+
+            <ImageView
+                android:id="@+id/imagen_adjunta_problema_sotano"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:layout_marginTop="8dp"
+                android:scaleType="fitCenter"
+                android:visibility="gone"
+                tools:src="@drawable/ic_launcher_background"
+                tools:visibility="visible"
+                />
 
             <!-- ÁREA DE RESPUESTA (Fija abajo) -->
             <LinearLayout

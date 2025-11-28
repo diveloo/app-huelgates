@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import com.bumptech.glide.Glide
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentClaustroCajaBinding
 import uva.smov.huelgates.ui.GameViewModel
@@ -102,6 +103,17 @@ class ClaustroCajaFragment : Fragment() {
 
         viewModel.isHintAvailable.observe(viewLifecycleOwner) { isAvailable ->
             binding.btnHintPuzzleClaustro.visibility = if (isAvailable) View.VISIBLE else View.GONE
+        }
+
+        viewModel.problemImageUrl.observe(viewLifecycleOwner) { imageUrl ->
+            if (!imageUrl.isNullOrEmpty()) {
+                binding.imagenAdjuntaProblemaClaustro.visibility = View.VISIBLE
+                Glide.with(this)
+                    .load(imageUrl)
+                    .into(binding.imagenAdjuntaProblemaClaustro)
+            } else {
+                binding.imagenAdjuntaProblemaClaustro.visibility = View.GONE
+            }
         }
 
         viewModel.hideInteractButton.observe(viewLifecycleOwner) { hide ->
