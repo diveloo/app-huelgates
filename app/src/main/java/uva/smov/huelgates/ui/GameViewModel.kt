@@ -6,19 +6,18 @@ import android.os.CountDownTimer
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import uva.smov.huelgates.data.FirestoreRepository // Importa el repositorio
+import uva.smov.huelgates.data.FirestoreRepository
 import kotlin.math.roundToInt
 
 class GameViewModel : ViewModel() {
 
-    // --- AÑADE UNA INSTANCIA DEL REPOSITORIO ---
     private val repository = FirestoreRepository()
 
     // Usamos un Set (conjunto) para guardar los IDs de los items (ej: "PALA", "LLAVE")
     private val _inventoryItems = MutableLiveData<Set<String>>(emptySet())
     val inventoryItems: LiveData<Set<String>> = _inventoryItems
 
-    //Variable persistente de cofre del claustro desenterrado
+    // Variables de estado de puzzles...
     private val _isClaustroChestDugUp = MutableLiveData<Boolean>(false)
     private val _isPartituraPicked = MutableLiveData<Boolean>(false)
     private val _isPartituraPlaced = MutableLiveData<Boolean>(false)
@@ -29,6 +28,7 @@ class GameViewModel : ViewModel() {
     private val _isPianoPuzzleSolved = MutableLiveData<Boolean>(false)
     private val _isCandelabrosPuzzleSolved = MutableLiveData<Boolean>(false)
     private val _isSotanoPuzzleSolved = MutableLiveData<Boolean>(false)
+
     val isClaustroChestDugUp: LiveData<Boolean> = _isClaustroChestDugUp
     val isPartituraPicked: LiveData<Boolean> = _isPartituraPicked
     val isPartituraPlaced: LiveData<Boolean> = _isPartituraPlaced
@@ -48,9 +48,14 @@ class GameViewModel : ViewModel() {
     private val _juegoTerminado = MutableLiveData<Boolean>()
     val juegoTerminado: LiveData<Boolean> get() = _juegoTerminado
 
+    private val _finalGameStats = MutableLiveData<uva.smov.huelgates.data.Game?>()
+    val finalGameStats: LiveData<uva.smov.huelgates.data.Game?> = _finalGameStats
+
     private var timer: CountDownTimer? = null
 
-    private val TIEMPO_INICIAL_MS = 50 * 60 * 1000L
+    // <<-- CAMBIO 1: Variable para el tiempo total, inicializada a 0 (sin valor por defecto) -->>
+    private var totalGameTimeMs: Long = 0
+
     private val _currentTemplateId = MutableLiveData<String>()
     val currentTemplateId: LiveData<String> = _currentTemplateId
 
@@ -73,15 +78,37 @@ class GameViewModel : ViewModel() {
     private val PENALTY_RESULT_HINT = -800.0
     private val PENALTY_WRONG_ANSWER = -50.0
 
-    // ... (iniciarAventura, onCleared, etc. se mantienen igual) ...
-
+    // <<-- CAMBIO 2: Lógica de inicio que obliga a cargar el tiempo de la BD -->>
     fun iniciarAventura() {
         if (timer != null) return
 
-        _juegoTerminado.value = false
-        _millisRestantes = TIEMPO_INICIAL_MS
+        val templateId = _currentTemplateId.value
+        // Si no hay ID de template, no podemos saber el tiempo, así que no iniciamos.
+        if (!templateId.isNullOrBlank()) {
+            repository.getTemplateById(templateId,
+                onSuccess = { template ->
+                    if (template != null) {
+                        // Asignamos el tiempo estricto de la base de datos
+                        totalGameTimeMs = template.tiempoLimiteMin * 60 * 1000L
+                        // Iniciamos el timer con ese valor
+                        startTimer()
+                    }
+                },
+                onError = {
+                    // Si falla la carga (ej. error de red), no iniciamos el juego.
+                    // No hay "fallback" a 50 minutos.
+                }
+            )
+        }
+    }
 
-        timer = object : CountDownTimer(TIEMPO_INICIAL_MS, 1000) {
+    // <<-- CAMBIO 3: Función privada para arrancar el timer una vez tenemos el tiempo -->>
+    private fun startTimer() {
+        // Configuración inicial
+        _juegoTerminado.value = false
+        _millisRestantes = totalGameTimeMs
+
+        timer = object : CountDownTimer(totalGameTimeMs, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 _millisRestantes = millisUntilFinished
                 val minutos = (millisUntilFinished / 1000) / 60
@@ -102,12 +129,11 @@ class GameViewModel : ViewModel() {
         timer?.cancel()
     }
 
-    // --- MÉTODO MODIFICADO ---
+    // <<-- CAMBIO 4: Usamos totalGameTimeMs para calcular el tiempo empleado -->>
     fun completarMisionConExito() {
         timer?.cancel()
 
         var currentScore = _score.value ?: 0.0
-
         currentScore += POINTS_WIN
 
         val secondsLeft = _millisRestantes / 1000
@@ -117,14 +143,14 @@ class GameViewModel : ViewModel() {
         _score.value = currentScore
         _juegoGanado.value = true
 
-        // 3. Guardar el estado final en Firestore
+        // Guardar el estado final en Firestore
         _currentGameId.value?.let { gameId ->
-            val timeTakenSeconds = ((TIEMPO_INICIAL_MS - _millisRestantes) / 1000).toInt()
+            // Calculamos el tiempo usado restando lo que queda al total configurado
+            val timeTakenSeconds = ((totalGameTimeMs - _millisRestantes) / 1000).toInt()
             repository.finalizeGameWin(gameId, currentScore, timeTakenSeconds)
         }
     }
 
-    // --- MÉTODO MODIFICADO ---
     fun addItem(itemId: String) {
         val currentItems = _inventoryItems.value.orEmpty().toMutableSet()
         if (currentItems.add(itemId)) {
@@ -140,19 +166,15 @@ class GameViewModel : ViewModel() {
         return _inventoryItems.value?.contains(itemId) == true
     }
 
-    // --- MÉTODO MODIFICADO Y CENTRALIZADO ---
     private fun addScore(points: Double, hintField: String? = null) {
-        // 1. Actualiza el valor local para la UI
         val current = _score.value ?: 0.0
         _score.value = current + points
 
-        // 2. Llama al repositorio para actualizar en Firestore
         _currentGameId.value?.let { gameId ->
             repository.updateScoreAndHintCount(gameId, points, hintField)
         }
     }
 
-    // --- MÉTODOS PÚBLICOS MODIFICADOS ---
     fun applyPenaltyWrongAnswer() {
         addScore(PENALTY_WRONG_ANSWER)
     }
@@ -169,7 +191,21 @@ class GameViewModel : ViewModel() {
         addScore(PENALTY_RESULT_HINT, "pistasResultado")
     }
 
-    // --- SETTERS (se mantienen igual) ---
+    fun loadFinalGameStats() {
+        val gameId = _currentGameId.value
+        if (gameId != null) {
+            repository.getGameById(gameId,
+                onSuccess = { game ->
+                    _finalGameStats.value = game
+                },
+                onFailure = {
+                    // Manejo de error silencioso o log
+                }
+            )
+        }
+    }
+
+    // --- SETTERS ---
     fun setTemplateId(id: String) {
         _currentTemplateId.value = id
     }

@@ -332,4 +332,24 @@ class FirestoreRepository {
             Log.e("FirestoreRepo", "Error al finalizar la partida para gameId: $gameId", e)
         }
     }
+
+    /**
+     * Obtiene un juego específico por su ID.
+     * Necesario para mostrar las estadísticas detalladas en el Game Over.
+     */
+    fun getGameById(gameId: String, onSuccess: (Game?) -> Unit, onFailure: (Exception) -> Unit) {
+        db.collection("Game").document(gameId)
+            .get()
+            .addOnSuccessListener { document ->
+                if (document != null && document.exists()) {
+                    val game = document.toObject(Game::class.java)
+                    onSuccess(game)
+                } else {
+                    onSuccess(null)
+                }
+            }
+            .addOnFailureListener { e ->
+                onFailure(e)
+            }
+    }
 }
