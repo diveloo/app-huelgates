@@ -7,6 +7,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import uva.smov.huelgates.data.FirestoreRepository // Importa el repositorio
+import kotlin.math.roundToInt
 
 class GameViewModel : ViewModel() {
 
@@ -110,7 +111,8 @@ class GameViewModel : ViewModel() {
         currentScore += POINTS_WIN
 
         val secondsLeft = _millisRestantes / 1000
-        currentScore += secondsLeft * POINTS_PER_SECOND_LEFT
+        val timeBonus = (secondsLeft * POINTS_PER_SECOND_LEFT).roundToInt()
+        currentScore += timeBonus
 
         _score.value = currentScore
         _juegoGanado.value = true

@@ -71,6 +71,9 @@ class SotanoViewModel(
         }
     }
 
+    fun onHintRequested() {
+        gameViewModel.applyPenaltyLocationHint()
+    }
     private fun updateHint(hasLinterna: Boolean, isLightOn: Boolean) {
         _hintText.value = when {
             isLightOn -> "¿Habrá algo en los cofres?" // Luz encendida: objetivo cofres

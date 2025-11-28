@@ -81,6 +81,7 @@ class SotanoFragment : Fragment() {
 
         // ★ 5. Listener para el botón de pista
         binding.btnHintSotano.setOnClickListener {
+            viewModel.onHintRequested()
             showHintDialog()
         }
     }

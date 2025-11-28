@@ -65,6 +65,7 @@ class PasilloFragment : Fragment() {
 
         // ★ Listener para el botón de pista
         binding.btnHintPasillo.setOnClickListener {
+            viewModel.onHintRequested()
             showHintDialog()
         }
 
