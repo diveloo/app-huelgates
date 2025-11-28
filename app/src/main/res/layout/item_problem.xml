@@ -61,18 +61,30 @@
             app:layout_constraintTop_toTopOf="@+id/btn_edit_problem"
             tools:text="ID: problem_abc_123" />
 
+        <!-- Imagen del Problema -->
+        <ImageView
+            android:id="@+id/image_problem"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:layout_marginTop="16dp"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@+id/btn_edit_problem"
+            tools:src="@tools:sample/backgrounds/scenic"
+            tools:visibility="visible" />
+
         <!-- Descripción del Problema -->
         <TextView
             android:id="@+id/text_problem_description"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="12dp"
             android:fontFamily="@font/crimson_text_bold"
             android:textColor="#5D4037"
             android:textSize="18sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btn_edit_problem"
+            app:layout_constraintTop_toBottomOf="@+id/image_problem"
             tools:text="Este es el enunciado de un problema de ejemplo. Debería ser lo suficientemente largo como para ocupar un par de líneas." />
 
         <!-- Contenedor para las opciones de tipo test -->

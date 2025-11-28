@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import uva.smov.huelgates.R
 import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.databinding.ItemProblemBinding
@@ -22,6 +23,16 @@ class ProblemAdapter(
             binding.textProblemId.text = "ID: ${problem.problemId}"
             binding.textProblemDescription.text = problem.enunciado
             binding.textProblemSolution.text = "Solución: ${problem.solucion.toString()}"
+
+            // Cargar imagen si existe
+            if (problem.urlImagenAdjunta.isNotEmpty()) {
+                binding.imageProblem.visibility = View.VISIBLE
+                Glide.with(itemView.context)
+                    .load(problem.urlImagenAdjunta)
+                    .into(binding.imageProblem)
+            } else {
+                binding.imageProblem.visibility = View.GONE
+            }
 
             // Configurar el listener para el botón de edición
             binding.btnEditProblem.setOnClickListener {

@@ -1,5 +1,8 @@
 package uva.smov.huelgates.ui.problemas
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Matrix
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -11,6 +14,7 @@ import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
+import androidx.exifinterface.media.ExifInterface
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.textfield.TextInputLayout
@@ -19,6 +23,8 @@ import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.databinding.FragmentCreateProblemBinding
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
 import java.util.UUID
 
 class CreateProblemFragment : Fragment() {
@@ -100,7 +106,6 @@ class CreateProblemFragment : Fragment() {
         binding.spinnerCategoria.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
                 val order = position + 1
-                // Limpiar las opciones extra que se hayan añadido dinámicamente
                 while (binding.optionsContainerCreator.childCount > 2) {
                     binding.optionsContainerCreator.removeViewAt(binding.optionsContainerCreator.childCount - 1)
                 }
@@ -113,7 +118,7 @@ class CreateProblemFragment : Fragment() {
                     }
                     4 -> { // "Iglesia (V o F)"
                         binding.optionsContainerCreator.visibility = View.VISIBLE
-                        binding.btnAddOption.visibility = View.GONE // No se pueden añadir más opciones
+                        binding.btnAddOption.visibility = View.GONE
                         binding.inputLayoutSolucion.hint = "Solución (índice 0-1)"
                     }
                     else -> {
@@ -207,11 +212,13 @@ class CreateProblemFragment : Fragment() {
 
     private fun uploadImageAndSaveProblem(problemId: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>) {
         val imageRef = storage.reference.child("templates/$templateId/$problemId-${UUID.randomUUID()}.jpg")
-        selectedImageUri?.let {
-            imageRef.putFile(it)
+        selectedImageUri?.let { uri ->
+            val compressedImageBytes = getCompressedImageBytes(uri)
+
+            imageRef.putBytes(compressedImageBytes)
                 .addOnSuccessListener { 
-                    imageRef.downloadUrl.addOnSuccessListener { uri ->
-                        val imageUrl = uri.toString()
+                    imageRef.downloadUrl.addOnSuccessListener { downloadUri ->
+                        val imageUrl = downloadUri.toString()
                         saveProblemToFirestore(problemId, enunciado, solucion, pista, orden, opciones, imageUrl)
                     }.addOnFailureListener {
                         binding.progressBarCreate.isVisible = false
@@ -223,6 +230,41 @@ class CreateProblemFragment : Fragment() {
                     Toast.makeText(context, "Error al subir la imagen", Toast.LENGTH_SHORT).show()
                 }
         }
+    }
+
+    private fun getCompressedImageBytes(uri: Uri): ByteArray {
+        val maxFileSize = 1 * 1024 * 1024 // 1 MB
+        val imageBytes = requireContext().contentResolver.openInputStream(uri)!!.use { it.readBytes() }
+
+        val exif = ByteArrayInputStream(imageBytes).use { ExifInterface(it) }
+        val orientation = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+        val rotationInDegrees = when (orientation) {
+            ExifInterface.ORIENTATION_ROTATE_90 -> 90
+            ExifInterface.ORIENTATION_ROTATE_180 -> 180
+            ExifInterface.ORIENTATION_ROTATE_270 -> 270
+            else -> 0
+        }
+
+        val originalBitmap = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
+        val rotatedBitmap = if (rotationInDegrees != 0) {
+            val matrix = Matrix().apply { postRotate(rotationInDegrees.toFloat()) }
+            Bitmap.createBitmap(originalBitmap, 0, 0, originalBitmap.width, originalBitmap.height, matrix, true)
+        } else {
+            originalBitmap
+        }
+
+        val outputStream = ByteArrayOutputStream()
+        var quality = 100
+        var compressedSize: Int
+
+        do {
+            outputStream.reset()
+            rotatedBitmap.compress(Bitmap.CompressFormat.JPEG, quality, outputStream)
+            compressedSize = outputStream.size()
+            quality -= 5
+        } while (compressedSize > maxFileSize && quality > 20)
+
+        return outputStream.toByteArray()
     }
 
     private fun saveProblemToFirestore(problemId: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>, imageUrl: String) {
@@ -246,7 +288,6 @@ class CreateProblemFragment : Fragment() {
             }
         }
     }
-
 
     override fun onDestroyView() {
         super.onDestroyView()
