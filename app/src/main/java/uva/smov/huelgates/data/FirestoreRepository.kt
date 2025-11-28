@@ -2,6 +2,7 @@ package uva.smov.huelgates.data
 
 import android.util.Log
 import com.google.firebase.firestore.FieldPath
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.Query
@@ -10,6 +11,32 @@ import com.google.firebase.firestore.WriteBatch
 class FirestoreRepository {
 
     private val db = FirebaseFirestore.getInstance()
+
+    fun createGame(templateId: String, teamName: String, integrantes: List<String>,
+                   onSuccess: (String) -> Unit, onFailure: (Exception) -> Unit) {
+
+        val gameData = hashMapOf(
+            "templateId" to templateId,
+            "nombreEquipo" to teamName,
+            "integrantes" to integrantes,
+            "puntuacion" to 0.0,
+            "pistasFormula" to 0,
+            "pistasResultado" to 0,
+            "pistasUbicacion" to 0,
+            "tiempoEmpleadoSeg" to 0,
+            "timestampInicio" to FieldValue.serverTimestamp()
+        )
+
+        db.collection("Game")
+            .add(gameData)
+            .addOnSuccessListener { documentReference ->
+                // Éxito: Devolvemos el ID del nuevo documento
+                onSuccess(documentReference.id)
+            }
+            .addOnFailureListener { e ->
+                onFailure(e)
+            }
+    }
 
     fun createUser(userId: String, nombreUsuario: String, onSuccess: () -> Unit, onFailure: (Exception) -> Unit) {
         val user = hashMapOf(
@@ -251,6 +278,21 @@ class FirestoreRepository {
             }
             .addOnFailureListener { e ->
                 onError(e)
+            }
+    }
+
+    fun getLeaderboardForTemplate(templateId: String, onResult: (List<Game>) -> Unit, onError: (Exception) -> Unit) {
+        db.collection("Game")
+            .whereEqualTo("templateId", templateId)
+            .orderBy("puntuacion", Query.Direction.DESCENDING) // Ordenar de mayor a menor
+            .get()
+            .addOnSuccessListener { snapshot ->
+                // Mapeamos los documentos a nuestra data class 'Game'
+                val games = snapshot.toObjects(Game::class.java)
+                onResult(games)
+            }
+            .addOnFailureListener { exception ->
+                onError(exception)
             }
     }
 }
