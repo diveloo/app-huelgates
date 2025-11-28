@@ -12,7 +12,7 @@ data class Problem(
 
     var documentId: String = "",
     val enunciado: String = "",
-    val solucion: String = "",
+    val solucion: Any? = "", 
     val pista: String? = "",
 
     // TRUCO: Cámbialo a Any (Cualquiera) temporalmente.
@@ -20,7 +20,7 @@ data class Problem(
     val orden: Any? = 0,
 
     val activa: Boolean = true,
-    val opciones: List<String> = emptyList()
+    val opciones: List<String>? = emptyList() // Cambiado a nullable
 ) {
     // Constructor vacío OBLIGATORIO para Firebase
     constructor() : this("", "", "", "", "", 0, true, emptyList())

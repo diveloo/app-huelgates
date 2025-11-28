@@ -2,10 +2,13 @@
 
 package uva.smov.huelgates.ui.crearequipo
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.google.firebase.auth.FirebaseAuth
 import uva.smov.huelgates.data.FirestoreRepository
+import uva.smov.huelgates.data.Game
 
 class CrearEquipoViewModel : ViewModel() {
 

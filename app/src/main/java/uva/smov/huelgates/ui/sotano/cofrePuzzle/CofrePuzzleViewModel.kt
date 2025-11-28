@@ -40,14 +40,14 @@ class CofrePuzzleViewModel(
     private val _problemEnunciado = MutableLiveData<String>()
     val problemEnunciado: LiveData<String> = _problemEnunciado
 
-    private val _problemPista = MutableLiveData<String>()
-    val problemPista: LiveData<String> = _problemPista
+    private val _isHintAvailable = MutableLiveData<Boolean>(false)
+    val isHintAvailable: LiveData<Boolean> = _isHintAvailable
 
     private val _isLoading = MutableLiveData<Boolean>(false)
     val isLoading: LiveData<Boolean> = _isLoading
 
-    // Variable para guardar el código correcto dinámicamente (por defecto uno de seguridad)
     private var correctCode = "70000"
+    private var pistaProblema: String? = null
 
     // --- INICIALIZACIÓN ---
     fun checkInitialState() {
@@ -55,29 +55,23 @@ class CofrePuzzleViewModel(
         val hasGem = gameViewModel.hasItem("GEMA_VERDE")
 
         if (isSolved) {
-            // Cofre abierto
             _backgroundImage.value = R.drawable.cofre_sotano_abierto
-            _isPuzzleVisible.value = false // Ocultamos el teclado y enunciado
+            _isPuzzleVisible.value = false
+            _isHintAvailable.value = false
 
             if (!hasGem) {
-                // Si está abierto y no tengo la gema -> Mostrar gema
                 _isGemVisible.value = true
             } else {
-                // Ya tengo la gema -> Cofre vacío
                 _isGemVisible.value = false
             }
         } else {
-            // Cofre cerrado (Puzzle activo)
             _backgroundImage.value = R.drawable.cerradura_cofre
             _isPuzzleVisible.value = true
             _isGemVisible.value = false
-
-            // Cargamos el problema de Orden 3
             loadFirebaseProblem()
         }
     }
 
-    // --- CARGA DESDE FIREBASE ---
     private fun loadFirebaseProblem() {
         _isLoading.value = true
         val templateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
@@ -87,49 +81,47 @@ class CofrePuzzleViewModel(
             onUpdate = { problemsList ->
                 _isLoading.value = false
 
-                // 1. FILTRAR POR ORDEN 3 (SÓTANO)
                 val sotanoProblem = problemsList
                     .filter {it.ordenInt == ProblemOrder.SOTANO.id}
-                    .randomOrNull() //}
+                    .randomOrNull()
 
                 if (sotanoProblem != null) {
-                    // 2. Guardamos la solución correcta
-                    correctCode = sotanoProblem.solucion.trim()
-
-                    // 3. Actualizamos la UI con el enunciado y la pista
+                    correctCode = sotanoProblem.solucion.toString().trim()
                     _problemEnunciado.value = sotanoProblem.enunciado
-                    _problemPista.value = sotanoProblem.pista // Ej: "F-E"
+                    pistaProblema = sotanoProblem.pista
+                    _isHintAvailable.value = !pistaProblema.isNullOrEmpty()
                 } else {
-                    // Fallback si no hay problemas en la BBDD
                     _problemEnunciado.value = "Error: No se encontraron datos del problema."
                     correctCode = "70000"
+                    _isHintAvailable.value = false
                 }
             },
             onError = {
                 _isLoading.value = false
                 _problemEnunciado.value = "Error de conexión. Código manual requerido."
                 correctCode = "70000"
+                _isHintAvailable.value = false
             }
         )
     }
 
-    // --- ACCIONES ---
-
     fun onVerifyCode(input: String) {
-        // Comparamos con la variable dinámica 'correctCode'
         if (input.trim() == correctCode) {
-            // 1. Guardar estado global
             gameViewModel.setSotanoPuzzleSolved(true)
-
-            // 2. Feedback
-            _soundEvent.value = R.raw.abrir_monasterio // Sonido de éxito
+            _soundEvent.value = R.raw.abrir_monasterio
             _messageEvent.value = "¡Código correcto! El cofre se ha abierto."
-
-            // 3. Actualizar UI
             checkInitialState()
         } else {
-            _soundEvent.value = R.raw.puerta_cerrada // Sonido de fallo
+            _soundEvent.value = R.raw.puerta_cerrada
             _messageEvent.value = "Código incorrecto. Revisa tus cálculos."
+        }
+    }
+
+    fun onHintClicked() {
+        if (!pistaProblema.isNullOrEmpty()) {
+            _messageEvent.value = "Pista: $pistaProblema"
+        } else {
+            _messageEvent.value = "No hay pistas disponibles."
         }
     }
 
@@ -137,8 +129,6 @@ class CofrePuzzleViewModel(
         gameViewModel.addItem("GEMA_VERDE")
         _soundEvent.value = R.raw.item_pickup
         _messageEvent.value = "Has conseguido la Gema Verde"
-
-        // Actualizar UI para que desaparezca la gema
         checkInitialState()
     }
 
@@ -146,7 +136,6 @@ class CofrePuzzleViewModel(
         _navigateBack.value = true
     }
 
-    // Limpieza
     fun onMessageHandled() { _messageEvent.value = null }
     fun onSoundHandled() { _soundEvent.value = null }
     fun onNavigationHandled() { _navigateBack.value = false }

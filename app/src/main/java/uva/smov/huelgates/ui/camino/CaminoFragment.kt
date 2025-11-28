@@ -1,6 +1,5 @@
 package uva.smov.huelgates.ui.camino
 
-import android.app.AlertDialog // Import necesario para el diálogo
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +8,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import uva.smov.huelgates.LocationViewModel
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentCaminoBinding
@@ -70,14 +70,13 @@ class CaminoFragment : Fragment() {
         // Obtenemos el valor actual del LiveData de la pista
         val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
 
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
             .setTitle("Pista")
             .setIcon(R.drawable.ic_pista) // Tu icono en el título
             .setMessage(currentHint)
             .setPositiveButton("Entendido") { dialog, _ ->
                 dialog.dismiss()
             }
-            .create()
             .show()
     }
 

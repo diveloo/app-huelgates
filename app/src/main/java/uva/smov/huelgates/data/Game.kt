@@ -5,7 +5,7 @@ import com.google.firebase.firestore.ServerTimestamp
 import java.util.Date
 
 /**
- * Representa un documento de la colección 'Game' en Firestore, es decir, una partida jugada.
+ * Representa un documento de la colección 'Game' en Firestore.
  */
 data class Game(
     @DocumentId
@@ -13,8 +13,9 @@ data class Game(
     val templateId: String = "",
     val nombreEquipo: String = "",
     val integrantes: List<String> = emptyList(),
+
     @ServerTimestamp
-    val timestampInicio: Date? = null, // Firebase lo establece al crear
+    val timestampInicio: Date? = null,
     val tiempoEmpleadoSeg: Int = 0,
     val puntuacion: Double = 0.0,
     val pistasUbicacion: Int = 0,

@@ -69,6 +69,7 @@ class EditProblemFragment : Fragment() {
                 binding.editTextProblemIdEdit.setText(problem.problemId)
                 binding.editTextEnunciadoEdit.setText(problem.enunciado)
                 binding.editTextSolucionEdit.setText(problem.solucion?.toString() ?: "")
+                binding.editTextPistaEdit.setText(problem.pista ?: "")
 
                 if (problem.ordenInt == 4 || problem.ordenInt == 5) {
                     binding.optionsContainerEditor.visibility = View.VISIBLE
@@ -116,6 +117,7 @@ class EditProblemFragment : Fragment() {
         val nuevoProblemId = binding.editTextProblemIdEdit.text.toString().trim()
         val nuevoEnunciado = binding.editTextEnunciadoEdit.text.toString().trim()
         val nuevaSolucion = binding.editTextSolucionEdit.text.toString().trim()
+        val nuevaPista = binding.editTextPistaEdit.text.toString().trim()
 
         if (nuevoProblemId.isEmpty() || nuevoEnunciado.isEmpty() || nuevaSolucion.isEmpty()) {
             Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
@@ -152,6 +154,7 @@ class EditProblemFragment : Fragment() {
             "problemId" to nuevoProblemId,
             "enunciado" to nuevoEnunciado,
             "solucion" to nuevaSolucion,
+            "pista" to nuevaPista,
             "opciones" to nuevasOpciones
         )
 

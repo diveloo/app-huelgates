@@ -41,11 +41,16 @@ class CrearEquipoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        setupUI()
+        setupObservers()
+    }
+
+    private fun setupUI() {
         playerFields = listOf(
-            binding.jugador1Layout, // index 0
-            binding.jugador2Layout, // index 1
-            binding.jugador3Layout, // index 2
-            binding.jugador4Layout  // index 3
+            binding.jugador1Layout,
+            binding.jugador2Layout,
+            binding.jugador3Layout,
+            binding.jugador4Layout
         )
 
         setupUIListeners()
@@ -123,9 +128,7 @@ class CrearEquipoFragment : Fragment() {
         }
 
         for (i in playerFields.indices) {
-            playerFields[i].setEndIconOnClickListener {
-                removePlayerField(i)
-            }
+            playerFields[i].setEndIconOnClickListener { removePlayerField(i) }
         }
     }
 

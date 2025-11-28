@@ -107,21 +107,24 @@ class ArmarioIzqViewModel(
 
                 // 2. Mapear de 'Problem' (BD) a 'Question' (UI)
                 val mappedQuestions = quizProblems.mapNotNull { problem ->
+                    // Extraemos opciones en variable local para asegurar smart-cast / null-check
+                    val opts = problem.opciones
+                    
                     // Validamos que tenga opciones y solución
-                    if (problem.opciones.isNotEmpty() && problem.solucion.isNotEmpty()) {
+                    if (!opts.isNullOrEmpty() && problem.solucion.toString().isNotEmpty()) {
 
                         // --- CAMBIO AQUÍ ---
                         // 1. Convertimos "1", "2", "3"... a Int
-                        val solucionNum = problem.solucion.toIntOrNull()
-                        print(solucionNum)
+                        val solucionNum = problem.solucion.toString().trim().toIntOrNull()
+                        
                         if (solucionNum != null){
                             val correctIndex = solucionNum
 
                             // 3. Verificamos que el índice sea válido para evitar crashes
-                            if (correctIndex >= 0 && correctIndex < problem.opciones.size) {
+                            if (correctIndex >= 0 && correctIndex < opts.size) {
                                 Question(
                                     text = problem.enunciado,
-                                    options = problem.opciones,
+                                    options = opts,
                                     correctOptionIndex = correctIndex
                                 )
                             } else {
@@ -141,7 +144,7 @@ class ArmarioIzqViewModel(
                 questionsList.addAll(mappedQuestions.shuffled())
 
                 // Ajustamos el total necesario para ganar según las preguntas disponibles (máximo 5)
-                TOTAL_QUESTIONS_TO_WIN = if(questionsList.size < 5) questionsList.size else 5
+                TOTAL_QUESTIONS_TO_WIN = if(questionsList.size < 5 && questionsList.isNotEmpty()) questionsList.size else 5
 
             },
             onError = {
