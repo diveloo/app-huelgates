@@ -126,6 +126,7 @@ class PianoViewModel(
     fun onHintClicked() {
         if (!pistaProblema.isNullOrEmpty()) {
             showMessageWithDelay("Pista: $pistaProblema")
+            gameViewModel.applyPenaltyFormulaHint()
         } else {
             showMessageWithDelay("No hay pistas disponibles para este problema.")
         }
@@ -142,6 +143,7 @@ class PianoViewModel(
             _pianoImage.value = R.drawable.piano_partitura
         } else {
             showMessageWithDelay("Melodía incorrecta")
+            gameViewModel.applyPenaltyWrongAnswer()
             inputActual = ""
             _puzzleDisplayText.value = ""
         }
