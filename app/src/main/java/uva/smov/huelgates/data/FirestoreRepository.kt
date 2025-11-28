@@ -7,10 +7,12 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.WriteBatch
+import com.google.firebase.storage.FirebaseStorage
 
 class FirestoreRepository {
 
     private val db = FirebaseFirestore.getInstance()
+    private val storage = FirebaseStorage.getInstance()
 
     fun createGame(templateId: String, teamName: String, integrantes: List<String>,
                    onSuccess: (String) -> Unit, onFailure: (Exception) -> Unit) {
@@ -218,6 +220,26 @@ class FirestoreRepository {
         db.collection("Templates").document(templateId)
             .collection("Problems").document(documentId)
             .delete()
+            .addOnSuccessListener { onComplete(true, null) }
+            .addOnFailureListener { e -> onComplete(false, e) }
+    }
+
+    // Nueva función para borrar imagen de Storage
+    fun deleteImage(imageUrl: String, onComplete: (Boolean, Exception?) -> Unit) {
+        if (imageUrl.isEmpty()) {
+            onComplete(true, null) // No hay nada que borrar
+            return
+        }
+
+        val imageRef = try {
+            storage.getReferenceFromUrl(imageUrl)
+        } catch (e: IllegalArgumentException) {
+            Log.e("FirestoreRepository", "URL de imagen no válida: $imageUrl")
+            onComplete(false, e)
+            return
+        }
+
+        imageRef.delete()
             .addOnSuccessListener { onComplete(true, null) }
             .addOnFailureListener { e -> onComplete(false, e) }
     }
