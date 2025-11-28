@@ -66,7 +66,10 @@ dependencies {
     // 3. Cloud Firestore (Para Templates, Problems, Game)
     implementation("com.google.firebase:firebase-firestore-ktx")
 
-    // 4. Google Play Services (Para el proveedor de seguridad y APIs base)
+    // 4. Firebase Storage
+    implementation("com.google.firebase:firebase-storage-ktx")
+
+    // 5. Google Play Services (Para el proveedor de seguridad y APIs base)
     implementation("com.google.android.gms:play-services-base:18.5.0")
 
     // Si necesitas también Analytics (opcional)

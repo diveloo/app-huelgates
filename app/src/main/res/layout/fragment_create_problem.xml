@@ -214,6 +214,32 @@
                 app:layout_constraintTop_toBottomOf="@+id/options_container_creator"
                 tools:visibility="visible" />
 
+            <!-- INICIO: Contenido para adjuntar imagen -->
+            <Button
+                android:id="@+id/btn_adjuntar_imagen_create"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="24dp"
+                android:text="Adjuntar Imagen"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btn_add_option" />
+
+            <ImageView
+                android:id="@+id/image_preview_create"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_marginTop="16dp"
+                android:scaleType="centerCrop"
+                android:src="@android:drawable/ic_menu_gallery"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btn_adjuntar_imagen_create"
+                tools:visibility="visible" />
+            <!-- FIN: Contenido para adjuntar imagen -->
+
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 
