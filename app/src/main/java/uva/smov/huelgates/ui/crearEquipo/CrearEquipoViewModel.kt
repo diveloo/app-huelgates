@@ -1,3 +1,5 @@
+// Archivo: /app/src/main/java/uva/smov/huelgates/ui/crearEquipo/CrearEquipoViewModel.kt
+
 package uva.smov.huelgates.ui.crearequipo
 
 import android.util.Log
@@ -11,86 +13,49 @@ import uva.smov.huelgates.data.Game
 class CrearEquipoViewModel : ViewModel() {
 
     private val repository = FirestoreRepository()
-    private val auth = FirebaseAuth.getInstance()
 
-    private val _errorText = MutableLiveData<String?>()
-    val errorText: LiveData<String?> = _errorText
+    // Notifica al Fragment que la partida se creó y devuelve el ID
+    private val _gameCreatedEvent = MutableLiveData<String?>()
+    val gameCreatedEvent: LiveData<String?> = _gameCreatedEvent
 
-    private val _navigateToGame = MutableLiveData<String?>() 
-    val navigateToGame: LiveData<String?> = _navigateToGame
-
-    private val _isLoading = MutableLiveData<Boolean>(false)
+    // --- AÑADIDO: LiveData para el estado de carga ---
+    private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
 
-    fun startGame(teamName: String, players: List<String>, templateId: String) {
-        if (validate(teamName, players)) {
-            // Antes de crear, aseguramos que el usuario esté autenticado (anónimamente)
-            ensureAuthenticated {
-                createGameInFirestore(teamName, players, templateId)
-            }
-        }
-    }
+    // --- AÑADIDO: LiveData para manejar errores ---
+    private val _error = MutableLiveData<String?>()
+    val error: LiveData<String?> = _error
 
-    private fun validate(teamName: String, players: List<String>): Boolean {
-        if (teamName.isBlank()) {
-            _errorText.value = "Debes introducir un nombre de equipo."
-            return false
+    /**
+     * CORREGIDO: La función ahora acepta la lista de integrantes.
+     */
+    fun crearNuevaPartida(templateId: String, nombreEquipo: String, integrantes: List<String>) {
+        if (nombreEquipo.isBlank()) {
+            _error.value = "El nombre del equipo no puede estar vacío."
+            return
         }
-        val validPlayers = players.filter { it.isNotBlank() }
-        if (validPlayers.isEmpty()) {
-            _errorText.value = "El equipo debe tener al menos un jugador."
-            return false
-        }
-        return true
-    }
 
-    private fun ensureAuthenticated(onSuccess: () -> Unit) {
-        if (auth.currentUser != null) {
-            onSuccess()
-        } else {
-            _isLoading.value = true
-            auth.signInAnonymously()
-                .addOnSuccessListener {
-                    onSuccess()
-                }
-                .addOnFailureListener { e ->
-                    _isLoading.value = false
-                    _errorText.value = "Error de autenticación: ${e.message}"
-                }
-        }
-    }
+        _isLoading.value = true // Inicia la carga
 
-    private fun createGameInFirestore(teamName: String, players: List<String>, templateId: String) {
-        _isLoading.value = true
-        
-        val validPlayers = players.filter { it.isNotBlank() }
-        
-        // Obtenemos el ID del usuario anónimo actual (ya NO asignamos userId)
-        // El campo userId se eliminó de Game.kt porque las reglas no lo exigen.
-        
-        val newGame = Game(
-            templateId = templateId,
-            nombreEquipo = teamName,
-            integrantes = validPlayers
-        )
-
-        repository.createGame(newGame, 
-            onSuccess = { gameId ->
-                _isLoading.value = false
-                _navigateToGame.value = gameId
+        repository.createGame(templateId, nombreEquipo, integrantes,
+            onSuccess = { newGameId ->
+                _isLoading.value = false // Finaliza la carga
+                _gameCreatedEvent.value = newGameId // ¡Éxito!
             },
-            onFailure = { e ->
-                _isLoading.value = false
-                _errorText.value = "Error al crear la partida: ${e.message}"
+            onFailure = { exception ->
+                _isLoading.value = false // Finaliza la carga
+                _error.value = "Error al crear la partida: ${exception.message}"
             }
         )
     }
-    
-    fun onErrorShown() {
-        _errorText.value = null
+
+    // Resetea el evento para que no se dispare de nuevo (ej. al girar pantalla)
+    fun onGameCreationHandled() {
+        _gameCreatedEvent.value = null
     }
-    
-    fun onNavigationHandled() {
-        _navigateToGame.value = null
+
+    // --- AÑADIDO: Método para resetear el error una vez mostrado ---
+    fun onErrorHandled() {
+        _error.value = null
     }
 }
