@@ -7,10 +7,10 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import uva.smov.huelgates.R
-import uva.smov.huelgates.data.Game
+import uva.smov.huelgates.data.RankedGame
 import uva.smov.huelgates.databinding.ItemRankingBinding
 
-class RankingAdapter : ListAdapter<Game, RankingAdapter.RankingViewHolder>(GameDiffCallback()) {
+class RankingAdapter : ListAdapter<RankedGame, RankingAdapter.RankingViewHolder>(RankedGameDiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RankingViewHolder {
         val binding = ItemRankingBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -18,37 +18,40 @@ class RankingAdapter : ListAdapter<Game, RankingAdapter.RankingViewHolder>(GameD
     }
 
     override fun onBindViewHolder(holder: RankingViewHolder, position: Int) {
-        val game = getItem(position)
-        holder.bind(game, position)
+        val rankedGame = getItem(position)
+        holder.bind(rankedGame)
     }
 
     inner class RankingViewHolder(private val binding: ItemRankingBinding) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(game: Game, position: Int) {
+        fun bind(rankedGame: RankedGame) {
             val context = binding.root.context
+            val game = rankedGame.game
 
-            // Asignar datos a las vistas
+            // Asignamos los textos
             binding.tvTeamName.text = game.nombreEquipo
-            binding.tvPosition.text = "${position + 1}º"
+            binding.tvPosition.text = "${rankedGame.rank}º"
             binding.tvScore.text = "${game.puntuacion.toInt()}\nptos"
 
-            // --- Lógica para aplicar colores según la posición ---
-            val positionColor = when (position) {
-                0 -> R.color.ranking_gold // 1er puesto
-                1 -> R.color.ranking_silver // 2º puesto
-                2 -> R.color.ranking_bronze // 3er puesto
-                else -> R.color.ranking_default // Resto de puestos
+            // --- CORRECCIÓN DE COLORES ---
+            // Ahora usamos el 'rank' calculado.
+            // Si hay cinco equipos con rango 1, el 'when' coincidirá con 1 para todos ellos.
+            val positionColor = when (rankedGame.rank) {
+                1 -> R.color.ranking_gold   // Todos los 1º -> Dorado
+                2 -> R.color.ranking_silver // Todos los 2º -> Plateado
+                3 -> R.color.ranking_bronze // Todos los 3º -> Bronce
+                else -> R.color.ranking_default // Del 4º en adelante -> Marrón
             }
 
             binding.tvPosition.setTextColor(ContextCompat.getColor(context, positionColor))
         }
     }
 
-    class GameDiffCallback : DiffUtil.ItemCallback<Game>() {
-        override fun areItemsTheSame(oldItem: Game, newItem: Game): Boolean {
-            return oldItem.gameId == newItem.gameId
+    class RankedGameDiffCallback : DiffUtil.ItemCallback<RankedGame>() {
+        override fun areItemsTheSame(oldItem: RankedGame, newItem: RankedGame): Boolean {
+            return oldItem.game.gameId == newItem.game.gameId
         }
 
-        override fun areContentsTheSame(oldItem: Game, newItem: Game): Boolean {
+        override fun areContentsTheSame(oldItem: RankedGame, newItem: RankedGame): Boolean {
             return oldItem == newItem
         }
     }
