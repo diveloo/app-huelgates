@@ -74,6 +74,10 @@ class CaminoViewModel(
         _navigationEvent.value = CaminoNavigationEvent.ToPasillo
     }
 
+    fun onHintRequested() {
+        gameViewModel.applyPenaltyLocationHint()
+    }
+
     // ★ Función auxiliar privada para decidir el texto de la pista
     private fun updateHintText(hasShovel: Boolean) {
         if (hasShovel) {

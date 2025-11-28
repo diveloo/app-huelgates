@@ -1,3 +1,5 @@
+// Archivo: /app/src/main/java/uva/smov/huelgates/ui/salaCapitular/SalaCapitularFragment.kt
+
 package uva.smov.huelgates.ui.salaCapitular
 
 import android.app.AlertDialog
@@ -13,7 +15,6 @@ import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentSalaCapitularBinding
-// 1. IMPORTANTE: Importamos GameViewModel en lugar de InventoryViewModel para los datos
 import uva.smov.huelgates.ui.GameViewModel
 
 class SalaCapitularFragment : Fragment() {
@@ -22,11 +23,12 @@ class SalaCapitularFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val locationViewModel: LocationViewModel by activityViewModels()
-
-    // 2. CAMBIO: Usamos GameViewModel para acceder al inventario global
     private val gameViewModel: GameViewModel by activityViewModels()
 
-    private val viewModel: SalaCapitularViewModel by viewModels()
+    // Se usa la nueva Factory para crear el ViewModel.
+    private val viewModel: SalaCapitularViewModel by viewModels {
+        SalaCapitularViewModelFactory(gameViewModel)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -41,23 +43,26 @@ class SalaCapitularFragment : Fragment() {
 
         // --- Lógica de Pistas ---
 
-        // 3. CAMBIO: Observamos 'inventoryItems' desde gameViewModel
+        // Se observa el inventario para saber qué pista mostrar (sin cambios).
         gameViewModel.inventoryItems.observe(viewLifecycleOwner) { items ->
-            // items es un Set<String>, lo pasamos tal cual
-            viewModel.checkHints(items as Set<String>)
+            viewModel.checkHints(items)
         }
 
-        // 2. Observamos si hay pista disponible
+        // Se observa si hay una pista disponible para mostrar el botón (sin cambios).
         viewModel.hintText.observe(viewLifecycleOwner) { hint ->
             binding.btnHintSalaCapitular.isVisible = hint.isNotEmpty()
         }
 
-        // 3. Click en el botón de pista
+        // Se modifica el listener del botón de pista.
         binding.btnHintSalaCapitular.setOnClickListener {
+            // 1. Primero, se aplica la penalización.
+            viewModel.onHintRequested()
+
+            // 2. Después, se muestra la pista al usuario.
             showHintDialog()
         }
 
-        // -------------------------
+        // --- Resto del código (sin cambios) ---
 
         // Centrar imagen
         binding.horizontalScrollViewCapitular.post {

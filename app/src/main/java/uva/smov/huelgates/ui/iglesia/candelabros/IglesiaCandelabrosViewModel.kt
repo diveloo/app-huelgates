@@ -193,6 +193,7 @@ class CandelabrosViewModel(
                 loadQuestion()
             }
         } else {
+            gameViewModel.applyPenaltyWrongAnswer()
             showMessageWithDelay("Incorrecto. ¡Debes empezar de nuevo!")
             restartQuiz()
         }

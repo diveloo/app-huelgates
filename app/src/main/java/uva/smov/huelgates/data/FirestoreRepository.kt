@@ -295,4 +295,61 @@ class FirestoreRepository {
                 onError(exception)
             }
     }
+
+    /**
+     * Actualiza la puntuación y/o un contador de pistas de forma atómica.
+     * Es la función que se usará durante la partida para sumar y restar puntos.
+     */
+    fun updateScoreAndHintCount(gameId: String, scoreChange: Double, hintField: String? = null) {
+        val gameRef = db.collection("Game").document(gameId)
+        val updates = mutableMapOf<String, Any>()
+
+        // FieldValue.increment es la forma segura de sumar/restar valores en Firestore.
+        updates["puntuacion"] = FieldValue.increment(scoreChange)
+
+        // Si se usó una pista, también incrementamos su contador.
+        if (hintField != null) {
+            updates[hintField] = FieldValue.increment(1)
+        }
+
+        gameRef.update(updates).addOnFailureListener { e ->
+            Log.e("FirestoreRepo", "Error al actualizar puntuación para gameId: $gameId", e)
+        }
+    }
+
+    /**
+     * Guarda los datos finales cuando una partida termina con victoria.
+     * Establece la puntuación y el tiempo final de forma explícita.
+     */
+    fun finalizeGameWin(gameId: String, finalScore: Double, timeInSeconds: Int) {
+        val gameRef = db.collection("Game").document(gameId)
+        val finalData = mapOf(
+            "puntuacion" to finalScore,
+            "tiempoEmpleadoSeg" to timeInSeconds
+        )
+
+        gameRef.update(finalData).addOnFailureListener { e ->
+            Log.e("FirestoreRepo", "Error al finalizar la partida para gameId: $gameId", e)
+        }
+    }
+
+    /**
+     * Obtiene un juego específico por su ID.
+     * Necesario para mostrar las estadísticas detalladas en el Game Over.
+     */
+    fun getGameById(gameId: String, onSuccess: (Game?) -> Unit, onFailure: (Exception) -> Unit) {
+        db.collection("Game").document(gameId)
+            .get()
+            .addOnSuccessListener { document ->
+                if (document != null && document.exists()) {
+                    val game = document.toObject(Game::class.java)
+                    onSuccess(game)
+                } else {
+                    onSuccess(null)
+                }
+            }
+            .addOnFailureListener { e ->
+                onFailure(e)
+            }
+    }
 }

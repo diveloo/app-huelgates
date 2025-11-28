@@ -91,6 +91,7 @@ class IglesiaFragment : Fragment() {
 
         // ★ Listener para el botón de pista
         binding.btnHintIglesia.setOnClickListener {
+            viewModel.onHintRequested()
             showHintDialog()
         }
     }

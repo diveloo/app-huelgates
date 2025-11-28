@@ -83,6 +83,7 @@ class ClaustroFragment : Fragment() {
         
         // ★ Listener del Botón de Pista
         binding.btnHintClaustro.setOnClickListener {
+            viewModel.onHintRequested()
             showHintDialog()
         }
     }

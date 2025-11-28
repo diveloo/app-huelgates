@@ -191,7 +191,16 @@
             android:id="@+id/nav_sala_sepulcro"
             android:name="uva.smov.huelgates.ui.sepulcro.SepulcroFragment"
             android:label="SalaSepulcroFragment"
-            tools:layout="@layout/fragment_sala_sepulcro" />
+            tools:layout="@layout/fragment_sala_sepulcro">
+
+            <!-- ESTA ES LA ACCIÓN QUE NECESITAS PEGAR: -->
+            <action
+                android:id="@+id/action_sepulcro_to_gameOver"
+                app:destination="@id/nav_game_over"
+                app:popUpTo="@id/nav_claustro"
+                app:popUpToInclusive="true" />
+            <!-- El popUpTo ayuda a limpiar la pila de pantallas anteriores -->
+        </fragment>
 
         <fragment
             android:id="@+id/nav_silla"
@@ -312,6 +321,12 @@
         android:name="uva.smov.huelgates.ui.claustro.ClaustroSinCajaFragment"
         android:label="ClaustroSinCajaFragment"
         tools:layout="@layout/fragment_claustro_sin_caja" />
+
+    <fragment
+        android:id="@+id/nav_game_over"
+        android:name="uva.smov.huelgates.ui.GameOverFragment"
+        android:label="Fin del Juego"
+        tools:layout="@layout/fragment_game_over" />
 
 
 </navigation>

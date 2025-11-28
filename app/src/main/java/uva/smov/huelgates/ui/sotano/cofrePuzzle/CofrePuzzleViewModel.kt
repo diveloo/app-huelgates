@@ -112,6 +112,7 @@ class CofrePuzzleViewModel(
             _messageEvent.value = "¡Código correcto! El cofre se ha abierto."
             checkInitialState()
         } else {
+            gameViewModel.applyPenaltyWrongAnswer()
             _soundEvent.value = R.raw.puerta_cerrada
             _messageEvent.value = "Código incorrecto. Revisa tus cálculos."
         }
@@ -119,6 +120,7 @@ class CofrePuzzleViewModel(
 
     fun onHintClicked() {
         if (!pistaProblema.isNullOrEmpty()) {
+            gameViewModel.applyPenaltyFormulaHint()
             _messageEvent.value = "Pista: $pistaProblema"
         } else {
             _messageEvent.value = "No hay pistas disponibles."
