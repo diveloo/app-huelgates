@@ -15,7 +15,7 @@
         android:clickable="true"
         android:focusable="true"
         android:contentDescription="Partitura del piano"
-        android:scaleType="centerCrop"
+        android:scaleType="fitCenter"
         android:src="@drawable/piano_vacio"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
