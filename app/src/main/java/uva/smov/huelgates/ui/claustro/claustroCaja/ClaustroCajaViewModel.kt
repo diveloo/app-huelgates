@@ -1,6 +1,7 @@
+// Archivo: /app/src/main/java/uva/smov/huelgates/ui/claustro/claustroCaja/ClaustroCajaViewModel.kt
+
 package uva.smov.huelgates.ui.claustro.claustroCaja
 
-import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -10,11 +11,10 @@ import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.data.ProblemOrder
 import uva.smov.huelgates.ui.GameViewModel
-import uva.smov.huelgates.ui.SoundManager
 
 class ClaustroCajaViewModel(
-    private val gameViewModel: GameViewModel,
-    private val repository: FirestoreRepository // 1. Inyectamos el repositorio
+    private val gameViewModel: GameViewModel, // Ya tenemos acceso al GameViewModel
+    private val repository: FirestoreRepository
 ) : ViewModel() {
 
     // --- LiveData Visuales existentes ---
@@ -135,24 +135,32 @@ class ClaustroCajaViewModel(
         )
     }
 
+    // --- ACCIÓN MODIFICADA ---
     fun onGemaClicked() {
+        // <<-- PUNTUACIÓN (YA FUNCIONA): `addItem` suma puntos si es una gema -->>
         gameViewModel.addItem("GEMA_AZUL")
         _soundEvent.value = R.raw.item_pickup
         showMessageWithDelay("Has conseguido la Gema Azul")
         checkInitialState()
     }
 
+    // --- ACCIÓN MODIFICADA ---
     fun onHintClicked() {
         if (!pistaProblema.isNullOrEmpty()) {
+            // <<-- 1. APLICAMOS LA PENALIZACIÓN POR PISTA -->>
+            gameViewModel.applyPenaltyFormulaHint()
+
+            // Mostramos la pista al usuario
             showMessageWithDelay("Pista: $pistaProblema")
         } else {
             showMessageWithDelay("No hay pistas disponibles.")
         }
     }
 
-    // --- LÓGICA DEL PUZZLE ---
+    // --- LÓGICA DEL PUZZLE MODIFICADA ---
     fun onPuzzleSubmitClicked(code: String) {
         if (code == correctCode) {
+            // Acción si el código es correcto
             gameViewModel.setClaustroPuzzleSolved(true)
             _showPuzzle.value = false
             _isHintAvailable.value = false
@@ -160,7 +168,11 @@ class ClaustroCajaViewModel(
             _messageEvent.value = "¡El cofre se ha abierto!"
             checkInitialState()
         } else {
-            showMessageWithDelay("Código incorrecto")
+            // Acción si el código es incorrecto
+            showMessageWithDelay("Código incorrecto. ¡Has perdido puntos!")
+
+            // <<-- 2. APLICAMOS LA PENALIZACIÓN POR RESPUESTA INCORRECTA -->>
+            gameViewModel.applyPenaltyWrongAnswer()
         }
     }
 
