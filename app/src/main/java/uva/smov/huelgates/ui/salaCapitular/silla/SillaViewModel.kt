@@ -26,16 +26,25 @@ class SillaViewModel(
 
     // --- INICIALIZACIÓN ---
     fun checkInitialState() {
-        // Si NO tenemos la llave en el inventario, mostramos la llave en la escena (true)
-        // Si YA la tenemos, la ocultamos (false)
+        // CAMBIO: Comprobamos si la tiene actualmente O si ya la gastó
         val hasKey = gameViewModel.hasItem("LLAVE")
-        _showKeyInScene.value = !hasKey
+        val consumedKey = gameViewModel.hasConsumedItem("LLAVE")
+
+        val yaEncontrada = hasKey || consumedKey
+
+        // Si NO la tenemos y NO la hemos gastado, la mostramos.
+        // Si ya la tenemos o ya la usamos, la ocultamos.
+        _showKeyInScene.value = !yaEncontrada
     }
 
     // --- ACCIONES DE USUARIO ---
 
     fun onCogerLlaveClicked() {
-        if (!gameViewModel.hasItem("LLAVE")) {
+        // Doble comprobación de seguridad
+        val hasKey = gameViewModel.hasItem("LLAVE")
+        val consumedKey = gameViewModel.hasConsumedItem("LLAVE")
+
+        if (!hasKey && !consumedKey) {
             // 1. Añadir al inventario global
             gameViewModel.addItem("LLAVE")
 

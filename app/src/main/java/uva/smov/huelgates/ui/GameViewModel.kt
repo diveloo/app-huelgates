@@ -182,6 +182,10 @@ class GameViewModel : ViewModel() {
         return _selectedItem.value == itemId
     }
 
+    fun hasConsumedItem(itemId: String): Boolean {
+        return _consumedItems.value?.contains(itemId) == true
+    }
+
     fun addItem(itemId: String) {
         val currentItems = _inventoryItems.value.orEmpty().toMutableSet()
         if (currentItems.add(itemId)) {

@@ -34,18 +34,22 @@ class CajonIzquierdoViewModel(
 
     // --- INICIALIZACIÓN ---
     fun checkInitialState() {
-        val yaRecogida = gameViewModel.hasItem("PARTITURA")
+        // CAMBIO: Comprobamos si la tiene actualmente O si ya la gastó
+        val hasPartitura = gameViewModel.hasItem("PARTITURA")
+        val consumedPartitura = gameViewModel.hasConsumedItem("PARTITURA")
+
+        val yaRecogida = hasPartitura || consumedPartitura
 
         if (yaRecogida) {
-            // Si ya la tenemos, el cajón aparece abierto y vacío (o como prefieras)
+            // Si ya la recogimos alguna vez, el cajón aparece abierto y vacío
             estadoLocal = 2
             _cajonImage.value = R.drawable.cajon_pasillo_vacio
             _isButtonAbrirEnabled.value = false
             _showPartituraButton.value = false
         } else {
-            // Si no la tenemos, el cajón empieza cerrado
+            // Si no la hemos tocado nunca, el cajón empieza cerrado
             estadoLocal = 0
-            _cajonImage.value = R.drawable.cajon_pasillo_izq // Asegúrate de tener esta imagen o usar la default
+            _cajonImage.value = R.drawable.cajon_pasillo_izq
             _isButtonAbrirEnabled.value = true
             _showPartituraButton.value = false
         }
@@ -66,7 +70,11 @@ class CajonIzquierdoViewModel(
     }
 
     fun onCogerPartituraClicked() {
-        if (estadoLocal == 1) {
+        // CAMBIO: Doble comprobación de seguridad
+        val hasPartitura = gameViewModel.hasItem("PARTITURA")
+        val consumedPartitura = gameViewModel.hasConsumedItem("PARTITURA")
+
+        if (estadoLocal == 1 && !hasPartitura && !consumedPartitura) {
             // Coger partitura
             estadoLocal = 2
 

@@ -36,14 +36,18 @@ class CaminoViewModel(
 
     // --- Lógica de Inicialización ---
     fun checkInitialState() {
-        // El ViewModel consulta directamente si tenemos la pala
+        // CAMBIO: Consultamos si la tiene O si ya la ha usado (consumido)
         val hasShovel = gameViewModel.hasItem("PALA")
+        val consumedShovel = gameViewModel.hasConsumedItem("PALA")
 
-        // 1. Si YA la tenemos, NO mostramos la pala en la escena (false)
-        _showShovelInScene.value = !hasShovel
+        // Consideramos que "ya la encontró" si la tiene o la gastó
+        val isShovelFound = hasShovel || consumedShovel
 
-        // 2. ★ Actualizamos la pista inicial según si tenemos la pala o no
-        updateHintText(hasShovel)
+        // 1. Si YA la tenemos o la usamos, NO mostramos la pala en la escena
+        _showShovelInScene.value = !isShovelFound
+
+        // 2. ★ Actualizamos la pista inicial según si ya hemos lidiado con la pala
+        updateHintText(isShovelFound)
     }
 
     // --- Acciones de Usuario ---
@@ -54,8 +58,11 @@ class CaminoViewModel(
     }
 
     fun onCarretillaClicked() {
-        // Comprobamos internamente
-        if (!gameViewModel.hasItem("PALA")) {
+        // CAMBIO: Comprobamos también si está consumida para evitar bugs
+        val hasShovel = gameViewModel.hasItem("PALA")
+        val consumedShovel = gameViewModel.hasConsumedItem("PALA")
+
+        if (!hasShovel && !consumedShovel) {
             // 1. Añadir al inventario global
             gameViewModel.addItem("PALA")
 
@@ -79,8 +86,8 @@ class CaminoViewModel(
     }
 
     // ★ Función auxiliar privada para decidir el texto de la pista
-    private fun updateHintText(hasShovel: Boolean) {
-        if (hasShovel) {
+    private fun updateHintText(isShovelFound: Boolean) {
+        if (isShovelFound) {
             _hintText.value = "Sigue la senda del camino..."
         } else {
             _hintText.value = "Revisa la carretilla"

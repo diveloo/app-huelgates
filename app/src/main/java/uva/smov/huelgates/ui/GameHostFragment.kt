@@ -253,7 +253,7 @@ class GameHostFragment : Fragment() {
                 val isManagementTab = when (destination.id) {
                     R.id.nav_inventory -> true
                     R.id.nav_map -> true
-                    R.id.nav_stats_final -> true // Asegúrate de usar el ID correcto de tu grafo
+                    R.id.nav_stats -> true // Asegúrate de usar el ID correcto de tu grafo
                     else -> false
                 }
 

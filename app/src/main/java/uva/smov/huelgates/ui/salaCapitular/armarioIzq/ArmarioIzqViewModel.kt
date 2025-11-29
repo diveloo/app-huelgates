@@ -8,7 +8,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
 import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
-import uva.smov.huelgates.data.Problem // Asegúrate de importar tu modelo
+import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.data.ProblemOrder
 import uva.smov.huelgates.ui.GameViewModel
 
@@ -23,7 +23,7 @@ class ArmarioIzqViewModel(
     private val gameViewModel: GameViewModel
 ) : ViewModel() {
 
-    private val repository = FirestoreRepository() // Instanciamos repositorio
+    private val repository = FirestoreRepository()
 
     // --- LIVEDATA (Estados Visuales) ---
     private val _backgroundImage = MutableLiveData<Int>()
@@ -57,28 +57,36 @@ class ArmarioIzqViewModel(
     val navigateBack: LiveData<Boolean> = _navigateBack
 
     // --- LÓGICA INTERNA ---
-    private var TOTAL_QUESTIONS_TO_WIN = 5 // Se actualizará según lo que bajemos de la BD
+    private var TOTAL_QUESTIONS_TO_WIN = 5
     private var currentQuestionIndex = 0
     private var correctAnswersCount = 0
 
     // 0: Cerrado, 1: Abierto(Alicates), 2: Vacío
     private var estadoCofre = 0
 
-    // AHORA LA LISTA ES MUTABLE Y VACÍA AL INICIO
     private var questionsList: MutableList<Question> = mutableListOf()
 
     // --- INICIALIZACIÓN ---
     fun checkInitialState() {
+        // CAMBIO IMPORTANTE: Comprobar si los tiene O si ya los gastó
         val hasAlicates = gameViewModel.hasItem("ALICATES")
+        val consumedAlicates = gameViewModel.hasConsumedItem("ALICATES")
+
+        // Si los tiene en el inventario o ya están en la lista de consumidos...
+        val yaRecogidos = hasAlicates || consumedAlicates
+
         val isQuizSolved = gameViewModel.isArmarioQuizSolved.value == true
 
-        if (hasAlicates) {
+        if (yaRecogidos) {
+            // CASO 1: Ya los cogimos (o usamos). El cofre está abierto y VACÍO.
             estadoCofre = 2
             _backgroundImage.value = R.drawable.cofre_alicates_vacio
         } else if (isQuizSolved) {
+            // CASO 2: Puzzle resuelto pero NO cogidos. El cofre está abierto con ALICATES.
             estadoCofre = 1
             _backgroundImage.value = R.drawable.cofre_alicates_abierto
         } else {
+            // CASO 3: Puzzle no resuelto. Cofre CERRADO.
             estadoCofre = 0
             _backgroundImage.value = R.drawable.cofre_alicates_cerrado
 
@@ -92,7 +100,7 @@ class ArmarioIzqViewModel(
         _isBackVisible.value = true
     }
 
-    // --- CARGA DE DATOS (MODIFICADO) ---
+    // --- CARGA DE DATOS (Sin cambios funcionales importantes, solo mantenemos tu lógica) ---
     private fun loadQuestionsFromGame() {
         _isLoading.value = true
         val gameId = gameViewModel.currentGameId.value
@@ -110,52 +118,31 @@ class ArmarioIzqViewModel(
                     return@getGameById
                 }
 
-                // 1. Filtrar solo los problemas de Orden 5
                 val quizProblems = game.problems.filter { it.ordenInt == ProblemOrder.CAPITULAR.id }
 
-                // 2. Mapear de 'Problem' (BD) a 'Question' (UI)
                 val mappedQuestions = quizProblems.mapNotNull { problem ->
-                    // Extraemos opciones en variable local para asegurar smart-cast / null-check
                     val opts = problem.opciones
-                    
-                    // Validamos que tenga opciones y solución
                     if (!opts.isNullOrEmpty() && problem.solucion.toString().isNotEmpty()) {
-
-                        // --- CAMBIO AQUÍ ---
-                        // 1. Convertimos "1", "2", "3"... a Int
                         val solucionNum = problem.solucion.toString().trim().toIntOrNull()
-                        
                         if (solucionNum != null){
                             val correctIndex = solucionNum
-
-                            // 3. Verificamos que el índice sea válido para evitar crashes
                             if (correctIndex >= 0 && correctIndex < opts.size) {
                                 Question(
                                     text = problem.enunciado,
                                     options = opts,
                                     correctOptionIndex = correctIndex
                                 )
-                            } else {
-                                null // El número de solución se sale del rango de opciones
-                            }
-                        } else {
-                            null // La solución no era un número válido
-                        }
-                    } else {
-                        null
-                    }
+                            } else { null }
+                        } else { null }
+                    } else { null }
                 }
 
-
-                // 3. Actualizar lista y barajar preguntas para que no salgan siempre igual
                 questionsList.clear()
                 questionsList.addAll(mappedQuestions.shuffled())
 
-                // Ajustamos el total necesario para ganar según las preguntas disponibles (máximo 5)
                 TOTAL_QUESTIONS_TO_WIN = if(questionsList.size < 5 && questionsList.isNotEmpty()) questionsList.size else 5
-
             },
-            onFailure = { // <-- CORREGIDO
+            onFailure = {
                 _isLoading.value = false
                 _messageEvent.value = "Error cargando preguntas. Revisa tu conexión."
             }
@@ -170,7 +157,7 @@ class ArmarioIzqViewModel(
                     startQuiz()
                 } else {
                     _messageEvent.value = "Cargando preguntas..."
-                    loadQuestionsFromGame() // Reintentar carga si falló
+                    loadQuestionsFromGame()
                 }
             }
             1 -> pickUpAlicates()
@@ -178,15 +165,22 @@ class ArmarioIzqViewModel(
         }
     }
 
-    // --- RESTO DE LÓGICA IGUAL ---
     private fun pickUpAlicates() {
-        gameViewModel.addItem("ALICATES")
-        estadoCofre = 2
-        _backgroundImage.value = R.drawable.cofre_alicates_vacio
-        _messageEvent.value = "Has recogido unos ALICATES"
-        _soundEvent.value = R.raw.item_pickup
+        // CAMBIO: Doble comprobación por seguridad
+        val hasAlicates = gameViewModel.hasItem("ALICATES")
+        val consumedAlicates = gameViewModel.hasConsumedItem("ALICATES")
+
+        if (!hasAlicates && !consumedAlicates) {
+            gameViewModel.addItem("ALICATES")
+
+            estadoCofre = 2
+            _backgroundImage.value = R.drawable.cofre_alicates_vacio
+            _messageEvent.value = "Has recogido unos ALICATES" // O "CIZALLA"
+            _soundEvent.value = R.raw.item_pickup
+        }
     }
 
+    // --- LÓGICA DEL QUIZ (Sin cambios) ---
     private fun startQuiz() {
         _isQuizVisible.value = true
         _isBackVisible.value = false
@@ -197,30 +191,24 @@ class ArmarioIzqViewModel(
 
     private fun loadQuestion() {
         if (questionsList.isEmpty()) return
-
         if (currentQuestionIndex >= questionsList.size) currentQuestionIndex = 0
-
         _currentQuestion.value = questionsList[currentQuestionIndex]
         _progressText.value = "Pregunta ${correctAnswersCount + 1}/$TOTAL_QUESTIONS_TO_WIN"
     }
 
     fun onAnswerSelected(selectedIndex: Int) {
         if (questionsList.isEmpty()) return
-
         val currentQ = questionsList[currentQuestionIndex]
 
         if (selectedIndex == currentQ.correctOptionIndex) {
-            // ACIERTO
             correctAnswersCount++
-            currentQuestionIndex++ // Pasamos a la siguiente pregunta de la lista
-
+            currentQuestionIndex++
             if (correctAnswersCount >= TOTAL_QUESTIONS_TO_WIN) {
                 onVictory()
             } else {
                 loadQuestion()
             }
         } else {
-            // FALLO
             gameViewModel.applyPenaltyWrongAnswer()
             _messageEvent.value = "Incorrecto. ¡Debes empezar de nuevo!"
             _soundEvent.value = R.raw.puerta_cerrada
@@ -229,20 +217,22 @@ class ArmarioIzqViewModel(
     }
 
     private fun restartQuiz() {
-        // Barajamos de nuevo al reiniciar para que no se aprendan el orden de memoria
         questionsList.shuffle()
         currentQuestionIndex = 0
         correctAnswersCount = 0
         loadQuestion()
     }
 
-    // ... (Resto de funciones onVictory, onCloseQuizClicked, onBackClicked, etc. iguales) ...
     private fun onVictory() {
         _isQuizVisible.value = false
         _isBackVisible.value = true
         gameViewModel.setArmarioQuizSolved(true)
+
+        // Tras ganar, mostramos el cofre abierto con los alicates (estado 1)
+        // (Salvo que ya los tuviéramos, pero eso lo gestiona checkInitialState al volver)
         estadoCofre = 1
         _backgroundImage.value = R.drawable.cofre_alicates_abierto
+
         _messageEvent.value = "¡Has abierto el cofre!"
         _soundEvent.value = R.raw.abrir_monasterio
     }
@@ -260,6 +250,7 @@ class ArmarioIzqViewModel(
     fun onSoundHandled() { _soundEvent.value = null }
     fun onNavigationHandled() { _navigateBack.value = false }
 }
+
 class ArmarioIzqViewModelFactory(
     private val gameViewModel: GameViewModel
 ) : ViewModelProvider.Factory {
