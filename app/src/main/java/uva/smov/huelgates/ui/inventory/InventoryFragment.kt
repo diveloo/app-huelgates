@@ -1,12 +1,16 @@
 package uva.smov.huelgates.ui.inventory
 
+import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
+import android.graphics.PorterDuff
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.viewModels
 import uva.smov.huelgates.databinding.FragmentInventoryBinding
 import uva.smov.huelgates.ui.GameViewModel
 
@@ -15,11 +19,8 @@ class InventoryFragment : Fragment() {
     private var _binding: FragmentInventoryBinding? = null
     private val binding get() = _binding!!
 
-    // 1. Estado Global (Datos crudos)
+    // Estado Global (Datos crudos)
     private val gameViewModel: GameViewModel by activityViewModels()
-
-    // 2. Lógica de Presentación
-    private val viewModel: InventoryViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -32,62 +33,74 @@ class InventoryFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Observamos los cambios en el inventario global
-        gameViewModel.inventoryItems.observe(viewLifecycleOwner) { items ->
+        // Observamos AMBAS listas
+        gameViewModel.inventoryItems.observe(viewLifecycleOwner) {
+            refreshInventoryUI()
+        }
 
-            // ==================================================
-            // 1. ACTUALIZAR ÚTILES (Incluida la LLAVE)
-            // ==================================================
+        gameViewModel.consumedItems.observe(viewLifecycleOwner) {
+            refreshInventoryUI()
+        }
+    }
 
-            // PALA
-            val palaRes = viewModel.getPalaImageResource(items)
-            if (palaRes != null) binding.itemPala.setImageResource(palaRes)
-            else binding.itemPala.setImageDrawable(null)
+    private fun refreshInventoryUI() {
+        val currentItems = gameViewModel.inventoryItems.value ?: emptySet()
+        val consumedItems = gameViewModel.consumedItems.value ?: emptySet()
 
-            // LLAVE (¡ESTA ES LA QUE FALTABA!)
-            val llaveRes = viewModel.getLlaveImageResource(items)
-            if (llaveRes != null) binding.itemLlave.setImageResource(llaveRes)
-            else binding.itemLlave.setImageDrawable(null)
+        // 1. ÚTILES
+        updateItemView(binding.itemPala, "PALA", currentItems, consumedItems)
+        updateItemView(binding.itemLlave, "LLAVE", currentItems, consumedItems)
+        updateItemView(binding.itemPartitura, "PARTITURA", currentItems, consumedItems)
+        updateItemView(binding.itemLinterna, "LINTERNA", currentItems, consumedItems)
+        updateItemView(binding.itemAlicates, "ALICATES", currentItems, consumedItems)
 
-            // PARTITURA
-            val partituraRes = viewModel.getPartituraImageResource(items)
-            if (partituraRes != null) binding.itemPartitura.setImageResource(partituraRes)
-            else binding.itemPartitura.setImageDrawable(null)
+        // 2. GEMAS
+        updateItemView(binding.itemGemaRoja, "GEMA_ROJA", currentItems, consumedItems)
+        updateItemView(binding.itemGemaAzul, "GEMA_AZUL", currentItems, consumedItems)
+        updateItemView(binding.itemGemaMorada, "GEMA_MORADA", currentItems, consumedItems)
+        updateItemView(binding.itemGemaNaranja, "GEMA_NARANJA", currentItems, consumedItems)
+        updateItemView(binding.itemGemaVerde, "GEMA_VERDE", currentItems, consumedItems)
+    }
 
-            // LINTERNA
-            val linternaRes = viewModel.getLinternaImageResource(items)
-            if (linternaRes != null) binding.itemLinterna.setImageResource(linternaRes)
-            else binding.itemLinterna.setImageDrawable(null)
+    /**
+     * Función auxiliar para manejar los 3 ESTADOS visuales:
+     * 1. EN INVENTARIO -> Color Original
+     * 2. CONSUMIDO -> Blanco y Negro (Escala de grises)
+     * 3. NO ENCONTRADO -> Silueta Negra
+     */
+    private fun updateItemView(
+        imageView: ImageView,
+        itemId: String,
+        inventory: Set<String>,
+        consumed: Set<String>
+    ) {
+        when {
+            // ESTADO 1: LO TENGO (Activo y a color)
+            inventory.contains(itemId) -> {
+                imageView.clearColorFilter() // Quitamos filtros
+                imageView.alpha = 1.0f       // Opacidad total
+            }
 
-            // ALICATES
-            val alicatesRes = viewModel.getAlicatesImageResource(items)
-            if (alicatesRes != null) binding.itemAlicates.setImageResource(alicatesRes)
-            else binding.itemAlicates.setImageDrawable(null)
+            // ESTADO 2: YA LO USÉ (Historial - Blanco y Negro)
+            consumed.contains(itemId) -> {
+                // Creamos una matriz de color con saturación 0 (Escala de grises)
+                val matrix = ColorMatrix()
+                matrix.setSaturation(0f)
+                val filter = ColorMatrixColorFilter(matrix)
 
+                imageView.colorFilter = filter
 
-            // ==================================================
-            // 2. ACTUALIZAR GEMAS
-            // ==================================================
+                // Un poco transparente para indicar que ya no está activo
+                imageView.alpha = 0.5f
+            }
 
-            val rojaRes = viewModel.getGemaRojaImageResource(items)
-            if (rojaRes != null) binding.itemGemaRoja.setImageResource(rojaRes)
-            else binding.itemGemaRoja.setImageDrawable(null)
-
-            val azulRes = viewModel.getGemaAzulImageResource(items)
-            if (azulRes != null) binding.itemGemaAzul.setImageResource(azulRes)
-            else binding.itemGemaAzul.setImageDrawable(null)
-
-            val moradaRes = viewModel.getGemaMoradaImageResource(items)
-            if (moradaRes != null) binding.itemGemaMorada.setImageResource(moradaRes)
-            else binding.itemGemaMorada.setImageDrawable(null)
-
-            val naranjaRes = viewModel.getGemaNaranjaImageResource(items)
-            if (naranjaRes != null) binding.itemGemaNaranja.setImageResource(naranjaRes)
-            else binding.itemGemaNaranja.setImageDrawable(null)
-
-            val verdeRes = viewModel.getGemaVerdeImageResource(items)
-            if (verdeRes != null) binding.itemGemaVerde.setImageResource(verdeRes)
-            else binding.itemGemaVerde.setImageDrawable(null)
+            // ESTADO 3: NO LO HE ENCONTRADO (Silueta Negra)
+            else -> {
+                // Filtro NEGRO plano para que parezca una sombra
+                imageView.setColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN)
+                // Muy transparente
+                imageView.alpha = 0.3f
+            }
         }
     }
 

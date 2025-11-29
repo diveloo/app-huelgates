@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F0E5"
@@ -56,7 +55,7 @@
         app:layout_constraintTop_toBottomOf="@id/title_tools"
         app:layout_constraintBottom_toTopOf="@id/title_quest_items"/>
 
-    <!-- ITEMS ÚTILES (Con tools:src para que salgan vacíos en la app) -->
+    <!-- ITEMS ÚTILES (Cambiado tools:src a android:src) -->
     <ImageView
         android:id="@+id/item_pala"
         android:layout_width="60dp"
@@ -64,7 +63,7 @@
         android:background="@drawable/inventory_slot_background"
         android:contentDescription="Pala"
         android:padding="10dp"
-        tools:src="@drawable/pala" />
+        android:src="@drawable/pala" />
 
     <ImageView
         android:id="@+id/item_llave"
@@ -73,7 +72,7 @@
         android:background="@drawable/inventory_slot_background"
         android:contentDescription="Llave"
         android:padding="10dp"
-        tools:src="@drawable/llave" />
+        android:src="@drawable/llave" />
 
     <ImageView
         android:id="@+id/item_partitura"
@@ -82,7 +81,7 @@
         android:background="@drawable/inventory_slot_background"
         android:contentDescription="Partitura"
         android:padding="10dp"
-        tools:src="@drawable/partitura"/>
+        android:src="@drawable/partitura"/>
 
     <ImageView
         android:id="@+id/item_linterna"
@@ -91,7 +90,7 @@
         android:background="@drawable/inventory_slot_background"
         android:contentDescription="Linterna"
         android:padding="10dp"
-        tools:src="@drawable/linterna"/>
+        android:src="@drawable/linterna"/>
 
     <ImageView
         android:id="@+id/item_alicates"
@@ -100,7 +99,7 @@
         android:background="@drawable/inventory_slot_background"
         android:contentDescription="Alicates"
         android:padding="10dp"
-        tools:src="@drawable/alicates"/>
+        android:src="@drawable/alicates"/>
 
 
     <!-- 4. TÍTULO OBJETOS DE MISIÓN -->
@@ -136,7 +135,7 @@
         app:layout_constraintTop_toBottomOf="@id/title_quest_items"
         app:layout_constraintBottom_toBottomOf="parent"/>
 
-    <!-- ITEMS GEMAS (Con tools:src para que salgan vacíos en la app) -->
+    <!-- ITEMS GEMAS (Cambiado tools:src a android:src) -->
     <ImageView
         android:id="@+id/item_gema_roja"
         android:layout_width="60dp"
@@ -144,7 +143,7 @@
         android:background="@drawable/inventory_slot_background"
         android:contentDescription="Gema Roja"
         android:padding="12dp"
-        tools:src="@drawable/gema_roja" />
+        android:src="@drawable/gema_roja" />
 
     <ImageView
         android:id="@+id/item_gema_azul"
@@ -153,7 +152,7 @@
         android:background="@drawable/inventory_slot_background"
         android:contentDescription="Gema Azul"
         android:padding="12dp"
-        tools:src="@drawable/gema_azul" />
+        android:src="@drawable/gema_azul" />
 
     <ImageView
         android:id="@+id/item_gema_morada"
@@ -162,7 +161,7 @@
         android:background="@drawable/inventory_slot_background"
         android:contentDescription="Gema Morada"
         android:padding="12dp"
-        tools:src="@drawable/gema_morada" />
+        android:src="@drawable/gema_morada" />
 
     <ImageView
         android:id="@+id/item_gema_naranja"
@@ -171,7 +170,7 @@
         android:background="@drawable/inventory_slot_background"
         android:contentDescription="Gema Naranja"
         android:padding="12dp"
-        tools:src="@drawable/gema_naranja" />
+        android:src="@drawable/gema_naranja" />
 
     <ImageView
         android:id="@+id/item_gema_verde"
@@ -180,6 +179,6 @@
         android:background="@drawable/inventory_slot_background"
         android:contentDescription="Gema Verde"
         android:padding="12dp"
-        tools:src="@drawable/gema_verde" />
+        android:src="@drawable/gema_verde" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

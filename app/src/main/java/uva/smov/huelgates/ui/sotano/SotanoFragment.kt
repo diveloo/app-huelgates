@@ -157,6 +157,10 @@ class SotanoFragment : Fragment() {
         viewModel.isHintVisible.observe(viewLifecycleOwner) { isVisible ->
             binding.btnHintSotano.visibility = if (isVisible) View.VISIBLE else View.GONE
         }
+
+        sharedGameViewModel.selectedItem.observe(viewLifecycleOwner) {
+            viewModel.refreshState()
+        }
     }
 
     override fun onDestroyView() {
