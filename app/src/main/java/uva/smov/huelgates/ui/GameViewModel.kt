@@ -44,6 +44,10 @@ class GameViewModel : ViewModel() {
 
     val selectedItem: LiveData<String?> = _selectedItem
 
+    // Variable para controlar la visibilidad del menú de herramientas desde otros fragmentos
+    private val _toolsMenuVisible = MutableLiveData<Boolean>(true)
+    val toolsMenuVisible: LiveData<Boolean> = _toolsMenuVisible
+
     private val _tiempoRestante = MutableLiveData<String>()
     val tiempoRestante: LiveData<String> get() = _tiempoRestante
 
@@ -261,6 +265,9 @@ class GameViewModel : ViewModel() {
         _currentGameId.value = gameId
     }
 
+    fun setToolsVisible(visible: Boolean) {
+        _toolsMenuVisible.value = visible
+    }
     fun setClaustroChestDugUp(isDug: Boolean) { _isClaustroChestDugUp.value = isDug }
     fun setPartituraPicked(picked: Boolean) { _isPartituraPicked.value = picked }
     fun setPartituraPlaced(placed: Boolean) { _isPartituraPlaced.value = placed }

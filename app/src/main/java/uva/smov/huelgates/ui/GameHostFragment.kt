@@ -154,6 +154,19 @@ class GameHostFragment : Fragment() {
                 }
             }
         }
+        viewModel.toolsMenuVisible.observe(viewLifecycleOwner) { isVisible ->
+            if (isVisible) {
+                // Si el sistema dice que debe ser visible, mostramos el botón principal
+                // (El listener de navegación se encargará de ocultarlo si cambiamos de pestaña,
+                // pero aquí aseguramos que si volvemos del puzzle, reaparezca).
+                fabAction.visibility = View.VISIBLE
+            } else {
+                // Ocultar forzosamente
+                fabAction.visibility = View.GONE
+                toolsContainer.visibility = View.GONE
+                isToolsMenuOpen = false
+            }
+        }
     }
 
     private fun setupGameOverLogic() {

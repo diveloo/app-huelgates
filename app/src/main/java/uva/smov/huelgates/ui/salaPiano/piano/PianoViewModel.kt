@@ -75,6 +75,7 @@ class PianoViewModel(
         }
 
         if (isPlaced) {
+            gameViewModel.setToolsVisible(false)
             loadFirebaseProblem()
         } else {
             if (gameViewModel.isItemEquipped("PARTITURA")) {
@@ -158,6 +159,7 @@ class PianoViewModel(
         _isPuzzleVisible.value = false
         _isHintAvailable.value = false
         _pianoImage.value = R.drawable.piano_partitura
+        gameViewModel.setToolsVisible(true)
     }
 
     fun onNoteClicked(nota: Int) {
