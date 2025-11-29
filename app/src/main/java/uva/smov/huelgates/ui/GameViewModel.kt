@@ -75,7 +75,6 @@ class GameViewModel : ViewModel() {
     private val POINTS_PER_SECOND_LEFT = 1.5
     private val PENALTY_LOCATION_HINT = -75.0
     private val PENALTY_FORMULA_HINT = -200.0
-    private val PENALTY_RESULT_HINT = -800.0
     private val PENALTY_WRONG_ANSWER = -50.0
 
     // <<-- CAMBIO 2: Lógica de inicio que obliga a cargar el tiempo de la BD -->>
@@ -187,10 +186,6 @@ class GameViewModel : ViewModel() {
         addScore(PENALTY_FORMULA_HINT, "pistasFormula")
     }
 
-    fun applyPenaltyResultHint() {
-        addScore(PENALTY_RESULT_HINT, "pistasResultado")
-    }
-
     fun loadFinalGameStats() {
         val gameId = _currentGameId.value
         if (gameId != null) {
@@ -204,6 +199,40 @@ class GameViewModel : ViewModel() {
             )
         }
     }
+
+    fun resetGameState() {
+        // 1. Cancelar timer si existe
+        timer?.cancel()
+        timer = null
+
+        // 2. Reiniciar banderas de estado de juego
+        _juegoGanado.value = false
+        _juegoTerminado.value = false
+
+        // 3. Reiniciar puntuación y tiempo
+        _score.value = 0.0
+        _millisRestantes = 0
+        _tiempoRestante.value = ""
+
+        // 4. Reiniciar inventario
+        _inventoryItems.value = emptySet()
+
+        // 5. Reiniciar TODOS los estados de los puzzles
+        _isClaustroChestDugUp.value = false
+        _isPartituraPicked.value = false
+        _isPartituraPlaced.value = false
+        _isSotanoLightOn.value = false
+        _isArmarioQuizSolved.value = false
+        _isArmarioDerChainsBroken.value = false
+        _isClaustroPuzzleSolved.value = false
+        _isPianoPuzzleSolved.value = false
+        _isCandelabrosPuzzleSolved.value = false
+        _isSotanoPuzzleSolved.value = false
+
+        // 6. Limpiar stats finales
+        _finalGameStats.value = null
+    }
+
 
     // --- SETTERS ---
     fun setTemplateId(id: String) {

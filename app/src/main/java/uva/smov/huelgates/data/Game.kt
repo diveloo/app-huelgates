@@ -19,6 +19,5 @@ data class Game(
     val tiempoEmpleadoSeg: Int = 0,
     val puntuacion: Double = 0.0,
     val pistasUbicacion: Int = 0,
-    val pistasFormula: Int = 0,
-    val pistasResultado: Int = 0
+    val pistasFormula: Int = 0
 )

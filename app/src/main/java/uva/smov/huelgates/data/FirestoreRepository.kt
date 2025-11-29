@@ -23,7 +23,6 @@ class FirestoreRepository {
             "integrantes" to integrantes,
             "puntuacion" to 0.0,
             "pistasFormula" to 0,
-            "pistasResultado" to 0,
             "pistasUbicacion" to 0,
             "tiempoEmpleadoSeg" to 0,
             "timestampInicio" to FieldValue.serverTimestamp()
