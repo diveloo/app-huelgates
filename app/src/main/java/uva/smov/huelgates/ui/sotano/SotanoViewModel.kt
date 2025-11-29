@@ -59,12 +59,43 @@ class SotanoViewModel(
             _isInterruptorEnabled.value = false
             _isCofreEnabled.value = true
         }
-        else if (hasLinterna) {
+        else if (gameViewModel.isItemEquipped("LINTERNA")) {
             _backgroundImage.value = R.drawable.sotano_interruptor
             _isInterruptorEnabled.value = true
             _isCofreEnabled.value = false
         }
         else {
+            _backgroundImage.value = R.drawable.sotano_oscuro
+            _isInterruptorEnabled.value = false
+            _isCofreEnabled.value = false
+        }
+    }
+
+    fun refreshState() {
+        val isLightOn = gameViewModel.isSotanoLightOn.value == true
+        val isLanternEquipped = gameViewModel.isItemEquipped("LINTERNA")
+        val hasLinternaInInventory = gameViewModel.hasItem("LINTERNA")
+
+        // Actualizamos la pista
+        updateHint(hasLinternaInInventory, isLightOn)
+
+        // Lógica de visibilidad de la pista (si hay luz o tenemos linterna aunque no esté equipada)
+        _isHintVisible.value = (hasLinternaInInventory || isLightOn)
+
+        if (isLightOn) {
+            // CASO 1: Luz encendida -> Vemos
+            _backgroundImage.value = R.drawable.sotano
+            _isInterruptorEnabled.value = false
+            _isCofreEnabled.value = true
+        }
+        else if (isLanternEquipped) {
+            // CASO 2: Luz apagada PERO Linterna en la mano -> Vemos el interruptor
+            _backgroundImage.value = R.drawable.sotano_interruptor
+            _isInterruptorEnabled.value = true
+            _isCofreEnabled.value = false
+        }
+        else {
+            // CASO 3: Luz apagada y sin linterna en la mano -> Oscuridad total
             _backgroundImage.value = R.drawable.sotano_oscuro
             _isInterruptorEnabled.value = false
             _isCofreEnabled.value = false

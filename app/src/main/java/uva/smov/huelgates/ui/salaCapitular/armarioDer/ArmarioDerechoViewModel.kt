@@ -57,7 +57,7 @@ class ArmarioDerechoViewModel(
     }
 
     private fun checkAlicatesAndBreak() {
-        if (gameViewModel.hasItem("ALICATES")) {
+        if (gameViewModel.isItemEquipped("ALICATES")) {
             // A) TENEMOS ALICATES -> Romper cadenas
             gameViewModel.setArmarioDerChainsBroken(true)
 

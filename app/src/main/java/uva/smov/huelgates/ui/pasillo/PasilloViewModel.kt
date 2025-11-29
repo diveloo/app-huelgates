@@ -70,7 +70,7 @@ class PasilloViewModel(
     // --- ACCIONES DE LAS PUERTAS ---
 
     fun onPuertaIglesiaClicked() {
-        if (gameViewModel.hasItem("LLAVE")) {
+        if (gameViewModel.isItemEquipped("LLAVE")) {
             _soundEvent.value = R.raw.abrir_puerta
             locationViewModel.updateLocation("IGLESIA")
             _navigationEvent.value = PasilloNavigationEvent.ToIglesia

@@ -77,7 +77,7 @@ class PianoViewModel(
         if (isPlaced) {
             loadFirebaseProblem()
         } else {
-            if (gameViewModel.hasItem("PARTITURA")) {
+            if (gameViewModel.isItemEquipped("PARTITURA")) {
                 gameViewModel.setPartituraPlaced(true)
                 _pianoImage.value = R.drawable.piano_partitura
                 showMessageWithDelay("Has colocado la partitura.")

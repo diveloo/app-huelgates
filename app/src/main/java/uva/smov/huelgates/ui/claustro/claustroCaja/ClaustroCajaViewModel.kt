@@ -85,7 +85,7 @@ class ClaustroCajaViewModel(
 
     // --- ACCIONES ---
     fun onInteractClicked() {
-        if (gameViewModel.hasItem("PALA")) {
+        if (gameViewModel.isItemEquipped("PALA")) {
             gameViewModel.setClaustroChestDugUp(true)
             checkInitialState()
             _soundEvent.value = R.raw.excavar
