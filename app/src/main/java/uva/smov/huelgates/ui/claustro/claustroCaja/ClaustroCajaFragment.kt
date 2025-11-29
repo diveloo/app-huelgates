@@ -58,6 +58,12 @@ class ClaustroCajaFragment : Fragment() {
         // ★ NUEVO: Listeners para la imagen superpuesta
         binding.btnShowImageClaustro.setOnClickListener { viewModel.onToggleImageClicked() }
         binding.btnCloseImageOverlayClaustro.setOnClickListener { viewModel.onToggleImageClicked() }
+        
+        // NUEVO: Listener para volver del puzzle (flecha)
+        binding.btnBackPuzzleClaustro.setOnClickListener { 
+            viewModel.onClosePuzzleClicked()
+            hideKeyboard()
+        }
 
         // --- PUZZLE (Ahora usando EditText) ---
 
@@ -68,11 +74,8 @@ class ClaustroCajaFragment : Fragment() {
             hideKeyboard()
         }
 
-        // Botón CANCELAR
-        binding.btnPuzzleCancel.setOnClickListener {
-            viewModel.onPuzzleCancelClicked()
-            hideKeyboard()
-        }
+        // Botón CANCELAR (Eliminado del layout pero se mantiene la lógica si se necesitara)
+        // binding.btnPuzzleCancel.setOnClickListener { ... } 
     }
 
     private fun setupObservers() {
@@ -94,6 +97,7 @@ class ClaustroCajaFragment : Fragment() {
         viewModel.showPuzzle.observe(viewLifecycleOwner) { show ->
             binding.cardViewPuzzle.visibility = if (show) View.VISIBLE else View.GONE
             binding.buttonBackToClaustro.visibility = if (show) View.GONE else View.VISIBLE
+            binding.btnBackPuzzleClaustro.visibility = if (show) View.VISIBLE else View.GONE
 
             if (show) {
                 binding.clickAreaAbrirPuzzle.visibility = View.GONE

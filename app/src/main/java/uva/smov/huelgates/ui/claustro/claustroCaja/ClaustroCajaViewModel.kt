@@ -193,7 +193,8 @@ class ClaustroCajaViewModel(
         }
     }
 
-    fun onPuzzleCancelClicked() {
+    // Cambiada la lógica de "Cancelar" para que sea "Cerrar puzzle" como en otros fragmentos
+    fun onClosePuzzleClicked() {
         _showPuzzle.value = false
         _isHintAvailable.value = false
     }

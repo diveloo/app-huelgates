@@ -68,7 +68,7 @@ class PianoFragment : Fragment() {
 
     private fun setupClickListeners() {
         binding.partituraBackground.setOnClickListener { viewModel.onPartituraAreaClicked() }
-        binding.btnCerrarPuzle.setOnClickListener { viewModel.onClosePuzzleClicked() }
+        binding.btnBackPuzzle.setOnClickListener { viewModel.onClosePuzzleClicked() }
         binding.buttonBackToSala.setOnClickListener { findNavController().popBackStack() }
         binding.btnClear.setOnClickListener { viewModel.onClearClicked() }
         binding.btnOk.setOnClickListener { viewModel.onVerifyClicked() }

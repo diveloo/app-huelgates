@@ -63,7 +63,7 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:visibility="visible" />
 
-    <!-- 5. Botón Volver -->
+    <!-- 5. Botón Volver (General de la pantalla) -->
     <ImageButton
         android:id="@+id/button_back_to_claustro"
         android:layout_width="64dp"
@@ -77,7 +77,26 @@
         android:src="@drawable/ic_arrow_back"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:tint="#FFFFFF" />
+        app:tint="@color/light2" />
+        
+    <!-- NUEVO: Botón Volver del Puzle (Flecha inferior) -->
+    <ImageButton
+        android:id="@+id/btn_back_puzzle_claustro"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@android:color/transparent"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="Cerrar puzzle"
+        android:visibility="gone"
+        android:elevation="20dp"
+        tools:visibility="visible" />
 
     <!-- ============================================================ -->
     <!-- CONTENEDOR DEL PUZLE (MODIFICADO) -->
@@ -137,8 +156,6 @@
                     android:textSize="14sp" />
             </ScrollView>
             
-            <!-- (ELIMINADO) Image view interno -->
-
             <!-- INPUT TEXT (Teclado del móvil) -->
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -165,17 +182,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:gravity="end"
+                android:gravity="center"
                 android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btn_puzzle_cancel"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
-                    android:text="Cancelar"
-                    android:textColor="#B71C1C" />
+                
+                <!-- Botón Cancelar ELIMINADO (Solo submit) -->
 
                 <Button
                     android:id="@+id/btn_puzzle_submit"
