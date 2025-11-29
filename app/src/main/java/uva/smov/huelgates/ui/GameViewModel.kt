@@ -40,6 +40,10 @@ class GameViewModel : ViewModel() {
     val isCandelabrosPuzzleSolved: LiveData<Boolean> = _isCandelabrosPuzzleSolved
     val isSotanoPuzzleSolved: LiveData<Boolean> = _isSotanoPuzzleSolved
 
+    private val _selectedItem = MutableLiveData<String?>(null)
+
+    val selectedItem: LiveData<String?> = _selectedItem
+
     private val _tiempoRestante = MutableLiveData<String>()
     val tiempoRestante: LiveData<String> get() = _tiempoRestante
 
@@ -150,6 +154,19 @@ class GameViewModel : ViewModel() {
         }
     }
 
+    fun selectItem(itemId: String?) {
+        // Si pulsamos el mismo que ya está seleccionado, lo deseleccionamos (toggle)
+        if (_selectedItem.value == itemId) {
+            _selectedItem.value = null
+        } else {
+            _selectedItem.value = itemId
+        }
+    }
+
+    fun isItemEquipped(itemId: String): Boolean {
+        return _selectedItem.value == itemId
+    }
+
     fun addItem(itemId: String) {
         val currentItems = _inventoryItems.value.orEmpty().toMutableSet()
         if (currentItems.add(itemId)) {
@@ -232,6 +249,7 @@ class GameViewModel : ViewModel() {
         // 6. Limpiar stats finales
         _finalGameStats.value = null
     }
+
 
 
     // --- SETTERS ---
