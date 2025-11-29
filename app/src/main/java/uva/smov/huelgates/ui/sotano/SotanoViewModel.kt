@@ -117,6 +117,7 @@ class SotanoViewModel(
 
     fun onInterruptorClicked() {
         gameViewModel.setSotanoLightOn(true)
+        gameViewModel.removeItem("LINTERNA")
         _soundEvent.value = R.raw.interruptor
 
         _backgroundImage.value = R.drawable.sotano

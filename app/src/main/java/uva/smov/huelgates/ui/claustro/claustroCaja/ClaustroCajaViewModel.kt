@@ -90,6 +90,8 @@ class ClaustroCajaViewModel(
             checkInitialState()
             _soundEvent.value = R.raw.excavar
             showMessageWithDelay("Has desenterrado un cofre antiguo.")
+
+            gameViewModel.removeItem("PALA")
         } else {
             showMessageWithDelay("La tierra está muy dura. Necesito una herramienta.")
         }
@@ -100,6 +102,7 @@ class ClaustroCajaViewModel(
         val isSolved = gameViewModel.isClaustroPuzzleSolved.value == true
 
         if (isDugUp && !isSolved) {
+            gameViewModel.setToolsVisible(false)
             loadFirebaseProblem()
         }
     }
@@ -171,6 +174,7 @@ class ClaustroCajaViewModel(
             _isHintAvailable.value = false
             _soundEvent.value = R.raw.abrir_monasterio
             _messageEvent.value = "¡El cofre se ha abierto!"
+            gameViewModel.setToolsVisible(true)
             checkInitialState()
         } else {
             // Acción si el código es incorrecto

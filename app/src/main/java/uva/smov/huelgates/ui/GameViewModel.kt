@@ -3,6 +3,7 @@
 package uva.smov.huelgates.ui
 
 import android.os.CountDownTimer
+import androidx.fragment.app.add
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -13,12 +14,11 @@ class GameViewModel : ViewModel() {
 
     private val repository = FirestoreRepository()
 
-    // Usamos un Set (conjunto) para guardar los IDs de los items (ej: "PALA", "LLAVE")
-    private val _inventoryItems = MutableLiveData<Set<String>>(emptySet())
-    val inventoryItems: LiveData<Set<String>> = _inventoryItems
+
 
     // Variables de estado de puzzles...
     private val _isClaustroChestDugUp = MutableLiveData<Boolean>(false)
+    private val _isChurchDoorUnlocked = MutableLiveData<Boolean>(false)
     private val _isPartituraPicked = MutableLiveData<Boolean>(false)
     private val _isPartituraPlaced = MutableLiveData<Boolean>(false)
     private val _isSotanoLightOn = MutableLiveData<Boolean>(false)
@@ -30,6 +30,9 @@ class GameViewModel : ViewModel() {
     private val _isSotanoPuzzleSolved = MutableLiveData<Boolean>(false)
 
     val isClaustroChestDugUp: LiveData<Boolean> = _isClaustroChestDugUp
+
+    val isChurchDoorUnlocked: LiveData<Boolean> = _isChurchDoorUnlocked
+
     val isPartituraPicked: LiveData<Boolean> = _isPartituraPicked
     val isPartituraPlaced: LiveData<Boolean> = _isPartituraPlaced
     val isSotanoLightOn: LiveData<Boolean> = _isSotanoLightOn
@@ -47,6 +50,14 @@ class GameViewModel : ViewModel() {
     // Variable para controlar la visibilidad del menú de herramientas desde otros fragmentos
     private val _toolsMenuVisible = MutableLiveData<Boolean>(true)
     val toolsMenuVisible: LiveData<Boolean> = _toolsMenuVisible
+
+    // Usamos un Set (conjunto) para guardar los IDs de los items (ej: "PALA", "LLAVE")
+    private val _inventoryItems = MutableLiveData<Set<String>>(emptySet())
+    val inventoryItems: LiveData<Set<String>> = _inventoryItems
+
+    // --- NUEVO: ITEMS CONSUMIDOS (Usados) ---
+    private val _consumedItems = MutableLiveData<Set<String>>(emptySet())
+    val consumedItems: LiveData<Set<String>> = _consumedItems
 
     private val _tiempoRestante = MutableLiveData<String>()
     val tiempoRestante: LiveData<String> get() = _tiempoRestante
@@ -182,6 +193,26 @@ class GameViewModel : ViewModel() {
         }
     }
 
+    // --- NUEVA FUNCIÓN: ELIMINAR ÍTEM ---
+    fun removeItem(itemId: String) {
+        val currentItems = _inventoryItems.value.orEmpty().toMutableSet()
+        val currentConsumed = _consumedItems.value.orEmpty().toMutableSet()
+
+        // Intentamos eliminar el ítem del inventario actual
+        if (currentItems.remove(itemId)) {
+            _inventoryItems.value = currentItems
+
+            // 1. Lo añadimos a la lista de consumidos para recordarlo
+            currentConsumed.add(itemId)
+            _consumedItems.value = currentConsumed
+
+            // 2. Si estaba seleccionado, limpiamos la mano
+            if (_selectedItem.value == itemId) {
+                _selectedItem.value = null
+            }
+        }
+    }
+
     fun hasItem(itemId: String): Boolean {
         return _inventoryItems.value?.contains(itemId) == true
     }
@@ -269,6 +300,8 @@ class GameViewModel : ViewModel() {
         _toolsMenuVisible.value = visible
     }
     fun setClaustroChestDugUp(isDug: Boolean) { _isClaustroChestDugUp.value = isDug }
+
+    fun setChurchDoorUnlocked(unlocked: Boolean) { _isChurchDoorUnlocked.value = unlocked }
     fun setPartituraPicked(picked: Boolean) { _isPartituraPicked.value = picked }
     fun setPartituraPlaced(placed: Boolean) { _isPartituraPlaced.value = placed }
     fun setSotanoLightOn(isOn: Boolean) { _isSotanoLightOn.value = isOn }
@@ -278,4 +311,5 @@ class GameViewModel : ViewModel() {
     fun setPianoPuzzleSolved(solved: Boolean) { _isPianoPuzzleSolved.value = solved }
     fun setCandelabrosPuzzleSolved(solved: Boolean) { _isCandelabrosPuzzleSolved.value = solved }
     fun setSotanoPuzzleSolved(solved: Boolean) { _isSotanoPuzzleSolved.value = solved }
+
 }

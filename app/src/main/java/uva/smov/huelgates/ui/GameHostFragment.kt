@@ -2,6 +2,9 @@ package uva.smov.huelgates.ui
 
 import android.content.res.ColorStateList
 import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
+import android.graphics.PorterDuff
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -75,8 +78,8 @@ class GameHostFragment : Fragment() {
 
         // DEFINIMOS EL ORDEN DEL INVENTARIO AQUÍ
         val tools = listOf(
-            ToolConfig("LINTERNA", fabLinterna, R.drawable.linterna), // Asegúrate de tener el drawable
-            ToolConfig("ALICATES", fabAlicates, R.drawable.alicates),
+            ToolConfig("LINTERNA", fabLinterna, R.drawable.linterna),
+            ToolConfig("ALICATES", fabAlicates, R.drawable.alicates), // O "CIZALLA", según uses en VM
             ToolConfig("LLAVE", fabLlave, R.drawable.llave),
             ToolConfig("PALA", fabPala, R.drawable.pala),
             ToolConfig("PARTITURA", fabPartitura, R.drawable.partitura)
@@ -89,27 +92,66 @@ class GameHostFragment : Fragment() {
         }
         fabAction.visibility = View.VISIBLE
 
-        // 2. Observar inventario (Siluetas vs Color)
-        viewModel.inventoryItems.observe(viewLifecycleOwner) { items ->
+        // --- FUNCIÓN AUXILIAR PARA ACTUALIZAR APARIENCIA DE HERRAMIENTAS ---
+        fun updateToolsUI(currentItems: Set<String>, consumedItems: Set<String>) {
             tools.forEach { tool ->
                 tool.fab.visibility = View.VISIBLE // Siempre visibles en el menú
 
-                val haveItem = items.contains(tool.id)
+                when {
+                    // CASO 1: LO TIENES (Activo y a Color)
+                    currentItems.contains(tool.id) -> {
+                        tool.fab.alpha = 1.0f
+                        tool.fab.isEnabled = true
 
-                if (haveItem) {
-                    // TIENE EL ITEM: Color original
-                    tool.fab.alpha = 1.0f
-                    tool.fab.isEnabled = true
-                    tool.fab.imageTintList = null // Importante: null para ver colores originales
-                    tool.fab.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#F5F0E5"))
-                } else {
-                    // NO TIENE EL ITEM: Silueta gris
-                    tool.fab.alpha = 0.6f
-                    tool.fab.isEnabled = false
-                    tool.fab.imageTintList = ColorStateList.valueOf(Color.DKGRAY)
-                    tool.fab.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#E0E0E0"))
+                        // Limpiamos filtros para ver el color real
+                        tool.fab.clearColorFilter()
+                        tool.fab.imageTintList = null
+
+                        tool.fab.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#F5F0E5"))
+                    }
+
+                    // CASO 2: YA LO USASTE (Blanco y Negro / Historial)
+                    consumedItems.contains(tool.id) -> {
+                        tool.fab.alpha = 0.6f
+                        tool.fab.isEnabled = false // Ya no se puede equipar
+
+                        // Filtro Escala de Grises (Blanco y Negro detallado)
+                        val matrix = ColorMatrix()
+                        matrix.setSaturation(0f)
+                        val filter = ColorMatrixColorFilter(matrix)
+
+                        tool.fab.imageTintList = null
+                        tool.fab.colorFilter = filter
+
+                        tool.fab.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#E0E0E0"))
+                    }
+
+                    // CASO 3: NO LO HAS ENCONTRADO (Silueta Negra / Sombra)
+                    else -> {
+                        tool.fab.alpha = 0.3f
+                        tool.fab.isEnabled = false
+
+                        // Filtro Negro Plano (Silueta)
+                        tool.fab.colorFilter = null // Limpiamos filtros complejos
+                        tool.fab.imageTintList = null
+                        tool.fab.setColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN)
+
+                        tool.fab.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#E0E0E0"))
+                    }
                 }
             }
+        }
+
+        // 2. Observar Inventario Y Consumidos
+        // Necesitamos observar ambos para refrescar la UI correctamente
+        viewModel.inventoryItems.observe(viewLifecycleOwner) { items ->
+            val consumed = viewModel.consumedItems.value ?: emptySet()
+            updateToolsUI(items, consumed)
+        }
+
+        viewModel.consumedItems.observe(viewLifecycleOwner) { consumed ->
+            val items = viewModel.inventoryItems.value ?: emptySet()
+            updateToolsUI(items, consumed)
         }
 
         // 3. Listeners para seleccionar
@@ -128,22 +170,24 @@ class GameHostFragment : Fragment() {
             if (selectedId == null) {
                 // MODO MANO
                 fabAction.setImageResource(R.drawable.mano)
-                // IMPORTANTE: Ponemos tint a null para que la mano salga con su color original
+                // IMPORTANTE: Ponemos tint a null y quitamos filtros
                 fabAction.imageTintList = null
+                fabAction.clearColorFilter()
                 fabAction.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#F5F0E5"))
                 fabAction.contentDescription = "Usar Mano"
             } else {
-                // MODO OBJETO
+                // MODO OBJETO SELECCIONADO
                 val tool = tools.find { it.id == selectedId }
                 if (tool != null) {
                     fabAction.setImageResource(tool.iconRes)
-                    fabAction.imageTintList = null // Color original del objeto
+                    fabAction.imageTintList = null
+                    fabAction.clearColorFilter() // Ver a color
                     fabAction.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#FFD700")) // Dorado
                     fabAction.contentDescription = "Usar ${tool.id}"
                 }
             }
 
-            // B) Resaltar en el menú desplegable
+            // B) Resaltar en el menú desplegable (Solo fondo dorado si está seleccionado)
             tools.forEach { tool ->
                 if (tool.fab.isEnabled) {
                     if (tool.id == selectedId) {
@@ -154,11 +198,11 @@ class GameHostFragment : Fragment() {
                 }
             }
         }
+
+        // 5. Observar visibilidad forzada (para puzzles como el piano)
         viewModel.toolsMenuVisible.observe(viewLifecycleOwner) { isVisible ->
             if (isVisible) {
                 // Si el sistema dice que debe ser visible, mostramos el botón principal
-                // (El listener de navegación se encargará de ocultarlo si cambiamos de pestaña,
-                // pero aquí aseguramos que si volvemos del puzzle, reaparezca).
                 fabAction.visibility = View.VISIBLE
             } else {
                 // Ocultar forzosamente
@@ -205,11 +249,11 @@ class GameHostFragment : Fragment() {
                 // 1. Sincronizar el item seleccionado en la barra inferior
                 bottomNavView.menu.findItem(destination.id)?.isChecked = true
 
-                // 2. CONTROL DE VISIBILIDAD DEL MENÚ DE HERRAMIENTAS
+                // 2. CONTROL DE VISIBILIDAD DEL MENÚ DE HERRAMIENTAS (Pestañas de gestión)
                 val isManagementTab = when (destination.id) {
-                    R.id.nav_inventory -> true // Ajusta este ID al de tu fragmento de inventario
-                    R.id.nav_map -> true       // Ajusta este ID al de tu fragmento de mapa
-                    R.id.nav_stats -> true // Ajusta este ID
+                    R.id.nav_inventory -> true
+                    R.id.nav_map -> true
+                    R.id.nav_stats_final -> true // Asegúrate de usar el ID correcto de tu grafo
                     else -> false
                 }
 
@@ -220,8 +264,9 @@ class GameHostFragment : Fragment() {
                     isToolsMenuOpen = false
                 } else {
                     // Estamos en el juego -> Mostrar botón principal
+                    // (Nota: Si un puzzle fuerza ocultarlo via viewModel.toolsMenuVisible,
+                    // el observer en setupToolsMenu lo volverá a ocultar correctamente)
                     binding.fabAction.visibility = View.VISIBLE
-                    // El contenedor de herramientas se queda como estaba (cerrado por defecto)
                 }
             }
 

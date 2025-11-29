@@ -67,6 +67,7 @@ class ArmarioDerechoViewModel(
             // Feedback
             _soundEvent.value = R.raw.cadenas // Sonido de romper cadenas
             _messageEvent.value = "Has roto las cadenas con los alicates."
+            gameViewModel.removeItem("ALICATES")
 
         } else {
             // B) NO TENEMOS ALICATES -> Error

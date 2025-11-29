@@ -1,6 +1,8 @@
 package uva.smov.huelgates.ui.inventory
 
 import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.PorterDuff
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -31,41 +33,74 @@ class InventoryFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Observamos los cambios en el inventario global
-        gameViewModel.inventoryItems.observe(viewLifecycleOwner) { items ->
+        // Observamos AMBAS listas
+        gameViewModel.inventoryItems.observe(viewLifecycleOwner) {
+            refreshInventoryUI()
+        }
 
-            // 1. ÚTILES
-            updateItemView(binding.itemPala, items.contains("PALA"))
-            updateItemView(binding.itemLlave, items.contains("LLAVE"))
-            updateItemView(binding.itemPartitura, items.contains("PARTITURA"))
-            updateItemView(binding.itemLinterna, items.contains("LINTERNA"))
-            updateItemView(binding.itemAlicates, items.contains("ALICATES")) // Nota: ID "CIZALLA" para alicates
-
-            // 2. GEMAS
-            updateItemView(binding.itemGemaRoja, items.contains("GEMA_ROJA"))
-            updateItemView(binding.itemGemaAzul, items.contains("GEMA_AZUL"))
-            updateItemView(binding.itemGemaMorada, items.contains("GEMA_MORADA"))
-            updateItemView(binding.itemGemaNaranja, items.contains("GEMA_NARANJA"))
-            updateItemView(binding.itemGemaVerde, items.contains("GEMA_VERDE"))
+        gameViewModel.consumedItems.observe(viewLifecycleOwner) {
+            refreshInventoryUI()
         }
     }
 
+    private fun refreshInventoryUI() {
+        val currentItems = gameViewModel.inventoryItems.value ?: emptySet()
+        val consumedItems = gameViewModel.consumedItems.value ?: emptySet()
+
+        // 1. ÚTILES
+        updateItemView(binding.itemPala, "PALA", currentItems, consumedItems)
+        updateItemView(binding.itemLlave, "LLAVE", currentItems, consumedItems)
+        updateItemView(binding.itemPartitura, "PARTITURA", currentItems, consumedItems)
+        updateItemView(binding.itemLinterna, "LINTERNA", currentItems, consumedItems)
+        updateItemView(binding.itemAlicates, "ALICATES", currentItems, consumedItems)
+
+        // 2. GEMAS
+        updateItemView(binding.itemGemaRoja, "GEMA_ROJA", currentItems, consumedItems)
+        updateItemView(binding.itemGemaAzul, "GEMA_AZUL", currentItems, consumedItems)
+        updateItemView(binding.itemGemaMorada, "GEMA_MORADA", currentItems, consumedItems)
+        updateItemView(binding.itemGemaNaranja, "GEMA_NARANJA", currentItems, consumedItems)
+        updateItemView(binding.itemGemaVerde, "GEMA_VERDE", currentItems, consumedItems)
+    }
+
     /**
-     * Función auxiliar para controlar la apariencia de "silueta" vs "objeto real".
+     * Función auxiliar para manejar los 3 ESTADOS visuales:
+     * 1. EN INVENTARIO -> Color Original
+     * 2. CONSUMIDO -> Blanco y Negro (Escala de grises)
+     * 3. NO ENCONTRADO -> Silueta Negra
      */
-    private fun updateItemView(imageView: ImageView, hasItem: Boolean) {
-        if (hasItem) {
-            // TIENE EL OBJETO:
-            // Quitar tinte (filtro) para ver colores originales
-            imageView.clearColorFilter()
-            // Opacidad total
-            imageView.alpha = 1.0f
-        } else {
-            // NO TIENE EL OBJETO:
-            // Aplicar tinte Negro (Silueta)
-            imageView.setColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN)
-            // Bajar opacidad para que parezca desactivado/sombra
-            imageView.alpha = 0.3f
+    private fun updateItemView(
+        imageView: ImageView,
+        itemId: String,
+        inventory: Set<String>,
+        consumed: Set<String>
+    ) {
+        when {
+            // ESTADO 1: LO TENGO (Activo y a color)
+            inventory.contains(itemId) -> {
+                imageView.clearColorFilter() // Quitamos filtros
+                imageView.alpha = 1.0f       // Opacidad total
+            }
+
+            // ESTADO 2: YA LO USÉ (Historial - Blanco y Negro)
+            consumed.contains(itemId) -> {
+                // Creamos una matriz de color con saturación 0 (Escala de grises)
+                val matrix = ColorMatrix()
+                matrix.setSaturation(0f)
+                val filter = ColorMatrixColorFilter(matrix)
+
+                imageView.colorFilter = filter
+
+                // Un poco transparente para indicar que ya no está activo
+                imageView.alpha = 0.5f
+            }
+
+            // ESTADO 3: NO LO HE ENCONTRADO (Silueta Negra)
+            else -> {
+                // Filtro NEGRO plano para que parezca una sombra
+                imageView.setColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN)
+                // Muy transparente
+                imageView.alpha = 0.3f
+            }
         }
     }
 

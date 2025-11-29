@@ -82,6 +82,7 @@ class PianoViewModel(
                 gameViewModel.setPartituraPlaced(true)
                 _pianoImage.value = R.drawable.piano_partitura
                 showMessageWithDelay("Has colocado la partitura.")
+                gameViewModel.removeItem("PARTITURA")
             } else {
                 showMessageWithDelay("Necesitas una partitura.")
             }
@@ -147,6 +148,7 @@ class PianoViewModel(
             _isHintAvailable.value = false
             _messageEvent.value = "¡Melodía Correcta!"
             _pianoImage.value = R.drawable.piano_partitura
+            gameViewModel.setToolsVisible(true)
         } else {
             showMessageWithDelay("Melodía incorrecta")
             gameViewModel.applyPenaltyWrongAnswer()
