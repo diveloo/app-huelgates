@@ -1,5 +1,3 @@
-// Archivo: /app/src/main/java/uva/smov/huelgates/ui/claustro/claustroCaja/ClaustroCajaViewModel.kt
-
 package uva.smov.huelgates.ui.claustro.claustroCaja
 
 import androidx.lifecycle.LiveData
@@ -47,6 +45,10 @@ class ClaustroCajaViewModel(
 
     private val _isHintAvailable = MutableLiveData<Boolean>(false)
     val isHintAvailable: LiveData<Boolean> = _isHintAvailable
+
+    // ★ NUEVO: Visibilidad de la imagen superpuesta
+    private val _isImageVisible = MutableLiveData<Boolean>(false)
+    val isImageVisible: LiveData<Boolean> = _isImageVisible
 
     // --- Variables internas ---
     private var correctCode = "735" // Valor por defecto por seguridad
@@ -123,6 +125,9 @@ class ClaustroCajaViewModel(
                     pistaProblema = claustroProblem.pista
                     _problemImageUrl.value = claustroProblem.urlImagenAdjunta
                     _isHintAvailable.value = !pistaProblema.isNullOrEmpty()
+
+                    // Asegurar que la imagen empieza oculta
+                    _isImageVisible.value = false
                 } else {
                     _isHintAvailable.value = false
                     _problemImageUrl.value = null
@@ -138,6 +143,13 @@ class ClaustroCajaViewModel(
                 showMessageWithDelay("Error de conexión. Usando sistema de respaldo.")
             }
         )
+    }
+
+    // ★ NUEVO: Toggle imagen
+    fun onToggleImageClicked() {
+        if (_problemImageUrl.value != null) {
+            _isImageVisible.value = !(_isImageVisible.value ?: false)
+        }
     }
 
     // --- ACCIÓN MODIFICADA ---

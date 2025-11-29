@@ -55,6 +55,10 @@ class ClaustroCajaFragment : Fragment() {
         // Botón Pista
         binding.btnHintPuzzleClaustro.setOnClickListener { viewModel.onHintClicked() }
 
+        // ★ NUEVO: Listeners para la imagen superpuesta
+        binding.btnShowImageClaustro.setOnClickListener { viewModel.onToggleImageClicked() }
+        binding.btnCloseImageOverlayClaustro.setOnClickListener { viewModel.onToggleImageClicked() }
+
         // --- PUZZLE (Ahora usando EditText) ---
 
         // Botón ABRIR
@@ -107,12 +111,25 @@ class ClaustroCajaFragment : Fragment() {
 
         viewModel.problemImageUrl.observe(viewLifecycleOwner) { imageUrl ->
             if (!imageUrl.isNullOrEmpty()) {
-                binding.imagenAdjuntaProblemaClaustro.visibility = View.VISIBLE
+                binding.btnShowImageClaustro.visibility = View.VISIBLE
                 Glide.with(this)
                     .load(imageUrl)
                     .into(binding.imagenAdjuntaProblemaClaustro)
             } else {
+                binding.btnShowImageClaustro.visibility = View.GONE
                 binding.imagenAdjuntaProblemaClaustro.visibility = View.GONE
+            }
+        }
+
+        // ★ NUEVO: Observer para la visibilidad de la imagen Overlay
+        viewModel.isImageVisible.observe(viewLifecycleOwner) { isVisible ->
+            val hasImage = !viewModel.problemImageUrl.value.isNullOrEmpty()
+            if (isVisible && hasImage) {
+                binding.imagenAdjuntaProblemaClaustro.visibility = View.VISIBLE
+                binding.btnCloseImageOverlayClaustro.visibility = View.VISIBLE
+            } else {
+                binding.imagenAdjuntaProblemaClaustro.visibility = View.GONE
+                binding.btnCloseImageOverlayClaustro.visibility = View.GONE
             }
         }
 
