@@ -32,10 +32,23 @@ class CrearEquipoViewModel : ViewModel() {
 
         _isLoading.value = true
 
-        // 1. Obtener todos los problemas de la plantilla
+        // 1. Comprobar si el nombre del equipo ya existe
+        repository.isTeamNameUnique(templateId, nombreEquipo) { isUnique ->
+            if (isUnique) {
+                // 2. Si es único, obtener los problemas
+                getProblemsAndCreateGame(templateId, nombreEquipo, integrantes)
+            } else {
+                _isLoading.value = false
+                _error.value = "El nombre del equipo ya está en uso. Por favor, elige otro."
+            }
+        }
+    }
+
+    private fun getProblemsAndCreateGame(templateId: String, nombreEquipo: String, integrantes: List<String>) {
+        // Obtener todos los problemas de la plantilla
         repository.getAllProblemsForTemplateOnce(templateId,
             onResult = { allProblems ->
-                // 2. Seleccionar los problemas aleatorios
+                // Seleccionar los problemas aleatorios
                 val selectedProblems = selectRandomProblems(allProblems)
 
                 if (selectedProblems == null) {
@@ -44,7 +57,7 @@ class CrearEquipoViewModel : ViewModel() {
                     return@getAllProblemsForTemplateOnce
                 }
 
-                // 3. Crear la partida con los problemas seleccionados
+                // Crear la partida con los problemas seleccionados
                 repository.createGame(templateId, nombreEquipo, integrantes, selectedProblems,
                     onSuccess = { newGameId ->
                         _isLoading.value = false
