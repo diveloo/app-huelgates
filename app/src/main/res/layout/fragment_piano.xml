@@ -131,7 +131,7 @@
             android:scrollbars="vertical"
             android:fadeScrollbars="false"
             app:layout_constraintBottom_toTopOf="@+id/text_display_numeros"
-            app:layout_constraintEnd_toStartOf="@+id/btn_hint_puzzle"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/btn_back_puzzle">
 
@@ -139,8 +139,7 @@
                 android:id="@+id/text_enunciado_piano"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="fill_horizontal"
-                android:justificationMode="inter_word"
+                android:gravity="center"
                 android:lineSpacingExtra="4dp"
                 android:text="Cargando enunciado..."
                 android:textColor="@android:color/white"
@@ -202,8 +201,8 @@
         <!-- Imagen Adjunta al Problema (Ahora Overlay) -->
         <ImageView
             android:id="@+id/imagen_adjunta_problema"
-            android:layout_width="387dp"
-            android:layout_height="522dp"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
             android:layout_margin="24dp"
             android:background="#EE000000"
             android:elevation="20dp"
