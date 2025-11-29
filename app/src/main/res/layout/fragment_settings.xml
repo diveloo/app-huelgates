@@ -53,60 +53,6 @@
         app:layout_constraintStart_toStartOf="@id/divider_language"
         app:layout_constraintTop_toBottomOf="@id/divider_language" />
 
-    <!-- SECCIÓN DE TEMA (Sin cambios) -->
-    <ImageView
-        android:id="@+id/icon_theme"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_marginTop="32dp"
-        android:src="@drawable/ic_menu_darkmode"
-        app:tint="@color/light7"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/language_spinner" />
-
-    <TextView
-        android:id="@+id/label_theme"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:text="Tema"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="@color/light7"
-        app:layout_constraintBottom_toBottomOf="@id/icon_theme"
-        app:layout_constraintStart_toEndOf="@id/icon_theme"
-        app:layout_constraintTop_toTopOf="@id/icon_theme" />
-
-    <View
-        android:id="@+id/divider_theme"
-        android:layout_width="0dp"
-        android:layout_height="1dp"
-        android:layout_marginTop="8dp"
-        android:background="@color/light7"
-        app:layout_constraintStart_toStartOf="@id/icon_theme"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/icon_theme" />
-
-    <TextView
-        android:id="@+id/text_change_theme"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Cambiar entre modo claro y oscuro"
-        android:textSize="16sp"
-        android:textColor="@color/light6"
-        app:layout_constraintStart_toStartOf="@id/divider_theme"
-        app:layout_constraintTop_toBottomOf="@id/divider_theme"
-        app:layout_constraintEnd_toStartOf="@id/switch_theme"/>
-
-    <com.google.android.material.switchmaterial.SwitchMaterial
-        android:id="@+id/switch_theme"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="@id/text_change_theme"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/text_change_theme" />
-
     <!-- ★ SECCIÓN UNIFICADA DE SONIDO ★ -->
     <ImageView
         android:id="@+id/icon_sound"
@@ -116,7 +62,7 @@
         android:src="@drawable/ic_music"
         app:tint="@color/light7"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/text_change_theme" />
+        app:layout_constraintTop_toBottomOf="@id/language_spinner" />
 
     <TextView
         android:id="@+id/label_sound"
