@@ -41,7 +41,6 @@ class GameOverFragment : Fragment(R.layout.fragment_game_over) {
         val tvTime = view.findViewById<TextView>(R.id.tv_stat_time)
         val tvLoc = view.findViewById<TextView>(R.id.tv_stat_hint_loc)
         val tvForm = view.findViewById<TextView>(R.id.tv_stat_hint_form)
-        val tvRes = view.findViewById<TextView>(R.id.tv_stat_hint_res)
 
         // Configurar UI Resultado (Texto e Icono)
         if (hasWon) {
@@ -76,7 +75,6 @@ class GameOverFragment : Fragment(R.layout.fragment_game_over) {
 
                 tvLoc.text = "Pistas Ubic.: ${game.pistasUbicacion}"
                 tvForm.text = "Pistas Fórm.: ${game.pistasFormula}"
-                tvRes.text = "Pistas Res.: ${game.pistasResultado}"
             }
         }
 

@@ -68,6 +68,7 @@ class CrearEquipoFragment : Fragment() {
         crearEquipoViewModel.gameCreatedEvent.observe(viewLifecycleOwner) { gameId ->
             if (gameId != null) {
                 gameViewModel.setCurrentGameId(gameId)
+                gameViewModel.resetGameState()
                 findNavController().navigate(R.id.action_crearEquipo_to_game)
                 crearEquipoViewModel.onGameCreationHandled()
             }
