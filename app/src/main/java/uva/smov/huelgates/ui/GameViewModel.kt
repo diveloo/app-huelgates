@@ -205,6 +205,39 @@ class GameViewModel : ViewModel() {
         }
     }
 
+    fun resetGameState() {
+        // 1. Cancelar timer si existe
+        timer?.cancel()
+        timer = null
+
+        // 2. Reiniciar banderas de estado de juego
+        _juegoGanado.value = false
+        _juegoTerminado.value = false
+
+        // 3. Reiniciar puntuación y tiempo
+        _score.value = 0.0
+        _millisRestantes = 0
+        _tiempoRestante.value = ""
+
+        // 4. Reiniciar inventario
+        _inventoryItems.value = emptySet()
+
+        // 5. Reiniciar TODOS los estados de los puzzles
+        _isClaustroChestDugUp.value = false
+        _isPartituraPicked.value = false
+        _isPartituraPlaced.value = false
+        _isSotanoLightOn.value = false
+        _isArmarioQuizSolved.value = false
+        _isArmarioDerChainsBroken.value = false
+        _isClaustroPuzzleSolved.value = false
+        _isPianoPuzzleSolved.value = false
+        _isCandelabrosPuzzleSolved.value = false
+        _isSotanoPuzzleSolved.value = false
+
+        // 6. Limpiar stats finales
+        _finalGameStats.value = null
+    }
+
     // --- SETTERS ---
     fun setTemplateId(id: String) {
         _currentTemplateId.value = id
