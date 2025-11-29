@@ -14,13 +14,14 @@ class FirestoreRepository {
     private val db = FirebaseFirestore.getInstance()
     private val storage = FirebaseStorage.getInstance()
 
-    fun createGame(templateId: String, teamName: String, integrantes: List<String>,
+    fun createGame(templateId: String, teamName: String, integrantes: List<String>, problems: List<Problem>,
                    onSuccess: (String) -> Unit, onFailure: (Exception) -> Unit) {
 
         val gameData = hashMapOf(
             "templateId" to templateId,
             "nombreEquipo" to teamName,
             "integrantes" to integrantes,
+            "problems" to problems, // AÑADIDO
             "puntuacion" to 0.0,
             "pistasFormula" to 0,
             "pistasResultado" to 0,
