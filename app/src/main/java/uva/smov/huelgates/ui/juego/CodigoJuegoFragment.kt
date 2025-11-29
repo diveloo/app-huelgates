@@ -35,8 +35,8 @@ class CodigoJuegoFragment : Fragment() {
 
         setupObservers()
 
-        // Lógica del botón "Comenzar"
-        binding.buttonComenzarCodigo.setOnClickListener {
+        // Lógica del icono de la flecha
+        binding.codigoJuegoLayout.setEndIconOnClickListener {
             val codigo = binding.edittextCodigo.text.toString().trim()
             viewModel.verificarCodigo(codigo)
         }
@@ -65,7 +65,7 @@ class CodigoJuegoFragment : Fragment() {
         }
 
         viewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
-            binding.buttonComenzarCodigo.isEnabled = !isLoading
+            binding.codigoJuegoLayout.isEnabled = !isLoading
         }
     }
 
