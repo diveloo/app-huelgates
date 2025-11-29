@@ -106,16 +106,23 @@ class ClaustroCajaViewModel(
 
     private fun loadFirebaseProblem() {
         _isLoading.value = true
-        val templateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
+        val gameId = gameViewModel.currentGameId.value
+        if (gameId == null) {
+            _isLoading.value = false
+            showMessageWithDelay("Error: No se ha iniciado una partida.")
+            return
+        }
 
-        repository.getProblemsForTemplate(
-            templateId = templateId,
-            onUpdate = { problemsList ->
+        repository.getGameById(gameId,
+            onSuccess = { game ->
                 _isLoading.value = false
+                if (game == null) {
+                    showMessageWithDelay("Error al cargar la partida.")
+                    return@getGameById
+                }
 
-                val claustroProblem = problemsList
-                    .filter { it.ordenInt == ProblemOrder.CLAUSTRO.id }
-                    .randomOrNull()
+                // Busca el problema del claustro DENTRO de la lista de la partida
+                val claustroProblem = game.problems.find { it.ordenInt == ProblemOrder.CLAUSTRO.id }
 
                 if (claustroProblem != null) {
                     correctCode = claustroProblem.solucion.toString().trim()
@@ -131,7 +138,7 @@ class ClaustroCajaViewModel(
 
                 _showPuzzle.value = true
             },
-            onError = {
+            onFailure = {
                 _isLoading.value = false
                 _isHintAvailable.value = false
                 _showPuzzle.value = true

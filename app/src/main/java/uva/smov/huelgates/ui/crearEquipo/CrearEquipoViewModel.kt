@@ -1,6 +1,5 @@
 // Archivo: /app/src/main/java/uva/smov/huelgates/ui/crearEquipo/CrearEquipoViewModel.kt
 
-// VERIFICADO: El paquete es 'crearEquipo'
 package uva.smov.huelgates.ui.crearEquipo
 
 import android.util.Log
@@ -10,52 +9,86 @@ import androidx.lifecycle.ViewModel
 import com.google.firebase.auth.FirebaseAuth
 import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.data.Game
+import uva.smov.huelgates.data.Problem
 
 class CrearEquipoViewModel : ViewModel() {
 
     private val repository = FirestoreRepository()
 
-    // Notifica al Fragment que la partida se creó y devuelve el ID
     private val _gameCreatedEvent = MutableLiveData<String?>()
     val gameCreatedEvent: LiveData<String?> = _gameCreatedEvent
 
-    // --- AÑADIDO: LiveData para el estado de carga ---
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
 
-    // --- AÑADIDO: LiveData para manejar errores ---
     private val _error = MutableLiveData<String?>()
     val error: LiveData<String?> = _error
 
-    /**
-     * CORREGIDO: La función ahora acepta la lista de integrantes.
-     */
     fun crearNuevaPartida(templateId: String, nombreEquipo: String, integrantes: List<String>) {
         if (nombreEquipo.isBlank()) {
             _error.value = "El nombre del equipo no puede estar vacío."
             return
         }
 
-        _isLoading.value = true // Inicia la carga
+        _isLoading.value = true
 
-        repository.createGame(templateId, nombreEquipo, integrantes,
-            onSuccess = { newGameId ->
-                _isLoading.value = false // Finaliza la carga
-                _gameCreatedEvent.value = newGameId // ¡Éxito!
+        // 1. Obtener todos los problemas de la plantilla
+        repository.getAllProblemsForTemplateOnce(templateId,
+            onResult = { allProblems ->
+                // 2. Seleccionar los problemas aleatorios
+                val selectedProblems = selectRandomProblems(allProblems)
+
+                if (selectedProblems == null) {
+                    _isLoading.value = false
+                    _error.value = "No hay suficientes problemas en la plantilla para crear la partida."
+                    return@getAllProblemsForTemplateOnce
+                }
+
+                // 3. Crear la partida con los problemas seleccionados
+                repository.createGame(templateId, nombreEquipo, integrantes, selectedProblems,
+                    onSuccess = { newGameId ->
+                        _isLoading.value = false
+                        _gameCreatedEvent.value = newGameId
+                    },
+                    onFailure = { exception ->
+                        _isLoading.value = false
+                        _error.value = "Error al crear la partida: ${exception.message}"
+                    }
+                )
             },
-            onFailure = { exception ->
-                _isLoading.value = false // Finaliza la carga
-                _error.value = "Error al crear la partida: ${exception.message}"
+            onError = { exception ->
+                _isLoading.value = false
+                _error.value = "Error al cargar los problemas: ${exception.message}"
             }
         )
     }
 
-    // Resetea el evento para que no se dispare de nuevo (ej. al girar pantalla)
+    /**
+     * Selecciona una combinación aleatoria de problemas según las reglas definidas.
+     */
+    private fun selectRandomProblems(allProblems: List<Problem>): List<Problem>? {
+        val problemsByOrder = allProblems.groupBy { it.ordenInt }
+        val finalProblemList = mutableListOf<Problem>()
+
+        // Definimos las reglas: orden -> cantidad a coger
+        val rules = mapOf(1 to 1, 2 to 1, 3 to 1, 4 to 5, 5 to 5)
+
+        for ((order, count) in rules) {
+            val available = problemsByOrder[order] ?: emptyList()
+            if (available.size < count) {
+                Log.e("ViewModel", "No hay suficientes problemas para el orden $order. Requeridos: $count, disponibles: ${available.size}")
+                return null // No se puede crear la partida si no hay suficientes problemas
+            }
+            finalProblemList.addAll(available.shuffled().take(count))
+        }
+
+        return finalProblemList
+    }
+
     fun onGameCreationHandled() {
         _gameCreatedEvent.value = null
     }
 
-    // --- AÑADIDO: Método para resetear el error una vez mostrado ---
     fun onErrorHandled() {
         _error.value = null
     }

@@ -87,19 +87,26 @@ class PianoViewModel(
         }
     }
 
-    // --- CARGA DESDE FIREBASE ---
+    // --- CARGA DESDE FIREBASE (MODIFICADO) ---
     private fun loadFirebaseProblem() {
         _isLoading.value = true
-        val templateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
+        val gameId = gameViewModel.currentGameId.value
+        if (gameId == null) {
+            _isLoading.value = false
+            showMessageWithDelay("Error: No se ha iniciado una partida.")
+            return
+        }
 
-        repository.getProblemsForTemplate(
-            templateId = templateId,
-            onUpdate = { problemsList ->
+        repository.getGameById(gameId,
+            onSuccess = { game ->
                 _isLoading.value = false
+                if (game == null) {
+                    showMessageWithDelay("Error al cargar la partida.")
+                    return@getGameById
+                }
 
-                val pianoProblem = problemsList
-                    .filter { it.ordenInt == ProblemOrder.PIANO.id }
-                    .randomOrNull()
+                // Busca el problema del piano DENTRO de la lista de la partida
+                val pianoProblem = game.problems.find { it.ordenInt == ProblemOrder.PIANO.id }
 
                 if (pianoProblem != null) {
                     respuestaCorrecta = pianoProblem.solucion.toString().trim()
@@ -117,10 +124,10 @@ class PianoViewModel(
                 } else {
                     _isHintAvailable.value = false
                     _problemImageUrl.value = null
-                    showMessageWithDelay("No se encontró el problema del piano en este nivel.")
+                    showMessageWithDelay("No se encontró el problema del piano en esta partida.")
                 }
             },
-            onError = { exception ->
+            onFailure = { exception ->
                 _isLoading.value = false
                 _isHintAvailable.value = false
                 showMessageWithDelay("Error de conexión: ${exception.message}")

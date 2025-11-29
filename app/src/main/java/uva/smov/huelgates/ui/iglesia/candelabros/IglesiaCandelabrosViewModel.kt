@@ -54,47 +54,55 @@ class CandelabrosViewModel(
 
     private var questionsList: MutableList<Problem> = mutableListOf()
 
-    // --- INICIALIZACIÓN ---
-    private fun loadQuestionsFromFirebase() {
+    // --- INICIALIZACIÓN (MODIFICADO) ---
+    private fun loadQuestionsFromGame() {
         _isLoading.value = true
-        val templateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
+        val gameId = gameViewModel.currentGameId.value
+        if (gameId == null) {
+            _isLoading.value = false
+            showMessageWithDelay("Error: No se ha iniciado una partida.")
+            return
+        }
 
-        repository.getProblemsForTemplate(
-            templateId = templateId,
-            onUpdate = { problems ->
+        repository.getGameById(gameId,
+            onSuccess = { game ->
                 _isLoading.value = false
+                if (game == null) {
+                    showMessageWithDelay("Error al cargar la partida.")
+                    return@getGameById
+                }
 
-                // Filtramos por orden 4 (IGLESIA)
-                val candelabrosProblems = problems.filter { it.ordenInt == ProblemOrder.IGLESIA.id }
-                
+                // Filtramos por orden 4 (IGLESIA) desde la lista de la partida
+                val candelabrosProblems = game.problems.filter { it.ordenInt == ProblemOrder.IGLESIA.id }
+
                 if (candelabrosProblems.isNotEmpty()) {
                     questionsList.clear()
-                    questionsList.addAll(candelabrosProblems.shuffled())
+                    questionsList.addAll(candelabrosProblems.shuffled()) // Barajamos para que el orden varíe
                     
-                    TOTAL_QUESTIONS_TO_WIN = if (questionsList.size < 5) questionsList.size else 5
+                    TOTAL_QUESTIONS_TO_WIN = questionsList.size
 
                     if (_isQuizVisible.value == true) {
                         loadQuestion()
                     }
                 } else {
-                    showMessageWithDelay("No se encontraron problemas para la iglesia.")
+                    showMessageWithDelay("No se encontraron problemas para la iglesia en esta partida.")
                 }
             },
-            onError = { error ->
+            onFailure = { error ->
                 _isLoading.value = false
                 showMessageWithDelay("Error conectando con la memoria de la iglesia.")
             }
         )
     }
 
-    // --- ACCIONES ---
+    // --- ACCIONES (MODIFICADO) ---
     fun onLibroClicked() {
         val isSolved = gameViewModel.isCandelabrosPuzzleSolved.value == true
         if (isSolved) {
             showMessageWithDelay("Ya has completado este puzzle.")
         } else {
             if (questionsList.isEmpty()) {
-                loadQuestionsFromFirebase()
+                loadQuestionsFromGame() // <-- CAMBIO DE NOMBRE
                 startQuiz()
             } else {
                 startQuiz()
