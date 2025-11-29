@@ -68,11 +68,15 @@ class PianoFragment : Fragment() {
 
     private fun setupClickListeners() {
         binding.partituraBackground.setOnClickListener { viewModel.onPartituraAreaClicked() }
-        binding.btnCerrarPuzle.setOnClickListener { viewModel.onClosePuzzleClicked() }
+        binding.btnBackPuzzle.setOnClickListener { viewModel.onClosePuzzleClicked() }
         binding.buttonBackToSala.setOnClickListener { findNavController().popBackStack() }
         binding.btnClear.setOnClickListener { viewModel.onClearClicked() }
         binding.btnOk.setOnClickListener { viewModel.onVerifyClicked() }
         binding.btnHintPuzzle.setOnClickListener { viewModel.onHintClicked() }
+        binding.btnShowImage.setOnClickListener { viewModel.onToggleImageClicked() }
+        
+        // Listener para cerrar la imagen overlay usando el botón X
+        binding.btnCloseImageOverlay.setOnClickListener { viewModel.onToggleImageClicked() }
 
         val botonesMap = mapOf(
             binding.btn0 to 0, binding.btn1 to 1, binding.btn2 to 2, binding.btn3 to 3,
@@ -132,12 +136,24 @@ class PianoFragment : Fragment() {
 
         viewModel.problemImageUrl.observe(viewLifecycleOwner) { imageUrl ->
             if (!imageUrl.isNullOrEmpty()) {
-                binding.imagenAdjuntaProblema.visibility = View.VISIBLE
+                binding.btnShowImage.visibility = View.VISIBLE
                 Glide.with(this)
                     .load(imageUrl)
                     .into(binding.imagenAdjuntaProblema)
             } else {
+                binding.btnShowImage.visibility = View.GONE
                 binding.imagenAdjuntaProblema.visibility = View.GONE
+            }
+        }
+
+        viewModel.isImageVisible.observe(viewLifecycleOwner) { isVisible ->
+            val hasImage = !viewModel.problemImageUrl.value.isNullOrEmpty()
+            if (isVisible && hasImage) {
+                binding.imagenAdjuntaProblema.visibility = View.VISIBLE
+                binding.btnCloseImageOverlay.visibility = View.VISIBLE
+            } else {
+                binding.imagenAdjuntaProblema.visibility = View.GONE
+                binding.btnCloseImageOverlay.visibility = View.GONE
             }
         }
     }
