@@ -77,16 +77,22 @@ class CofrePuzzleViewModel(
 
     private fun loadFirebaseProblem() {
         _isLoading.value = true
-        val templateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
+        val gameId = gameViewModel.currentGameId.value
+        if (gameId == null) {
+            _isLoading.value = false
+            _problemEnunciado.value = "Error: No se ha iniciado una partida."
+            return
+        }
 
-        repository.getProblemsForTemplate(
-            templateId = templateId,
-            onUpdate = { problemsList ->
+        repository.getGameById(gameId,
+            onSuccess = { game ->
                 _isLoading.value = false
+                if (game == null) {
+                    _problemEnunciado.value = "Error al cargar la partida."
+                    return@getGameById
+                }
 
-                val sotanoProblem = problemsList
-                    .filter {it.ordenInt == ProblemOrder.SOTANO.id}
-                    .randomOrNull()
+                val sotanoProblem = game.problems.find { it.ordenInt == ProblemOrder.SOTANO.id }
 
                 if (sotanoProblem != null) {
                     correctCode = sotanoProblem.solucion.toString().trim()
@@ -101,7 +107,7 @@ class CofrePuzzleViewModel(
                     _isHintAvailable.value = false
                 }
             },
-            onError = {
+            onFailure = { // <-- CORREGIDO
                 _isLoading.value = false
                 _problemEnunciado.value = "Error de conexión. Código manual requerido."
                 correctCode = "70000"

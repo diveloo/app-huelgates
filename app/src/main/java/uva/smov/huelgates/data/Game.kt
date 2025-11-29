@@ -13,6 +13,7 @@ data class Game(
     val templateId: String = "",
     val nombreEquipo: String = "",
     val integrantes: List<String> = emptyList(),
+    val problems: List<Problem> = emptyList(), // <-- AÑADIDO
 
     @ServerTimestamp
     val timestampInicio: Date? = null,

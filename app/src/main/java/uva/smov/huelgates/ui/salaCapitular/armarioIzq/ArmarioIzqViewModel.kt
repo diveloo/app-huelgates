@@ -84,7 +84,7 @@ class ArmarioIzqViewModel(
 
             // Si el cofre está cerrado, precargamos las preguntas
             if (questionsList.isEmpty()) {
-                loadQuestionsFromFirebase()
+                loadQuestionsFromGame()
             }
         }
 
@@ -92,18 +92,26 @@ class ArmarioIzqViewModel(
         _isBackVisible.value = true
     }
 
-    // --- CARGA DE DATOS (NUEVO) ---
-    private fun loadQuestionsFromFirebase() {
+    // --- CARGA DE DATOS (MODIFICADO) ---
+    private fun loadQuestionsFromGame() {
         _isLoading.value = true
-        val templateId = gameViewModel.currentTemplateId.value ?: "sBmVIRrlyWfR0gONDafn"
+        val gameId = gameViewModel.currentGameId.value
+        if (gameId == null) {
+            _isLoading.value = false
+            _messageEvent.value = "Error: No se ha iniciado una partida."
+            return
+        }
 
-        repository.getProblemsForTemplate(
-            templateId = templateId,
-            onUpdate = { problems ->
+        repository.getGameById(gameId,
+            onSuccess = { game ->
                 _isLoading.value = false
+                if (game == null) {
+                    _messageEvent.value = "Error al cargar la partida."
+                    return@getGameById
+                }
 
                 // 1. Filtrar solo los problemas de Orden 5
-                val quizProblems = problems.filter { it.ordenInt == ProblemOrder.CAPITULAR.id }
+                val quizProblems = game.problems.filter { it.ordenInt == ProblemOrder.CAPITULAR.id }
 
                 // 2. Mapear de 'Problem' (BD) a 'Question' (UI)
                 val mappedQuestions = quizProblems.mapNotNull { problem ->
@@ -147,7 +155,7 @@ class ArmarioIzqViewModel(
                 TOTAL_QUESTIONS_TO_WIN = if(questionsList.size < 5 && questionsList.isNotEmpty()) questionsList.size else 5
 
             },
-            onError = {
+            onFailure = { // <-- CORREGIDO
                 _isLoading.value = false
                 _messageEvent.value = "Error cargando preguntas. Revisa tu conexión."
             }
@@ -162,7 +170,7 @@ class ArmarioIzqViewModel(
                     startQuiz()
                 } else {
                     _messageEvent.value = "Cargando preguntas..."
-                    loadQuestionsFromFirebase() // Reintentar carga si falló
+                    loadQuestionsFromGame() // Reintentar carga si falló
                 }
             }
             1 -> pickUpAlicates()
