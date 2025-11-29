@@ -57,7 +57,7 @@ class ArmarioDerechoViewModel(
     }
 
     private fun checkAlicatesAndBreak() {
-        if (gameViewModel.hasItem("ALICATES")) {
+        if (gameViewModel.isItemEquipped("ALICATES")) {
             // A) TENEMOS ALICATES -> Romper cadenas
             gameViewModel.setArmarioDerChainsBroken(true)
 
@@ -67,6 +67,7 @@ class ArmarioDerechoViewModel(
             // Feedback
             _soundEvent.value = R.raw.cadenas // Sonido de romper cadenas
             _messageEvent.value = "Has roto las cadenas con los alicates."
+            gameViewModel.removeItem("ALICATES")
 
         } else {
             // B) NO TENEMOS ALICATES -> Error

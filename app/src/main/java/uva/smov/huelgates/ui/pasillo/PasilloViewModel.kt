@@ -70,11 +70,28 @@ class PasilloViewModel(
     // --- ACCIONES DE LAS PUERTAS ---
 
     fun onPuertaIglesiaClicked() {
-        if (gameViewModel.hasItem("LLAVE")) {
+        val isUnlocked = gameViewModel.isChurchDoorUnlocked.value == true
+
+        if (isUnlocked) {
+            // CASO 1: La puerta YA estaba abierta de antes -> Entrar directo
             _soundEvent.value = R.raw.abrir_puerta
             locationViewModel.updateLocation("IGLESIA")
             _navigationEvent.value = PasilloNavigationEvent.ToIglesia
+        }
+        else if (gameViewModel.isItemEquipped("LLAVE")) {
+            // CASO 2: La puerta estaba cerrada, pero tengo la llave EQUIPADA -> Abrir y guardar estado
+            _soundEvent.value = R.raw.abrir_puerta
+
+            // Marcamos la puerta como abierta para siempre
+            gameViewModel.setChurchDoorUnlocked(true)
+
+            // Gastamos la llave
+            gameViewModel.removeItem("LLAVE")
+
+            locationViewModel.updateLocation("IGLESIA")
+            _navigationEvent.value = PasilloNavigationEvent.ToIglesia
         } else {
+            // CASO 4: No tengo la llave y está cerrada
             val currentTime = System.currentTimeMillis()
             if (currentTime - lastMessageTime > MESSAGE_COOLDOWN) {
                 _soundEvent.value = R.raw.puerta_cerrada

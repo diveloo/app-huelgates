@@ -79,12 +79,14 @@ class PianoViewModel(
         }
 
         if (isPlaced) {
+            gameViewModel.setToolsVisible(false)
             loadFirebaseProblem()
         } else {
-            if (gameViewModel.hasItem("PARTITURA")) {
+            if (gameViewModel.isItemEquipped("PARTITURA")) {
                 gameViewModel.setPartituraPlaced(true)
                 _pianoImage.value = R.drawable.piano_partitura
                 showMessageWithDelay("Has colocado la partitura.")
+                gameViewModel.removeItem("PARTITURA")
             } else {
                 showMessageWithDelay("Necesitas una partitura.")
             }
@@ -164,6 +166,7 @@ class PianoViewModel(
             _isHintAvailable.value = false
             _messageEvent.value = "¡Melodía Correcta!"
             _pianoImage.value = R.drawable.piano_partitura
+            gameViewModel.setToolsVisible(true)
         } else {
             showMessageWithDelay("Melodía incorrecta")
             gameViewModel.applyPenaltyWrongAnswer()
@@ -176,6 +179,7 @@ class PianoViewModel(
         _isPuzzleVisible.value = false
         _isHintAvailable.value = false
         _pianoImage.value = R.drawable.piano_partitura
+        gameViewModel.setToolsVisible(true)
     }
 
     fun onNoteClicked(nota: Int) {
