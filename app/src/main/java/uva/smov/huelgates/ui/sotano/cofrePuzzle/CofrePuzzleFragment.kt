@@ -52,6 +52,10 @@ class CofrePuzzleFragment : Fragment() {
         binding.buttonGemaVerde.setOnClickListener { viewModel.onGemClicked() }
 
         binding.btnHintPuzzleSotano.setOnClickListener { viewModel.onHintClicked() }
+
+        // ★ NUEVO: Listeners para la imagen superpuesta
+        binding.btnShowImageSotano.setOnClickListener { viewModel.onToggleImageClicked() }
+        binding.btnCloseImageOverlaySotano.setOnClickListener { viewModel.onToggleImageClicked() }
     }
 
     private fun setupObservers() {
@@ -69,17 +73,30 @@ class CofrePuzzleFragment : Fragment() {
 
         viewModel.problemImageUrl.observe(viewLifecycleOwner) { imageUrl ->
             if (!imageUrl.isNullOrEmpty()) {
-                binding.imagenAdjuntaProblemaSotano.visibility = View.VISIBLE
+                binding.btnShowImageSotano.visibility = View.VISIBLE
                 Glide.with(this)
                     .load(imageUrl)
                     .into(binding.imagenAdjuntaProblemaSotano)
             } else {
+                binding.btnShowImageSotano.visibility = View.GONE
                 binding.imagenAdjuntaProblemaSotano.visibility = View.GONE
             }
         }
 
         viewModel.isHintAvailable.observe(viewLifecycleOwner) { isAvailable ->
             binding.btnHintPuzzleSotano.visibility = if (isAvailable) View.VISIBLE else View.GONE
+        }
+
+        // ★ NUEVO: Observer para la visibilidad de la imagen Overlay
+        viewModel.isImageVisible.observe(viewLifecycleOwner) { isVisible ->
+            val hasImage = !viewModel.problemImageUrl.value.isNullOrEmpty()
+            if (isVisible && hasImage) {
+                binding.imagenAdjuntaProblemaSotano.visibility = View.VISIBLE
+                binding.btnCloseImageOverlaySotano.visibility = View.VISIBLE
+            } else {
+                binding.imagenAdjuntaProblemaSotano.visibility = View.GONE
+                binding.btnCloseImageOverlaySotano.visibility = View.GONE
+            }
         }
 
         viewModel.isGemVisible.observe(viewLifecycleOwner) { isVisible ->

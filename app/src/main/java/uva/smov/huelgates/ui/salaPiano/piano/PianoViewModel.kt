@@ -29,6 +29,10 @@ class PianoViewModel(
     private val _problemImageUrl = MutableLiveData<String?>()
     val problemImageUrl: LiveData<String?> = _problemImageUrl
 
+    // Nuevo: visibilidad de la imagen superpuesta
+    private val _isImageVisible = MutableLiveData<Boolean>(false)
+    val isImageVisible: LiveData<Boolean> = _isImageVisible
+
     private val _puzzleDisplayText = MutableLiveData<String>("")
     val puzzleDisplayText: LiveData<String> = _puzzleDisplayText
 
@@ -117,6 +121,7 @@ class PianoViewModel(
                     _isHintAvailable.value = !pistaProblema.isNullOrEmpty()
 
                     _isPuzzleVisible.value = true
+                    _isImageVisible.value = false // Asegurar que empieza oculta
                     inputActual = ""
                     _puzzleDisplayText.value = ""
 
@@ -141,6 +146,12 @@ class PianoViewModel(
             gameViewModel.applyPenaltyFormulaHint()
         } else {
             showMessageWithDelay("No hay pistas disponibles para este problema.")
+        }
+    }
+
+    fun onToggleImageClicked() {
+        if (_problemImageUrl.value != null) {
+            _isImageVisible.value = !(_isImageVisible.value ?: false)
         }
     }
 

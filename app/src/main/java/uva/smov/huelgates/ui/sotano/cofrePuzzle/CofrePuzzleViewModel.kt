@@ -46,6 +46,10 @@ class CofrePuzzleViewModel(
     private val _isHintAvailable = MutableLiveData<Boolean>(false)
     val isHintAvailable: LiveData<Boolean> = _isHintAvailable
 
+    // ★ NUEVO: Visibilidad de la imagen superpuesta
+    private val _isImageVisible = MutableLiveData<Boolean>(false)
+    val isImageVisible: LiveData<Boolean> = _isImageVisible
+
     private val _isLoading = MutableLiveData<Boolean>(false)
     val isLoading: LiveData<Boolean> = _isLoading
 
@@ -100,6 +104,9 @@ class CofrePuzzleViewModel(
                     pistaProblema = sotanoProblem.pista
                     _problemImageUrl.value = sotanoProblem.urlImagenAdjunta
                     _isHintAvailable.value = !pistaProblema.isNullOrEmpty()
+                    
+                    // Asegurar que la imagen empieza oculta
+                    _isImageVisible.value = false
                 } else {
                     _problemEnunciado.value = "Error: No se encontraron datos del problema."
                     correctCode = "70000"
@@ -136,6 +143,13 @@ class CofrePuzzleViewModel(
             _messageEvent.value = "Pista: $pistaProblema"
         } else {
             _messageEvent.value = "No hay pistas disponibles."
+        }
+    }
+
+    // ★ NUEVO: Toggle imagen
+    fun onToggleImageClicked() {
+        if (_problemImageUrl.value != null) {
+            _isImageVisible.value = !(_isImageVisible.value ?: false)
         }
     }
 
