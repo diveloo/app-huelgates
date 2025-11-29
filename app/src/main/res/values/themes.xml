@@ -53,6 +53,8 @@
         <!-- 4. ★★★ ESTA ES LA LÍNEA CLAVE ★★★ -->
         <!-- Asigna nuestro SELECTOR como el fondo para CADA ítem. -->
         <item name="itemBackground">@drawable/bottom_nav_item_background_selector</item>
+
+        <item name="itemHorizontalTranslationEnabled">false</item>
     </style>
 
 

@@ -88,7 +88,26 @@ class GameHostFragment : Fragment() {
         // 1. Botón Principal: Abrir/Cerrar menú
         fabAction.setOnClickListener {
             isToolsMenuOpen = !isToolsMenuOpen
-            toolsContainer.visibility = if (isToolsMenuOpen) View.VISIBLE else View.GONE
+
+            if (isToolsMenuOpen) {
+                // ABRIR: Preparamos la vista invisible pero ocupando espacio, y subimos alfa
+                toolsContainer.alpha = 0f
+                toolsContainer.visibility = View.VISIBLE
+                toolsContainer.animate()
+                    .alpha(1f)
+                    .setDuration(250) // Duración en milisegundos
+                    .withEndAction(null) // Limpiamos acciones anteriores
+                    .start()
+            } else {
+                // CERRAR: Bajamos alfa y LUEGO ocultamos la vista (GONE)
+                toolsContainer.animate()
+                    .alpha(0f)
+                    .setDuration(200)
+                    .withEndAction {
+                        toolsContainer.visibility = View.GONE
+                    }
+                    .start()
+            }
         }
         fabAction.visibility = View.VISIBLE
 
@@ -244,37 +263,39 @@ class GameHostFragment : Fragment() {
             bottomNavView.labelVisibilityMode = BottomNavigationView.LABEL_VISIBILITY_LABELED
             bottomNavView.setBackgroundColor(requireContext().getColor(R.color.light1))
 
-            // Listener para detectar cambios de pantalla
+            // Listener para detectar cambios de pantalla y sincronizar selección
             navController.addOnDestinationChangedListener { _, destination, _ ->
-                // 1. Sincronizar el item seleccionado en la barra inferior
+                // 1. Sincronizar el item seleccionado
                 bottomNavView.menu.findItem(destination.id)?.isChecked = true
 
-                // 2. CONTROL DE VISIBILIDAD DEL MENÚ DE HERRAMIENTAS (Pestañas de gestión)
+                // 2. Controlar visibilidad del botón flotante (tools)
                 val isManagementTab = when (destination.id) {
                     R.id.nav_inventory -> true
                     R.id.nav_map -> true
-                    R.id.nav_stats -> true // Asegúrate de usar el ID correcto de tu grafo
+                    R.id.nav_stats -> true
                     else -> false
                 }
 
                 if (isManagementTab) {
-                    // Ocultar botón principal y cerrar menú si está abierto
                     binding.fabAction.visibility = View.GONE
                     binding.toolsContainer.visibility = View.GONE
                     isToolsMenuOpen = false
                 } else {
-                    // Estamos en el juego -> Mostrar botón principal
-                    // (Nota: Si un puzzle fuerza ocultarlo via viewModel.toolsMenuVisible,
-                    // el observer en setupToolsMenu lo volverá a ocultar correctamente)
+                    // Estamos en juego -> Mostrar botón
                     binding.fabAction.visibility = View.VISIBLE
                 }
             }
 
+            // Listener de clicks en la barra inferior
             bottomNavView.setOnItemSelectedListener { item ->
                 val builder = NavOptions.Builder()
                     .setLaunchSingleTop(true)
                     .setRestoreState(true)
+                    // --- HE ELIMINADO LAS ANIMACIONES DE AQUÍ ---
+                    // Al quitarlas, el fragmento cambia instantáneamente,
+                    // pero la barra inferior sigue haciendo su efecto de selección de color.
                     .setPopUpTo(navController.graph.startDestinationId, inclusive = false, saveState = true)
+
                 val options = builder.build()
                 try {
                     navController.navigate(item.itemId, null, options)
