@@ -75,7 +75,6 @@ class GameViewModel : ViewModel() {
     private val POINTS_PER_SECOND_LEFT = 1.5
     private val PENALTY_LOCATION_HINT = -75.0
     private val PENALTY_FORMULA_HINT = -200.0
-    private val PENALTY_RESULT_HINT = -800.0
     private val PENALTY_WRONG_ANSWER = -50.0
 
     // <<-- CAMBIO 2: Lógica de inicio que obliga a cargar el tiempo de la BD -->>
@@ -187,10 +186,6 @@ class GameViewModel : ViewModel() {
         addScore(PENALTY_FORMULA_HINT, "pistasFormula")
     }
 
-    fun applyPenaltyResultHint() {
-        addScore(PENALTY_RESULT_HINT, "pistasResultado")
-    }
-
     fun loadFinalGameStats() {
         val gameId = _currentGameId.value
         if (gameId != null) {
@@ -237,6 +232,7 @@ class GameViewModel : ViewModel() {
         // 6. Limpiar stats finales
         _finalGameStats.value = null
     }
+
 
     // --- SETTERS ---
     fun setTemplateId(id: String) {

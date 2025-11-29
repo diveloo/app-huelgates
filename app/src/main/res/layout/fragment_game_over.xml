@@ -124,21 +124,14 @@
                         android:id="@+id/tv_stat_hint_loc"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Pistas Ubic.: 0"
+                        android:text="Pistas Juego: 0"
                         android:textSize="11sp"
                         android:textColor="#5D4037"/>
                     <TextView
                         android:id="@+id/tv_stat_hint_form"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Pistas Fórm.: 0"
-                        android:textSize="11sp"
-                        android:textColor="#5D4037"/>
-                    <TextView
-                        android:id="@+id/tv_stat_hint_res"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Pistas Res.: 0"
+                        android:text="Pistas Problema: 0"
                         android:textSize="11sp"
                         android:textColor="#5D4037"/>
                 </LinearLayout>
