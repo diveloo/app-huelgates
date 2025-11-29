@@ -109,21 +109,24 @@ class SesionesFragment : Fragment() {
         }
 
         // Si se va a activar, comprobamos que esté completa
-        firestoreRepository.getAllProblemsForTemplateOnce(template.templateId, {
-            problems ->
+        firestoreRepository.getAllProblemsForTemplateOnce(template.templateId, { problems ->
             if (!isAdded) return@getAllProblemsForTemplateOnce
 
-            val categoriesFound = problems.map { it.ordenInt }.toSet()
-            val allCategoriesPresent = (1..5).all { it in categoriesFound }
+            val problemsByOrder = problems.groupBy { it.ordenInt }
+            val hasMinProblemsOrder1 = (problemsByOrder[1]?.size ?: 0) >= 1
+            val hasMinProblemsOrder2 = (problemsByOrder[2]?.size ?: 0) >= 1
+            val hasMinProblemsOrder3 = (problemsByOrder[3]?.size ?: 0) >= 1
+            val hasMinProblemsOrder4 = (problemsByOrder[4]?.size ?: 0) >= 5
+            val hasMinProblemsOrder5 = (problemsByOrder[5]?.size ?: 0) >= 5
 
-            if (allCategoriesPresent) {
+            if (hasMinProblemsOrder1 && hasMinProblemsOrder2 && hasMinProblemsOrder3 && hasMinProblemsOrder4 && hasMinProblemsOrder5) {
                 firestoreRepository.toggleTemplateActivation(template, {},
                     { error -> Log.e("SesionesFragment", "Error al activar", error) })
             } else {
-                Toast.makeText(context, "No se puede activar. Faltan problemas en una o más categorías.", Toast.LENGTH_LONG).show()
+                val message = "La sesión debe tener 1 problema de orden 1, 2 y 3 y 5 de orden 4 y 5."
+                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
             }
-        }, {
-            error ->
+        }, { error ->
             if (!isAdded) return@getAllProblemsForTemplateOnce
             Toast.makeText(context, "Error al comprobar los problemas: ${error.message}", Toast.LENGTH_LONG).show()
         })
