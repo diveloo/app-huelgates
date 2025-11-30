@@ -84,6 +84,21 @@
             app:layout_constraintTop_toBottomOf="@+id/text_label_codigo"
             tools:text="50 MIN" />
 
+        <!-- Indicador de Estado (Nuevo) -->
+        <TextView
+            android:id="@+id/text_estado_sesion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:fontFamily="@font/crimson_text_bold"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_activar"
+            app:layout_constraintTop_toTopOf="@+id/btn_activar"
+            app:layout_constraintEnd_toStartOf="@+id/btn_activar"
+            tools:text="● INACTIVA"
+            tools:textColor="#757575" />
+
         <!-- Botón Activar/Desactivar -->
         <Button
             android:id="@+id/btn_activar"
