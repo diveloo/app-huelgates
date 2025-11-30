@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
+import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.data.ProblemOrder
@@ -39,10 +40,16 @@ class CandelabrosViewModel(
     private val _isLoading = MutableLiveData<Boolean>(false)
     val isLoading: LiveData<Boolean> = _isLoading
 
+    // Visibilidad Gema Naranja
+    private val _isGemaNaranjaVisible = MutableLiveData<Boolean>(false)
+    val isGemaNaranjaVisible: LiveData<Boolean> = _isGemaNaranjaVisible
+
+    private val _soundEvent = MutableLiveData<Int?>()
+    val soundEvent: LiveData<Int?> = _soundEvent
+
     // --- LÓGICA INTERNA ---
     private var currentQuestionIndex = 0
     private var correctAnswersCount = 0
-
     private var TOTAL_QUESTIONS_TO_WIN = 5
 
     // Indices de los botones (0 = Izquierda, 1 = Derecha)
@@ -54,7 +61,7 @@ class CandelabrosViewModel(
 
     private var questionsList: MutableList<Problem> = mutableListOf()
 
-    // --- INICIALIZACIÓN (MODIFICADO) ---
+    // --- INICIALIZACIÓN ---
     private fun loadQuestionsFromGame() {
         _isLoading.value = true
         val gameId = gameViewModel.currentGameId.value
@@ -94,30 +101,30 @@ class CandelabrosViewModel(
             }
         )
     }
-
-    // --- ACCIONES (MODIFICADO) ---
+    
+    // --- ACCIONES ---
     fun onLibroClicked() {
         val isSolved = gameViewModel.isCandelabrosPuzzleSolved.value == true
         if (isSolved) {
             showMessageWithDelay("Ya has completado este puzzle.")
         } else {
             if (questionsList.isEmpty()) {
-                loadQuestionsFromGame() // <-- CAMBIO DE NOMBRE
+                loadQuestionsFromGame()
                 startQuiz()
             } else {
                 startQuiz()
             }
         }
     }
-
+    
     fun onBackClicked() {
         _navigateBack.value = true
     }
-
+    
     fun onCloseQuizClicked() {
         _isQuizVisible.value = false
     }
-
+    
     private fun startQuiz() {
         _isQuizVisible.value = true
         currentQuestionIndex = 0
@@ -129,7 +136,7 @@ class CandelabrosViewModel(
             _questionText.value = "Cargando preguntas..."
         }
     }
-
+    
     private fun loadQuestion() {
         if (questionsList.isEmpty()) return
 
@@ -218,7 +225,27 @@ class CandelabrosViewModel(
         _isQuizVisible.value = false
         if (success) {
             gameViewModel.setCandelabrosPuzzleSolved(true)
-            _messageEvent.value = "¡Excelente! Parece que ha aparecido algo en el pasillo..."
+            _isGemaNaranjaVisible.value = true
+            _messageEvent.value = "¡Excelente! Parece que ha aparecido una gema."
+        }
+    }
+
+    fun onGemaClicked() {
+        gameViewModel.addItem("GEMA_NARANJA")
+        _isGemaNaranjaVisible.value = false
+        _soundEvent.value = R.raw.item_pickup
+        _messageEvent.value = "¡Has conseguido la GEMA NARANJA de la corona!"
+    }
+    
+    fun checkInitialState() {
+        // Aparece si: Puzzle Candelabros resuelto Y NO tenemos la gema
+        val isSolved = gameViewModel.isCandelabrosPuzzleSolved.value == true
+        val hasGema = gameViewModel.hasItem("GEMA_NARANJA")
+
+        if (isSolved && !hasGema) {
+            _isGemaNaranjaVisible.value = true
+        } else {
+            _isGemaNaranjaVisible.value = false
         }
     }
 
@@ -232,6 +259,7 @@ class CandelabrosViewModel(
 
     fun onMessageHandled() { _messageEvent.value = null }
     fun onNavigationHandled() { _navigateBack.value = false }
+    fun onSoundHandled() { _soundEvent.value = null }
 }
 
 class CandelabrosViewModelFactory(private val gameViewModel: GameViewModel) : ViewModelProvider.Factory {

@@ -34,7 +34,25 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- 3. Botón Volver -->
+    <!-- ✅ 5. NUEVO: Botón Gema Naranja (Aparece al resolver Candelabros) -->
+    <!-- Ajustado para aparecer centrado sobre el botón del libro -->
+    <ImageButton
+        android:id="@+id/button_gema_naranja_candelabros"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Gema Naranja"
+        android:scaleType="fitCenter"
+        android:src="@drawable/gema_naranja"
+        android:visibility="gone"
+        tools:visibility="visible"
+        android:elevation="8dp"
+        app:layout_constraintTop_toTopOf="@id/btn_libro_costes"
+        app:layout_constraintBottom_toBottomOf="@id/btn_libro_costes"
+        app:layout_constraintStart_toStartOf="@id/btn_libro_costes"
+        app:layout_constraintEnd_toEndOf="@id/btn_libro_costes" />
+
+    <!-- 3. Botón Volver (Ajustado con padding y tint correcto) -->
     <ImageButton
         android:id="@+id/button_back_to_altar"
         android:layout_width="64dp"
@@ -42,9 +60,11 @@
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
+        android:contentDescription="Volver"
+        android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
-        app:tint="@color/white"
+        app:tint="@color/light2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 

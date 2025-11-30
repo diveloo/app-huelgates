@@ -25,7 +25,7 @@ class IglesiaFragment : Fragment() {
     private val locationViewModel: LocationViewModel by activityViewModels()
     private val sharedGameViewModel: GameViewModel by activityViewModels()
 
-    // ViewModel Local (Scope: Fragment) - Encargado de la lógica de la Gema
+    // ViewModel Local (Scope: Fragment)
     private val viewModel: IglesiaViewModel by viewModels {
         IglesiaViewModelFactory(sharedGameViewModel)
     }
@@ -41,7 +41,7 @@ class IglesiaFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // 1. Comprobar estado inicial (¿Debe aparecer la gema naranja?)
+        // 1. Comprobar estado inicial
         viewModel.checkInitialState()
 
         // 2. Configuración inicial de la UI (Scroll)
@@ -84,11 +84,6 @@ class IglesiaFragment : Fragment() {
             findNavController().navigate(R.id.action_iglesiaFragment_to_iglesiaAltarFragment)
         }
 
-        // ★★★ NUEVO: Coger la Gema Naranja ★★★
-        binding.buttonGemaNaranja.setOnClickListener {
-            viewModel.onGemaClicked()
-        }
-
         // ★ Listener para el botón de pista
         binding.btnHintIglesia.setOnClickListener {
             viewModel.onHintRequested()
@@ -112,12 +107,6 @@ class IglesiaFragment : Fragment() {
     }
 
     private fun setupObservers() {
-        // Observar visibilidad de la Gema Naranja
-        viewModel.isGemaNaranjaVisible.observe(viewLifecycleOwner) { isVisible ->
-            binding.buttonGemaNaranja.visibility = if (isVisible) View.VISIBLE else View.GONE
-            binding.buttonGemaNaranja.isEnabled = isVisible
-        }
-
         // Observar mensajes (Toast)
         viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
             msg?.let {
