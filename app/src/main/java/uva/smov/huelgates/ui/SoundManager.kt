@@ -3,6 +3,8 @@ package uva.smov.huelgates.ui
 import android.content.Context
 import android.media.MediaPlayer
 import androidx.annotation.RawRes
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.preference.PreferenceManager
 import uva.smov.huelgates.R
 
@@ -54,6 +56,8 @@ object SoundManager {
         backgroundMediaPlayer?.release()
         backgroundMediaPlayer = null
     }
+
+
 
 
     // --- GESTIÓN DE EFECTOS DE SONIDO (SFX) ---
