@@ -31,30 +31,51 @@
             tools:text="1º"
             tools:textColor="@color/ranking_gold" />
 
-        <!-- 2. Nombre del Equipo -->
-        <TextView
-            android:id="@+id/tvTeamName"
+        <!-- Columna central para Nombre e Integrantes -->
+        <LinearLayout
+            android:id="@+id/team_info_layout"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="24dp"
             android:layout_marginEnd="16dp"
-            android:ellipsize="end"
-            android:fontFamily="@font/cinzel_regular"
-            android:maxLines="1"
-            android:textColor="@color/ranking_team_name"
-            android:textSize="18sp"
+            android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/tvScore"
             app:layout_constraintStart_toEndOf="@+id/tvPosition"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="Equipo Valientes" />
+            app:layout_constraintTop_toTopOf="parent">
 
-        <!-- 3. Puntuación del Equipo -->
+            <!-- 2. Nombre del Equipo -->
+            <TextView
+                android:id="@+id/tvTeamName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/cinzel_regular"
+                android:maxLines="1"
+                android:textColor="@color/ranking_team_name"
+                android:textSize="18sp"
+                tools:text="Equipo Valientes" />
+
+            <!-- 3. Nombres de Integrantes -->
+            <TextView
+                android:id="@+id/tvTeamMembers"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/crimson_text_semibold"
+                android:maxLines="4"
+                android:textColor="@color/dark3"
+                android:textSize="14sp"
+                tools:text="Ana, Juan, María, Pedro" />
+        </LinearLayout>
+
+        <!-- 4. Puntuación del Equipo -->
         <TextView
             android:id="@+id/tvScore"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
+            android:layout_marginEnd="16dp"
             android:fontFamily="@font/cinzel_regular"
             android:gravity="center_horizontal|end"
             android:lineSpacingExtra="-4sp"
@@ -66,7 +87,7 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:text="72\nptos" />
 
-        <!-- 4. Botón de Eliminar (oculto por defecto) -->
+        <!-- 5. Botón de Eliminar (oculto por defecto) -->
         <ImageButton
             android:id="@+id/btn_delete_game"
             android:layout_width="35dp"
