@@ -1,16 +1,22 @@
 package uva.smov.huelgates.ui.stats
 
+import android.app.AlertDialog
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import uva.smov.huelgates.R
+import uva.smov.huelgates.data.Game
 import uva.smov.huelgates.data.RankedGame
 import uva.smov.huelgates.databinding.ItemRankingBinding
 
-class RankingAdapter : ListAdapter<RankedGame, RankingAdapter.RankingViewHolder>(RankedGameDiffCallback()) {
+class RankingAdapter(
+    private val isOwner: Boolean,
+    private val onDeleteClick: (Game) -> Unit
+) : ListAdapter<RankedGame, RankingAdapter.RankingViewHolder>(RankedGameDiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RankingViewHolder {
         val binding = ItemRankingBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -27,22 +33,33 @@ class RankingAdapter : ListAdapter<RankedGame, RankingAdapter.RankingViewHolder>
             val context = binding.root.context
             val game = rankedGame.game
 
-            // Asignamos los textos
             binding.tvTeamName.text = game.nombreEquipo
             binding.tvPosition.text = "${rankedGame.rank}º"
             binding.tvScore.text = "${game.puntuacion.toInt()}\nptos"
 
-            // --- CORRECCIÓN DE COLORES ---
-            // Ahora usamos el 'rank' calculado.
-            // Si hay cinco equipos con rango 1, el 'when' coincidirá con 1 para todos ellos.
             val positionColor = when (rankedGame.rank) {
-                1 -> R.color.ranking_gold   // Todos los 1º -> Dorado
-                2 -> R.color.ranking_silver // Todos los 2º -> Plateado
-                3 -> R.color.ranking_bronze // Todos los 3º -> Bronce
-                else -> R.color.ranking_default // Del 4º en adelante -> Marrón
+                1 -> R.color.ranking_gold
+                2 -> R.color.ranking_silver
+                3 -> R.color.ranking_bronze
+                else -> R.color.ranking_default
             }
-
             binding.tvPosition.setTextColor(ContextCompat.getColor(context, positionColor))
+
+            if (isOwner) {
+                binding.btnDeleteGame.visibility = View.VISIBLE
+                binding.btnDeleteGame.setOnClickListener {
+                    AlertDialog.Builder(context)
+                        .setTitle("Eliminar Equipo")
+                        .setMessage("¿Estás seguro de que quieres eliminar a '${game.nombreEquipo}' del ranking? Esta acción no se puede deshacer.")
+                        .setPositiveButton("Eliminar") { _, _ ->
+                            onDeleteClick(game)
+                        }
+                        .setNegativeButton("Cancelar", null)
+                        .show()
+                }
+            } else {
+                binding.btnDeleteGame.visibility = View.GONE
+            }
         }
     }
 

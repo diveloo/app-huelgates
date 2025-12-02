@@ -54,6 +54,7 @@
             android:id="@+id/tvScore"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
             android:fontFamily="@font/cinzel_regular"
             android:gravity="center_horizontal|end"
             android:lineSpacingExtra="-4sp"
@@ -61,9 +62,26 @@
             android:textSize="16sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/btn_delete_game"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="72\nptos" />
+
+        <!-- 4. Botón de Eliminar (oculto por defecto) -->
+        <ImageButton
+            android:id="@+id/btn_delete_game"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Eliminar equipo"
+            android:padding="4dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/papelera"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="#D32F2F"
+            tools:visibility="visible" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>
