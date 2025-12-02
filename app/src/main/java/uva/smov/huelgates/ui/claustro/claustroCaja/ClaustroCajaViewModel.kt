@@ -28,8 +28,9 @@ class ClaustroCajaViewModel(
     private val _isGemaVisible = MutableLiveData<Boolean>(false)
     val isGemaVisible: LiveData<Boolean> = _isGemaVisible
 
-    private val _messageEvent = MutableLiveData<String?>()
-    val messageEvent: LiveData<String?> = _messageEvent
+    // Changed to Any? to support both Int (R.string.id) and String
+    private val _messageEvent = MutableLiveData<Any?>()
+    val messageEvent: LiveData<Any?> = _messageEvent
 
     private val _soundEvent = MutableLiveData<Int?>()
     val soundEvent: LiveData<Int?> = _soundEvent
@@ -91,11 +92,11 @@ class ClaustroCajaViewModel(
             gameViewModel.setClaustroChestDugUp(true)
             checkInitialState()
             _soundEvent.value = R.raw.excavar
-            showMessageWithDelay("Has desenterrado un cofre antiguo.")
+            showMessageWithDelay(R.string.msg_chest_dug_up)
 
             gameViewModel.removeItem("PALA")
         } else {
-            showMessageWithDelay("La tierra está muy dura. Necesito una herramienta.")
+            showMessageWithDelay(R.string.msg_earth_too_hard)
         }
     }
 
@@ -114,7 +115,7 @@ class ClaustroCajaViewModel(
         val gameId = gameViewModel.currentGameId.value
         if (gameId == null) {
             _isLoading.value = false
-            showMessageWithDelay("Error: No se ha iniciado una partida.")
+            showMessageWithDelay(R.string.error_loading_problems)
             return
         }
 
@@ -122,7 +123,7 @@ class ClaustroCajaViewModel(
             onSuccess = { game ->
                 _isLoading.value = false
                 if (game == null) {
-                    showMessageWithDelay("Error al cargar la partida.")
+                    showMessageWithDelay(R.string.error_loading_game)
                     return@getGameById
                 }
 
@@ -141,7 +142,7 @@ class ClaustroCajaViewModel(
                 } else {
                     _isHintAvailable.value = false
                     _problemImageUrl.value = null
-                    showMessageWithDelay("No se encontró el problema del claustro. Usando código por defecto.")
+                    showMessageWithDelay(R.string.error_loading_claustro_problem)
                 }
 
                 _showPuzzle.value = true
@@ -150,7 +151,7 @@ class ClaustroCajaViewModel(
                 _isLoading.value = false
                 _isHintAvailable.value = false
                 _showPuzzle.value = true
-                showMessageWithDelay("Error de conexión. Usando sistema de respaldo.")
+                showMessageWithDelay(R.string.error_conexion)
             }
         )
     }
@@ -167,7 +168,7 @@ class ClaustroCajaViewModel(
         // <<-- PUNTUACIÓN (YA FUNCIONA): `addItem` suma puntos si es una gema -->>
         gameViewModel.addItem("GEMA_AZUL")
         _soundEvent.value = R.raw.item_pickup
-        showMessageWithDelay("Has conseguido la Gema Azul")
+        showMessageWithDelay(R.string.msg_got_blue_gem)
         checkInitialState()
     }
 
@@ -177,10 +178,10 @@ class ClaustroCajaViewModel(
             // <<-- 1. APLICAMOS LA PENALIZACIÓN POR PISTA -->>
             gameViewModel.applyPenaltyFormulaHint()
 
-            // Mostramos la pista al usuario
+            // Mostramos la pista al usuario (Fixed syntax error)
             showMessageWithDelay("Pista: $pistaProblema")
         } else {
-            showMessageWithDelay("No hay pistas disponibles.")
+            showMessageWithDelay(R.string.no_pista_disponible)
         }
     }
 
@@ -192,12 +193,12 @@ class ClaustroCajaViewModel(
             _showPuzzle.value = false
             _isHintAvailable.value = false
             _soundEvent.value = R.raw.abrir_monasterio
-            _messageEvent.value = "¡El cofre se ha abierto!"
+            _messageEvent.value = R.string.msg_chest_opened // Pass ID directly
             gameViewModel.setToolsVisible(true)
             checkInitialState()
         } else {
             // Acción si el código es incorrecto
-            showMessageWithDelay("Código incorrecto. ¡Has perdido puntos!")
+            showMessageWithDelay(R.string.msg_wrong_code_penalty)
 
             // <<-- 2. APLICAMOS LA PENALIZACIÓN POR RESPUESTA INCORRECTA -->>
             gameViewModel.applyPenaltyWrongAnswer()
@@ -210,7 +211,8 @@ class ClaustroCajaViewModel(
         _isHintAvailable.value = false
     }
 
-    private fun showMessageWithDelay(message: String) {
+    // Updated to accept Any (Int or String)
+    private fun showMessageWithDelay(message: Any) {
         val currentTime = System.currentTimeMillis()
         if (currentTime - lastMessageTime > MESSAGE_DELAY) {
             _messageEvent.value = message

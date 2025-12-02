@@ -30,7 +30,7 @@ class RankingAdapter : ListAdapter<RankedGame, RankingAdapter.RankingViewHolder>
             // Asignamos los textos
             binding.tvTeamName.text = game.nombreEquipo
             binding.tvPosition.text = "${rankedGame.rank}º"
-            binding.tvScore.text = "${game.puntuacion.toInt()}\nptos"
+            binding.tvScore.text = context.getString(R.string.puntos_abreviados, game.puntuacion.toInt())
 
             // --- CORRECCIÓN DE COLORES ---
             // Ahora usamos el 'rank' calculado.

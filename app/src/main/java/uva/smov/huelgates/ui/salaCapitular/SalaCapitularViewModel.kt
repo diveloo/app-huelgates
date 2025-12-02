@@ -6,6 +6,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import uva.smov.huelgates.R
 import uva.smov.huelgates.ui.GameViewModel
 
 // Se añade gameViewModel al constructor para poder aplicar penalizaciones.
@@ -22,11 +23,11 @@ class SalaCapitularViewModel(private val gameViewModel: GameViewModel) : ViewMod
         val hasKey = inventory.contains("LLAVE")
 
         val text = when {
-            !hasRedGem -> "Revisa bien en los armarios"
-            hasRedGem && !hasKey -> "Mira bien en los asientos de la sala..."
+            !hasRedGem -> R.string.hint_capitular_wardrobes
+            hasRedGem && !hasKey -> R.string.hint_capitular_seats
             else -> ""
         }
-        _hintText.value = text
+        _hintText.value = text.toString()
     }
 
     /**

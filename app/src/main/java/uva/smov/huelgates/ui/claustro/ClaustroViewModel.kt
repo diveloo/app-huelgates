@@ -67,7 +67,7 @@ class ClaustroViewModel(
         } else {
             // Si no, mostramos la pista por defecto
             _isHintVisible.value = true
-            _hintText.value = "¿Que hace un papel en el suelo?"
+            _hintText.value = R.string.hint_claustro_paper.toString()
         }
     }
 

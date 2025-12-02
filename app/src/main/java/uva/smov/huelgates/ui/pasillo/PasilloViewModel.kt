@@ -55,9 +55,9 @@ class PasilloViewModel(
     // ★ Función auxiliar para decidir el texto
     private fun updateHintText(hasPartitura: Boolean) {
         if (hasPartitura) {
-            _hintText.value = "Explora las distintas puertas del monasterio"
+            _hintText.value = R.string.hint_pasillo_explore.toString()
         } else {
-            _hintText.value = "Revisa en los muebles"
+            _hintText.value = R.string.hint_pasillo_furniture.toString()
         }
     }
 
@@ -95,7 +95,7 @@ class PasilloViewModel(
             val currentTime = System.currentTimeMillis()
             if (currentTime - lastMessageTime > MESSAGE_COOLDOWN) {
                 _soundEvent.value = R.raw.puerta_cerrada
-                _messageEvent.value = "La puerta está cerrada con llave."
+                _messageEvent.value = R.string.msg_door_locked.toString()
                 lastMessageTime = currentTime
             }
         }

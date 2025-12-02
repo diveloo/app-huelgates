@@ -67,7 +67,7 @@ class CandelabrosViewModel(
         val gameId = gameViewModel.currentGameId.value
         if (gameId == null) {
             _isLoading.value = false
-            showMessageWithDelay("Error: No se ha iniciado una partida.")
+            showMessageWithDelay(R.string.error_game_not_started)
             return
         }
 
@@ -75,7 +75,7 @@ class CandelabrosViewModel(
             onSuccess = { game ->
                 _isLoading.value = false
                 if (game == null) {
-                    showMessageWithDelay("Error al cargar la partida.")
+                    showMessageWithDelay(R.string.error_loading_game)
                     return@getGameById
                 }
 
@@ -92,12 +92,12 @@ class CandelabrosViewModel(
                         loadQuestion()
                     }
                 } else {
-                    showMessageWithDelay("No se encontraron problemas para la iglesia en esta partida.")
+                    showMessageWithDelay(R.string.error_no_problems_iglesia)
                 }
             },
             onFailure = { error ->
                 _isLoading.value = false
-                showMessageWithDelay("Error conectando con la memoria de la iglesia.")
+                showMessageWithDelay(R.string.error_memory_iglesia)
             }
         )
     }
@@ -106,7 +106,7 @@ class CandelabrosViewModel(
     fun onLibroClicked() {
         val isSolved = gameViewModel.isCandelabrosPuzzleSolved.value == true
         if (isSolved) {
-            showMessageWithDelay("Ya has completado este puzzle.")
+            showMessageWithDelay(R.string.msg_puzzle_completed)
         } else {
             if (questionsList.isEmpty()) {
                 loadQuestionsFromGame()
@@ -133,7 +133,7 @@ class CandelabrosViewModel(
         if (questionsList.isNotEmpty()) {
             loadQuestion()
         } else {
-            _questionText.value = "Cargando preguntas..."
+            _questionText.value = R.string.msg_loading_questions.toString()
         }
     }
     
@@ -154,7 +154,7 @@ class CandelabrosViewModel(
             if (!opts.isNullOrEmpty() && opts.size >= 2) {
                 _answerOptions.value = opts
             } else {
-                _answerOptions.value = listOf("Coste Fijo", "Coste Variable")
+                _answerOptions.value = listOf(R.string.btn_coste_fijo.toString(), R.string.btn_coste_variable.toString())
             }
         }
     }
@@ -195,7 +195,7 @@ class CandelabrosViewModel(
 
         if (isCorrect) {
             correctAnswersCount++
-            showMessageWithDelay("¡Correcto!")
+            showMessageWithDelay(R.string.msg_correct)
             currentQuestionIndex++
 
             if (correctAnswersCount >= TOTAL_QUESTIONS_TO_WIN) {
@@ -209,7 +209,7 @@ class CandelabrosViewModel(
             }
         } else {
             gameViewModel.applyPenaltyWrongAnswer()
-            showMessageWithDelay("Incorrecto. ¡Debes empezar de nuevo!")
+            showMessageWithDelay(R.string.msg_incorrect_restart)
             restartQuiz()
         }
     }
@@ -226,7 +226,7 @@ class CandelabrosViewModel(
         if (success) {
             gameViewModel.setCandelabrosPuzzleSolved(true)
             _isGemaNaranjaVisible.value = true
-            _messageEvent.value = "¡Excelente! Parece que ha aparecido una gema."
+            _messageEvent.value = R.string.msg_gem_appeared.toString()
         }
     }
 
@@ -234,7 +234,7 @@ class CandelabrosViewModel(
         gameViewModel.addItem("GEMA_NARANJA")
         _isGemaNaranjaVisible.value = false
         _soundEvent.value = R.raw.item_pickup
-        _messageEvent.value = "¡Has conseguido la GEMA NARANJA de la corona!"
+        _messageEvent.value = R.string.msg_got_orange_gem.toString()
     }
     
     fun checkInitialState() {
@@ -249,10 +249,10 @@ class CandelabrosViewModel(
         }
     }
 
-    private fun showMessageWithDelay(message: String) {
+    private fun showMessageWithDelay(message: Int) {
         val currentTime = System.currentTimeMillis()
         if (currentTime - lastMessageTime > MESSAGE_DELAY) {
-            _messageEvent.value = message
+            _messageEvent.value = message.toString()
             lastMessageTime = currentTime
         }
     }

@@ -88,9 +88,9 @@ class CaminoViewModel(
     // ★ Función auxiliar privada para decidir el texto de la pista
     private fun updateHintText(isShovelFound: Boolean) {
         if (isShovelFound) {
-            _hintText.value = "Sigue la senda del camino..."
+            _hintText.value = R.string.hint_camino_path.toString()
         } else {
-            _hintText.value = "Revisa la carretilla"
+            _hintText.value = R.string.hint_camino_cart.toString()
         }
     }
 

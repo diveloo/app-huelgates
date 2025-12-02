@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import uva.smov.huelgates.R
 
 class CodigoJuegoViewModel : ViewModel() {
 
@@ -22,7 +23,7 @@ class CodigoJuegoViewModel : ViewModel() {
 
     fun verificarCodigo(codigo: String) {
         if (codigo.isBlank()) {
-            _errorMessage.value = "Por favor, introduce un código."
+            _errorMessage.value = R.string.error_enter_code.toString()
             return
         }
 
@@ -42,7 +43,7 @@ class CodigoJuegoViewModel : ViewModel() {
                     signInAnonymouslyAndNavigate(templateId)
                 } else {
                     _isLoading.value = false
-                    _errorMessage.value = "Código incorrecto o sesión no activa."
+                    _errorMessage.value = R.string.error_invalid_code.toString()
                 }
             }
             .addOnFailureListener { exception ->

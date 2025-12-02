@@ -46,18 +46,17 @@ class GameOverFragment : Fragment(R.layout.fragment_game_over) {
         // Configurar UI Resultado (Texto e Icono)
         if (hasWon) {
             // VICTORIA
-            tvTitle.text = "¡MISIÓN CUMPLIDA!"
+            tvTitle.text = R.string.game_over_win_title.toString()
             tvTitle.setTextColor(Color.parseColor("#388E3C")) // Verde
-            tvMessage.text = "Has logrado colocar todas las gemas en la corona."
+            tvMessage.text = R.string.game_over_win_msg.toString()
 
             // Cambiar icono a corona completa
             ivIcon.setImageResource(R.drawable.corona)
         } else {
             // DERROTA
-            tvTitle.text = "¡TIEMPO AGOTADO!"
+            tvTitle.text = R.string.game_over_lose_title.toString()
             tvTitle.setTextColor(Color.parseColor("#D32F2F")) // Rojo
-            tvMessage.text = "Se acabó el tiempo. No has logrado completar la misión."
-
+            tvMessage.text = R.string.game_over_lose_msg.toString()
             // Cambiar icono a corona vacía
             ivIcon.setImageResource(R.drawable.corona_huecos)
         }

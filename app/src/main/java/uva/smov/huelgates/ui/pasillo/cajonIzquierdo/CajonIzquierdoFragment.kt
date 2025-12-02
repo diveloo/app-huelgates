@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentCajonIzquierdoBinding
 import uva.smov.huelgates.ui.GameViewModel
 import uva.smov.huelgates.ui.SoundManager
@@ -51,7 +52,7 @@ class CajonIzquierdoFragment : Fragment() {
 
         binding.buttonCogerPartitura.setOnClickListener {
             viewModel.onCogerPartituraClicked()
-            Toast.makeText(context, "Has recogido una PARTITURA", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.msg_got_sheet_music, Toast.LENGTH_SHORT).show()
         }
 
         // --- OBSERVERS ---

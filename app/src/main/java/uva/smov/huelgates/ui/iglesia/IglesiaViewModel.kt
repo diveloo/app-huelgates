@@ -25,9 +25,9 @@ class IglesiaViewModel(
     fun checkInitialState() {
         // Lógica de Pistas
         if (gameViewModel.hasItem("GEMA_NARANJA")) {
-            _hintText.value = "Parece que hay una puerta lateral..."
+            _hintText.value = R.string.hint_iglesia_side.toString()
         } else {
-            _hintText.value = "¿Qué habrá en el altar?"
+            _hintText.value = R.string.hint_iglesia_altar.toString()
         }
     }
 

@@ -107,9 +107,9 @@ class SotanoViewModel(
     }
     private fun updateHint(hasLinterna: Boolean, isLightOn: Boolean) {
         _hintText.value = when {
-            isLightOn -> "¿Habrá algo en los cofres?" // Luz encendida: objetivo cofres
-            hasLinterna -> "Deberia buscar un interruptor..." // Luz apagada pero tengo linterna
-            else -> "Está muy oscuro. Necesito una fuente de luz." // Luz apagada y sin linterna
+            isLightOn -> R.string.hint_sotano_light_on.toString() // Luz encendida: objetivo cofres
+            hasLinterna -> R.string.hint_sotano_flashlight.toString() // Luz apagada pero tengo linterna
+            else -> R.string.hint_sotano_dark.toString() // Luz apagada y sin linterna
         }
     }
 
@@ -126,7 +126,7 @@ class SotanoViewModel(
         
         // Al encender la luz, aseguramos que la pista es visible y correcta
         _isHintVisible.value = true
-        _hintText.value = "¿Habrá algo en los cofres?"
+        _hintText.value = R.string.hint_sotano_light_on.toString()
     }
 
     fun onCofreClicked() {
@@ -149,8 +149,7 @@ class SotanoViewModel(
             val currentTime = System.currentTimeMillis()
             if (currentTime - lastMessageTime > MESSAGE_COOLDOWN) {
 
-                _messageEvent.value = "Está demasiado oscuro. Necesito una fuente de luz."
-
+                _messageEvent.value = R.string.hint_sotano_dark.toString()
                 // Actualizamos el tiempo
                 lastMessageTime = currentTime
             }
