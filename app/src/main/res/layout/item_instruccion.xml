@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F0E1"
+    android:padding="24dp">
+
+    <!-- Imagen de la instrucción -->
+    <ImageView
+        android:id="@+id/image_instruccion"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerInside"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/text_titulo_instruccion"
+        tools:src="@tools:sample/avatars" />
+
+    <!-- Título de la instrucción -->
+    <TextView
+        android:id="@+id/text_titulo_instruccion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:fontFamily="@font/cinzel_decorative_regular"
+        android:textColor="#3E2723"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@+id/image_instruccion"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/text_descripcion_instruccion"
+        tools:text="Título de la Instrucción" />
+
+    <!-- Descripción de la instrucción -->
+    <TextView
+        android:id="@+id/text_descripcion_instruccion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:fontFamily="@font/crimson_text_bold"
+        android:textColor="#5D4037"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@+id/text_titulo_instruccion"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:text="Esta es una descripción detallada de lo que el usuario debe hacer en este paso de las instrucciones." />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
