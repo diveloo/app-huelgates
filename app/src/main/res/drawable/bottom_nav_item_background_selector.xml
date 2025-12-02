@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- En res/drawable/bottom_nav_item_background_selector.xml -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:enterFadeDuration="180"
+    android:exitFadeDuration="180">
+
+    <!-- ↑↑↑ ESTAS DOS LÍNEAS CREAN LA ANIMACIÓN DE FADE ↑↑↑ -->
+
+    <!-- ESTADO ACTIVO: Usa tu drawable con fondo beige oscuro -->
+    <item android:state_checked="true" android:drawable="@drawable/bottom_nav_item_active_background" />
+
+    <!-- ESTADO POR DEFECTO: Transparente -->
+    <item android:state_checked="false" android:drawable="@android:color/transparent" />
+
+</selector>

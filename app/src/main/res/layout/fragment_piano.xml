@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    tools:context=".ui.salaPiano.piano.PianoFragment">
+
+    <!-- 1. Imagen de la partitura (Fondo Principal de la Sala) -->
+    <ImageView
+        android:id="@+id/partitura_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Partitura del piano"
+        android:scaleType="fitXY"
+        android:src="@drawable/piano_vacio"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 2. Botón para volver -->
+    <ImageButton
+        android:id="@+id/button_back_to_sala"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Volver a la sala del piano"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- ============================================================ -->
+    <!-- 3. CONTENEDOR DEL PUZLE DE ECONOMÍA (ESTILO PIANO)           -->
+    <!-- ============================================================ -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout_puzzle_piano"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible">
+
+        <!-- 3.1. FONDO DEL PUZLE -->
+        <ImageView
+            android:id="@+id/bg_blur"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/piano_partitura"
+            android:contentDescription="Fondo del puzle" />
+
+        <!-- 3.2. CAPA OSCURA -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/light7"
+            android:alpha="0.6"/>
+
+        <!-- Botón Pista -->
+        <ImageButton
+            android:id="@+id/btn_hint_puzzle"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_boton_pista"
+            android:padding="10dp"
+            android:elevation="6dp"
+            android:src="@drawable/ic_pista"
+            android:scaleType="fitCenter"
+            android:contentDescription="Mostrar pista del puzle"
+            app:tint="@android:color/black"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_margin="16dp" />
+
+        <!-- NUEVO: Botón Mostrar Imagen -->
+        <ImageButton
+            android:id="@+id/btn_show_image"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_boton_pista"
+            android:padding="10dp"
+            android:elevation="6dp"
+            android:src="@drawable/ic_menu_gallery"
+            android:scaleType="fitCenter"
+            android:contentDescription="Mostrar imagen adjunta"
+            app:tint="@android:color/black"
+            app:layout_constraintTop_toBottomOf="@id/btn_hint_puzzle"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="8dp"
+            android:visibility="gone"
+            tools:visibility="visible"/>
+
+        <!-- Botón Volver del Puzle (Flecha) reemplazando a la X -->
+        <ImageButton
+            android:id="@+id/btn_back_puzzle"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/light2"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_margin="16dp"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="Volver" />
+
+        <!-- Enunciado -->
+        <ScrollView
+            android:id="@+id/scroll_enunciado"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:background="#55000000"
+            android:padding="12dp"
+            android:scrollbars="vertical"
+            android:fadeScrollbars="false"
+            app:layout_constraintBottom_toTopOf="@+id/text_display_numeros"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btn_back_puzzle">
+
+            <TextView
+                android:id="@+id/text_enunciado_piano"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp"
+                android:text="Cargando enunciado..."
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </ScrollView>
+
+        <!-- Pantalla Display -->
+        <TextView
+            android:id="@+id/text_display_numeros"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="16dp"
+            android:background="@color/light2"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:hint="----"
+            android:minWidth="200dp"
+            android:padding="12dp"
+            android:textColor="@color/light4"
+            android:textColorHint="#555555"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@+id/layout_controls"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/scroll_enunciado" />
+
+        <!-- Controles (Borrar y OK) -->
+        <LinearLayout
+            android:id="@+id/layout_controls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toTopOf="@+id/scroll_teclado"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <Button
+                android:id="@+id/btn_clear"
+                style="@style/PuzzleControlButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:backgroundTint="#FF5555"
+                android:text="X" />
+
+            <Button
+                android:id="@+id/btn_ok"
+                style="@style/PuzzleControlButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/light5"
+                android:text="✓"
+                android:textColor="@android:color/black" />
+        </LinearLayout>
+        
+        <!-- Imagen Adjunta al Problema (Ahora Overlay) -->
+        <ImageView
+            android:id="@+id/imagen_adjunta_problema"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="24dp"
+            android:background="#EE000000"
+            android:elevation="20dp"
+            android:scaleType="fitCenter"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@+id/scroll_teclado"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_launcher_background"
+            tools:visibility="visible" />
+            
+        <!-- Botón "X" para cerrar la imagen adjunta, visible solo cuando la imagen está visible -->
+        <ImageButton
+            android:id="@+id/btn_close_image_overlay"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@android:color/transparent"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="@android:color/white"
+            android:visibility="gone"
+            android:elevation="21dp"
+            app:layout_constraintStart_toStartOf="@id/imagen_adjunta_problema"
+            app:layout_constraintTop_toTopOf="@id/imagen_adjunta_problema"
+            android:contentDescription="Cerrar imagen"
+            tools:visibility="visible" />
+
+        <!-- ScrollView horizontal del teclado -->
+        <HorizontalScrollView
+            android:id="@+id/scroll_teclado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="8dp">
+
+                <!-- CAPA 1: TECLAS BLANCAS (0-9) -->
+                <Button style="@style/PianoKey" android:id="@+id/btn_0" android:text="0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"/>
+                <Button style="@style/PianoKey" android:id="@+id/btn_1" android:text="1"
+                    app:layout_constraintStart_toEndOf="@id/btn_0"
+                    app:layout_constraintTop_toTopOf="parent"/>
+                <Button style="@style/PianoKey" android:id="@+id/btn_2" android:text="2"
+                    app:layout_constraintStart_toEndOf="@id/btn_1"
+                    app:layout_constraintTop_toTopOf="parent"/>
+                <Button style="@style/PianoKey" android:id="@+id/btn_3" android:text="3"
+                    app:layout_constraintStart_toEndOf="@id/btn_2"
+                    app:layout_constraintTop_toTopOf="parent"/>
+                <Button style="@style/PianoKey" android:id="@+id/btn_4" android:text="4"
+                    app:layout_constraintStart_toEndOf="@id/btn_3"
+                    app:layout_constraintTop_toTopOf="parent"/>
+                <Button style="@style/PianoKey" android:id="@+id/btn_5" android:text="5"
+                    app:layout_constraintStart_toEndOf="@id/btn_4"
+                    app:layout_constraintTop_toTopOf="parent"/>
+                <Button style="@style/PianoKey" android:id="@+id/btn_6" android:text="6"
+                    app:layout_constraintStart_toEndOf="@id/btn_5"
+                    app:layout_constraintTop_toTopOf="parent"/>
+                <Button style="@style/PianoKey" android:id="@+id/btn_7" android:text="7"
+                    app:layout_constraintStart_toEndOf="@id/btn_6"
+                    app:layout_constraintTop_toTopOf="parent"/>
+                <Button style="@style/PianoKey" android:id="@+id/btn_8" android:text="8"
+                    app:layout_constraintStart_toEndOf="@id/btn_7"
+                    app:layout_constraintTop_toTopOf="parent"/>
+                <Button style="@style/PianoKey" android:id="@+id/btn_9" android:text="9"
+                    app:layout_constraintStart_toEndOf="@id/btn_8"
+                    app:layout_constraintTop_toTopOf="parent"/>
+
+                <!-- CAPA 2: TECLAS NEGRAS (Decorativas) -->
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_0" app:layout_constraintEnd_toEndOf="@id/btn_0" app:layout_constraintTop_toTopOf="parent" />
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_1" app:layout_constraintEnd_toEndOf="@id/btn_1" app:layout_constraintTop_toTopOf="parent" />
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_3" app:layout_constraintEnd_toEndOf="@id/btn_3" app:layout_constraintTop_toTopOf="parent" />
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_4" app:layout_constraintEnd_toEndOf="@id/btn_4" app:layout_constraintTop_toTopOf="parent" />
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_5" app:layout_constraintEnd_toEndOf="@id/btn_5" app:layout_constraintTop_toTopOf="parent" />
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_7" app:layout_constraintEnd_toEndOf="@id/btn_7" app:layout_constraintTop_toTopOf="parent" />
+                <Button style="@style/PianoBlackKey" android:elevation="12dp" android:translationZ="12dp" android:stateListAnimator="@null" android:clickable="false" app:layout_constraintStart_toEndOf="@id/btn_8" app:layout_constraintEnd_toEndOf="@id/btn_8" app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </HorizontalScrollView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

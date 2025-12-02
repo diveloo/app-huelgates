@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.sotano.SotanoFragment">
+
+    <!-- 1. ScrollView para la imagen deslizable -->
+    <HorizontalScrollView
+        android:id="@+id/horizontal_scroll_view_sotano"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- 2. Contenedor ConstraintLayout para la imagen y las áreas clicables -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+
+            <!-- Imagen de fondo (Inicialmente oscura/interruptor) -->
+            <ImageView
+                android:id="@+id/sotano_background_image"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:contentDescription="Vista del Sótano"
+                android:scaleType="fitCenter"
+                android:src="@drawable/sotano_interruptor"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- ✅ 3. NUEVA ÁREA CLICABLE: El Interruptor -->
+            <ImageButton
+                android:id="@+id/click_area_interruptor"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Encender luz"
+                app:layout_constraintBottom_toTopOf="@id/guideline_interruptor_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guideline_interruptor_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_interruptor_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_interruptor_top" />
+
+            <!-- 4. Área clicable para el COFRE (Desactivada visualmente si quieres, o por código) -->
+            <!-- Se activará solo cuando haya luz -->
+            <ImageButton
+                android:id="@+id/click_area_cofre"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Ir al cofre del sótano"
+                android:enabled="false"
+                app:layout_constraintBottom_toTopOf="@id/guideline_cofre_v_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guideline_cofre_h_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_cofre_h_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_cofre_v_top" />
+
+
+            <!-- 5. GUÍAS -->
+
+            <!-- Guías COFRE (Las que ya tenías) -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cofre_h_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.62" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cofre_h_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.80" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cofre_v_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.68" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cofre_v_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.88" />
+
+            <!-- ✅ NUEVAS GUÍAS PARA EL INTERRUPTOR -->
+            <!-- Ajusta estos porcentajes según dónde esté el interruptor en tu imagen 'sotano_interruptor' -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_interruptor_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.46" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_interruptor_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.53" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_interruptor_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.44" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_interruptor_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.58" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </HorizontalScrollView>
+
+    <!-- Botón de volver (fijo) -->
+    <ImageButton
+        android:id="@+id/button_back_to_pasillo_from_sotano"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Volver al pasillo"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- BOTÓN DE PISTA -->
+    <ImageButton
+        android:id="@+id/btn_hint_sotano"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_boton_pista"
+        android:padding="10dp"
+        android:elevation="6dp"
+        android:src="@drawable/ic_pista"
+        android:scaleType="fitCenter"
+        android:contentDescription="Mostrar pista"
+        app:tint="@android:color/black"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

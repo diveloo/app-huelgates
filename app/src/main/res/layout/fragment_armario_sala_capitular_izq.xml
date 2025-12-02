@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.salaCapitular.armarioIzq.ArmarioIzquierdoFragment">
+
+    <!-- 1. Imagen de fondo -->
+    <ImageView
+        android:id="@+id/armario_background_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/sala_capitular_armario"
+        android:contentDescription="Armario derecho de la sala capitular, cerrado."
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- 2. Botón INVISIBLE para ABRIR el armario -->
+    <ImageButton
+        android:id="@+id/button_abrir_armario"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Abrir puertas del armario"
+        app:layout_constraintTop_toTopOf="@id/guide_puertas_top"
+        app:layout_constraintBottom_toBottomOf="@id/guide_puertas_bottom"
+        app:layout_constraintStart_toStartOf="@id/guide_puertas_left"
+        app:layout_constraintEnd_toEndOf="@id/guide_puertas_right" />
+
+    <!-- 3. Botón de volver -->
+    <ImageButton
+        android:id="@+id/button_back_to_capitular_from_armario"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Volver a la Sala Capitular"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- 4. GUÍAS (Ajusta los porcentajes según tu imagen) -->
+    <!-- Estas guías definen el rectángulo donde se puede hacer click -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_puertas_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.64" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_puertas_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.89" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_puertas_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.22" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_puertas_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.86" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

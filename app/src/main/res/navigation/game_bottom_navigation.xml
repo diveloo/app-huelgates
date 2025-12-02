@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/game_navigation"
+    app:startDestination="@id/nav_home">
+
+    <!-- Grafo de navegación principal del juego -->
+    <navigation android:id="@+id/nav_home"
+        app:startDestination="@id/nav_arco">
+
+        <fragment
+            android:id="@+id/nav_arco"
+            android:name="uva.smov.huelgates.ui.arco.ArcoFragment"
+            android:label="Arco Mudéjar"
+            tools:layout="@layout/fragment_arco" >
+            <action
+                android:id="@+id/action_arcoFragment_to_caminoFragment"
+                app:destination="@id/nav_camino"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_camino"
+            android:name="uva.smov.huelgates.ui.camino.CaminoFragment"
+            android:label="CaminoFragment"
+            tools:layout="@layout/fragment_camino">
+            <action
+                android:id="@+id/action_caminoFragment_to_pasilloFragment"
+                app:destination="@id/nav_pasillo"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_pasillo"
+            android:name="uva.smov.huelgates.ui.pasillo.PasilloFragment"
+            android:label="PasilloFragment"
+            tools:layout="@layout/fragment_pasillo" >
+            <action
+                android:id="@+id/action_pasilloFragment_to_salaPianoFragment"
+                app:destination="@id/nav_sala_piano"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+            <action
+                android:id="@+id/action_pasilloFragment_to_salaCapitularFragment"
+                app:destination="@id/nav_sala_capitular"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+            <action
+                android:id="@+id/action_pasilloFragment_to_iglesiaFragment"
+                app:destination="@id/nav_iglesia"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+            <action
+                android:id="@+id/action_pasilloFragment_to_sotanoFragment"
+                app:destination="@id/nav_sotano"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+            <action
+                android:id="@+id/action_pasilloFragment_to_claustroFragment"
+                app:destination="@id/nav_claustro"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+            <action
+                android:id="@+id/action_pasilloFragment_to_cajonIzquierdoFragment"
+                app:destination="@id/cajonIzquierdoFragment"/>
+            <action
+                android:id="@+id/action_pasilloFragment_to_cajonDerechoFragment"
+                app:destination="@id/cajonDerechoFragment"/>
+        </fragment>
+
+        <fragment
+            android:id="@+id/cajonDerechoFragment"
+            android:name="uva.smov.huelgates.ui.pasillo.cajon.CajonDerechoFragment"
+            android:label="fragment_cajon_derecho"
+            tools:layout="@layout/fragment_cajon_derecho" />
+        <fragment
+            android:id="@+id/cajonIzquierdoFragment"
+            android:name="uva.smov.huelgates.ui.pasillo.cajonIzquierdo.CajonIzquierdoFragment"
+            android:label="fragment_cajon_izquierdo"
+            tools:layout="@layout/fragment_cajon_izquierdo" />
+
+
+        <fragment
+            android:id="@+id/nav_iglesia"
+            android:name="uva.smov.huelgates.ui.iglesia.IglesiaFragment"
+            android:label="IglesiaFragment"
+            tools:layout="@layout/fragment_iglesia">
+            <action
+                android:id="@+id/action_iglesiaFragment_to_salaSepulcroFragment"
+                app:destination="@id/nav_sala_sepulcro"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+            <action
+                android:id="@+id/action_iglesiaFragment_to_iglesiaAltarFragment"
+                app:destination="@id/nav_iglesia_altar"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_sala_piano"
+            android:name="uva.smov.huelgates.ui.salaPiano.SalaPianoFragment"
+            android:label="SalaPianoFragment"
+            tools:layout="@layout/fragment_sala_piano">
+            <action
+                android:id="@+id/action_salaPianoFragment_to_cajonPianoFragment"
+                app:destination="@id/nav_cajon_piano" />
+            <action
+                android:id="@+id/action_salaPianoFragment_to_pianoFragment"
+                app:destination="@id/nav_piano" />
+        </fragment>
+
+
+        <fragment
+            android:id="@+id/nav_piano"
+            android:name="uva.smov.huelgates.ui.salaPiano.piano.PianoFragment"
+            android:label="CajonPianoFragment"
+            tools:layout="@layout/fragment_piano" />
+        <fragment
+            android:id="@+id/nav_cajon_piano"
+            android:name="uva.smov.huelgates.ui.salaPiano.cajonPiano.CajonPianoFragment"
+            android:label="CajonPianoFragment"
+            tools:layout="@layout/fragment_cajon_piano" />
+
+        <fragment
+            android:id="@+id/nav_sala_capitular"
+            android:name="uva.smov.huelgates.ui.salaCapitular.SalaCapitularFragment"
+            android:label="SalaCapitularFragment"
+            tools:layout="@layout/fragment_sala_capitular" >
+            <action
+                android:id="@+id/action_salaCapitular_to_armarioFragment"
+                app:destination="@id/nav_armario"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out"/>
+            <action
+                android:id="@+id/action_salaCapitular_to_armarioAbiertoFragment"
+                app:destination="@id/nav_armario_der_cerrado"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out"/>
+            <action
+                android:id="@+id/action_salaCapitular_to_sillaFragment"
+                app:destination="@id/nav_silla"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out"/>
+        </fragment>
+
+        <!-- FRAGMENTO ARMADIO IZQUIERDO -->
+        <fragment
+            android:id="@+id/nav_armario"
+            android:name="uva.smov.huelgates.ui.salaCapitular.armarioIzq.ArmarioIzquierdoFragment"
+            android:label="ArmarioFragment"
+            tools:layout="@layout/fragment_armario_sala_capitular_izq">
+
+            <action
+                android:id="@+id/action_armarioIzquierdo_to_armarioIzqAbierto"
+                app:destination="@id/nav_armario_izq_abierto"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_armario_izq_abierto"
+            android:name="uva.smov.huelgates.ui.salaCapitular.armarioIzq.ArmarioIzqAbiertoFragment"
+            android:label="ArmarioIzqAbiertoFragment"
+            tools:layout="@layout/fragment_armario_izq_abierto" />
+
+        <!-- FRAGMENTO para el armario derecho CERRADO -->
+        <fragment
+            android:id="@+id/nav_armario_der_cerrado"
+            android:name="uva.smov.huelgates.ui.salaCapitular.armarioDer.ArmarioDerechoFragment"
+            android:label="ArmarioDerechoFragment"
+            tools:layout="@layout/fragment_armario_sala_capitular_der" >
+            <action
+                android:id="@+id/action_armarioDerechoCerrado_to_abierto"
+                app:destination="@id/nav_armario_abierto"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <!-- FRAGMENTO ARMADIO DERECHO ABIERTO -->
+        <fragment
+            android:id="@+id/nav_armario_abierto"
+            android:name="uva.smov.huelgates.ui.salaCapitular.armarioDer.ArmarioDerAbiertoFragment"
+            android:label="ArmarioAbiertoFragment"
+            tools:layout="@layout/fragment_armario_sala_capitular_abierto" />
+
+        <fragment
+            android:id="@+id/nav_sala_sepulcro"
+            android:name="uva.smov.huelgates.ui.sepulcro.SepulcroFragment"
+            android:label="SalaSepulcroFragment"
+            tools:layout="@layout/fragment_sala_sepulcro">
+
+            <!-- ESTA ES LA ACCIÓN QUE NECESITAS PEGAR: -->
+            <action
+                android:id="@+id/action_sepulcro_to_gameOver"
+                app:destination="@id/nav_game_over"
+                app:popUpTo="@id/nav_claustro"
+                app:popUpToInclusive="true" />
+            <!-- El popUpTo ayuda a limpiar la pila de pantallas anteriores -->
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_silla"
+            android:name="uva.smov.huelgates.ui.salaCapitular.silla.SillaFragment"
+            android:label="SillaFragment"
+            tools:layout="@layout/fragment_silla" />
+
+        <fragment
+            android:id="@+id/nav_sotano"
+            android:name="uva.smov.huelgates.ui.sotano.SotanoFragment"
+            android:label="SotanoFragment"
+            tools:layout="@layout/fragment_sotano">
+            <action
+                android:id="@+id/action_sotanoFragment_to_cofreSotanoFragment"
+                app:destination="@id/nav_cofre_sotano"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_claustro"
+            android:name="uva.smov.huelgates.ui.claustro.ClaustroFragment"
+            android:label="ClaustroFragment"
+            tools:layout="@layout/fragment_claustro">
+
+            <action
+                android:id="@+id/action_claustroFragment_to_claustroCajaFragment"
+                app:destination="@id/nav_claustro_caja"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+
+            <action
+                android:id="@+id/action_claustroFragment_to_claustroSinCajaFragment"
+                app:destination="@id/nav_claustro_sin_caja"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+
+            <action
+                android:id="@+id/action_claustroFragment_to_centroClaustroFragment"
+                app:destination="@id/nav_centro_claustro"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_centro_claustro"
+            android:name="uva.smov.huelgates.ui.claustro.CentroClaustroFragment"
+            android:label="CentroClaustroFragment"
+            tools:layout="@layout/fragment_centro_claustro" />
+
+        <!-- ★★★ FRAGMENTO PARA EL ALTAR DE LA IGLESIA ★★★ -->
+        <fragment
+            android:id="@+id/nav_iglesia_altar"
+            android:name="uva.smov.huelgates.ui.iglesia.IglesiaAltarFragment"
+            android:label="IglesiaAltarFragment"
+            tools:layout="@layout/fragment_iglesia_altar">
+            <action
+                android:id="@+id/action_iglesiaAltarFragment_to_iglesiaCandelabrosFragment"
+                app:destination="@id/nav_iglesia_candelabros"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <!-- ★★★ FRAGMENTO PARA LOS CANDELABROS ★★★ -->
+        <fragment
+            android:id="@+id/nav_iglesia_candelabros"
+            android:name="uva.smov.huelgates.ui.iglesia.candelabros.IglesiaCandelabrosFragment"
+            android:label="IglesiaCandelabrosFragment"
+            tools:layout="@layout/fragment_iglesia_candelabros" />
+
+        <!-- ★★★ FRAGMENTO PARA EL COFRE DEL SÓTANO ★★★ -->
+        <fragment
+            android:id="@+id/nav_cofre_sotano"
+            android:name="uva.smov.huelgates.ui.sotano.CofreSotanoFragment"
+            android:label="CofreSotanoFragment"
+            tools:layout="@layout/fragment_cofre_sotano">
+            <action
+                android:id="@+id/action_cofreSotanoFragment_to_cofrePuzzleFragment"
+                app:destination="@id/nav_cofre_puzzle"
+                app:enterAnim="@android:anim/fade_in"
+                app:exitAnim="@android:anim/fade_out" />
+        </fragment>
+
+        <!-- ★★★ FRAGMENTO PARA EL PUZLE DEL COFRE ★★★ -->
+        <fragment
+            android:id="@+id/nav_cofre_puzzle"
+            android:name="uva.smov.huelgates.ui.sotano.cofrePuzzle.CofrePuzzleFragment"
+            android:label="CofrePuzzleFragment"
+            tools:layout="@layout/fragment_cofre_puzzle" />
+
+    </navigation> <!-- ★★★ ESTA ES LA ETIQUETA DE CIERRE QUE FALTABA EN EL LUGAR CORRECTO ★★★ -->
+
+    <!-- Fragmentos de la barra inferior -->
+    <fragment
+        android:id="@+id/nav_inventory"
+        android:name="uva.smov.huelgates.ui.inventory.InventoryFragment"
+        android:label="fragment_inventory"
+        tools:layout="@layout/fragment_inventory" />
+    <fragment
+        android:id="@+id/nav_stats"
+        android:name="uva.smov.huelgates.ui.stats.StatsFragment"
+        android:label="fragment_stats"
+        tools:layout="@layout/fragment_stats" />
+    <fragment
+        android:id="@+id/nav_map"
+        android:name="uva.smov.huelgates.ui.map.MapFragment"
+        android:label="fragment_map"
+        tools:layout="@layout/fragment_map" />
+
+    <fragment
+        android:id="@+id/nav_claustro_caja"
+        android:name="uva.smov.huelgates.ui.claustro.claustroCaja.ClaustroCajaFragment"
+        android:label="ClaustroCajaFragment"
+        tools:layout="@layout/fragment_claustro_caja" />
+    <fragment
+        android:id="@+id/nav_claustro_sin_caja"
+        android:name="uva.smov.huelgates.ui.claustro.ClaustroSinCajaFragment"
+        android:label="ClaustroSinCajaFragment"
+        tools:layout="@layout/fragment_claustro_sin_caja" />
+
+    <fragment
+        android:id="@+id/nav_game_over"
+        android:name="uva.smov.huelgates.ui.GameOverFragment"
+        android:label="Fin del Juego"
+        tools:layout="@layout/fragment_game_over" />
+
+
+</navigation>

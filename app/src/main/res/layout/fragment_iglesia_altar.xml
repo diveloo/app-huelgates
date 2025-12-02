@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    tools:context=".ui.iglesia.IglesiaAltarFragment">
+
+    <!-- Fondo del Altar -->
+    <ImageView
+        android:id="@+id/altar_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="Vista cercana del altar de la iglesia"
+        android:scaleType="centerCrop"
+        android:src="@drawable/iglesia_altar" />
+
+    <!-- ★★★ ÁREA DE CLIC NUEVA PARA LA COPA ★★★ -->
+    <View
+        android:id="@+id/click_area_copa"
+        android:layout_width="99dp"
+        android:layout_height="127dp"
+        android:layout_gravity="center"
+        android:layout_marginBottom="-150dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Examinar la copa" />
+
+    <!-- Botón para volver a la vista principal de la iglesia -->
+    <ImageButton
+        android:id="@+id/button_back_to_iglesia"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Volver a la iglesia"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2" />
+
+</FrameLayout>
