@@ -255,6 +255,7 @@
     <string name="estudiantes_informatica">Estudiantes Ingeniería Informática</string>
 
     <string name="crear_nuevo_problema">Crear Nuevo Problema</string>
+    <string name="id_problema">ID del Problema</string>
     <string name="editar_problema">Editar Problema</string>
     <string name="id_problema_ejemplo">ID del Problema (Ej: Puerta_1)</string>
     <string name="enunciado">Enunciado</string>
@@ -312,5 +313,90 @@
     <string name="error_memory_iglesia">Error conectando con la memoria de la iglesia.</string>
     <string name="error_loading_claustro_problem">No se encontró el problema del claustro. Usando código por defecto.</string>
     <string name="error_conexion">Error de conexión. Usando sistema de respaldo.</string>
+    <string name="cargando">Cargando...</string>
+    <string name="error_generico">Ha ocurrido un error: %s</string>
+    <string name="no_hay_pistas">No hay pistas disponibles.</string>
+    <string name="aceptar">Aceptar</string>
 
+    <string name="titulo_sesiones">Sesiones</string>
+    <string name="msg_no_sesiones">No has creado ninguna sesión todavía.</string>
+    <string name="btn_nueva_sesion">Nueva Sesión</string>
+    <string name="estado_activa">● ACTIVA</string>
+    <string name="estado_inactiva">● INACTIVA</string>
+    <string name="btn_activar_sesion">Activar</string>
+    <string name="btn_desactivar_sesion">Desactivar</string>
+    <string name="dialog_eliminar_sesion_titulo">Eliminar Sesión</string>
+    <string name="dialog_eliminar_sesion_msg">¿Estás seguro de que quieres eliminar esta sesión y todos sus problemas? Esta acción es irreversible.</string>
+    <string name="msg_sesion_creada">Sesión creada con éxito</string>
+    <string name="msg_sesion_guardada">Sesión guardada correctamente</string>
+    <string name="error_sesion_requisitos">La sesión debe tener:\n- Al menos 1 problema para cada orden (1, 2 y 3).\n- Al menos 5 problemas para cada orden (4 y 5).</string>
+
+    <string name="hint_nombre_sesion">Nombre de la Sesión</string>
+    <string name="hint_tiempo_limite">Tiempo Límite (min)</string>
+    <string name="hint_codigo_acceso">Código de Acceso</string>
+    <string name="btn_crear_sesion">Crear Sesión</string>
+    <string name="btn_guardar_sesion">Guardar Sesión</string>
+    <string name="error_tiempo_positivo">El tiempo debe ser un número positivo</string>
+    <string name="error_codigo_existe">El código de acceso ya existe. Elige otro.</string>
+    <string name="error_nombre_existe">Ya tienes una sesión con este nombre.</string>
+
+    <string name="titulo_lista_problemas">Lista de Problemas:</string>
+    <string name="btn_anadir_problema">Añadir problema</string>
+    <string name="msg_problemas_definidos_0">Sin problemas definidos</string>
+    <string name="msg_problemas_definidos_1">1 problema definido</string>
+    <string name="msg_problemas_definidos_n">%d problemas definidos</string>
+
+    <string name="titulo_editar_problema">Editar Problema</string>
+    <string name="titulo_crear_problema">Crear Nuevo Problema</string>
+    <string name="hint_problem_id">ID del Problema</string>
+    <string name="hint_problem_id_ejemplo">ID del Problema (Ej: Puerta_1)</string>
+    <string name="hint_enunciado">Enunciado</string>
+    <string name="hint_solucion">Solución</string>
+    <string name="hint_solucion_indice_test">Solución (índice 0-3)</string>
+    <string name="hint_solucion_indice_vf">Solución (índice 0-1)</string>
+    <string name="hint_pista_opcional">Pista (opcional)</string>
+    <string name="label_categoria">Categoría:</string>
+    <string name="hint_opcion_n">Opción %d</string>
+    <string name="btn_anadir_opcion">Añadir opción</string>
+    <string name="btn_adjuntar_imagen">Adjuntar Imagen</string>
+    <string name="btn_crear_problema">Crear Problema</string>
+    <string name="desc_volver_sin_guardar">Volver sin guardar</string>
+    <string name="error_max_opciones">Máximo 4 opciones permitidas</string>
+    <string name="error_min_opciones_test">Debes añadir al menos 2 opciones para un problema de tipo test</string>
+    <string name="error_exact_opciones_vf">Debe haber exactamente 2 opciones para un problema de V/F</string>
+    <string name="error_rango_solucion">La solución debe ser un número entre 0 y %d</string>
+    <string name="error_solucion_binaria">La solución debe ser 0 o 1</string>
+    <string name="error_campos_obligatorios">Por favor, completa los campos obligatorios</string>
+    <string name="error_subir_imagen">Error al subir la imagen</string>
+    <string name="error_obtener_url">Error al obtener la URL de la imagen</string>
+
+    <string name="dialog_eliminar_problema_titulo">Eliminar Problema</string>
+    <string name="dialog_eliminar_problema_msg">¿Estás seguro de que quieres eliminar este problema? Esta acción no se puede deshacer.</string>
+    <string name="msg_problema_eliminado">Problema eliminado</string>
+
+    <string name="label_idioma">Idioma</string>
+    <string name="label_sonido">Sonido</string>
+    <string name="switch_musica">Música de fondo</string>
+    <string name="switch_sfx">Efectos de sonido</string>
+
+    <string name="titulo_nuestro_equipo">Nuestro equipo</string>
+    <string name="titulo_estudiantes_ade">Estudiantes ADE</string>
+    <string name="titulo_estudiantes_inf">Estudiantes Ingeniería Informática</string>
+
+    <string name="hint_nombre_equipo">Nombre del equipo</string>
+    <string name="titulo_integrantes">Integrantes del equipo</string>
+    <string name="hint_jugador_n">Jugador %d</string>
+    <string name="btn_mas_jugador">+ Añadir Jugador</string>
+    <string name="btn_comenzar_aventura">Comenzar la aventura</string>
+    <string name="error_nombre_equipo_vacio">El nombre del equipo no puede estar vacío.</string>
+    <string name="error_min_jugadores">Debes añadir al menos un jugador.</string>
+    <string name="error_nombre_equipo_uso">El nombre del equipo ya está en uso. Por favor, elige otro.</string>
+    <string name="error_falta_template">Error: No se pudo identificar el juego. Vuelve a intentarlo.</string>
+
+    <string name="error_partida_no_iniciada">Error: No se ha iniciado una partida.</string>
+    <string name="error_cargar_partida">Error al cargar la partida.</string>
+    <string name="error_datos_problema">Error: No se encontraron datos del problema.</string>
+    <string name="error_conexion_codigo">Error de conexión. Código manual requerido.</string>
+
+    <string name="msg_cajon_vacio">El cajón está vacío.</string>
 </resources>
