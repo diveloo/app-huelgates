@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.auth.ktx.auth
@@ -20,11 +21,11 @@ class ProblemListFragment : Fragment() {
     private var _binding: FragmentProblemListBinding? = null
     private val binding get() = _binding!!
 
+    private val viewModel: ProblemListViewModel by viewModels()
     private lateinit var firestoreRepository: FirestoreRepository
     private lateinit var categoryAdapter: ProblemCategoryAdapter
     private var templateId: String? = null
 
-    // Lista de nombres de categorías para pasar al siguiente fragmento
     private val categoryNames = arrayListOf(
         "1 - Sala Piano (resultado numerico)",
         "2 - Claustro (resultado numerico)",
@@ -52,13 +53,23 @@ class ProblemListFragment : Fragment() {
 
         setupRecyclerView()
         setupButtons()
+        setupObservers()
 
         val localTemplateId = templateId
         if (localTemplateId != null) {
+            viewModel.deactivateSessionIfNeeded(localTemplateId)
             loadProblems(localTemplateId)
             loadTemplateDetails(localTemplateId)
         } else {
             Log.e("ProblemListFragment", "templateId es null. No se pueden cargar los datos.")
+        }
+    }
+
+    private fun setupObservers() {
+        viewModel.sessionDeactivated.observe(viewLifecycleOwner) { wasDeactivated ->
+            if (wasDeactivated) {
+                Toast.makeText(context, "Sesión desactivada. Recuerda volver a activarla si quieres que esté disponible.", Toast.LENGTH_LONG).show()
+            }
         }
     }
 
