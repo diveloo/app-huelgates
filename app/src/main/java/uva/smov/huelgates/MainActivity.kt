@@ -46,4 +46,9 @@ class MainActivity : AppCompatActivity() {
             drawerLayout.openDrawer(GravityCompat.START)
         }
     }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        uva.smov.huelgates.ui.SoundManager.releaseMusic()
+    }
 }

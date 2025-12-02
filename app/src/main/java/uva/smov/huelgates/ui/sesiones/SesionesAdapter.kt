@@ -1,7 +1,9 @@
 package uva.smov.huelgates.ui.sesiones
 
 import android.app.AlertDialog
+import android.graphics.Color
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import uva.smov.huelgates.data.Template
@@ -24,11 +26,23 @@ class SesionesAdapter(
             binding.textCodigoValor.text = template.codigoAcceso
             binding.textDuracion.text = "${template.tiempoLimiteMin} MIN"
 
-            // Cambiar el texto del botón según el estado de la sesión
+            // Cambiar el texto y estilo visual según el estado de la sesión
             if (template.activa) {
+                // Estado ACTIVADO
                 binding.btnActivar.text = "Desactivar"
+                binding.btnActivar.setBackgroundColor(Color.parseColor("#D32F2F")) // Rojo oscuro para acción de detener/desactivar
+                
+                binding.textEstadoSesion.text = "● ACTIVA"
+                binding.textEstadoSesion.setTextColor(Color.parseColor("#388E3C")) // Verde
+                binding.textEstadoSesion.visibility = View.VISIBLE
             } else {
+                // Estado DESACTIVADO
                 binding.btnActivar.text = "Activar"
+                binding.btnActivar.setBackgroundColor(Color.parseColor("#C1A467")) // Dorado original para acción normal
+                
+                binding.textEstadoSesion.text = "● INACTIVA"
+                binding.textEstadoSesion.setTextColor(Color.parseColor("#757575")) // Gris
+                binding.textEstadoSesion.visibility = View.VISIBLE
             }
 
             // Asignar el listener de edición a toda la caja

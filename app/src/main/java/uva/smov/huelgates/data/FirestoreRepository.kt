@@ -40,6 +40,20 @@ class FirestoreRepository {
             }
     }
 
+    fun isTeamNameUnique(templateId: String, teamName: String, onResult: (Boolean) -> Unit) {
+        db.collection("Game")
+            .whereEqualTo("templateId", templateId)
+            .whereEqualTo("nombreEquipo", teamName)
+            .limit(1)
+            .get()
+            .addOnSuccessListener { documents ->
+                onResult(documents.isEmpty)
+            }
+            .addOnFailureListener {
+                onResult(false) // Asumir que no es único si hay un error
+            }
+    }
+
     fun createUser(userId: String, nombreUsuario: String, onSuccess: () -> Unit, onFailure: (Exception) -> Unit) {
         val user = hashMapOf(
             "userId" to userId,

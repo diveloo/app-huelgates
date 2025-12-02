@@ -19,8 +19,8 @@
     <!-- ★★★ ÁREA DE CLIC NUEVA PARA LA COPA ★★★ -->
     <View
         android:id="@+id/click_area_copa"
-        android:layout_width="60dp"
-        android:layout_height="80dp"
+        android:layout_width="99dp"
+        android:layout_height="127dp"
         android:layout_gravity="center"
         android:layout_marginBottom="-150dp"
         android:background="@android:color/transparent"
