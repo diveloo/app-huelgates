@@ -48,8 +48,14 @@ class PasilloViewModel(
 
     // ★ NUEVO: Lógica de Inicialización
     fun checkInitialState() {
+        // CORRECCIÓN: Comprobamos si la tiene actualmente O si ya la gastó
         val hasPartitura = gameViewModel.hasItem("PARTITURA")
-        updateHintText(hasPartitura)
+        val consumedPartitura = gameViewModel.hasConsumedItem("PARTITURA")
+
+        // Consideramos que "ya la encontró" en cualquiera de los dos casos
+        val isPartituraFound = hasPartitura || consumedPartitura
+
+        updateHintText(isPartituraFound)
     }
 
     // ★ Función auxiliar para decidir el texto

@@ -17,15 +17,37 @@ class SalaCapitularViewModel(private val gameViewModel: GameViewModel) : ViewMod
     /**
      * Evalúa qué pista mostrar. (La lógica interna no cambia)
      */
-    fun checkHints(inventory: Set<String>) {
-        val hasRedGem = inventory.contains("GEMA_ROJA")
-        val hasKey = inventory.contains("LLAVE")
+    fun checkHints() {
+        // 1. Comprobar estado de la Gema Roja (¿La tiene o ya la puso?)
+        // Nota: GEMA_ROJA suele ser el premio final de esta sala, así que si la tiene, la sala está "casi" hecha.
+        // Pero si la lógica es "para conseguir la gema roja necesitas abrir el armario"...
+
+        val hasRedGem = gameViewModel.hasItem("GEMA_ROJA")
+        val consumedRedGem = gameViewModel.hasConsumedItem("GEMA_ROJA") // Por si acaso se implementa colocarla
+        val isRedGemFound = hasRedGem || consumedRedGem
+
+        // 2. Comprobar estado de la Llave (¿La tiene o ya la usó?)
+        val hasKey = gameViewModel.hasItem("LLAVE")
+        val consumedKey = gameViewModel.hasConsumedItem("LLAVE")
+        val isKeyFound = hasKey || consumedKey
+
+        // LÓGICA DE PISTAS:
+        // - Si NO ha encontrado la gema roja -> Su objetivo es encontrarla.
+        //   - Si NO ha encontrado la llave -> Probablemente la necesita para abrir algo (ej. silla -> armario).
+        //   - Si YA tiene la llave -> Debe usarla (en el armario derecho).
 
         val text = when {
-            !hasRedGem -> "Revisa bien en los armarios"
-            hasRedGem && !hasKey -> "Mira bien en los asientos de la sala..."
-            else -> ""
+            // Si ya tiene la gema roja, ha terminado esta sala (o casi).
+            isRedGemFound -> ""
+
+            // Si NO tiene la gema roja:
+            // A) Si tiene la llave (o ya la usó), debe centrarse en los armarios.
+            isKeyFound -> "Revisa bien en los armarios"
+
+            // B) Si NO tiene la llave, debe buscarla primero.
+            else -> "Mira bien en los asientos de la sala..."
         }
+
         _hintText.value = text
     }
 
