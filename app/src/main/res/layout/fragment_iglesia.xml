@@ -49,122 +49,84 @@
                 app:layout_constraintTop_toTopOf="@id/guideline_sepulcro_v_50" />
 
             <!-- 4. Zona clicable para el ALTAR -->
+
+            <!-- 6. GUÍAS -->
+            
+            <!-- Sepulcro -->
+            <!-- Guidelines Verticales (controlan posición horizontal - h) -->
+
             <ImageButton
                 android:id="@+id/click_area_altar"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:background="@android:color/transparent"
                 android:contentDescription="Ir al altar"
-                app:layout_constraintBottom_toTopOf="@id/guideline_altar_v_80"
+                app:layout_constraintBottom_toTopOf="@+id/guideline_altar_v_65"
                 app:layout_constraintEnd_toStartOf="@id/guideline_altar_h_55"
-                app:layout_constraintStart_toStartOf="@id/guideline_altar_h_45"
-                app:layout_constraintTop_toTopOf="@id/guideline_altar_v_65" />
+                app:layout_constraintHorizontal_bias="1.0"
+                app:layout_constraintStart_toStartOf="@+id/guideline_altar_h_45"
+                app:layout_constraintTop_toTopOf="@+id/guideline_sepulcro_v_50"
+                app:layout_constraintVertical_bias="1.0" />
 
-            <!-- ✅ 5. NUEVO: Botón Gema Naranja (Aparece al resolver Candelabros) -->
-            <ImageButton
-                android:id="@+id/button_gema_naranja"
-                android:layout_width="80dp"
-                android:layout_height="80dp"
-                android:background="@android:color/transparent"
-                android:contentDescription="Gema Naranja"
-                android:scaleType="fitCenter"
-                android:src="@drawable/gema_naranja"
-                android:visibility="gone"
-                tools:visibility="visible"
-                app:layout_constraintBottom_toBottomOf="@id/guideline_gema_bottom"
-                app:layout_constraintEnd_toEndOf="@id/guideline_gema_right"
-                app:layout_constraintStart_toStartOf="@id/guideline_gema_left"
-                app:layout_constraintTop_toTopOf="@id/guideline_gema_top" />
-
-
-            <!-- 6. GUÍAS -->
-
-            <!-- Guías PUERTA DEL SEPULCRO -->
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_sepulcro_h_80"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.67" />
-
+                app:layout_constraintGuide_percent="0.80" />
+            
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_sepulcro_h_95"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.85" />
+                app:layout_constraintGuide_percent="0.95" />
 
+            <!-- Guidelines Horizontales (controlan posición vertical - v) -->
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_sepulcro_v_50"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 app:layout_constraintGuide_percent="0.50" />
-
+            
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_sepulcro_v_85"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.65" />
+                app:layout_constraintGuide_percent="0.85" />
 
-            <!-- Guías ALTAR -->
+            <!-- Altar -->
+            <!-- Guidelines Verticales (controlan posición horizontal - h) -->
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_altar_h_45"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.43" />
-
+                app:layout_constraintGuide_percent="0.45" />
+            
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_altar_h_55"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.57" />
+                app:layout_constraintGuide_percent="0.55" />
 
+            <!-- Guidelines Horizontales (controlan posición vertical - v) -->
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_altar_v_65"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.50" />
-
+                app:layout_constraintGuide_percent="0.65" />
+            
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_altar_v_80"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.68" />
-
-            <!-- ✅ Guías GEMA NARANJA (Suelo Pasillo Central) -->
-            <androidx.constraintlayout.widget.Guideline
-                android:id="@+id/guideline_gema_top"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.75" />
-
-            <androidx.constraintlayout.widget.Guideline
-                android:id="@+id/guideline_gema_bottom"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.90" />
-
-            <androidx.constraintlayout.widget.Guideline
-                android:id="@+id/guideline_gema_left"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.30" />
-
-            <androidx.constraintlayout.widget.Guideline
-                android:id="@+id/guideline_gema_right"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.70" />
+                app:layout_constraintGuide_percent="0.80" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </HorizontalScrollView>

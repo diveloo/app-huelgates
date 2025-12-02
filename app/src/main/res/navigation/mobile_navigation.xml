@@ -84,7 +84,7 @@
 
         <action
             android:id="@+id/action_sesiones_to_problem_list"
-            app:destination="@id/nav_problem_list" />
+            app:destination="@+id/nav_problem_list" />
 
         <action
             android:id="@+id/action_sesiones_to_create_sesion"
@@ -164,7 +164,17 @@
         android:label="Crear Equipo"
         tools:layout="@layout/fragment_crear_equipo">
         <action
-            android:id="@+id/action_crearEquipo_to_game"
+            android:id="@+id/action_crearEquipo_to_instrucciones"
+            app:destination="@id/nav_instrucciones" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_instrucciones"
+        android:name="uva.smov.huelgates.ui.instrucciones.InstruccionesFragment"
+        android:label="Instrucciones"
+        tools:layout="@layout/fragment_instrucciones">
+        <action
+            android:id="@+id/action_instrucciones_to_game"
             app:destination="@id/nav_game" />
     </fragment>
 

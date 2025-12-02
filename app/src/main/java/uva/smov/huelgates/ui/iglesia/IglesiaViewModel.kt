@@ -12,10 +12,6 @@ class IglesiaViewModel(
     private val gameViewModel: GameViewModel
 ) : ViewModel() {
 
-    // Visibilidad Gema Naranja
-    private val _isGemaNaranjaVisible = MutableLiveData<Boolean>(false)
-    val isGemaNaranjaVisible: LiveData<Boolean> = _isGemaNaranjaVisible
-
     private val _messageEvent = MutableLiveData<String?>()
     val messageEvent: LiveData<String?> = _messageEvent
 
@@ -27,18 +23,8 @@ class IglesiaViewModel(
     val hintText: LiveData<String> = _hintText
 
     fun checkInitialState() {
-        // Aparece si: Puzzle Candelabros resuelto Y NO tenemos la gema
-        val isSolved = gameViewModel.isCandelabrosPuzzleSolved.value == true
-        val hasGema = gameViewModel.hasItem("GEMA_NARANJA")
-
-        if (isSolved && !hasGema) {
-            _isGemaNaranjaVisible.value = true
-        } else {
-            _isGemaNaranjaVisible.value = false
-        }
-
         // Lógica de Pistas
-        if (hasGema) {
+        if (gameViewModel.hasItem("GEMA_NARANJA")) {
             _hintText.value = "Parece que hay una puerta lateral..."
         } else {
             _hintText.value = "¿Qué habrá en el altar?"
@@ -47,15 +33,6 @@ class IglesiaViewModel(
 
     fun onHintRequested() {
         gameViewModel.applyPenaltyLocationHint()
-    }
-    fun onGemaClicked() {
-        gameViewModel.addItem("GEMA_NARANJA")
-        _isGemaNaranjaVisible.value = false
-        _soundEvent.value = R.raw.item_pickup
-        _messageEvent.value = "¡Has conseguido la GEMA NARANJA de la corona!"
-
-        // Actualizar pista al coger la gema
-        _hintText.value = "Parece que hay una puerta lateral..."
     }
 
     fun onMessageHandled() { _messageEvent.value = null }

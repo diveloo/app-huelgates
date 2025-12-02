@@ -164,7 +164,7 @@ class PianoViewModel(
             _puzzleSolvedEvent.value = true
             _isPuzzleVisible.value = false
             _isHintAvailable.value = false
-            _messageEvent.value = "¡Melodía Correcta!"
+            _messageEvent.value = "¡Melodía Correcta! Mira debajo del asiento del piano."
             _pianoImage.value = R.drawable.piano_partitura
             gameViewModel.setToolsVisible(true)
         } else {

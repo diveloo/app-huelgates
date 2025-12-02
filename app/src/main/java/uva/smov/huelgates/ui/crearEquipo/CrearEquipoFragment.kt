@@ -1,6 +1,3 @@
-// Archivo: /app/src/main/java/uva/smov/huelgates/ui/crearEquipo/CrearEquipoFragment.kt
-
-// VERIFICADO: El paquete es 'crearEquipo'
 package uva.smov.huelgates.ui.crearEquipo
 
 import android.os.Bundle
@@ -69,7 +66,7 @@ class CrearEquipoFragment : Fragment() {
             if (gameId != null) {
                 gameViewModel.setCurrentGameId(gameId)
                 gameViewModel.resetGameState()
-                findNavController().navigate(R.id.action_crearEquipo_to_game)
+                findNavController().navigate(R.id.action_crearEquipo_to_instrucciones)
                 crearEquipoViewModel.onGameCreationHandled()
             }
         }

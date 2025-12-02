@@ -120,10 +120,10 @@ class SesionesFragment : Fragment() {
             val hasMinProblemsOrder5 = (problemsByOrder[5]?.size ?: 0) >= 5
 
             if (hasMinProblemsOrder1 && hasMinProblemsOrder2 && hasMinProblemsOrder3 && hasMinProblemsOrder4 && hasMinProblemsOrder5) {
-                firestoreRepository.toggleTemplateActivation(template, {},
+                firestoreRepository.toggleTemplateActivation(template, {}, 
                     { error -> Log.e("SesionesFragment", "Error al activar", error) })
             } else {
-                val message = "La sesión debe tener 1 problema de orden 1, 2 y 3 y 5 de orden 4 y 5."
+                val message = "La sesión debe tener:\n- Al menos 1 problema para cada orden (1, 2 y 3).\n- Al menos 5 problemas para cada orden (4 y 5)."
                 Toast.makeText(context, message, Toast.LENGTH_LONG).show()
             }
         }, { error ->
