@@ -89,6 +89,10 @@
         <action
             android:id="@+id/action_sesiones_to_create_sesion"
             app:destination="@id/nav_create_sesion" />
+
+        <action
+            android:id="@+id/action_sesiones_to_stats"
+            app:destination="@id/nav_stats_final" />
     </fragment>
 
     <fragment
@@ -216,7 +220,11 @@
         android:name="uva.smov.huelgates.ui.stats.StatsFragment"
         android:label="Estadísticas Finales"
         tools:layout="@layout/fragment_stats">
-
+        <argument
+            android:name="templateId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
         <action
             android:id="@+id/action_stats_to_home"
             app:destination="@id/nav_home"

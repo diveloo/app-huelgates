@@ -46,11 +46,16 @@ class SalaPianoViewModel(
 
     // --- Lógica de Inicialización ---
     fun checkHintState() {
+        // Estado de la Partitura
         val hasPartitura = gameViewModel.hasItem("PARTITURA")
-        val hasLinterna = gameViewModel.hasItem("LINTERNA")
         val isPartituraPlaced = gameViewModel.isPartituraPlaced.value == true
-        
-        // Comprobar si el puzzle del piano ya fue resuelto
+
+        // CORRECCIÓN: Comprobamos si la linterna se tiene O se ha consumido
+        val hasLinternaInventory = gameViewModel.hasItem("LINTERNA")
+        val hasLinternaConsumed = gameViewModel.hasConsumedItem("LINTERNA")
+        val isLinternaFound = hasLinternaInventory || hasLinternaConsumed
+
+        // Estado del Puzzle y Gema
         val isPuzzleSolved = gameViewModel.isPianoPuzzleSolved.value == true
         val hasGema = gameViewModel.hasItem("GEMA_MORADA")
 
@@ -69,31 +74,32 @@ class SalaPianoViewModel(
         }
 
         // 3. Lógica de Pistas y Visibilidad del Botón
-        if (hasGema && hasLinterna) {
-            // Si ya tiene la gema y la linterna, ocultamos el botón de pista
+        // Si ya tiene la gema (puzzle piano hecho) Y ya encontró la linterna (cajones hechos)
+        // entonces ya ha completado esta sala.
+        if (hasGema && isLinternaFound) {
             _isHintVisible.value = false
         } else {
             _isHintVisible.value = true
-            
+
             if (isPuzzleSolved && !hasGema) {
-                 // Si resolvió el puzzle pero no cogió la gema
-                 _hintText.value = "¡Mira debajo del taburete!"
+                // Si resolvió el puzzle pero no cogió la gema
+                _hintText.value = "¡Mira debajo del taburete!"
             } else if (isPartituraPlaced && !isPuzzleSolved) {
-                 // Si la partitura está colocada pero el puzzle no está resuelto
-                 _hintText.value = "Intenta tocar la melodía de la partitura."
+                // Si la partitura está colocada pero el puzzle no está resuelto
+                _hintText.value = "Intenta tocar la melodía de la partitura."
             } else if (hasPartitura && !isPartituraPlaced) {
-                 // Tiene partitura pero NO la ha colocado
-                 _hintText.value = "No falta algo en el piano...?"
+                // Tiene partitura en mano pero NO la ha colocado
+                _hintText.value = "¿No falta algo en el piano...?"
             } else {
-                 // No tiene partitura
-                 if (!hasLinterna) {
-                     // Si NO tiene la linterna, pista sobre cajones
-                     _hintText.value = "¿Qué habrá en los cajones de las estanterias?"
-                 } else {
-                     // Si ya tiene la linterna (y no tiene partitura)
-                     // Evitar pista de cajones. Mostrar pista sobre el piano.
-                     _hintText.value = "No falta algo en el piano...?"
-                 }
+                // No tiene partitura colocada ni en mano
+                if (!isLinternaFound) {
+                    // Si NO ha encontrado la linterna, pista sobre cajones
+                    _hintText.value = "¿Qué habrá en los cajones de las estanterias?"
+                } else {
+                    // Si ya encontró la linterna (y no tiene partitura)
+                    // Evitar pista de cajones. Mostrar pista genérica sobre el piano.
+                    _hintText.value = "¿No falta algo en el piano...?"
+                }
             }
         }
     }

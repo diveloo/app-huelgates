@@ -44,8 +44,12 @@ class SalaCapitularFragment : Fragment() {
         // --- Lógica de Pistas ---
 
         // Se observa el inventario para saber qué pista mostrar (sin cambios).
-        gameViewModel.inventoryItems.observe(viewLifecycleOwner) { items ->
-            viewModel.checkHints(items)
+        gameViewModel.inventoryItems.observe(viewLifecycleOwner) {
+            viewModel.checkHints()
+        }
+
+        gameViewModel.consumedItems.observe(viewLifecycleOwner) {
+            viewModel.checkHints()
         }
 
         // Se observa si hay una pista disponible para mostrar el botón (sin cambios).
