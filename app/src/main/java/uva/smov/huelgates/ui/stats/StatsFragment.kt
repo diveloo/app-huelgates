@@ -39,10 +39,17 @@ class StatsFragment : Fragment() {
         setupRecyclerView()
         setupObservers()
 
-        // Pedimos al ViewModel que cargue los datos
-        val templateId = gameViewModel.currentTemplateId.value
-        if (templateId != null) {
-            viewModel.loadLeaderboard(templateId)
+        // LÓGICA MANUAL:
+        // 1. Recuperar argumento manualmente del Bundle
+        val idFromArgs = arguments?.getString("templateId")
+
+        // 2. Recuperar del ViewModel (Juego)
+        val idFromGame = gameViewModel.currentTemplateId.value
+
+        val idToLoad = idFromArgs ?: idFromGame
+
+        if (!idToLoad.isNullOrBlank()) {
+            viewModel.loadLeaderboard(idToLoad)
         } else {
             Toast.makeText(context, "No se encontró ID de la sesión", Toast.LENGTH_LONG).show()
         }

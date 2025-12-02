@@ -15,10 +15,10 @@
         android:layout_height="wrap_content"
         android:padding="15dp">
 
-        <!-- Botón de Eliminar -->
+        <!-- ... (Botón Eliminar, Nombre, Código y Duración se quedan IGUAL) ... -->
         <ImageButton
             android:id="@+id/btn_delete_sesion"
-            android:layout_width="35dp" 
+            android:layout_width="35dp"
             android:layout_height="35dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Eliminar Sesión"
@@ -29,7 +29,6 @@
             app:layout_constraintTop_toTopOf="parent"
             app:tint="#D32F2F" />
 
-        <!-- Nombre de la sesión -->
         <TextView
             android:id="@+id/text_nombre_sesion"
             android:layout_width="0dp"
@@ -44,7 +43,6 @@
             app:layout_constraintEnd_toStartOf="@+id/btn_delete_sesion"
             tools:text="Sesión de Prueba Larga Para Ver Cómo Queda" />
 
-        <!-- Etiqueta Código -->
         <TextView
             android:id="@+id/text_label_codigo"
             android:layout_width="wrap_content"
@@ -58,7 +56,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/text_nombre_sesion" />
 
-        <!-- Valor del Código -->
         <TextView
             android:id="@+id/text_codigo_valor"
             android:layout_width="wrap_content"
@@ -71,7 +68,6 @@
             app:layout_constraintTop_toTopOf="@+id/text_label_codigo"
             tools:text="47893" />
 
-        <!-- Duración (ej. 50 MIN) -->
         <TextView
             android:id="@+id/text_duracion"
             android:layout_width="wrap_content"
@@ -84,7 +80,25 @@
             app:layout_constraintTop_toBottomOf="@+id/text_label_codigo"
             tools:text="50 MIN" />
 
-        <!-- Indicador de Estado (Nuevo) -->
+        <!-- NUEVO BOTÓN: TROFEO / CLASIFICACIÓN -->
+        <!-- Lo colocamos a la izquierda del texto de estado -->
+        <ImageButton
+            android:id="@+id/btn_ranking_sesion"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:layout_marginEnd="5dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Ver Clasificación"
+            android:padding="4dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/trofeo"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_activar"
+            app:layout_constraintEnd_toStartOf="@+id/text_estado_sesion"
+            app:layout_constraintTop_toTopOf="@+id/btn_activar"
+            app:tint="@color/light7" />
+        <!-- Tint dorado oscuro para que resalte -->
+
+        <!-- Indicador de Estado -->
         <TextView
             android:id="@+id/text_estado_sesion"
             android:layout_width="wrap_content"
