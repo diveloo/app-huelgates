@@ -1,22 +1,20 @@
 package uva.smov.huelgates.ui.salaCapitular.armarioIzq
 
-import android.widget.Toast
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.viewmodel.CreationExtras
 import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
-import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.data.ProblemOrder
 import uva.smov.huelgates.ui.GameViewModel
 
-// Mantenemos tu data class visual
+// 1. CAMBIO: Añadimos 'imageUrl' a la clase Question
 data class Question(
     val text: String,
     val options: List<String>,
-    val correctOptionIndex: Int
+    val correctOptionIndex: Int,
+    val imageUrl: String? = null // <--- Nuevo campo
 )
 
 class ArmarioIzqViewModel(
@@ -28,6 +26,12 @@ class ArmarioIzqViewModel(
     // --- LIVEDATA (Estados Visuales) ---
     private val _backgroundImage = MutableLiveData<Int>()
     val backgroundImage: LiveData<Int> = _backgroundImage
+
+    private val _problemImageUrl = MutableLiveData<String?>()
+    val problemImageUrl: LiveData<String?> = _problemImageUrl
+
+    private val _isImageVisible = MutableLiveData<Boolean>(false)
+    val isImageVisible: LiveData<Boolean> = _isImageVisible
 
     private val _isQuizVisible = MutableLiveData<Boolean>(false)
     val isQuizVisible: LiveData<Boolean> = _isQuizVisible
@@ -42,7 +46,6 @@ class ArmarioIzqViewModel(
     private val _progressText = MutableLiveData<String>()
     val progressText: LiveData<String> = _progressText
 
-    // Para manejar estados de carga
     private val _isLoading = MutableLiveData<Boolean>(false)
     val isLoading: LiveData<Boolean> = _isLoading
 
@@ -61,36 +64,26 @@ class ArmarioIzqViewModel(
     private var currentQuestionIndex = 0
     private var correctAnswersCount = 0
 
-    // 0: Cerrado, 1: Abierto(Alicates), 2: Vacío
     private var estadoCofre = 0
 
     private var questionsList: MutableList<Question> = mutableListOf()
 
     // --- INICIALIZACIÓN ---
     fun checkInitialState() {
-        // CAMBIO IMPORTANTE: Comprobar si los tiene O si ya los gastó
         val hasAlicates = gameViewModel.hasItem("ALICATES")
         val consumedAlicates = gameViewModel.hasConsumedItem("ALICATES")
-
-        // Si los tiene en el inventario o ya están en la lista de consumidos...
         val yaRecogidos = hasAlicates || consumedAlicates
-
         val isQuizSolved = gameViewModel.isArmarioQuizSolved.value == true
 
         if (yaRecogidos) {
-            // CASO 1: Ya los cogimos (o usamos). El cofre está abierto y VACÍO.
             estadoCofre = 2
             _backgroundImage.value = R.drawable.cofre_alicates_vacio
         } else if (isQuizSolved) {
-            // CASO 2: Puzzle resuelto pero NO cogidos. El cofre está abierto con ALICATES.
             estadoCofre = 1
             _backgroundImage.value = R.drawable.cofre_alicates_abierto
         } else {
-            // CASO 3: Puzzle no resuelto. Cofre CERRADO.
             estadoCofre = 0
             _backgroundImage.value = R.drawable.cofre_alicates_cerrado
-
-            // Si el cofre está cerrado, precargamos las preguntas
             if (questionsList.isEmpty()) {
                 loadQuestionsFromGame()
             }
@@ -98,9 +91,10 @@ class ArmarioIzqViewModel(
 
         _isQuizVisible.value = false
         _isBackVisible.value = true
+        _isImageVisible.value = false
     }
 
-    // --- CARGA DE DATOS (Sin cambios funcionales importantes, solo mantenemos tu lógica) ---
+    // --- CARGA DE DATOS ---
     private fun loadQuestionsFromGame() {
         _isLoading.value = true
         val gameId = gameViewModel.currentGameId.value
@@ -120,6 +114,9 @@ class ArmarioIzqViewModel(
 
                 val quizProblems = game.problems.filter { it.ordenInt == ProblemOrder.CAPITULAR.id }
 
+                // ELIMINADO: Ya no cogemos la "firstProblemWithImage" aquí.
+                // Lo hacemos individualmente en el mapNotNull de abajo.
+
                 val mappedQuestions = quizProblems.mapNotNull { problem ->
                     val opts = problem.opciones
                     if (!opts.isNullOrEmpty() && problem.solucion.toString().isNotEmpty()) {
@@ -127,10 +124,12 @@ class ArmarioIzqViewModel(
                         if (solucionNum != null){
                             val correctIndex = solucionNum
                             if (correctIndex >= 0 && correctIndex < opts.size) {
+                                // 2. CAMBIO: Guardamos la URL específica de ESTE problema
                                 Question(
                                     text = problem.enunciado,
                                     options = opts,
-                                    correctOptionIndex = correctIndex
+                                    correctOptionIndex = correctIndex,
+                                    imageUrl = problem.urlImagenAdjunta // <--- AQUÍ
                                 )
                             } else { null }
                         } else { null }
@@ -149,7 +148,12 @@ class ArmarioIzqViewModel(
         )
     }
 
-    // --- INTERACCIÓN CON EL COFRE ---
+    fun onToggleImageClicked() {
+        if (_problemImageUrl.value != null) {
+            _isImageVisible.value = !(_isImageVisible.value ?: false)
+        }
+    }
+
     fun onCofreClicked() {
         when (estadoCofre) {
             0 -> {
@@ -166,21 +170,18 @@ class ArmarioIzqViewModel(
     }
 
     private fun pickUpAlicates() {
-        // CAMBIO: Doble comprobación por seguridad
         val hasAlicates = gameViewModel.hasItem("ALICATES")
         val consumedAlicates = gameViewModel.hasConsumedItem("ALICATES")
 
         if (!hasAlicates && !consumedAlicates) {
             gameViewModel.addItem("ALICATES")
-
             estadoCofre = 2
             _backgroundImage.value = R.drawable.cofre_alicates_vacio
-            _messageEvent.value = "Has recogido unos ALICATES" // O "CIZALLA"
+            _messageEvent.value = "Has recogido unos ALICATES"
             _soundEvent.value = R.raw.item_pickup
         }
     }
 
-    // --- LÓGICA DEL QUIZ (Sin cambios) ---
     private fun startQuiz() {
         _isQuizVisible.value = true
         _isBackVisible.value = false
@@ -189,10 +190,21 @@ class ArmarioIzqViewModel(
         loadQuestion()
     }
 
+    // 3. CAMBIO: Actualizar la URL visible según la pregunta actual
     private fun loadQuestion() {
         if (questionsList.isEmpty()) return
         if (currentQuestionIndex >= questionsList.size) currentQuestionIndex = 0
-        _currentQuestion.value = questionsList[currentQuestionIndex]
+
+        val q = questionsList[currentQuestionIndex]
+        _currentQuestion.value = q
+
+        // AQUÍ ESTÁ LA CLAVE:
+        // Actualizamos el LiveData con la imagen de la pregunta actual (o null si no tiene)
+        _problemImageUrl.value = q.imageUrl
+
+        // Si cambiamos de pregunta, ocultamos el overlay de imagen por si estaba abierto
+        _isImageVisible.value = false
+
         _progressText.value = "Pregunta ${correctAnswersCount + 1}/$TOTAL_QUESTIONS_TO_WIN"
     }
 
@@ -226,10 +238,9 @@ class ArmarioIzqViewModel(
     private fun onVictory() {
         _isQuizVisible.value = false
         _isBackVisible.value = true
+        _isImageVisible.value = false
         gameViewModel.setArmarioQuizSolved(true)
 
-        // Tras ganar, mostramos el cofre abierto con los alicates (estado 1)
-        // (Salvo que ya los tuviéramos, pero eso lo gestiona checkInitialState al volver)
         estadoCofre = 1
         _backgroundImage.value = R.drawable.cofre_alicates_abierto
 
@@ -240,6 +251,7 @@ class ArmarioIzqViewModel(
     fun onCloseQuizClicked() {
         _isQuizVisible.value = false
         _isBackVisible.value = true
+        _isImageVisible.value = false
     }
 
     fun onBackClicked() {
