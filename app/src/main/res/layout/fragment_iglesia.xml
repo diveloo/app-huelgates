@@ -73,14 +73,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.80" />
+                app:layout_constraintGuide_percent="0.70" />
             
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_sepulcro_h_95"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.95" />
+                app:layout_constraintGuide_percent="0.89" />
 
             <!-- Guidelines Horizontales (controlan posición vertical - v) -->
             <androidx.constraintlayout.widget.Guideline
@@ -95,7 +95,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.85" />
+                app:layout_constraintGuide_percent="0.68" />
 
             <!-- Altar -->
             <!-- Guidelines Verticales (controlan posición horizontal - h) -->
@@ -120,13 +120,6 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 app:layout_constraintGuide_percent="0.65" />
-            
-            <androidx.constraintlayout.widget.Guideline
-                android:id="@+id/guideline_altar_v_80"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.80" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </HorizontalScrollView>
