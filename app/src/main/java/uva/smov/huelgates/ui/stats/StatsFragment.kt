@@ -8,6 +8,8 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.ui.navigateUp
 import androidx.recyclerview.widget.LinearLayoutManager
 import uva.smov.huelgates.databinding.FragmentStatsBinding // Asegúrate de tener ViewBinding
 import uva.smov.huelgates.ui.GameViewModel
@@ -39,13 +41,26 @@ class StatsFragment : Fragment() {
         setupRecyclerView()
         setupObservers()
 
-        // LÓGICA MANUAL:
-        // 1. Recuperar argumento manualmente del Bundle
+        // 1. Recuperar argumento manualmente del Bundle (Modo Consulta desde Sesiones)
         val idFromArgs = arguments?.getString("templateId")
 
-        // 2. Recuperar del ViewModel (Juego)
+        // 2. Recuperar del ViewModel (Modo Juego / Game Over)
         val idFromGame = gameViewModel.currentTemplateId.value
 
+        // --- LÓGICA DE VISIBILIDAD DEL BOTÓN ATRÁS ---
+        if (idFromArgs != null) {
+            // Si HAY argumento, significa que venimos de "Sesiones" -> MOSTRAR BOTÓN
+            binding.btnBackStats.visibility = View.VISIBLE
+            binding.btnBackStats.setOnClickListener {
+                findNavController().navigateUp()
+            }
+        } else {
+            // Si NO hay argumento, venimos de una partida -> MANTENER OCULTO
+            binding.btnBackStats.visibility = View.GONE
+        }
+        // ---------------------------------------------
+
+        // Decidimos qué ID cargar
         val idToLoad = idFromArgs ?: idFromGame
 
         if (!idToLoad.isNullOrBlank()) {
