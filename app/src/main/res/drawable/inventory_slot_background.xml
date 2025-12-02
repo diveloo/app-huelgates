@@ -1,0 +1,16 @@
+<!-- res/drawable/inventory_slot_background.xml -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Color de fondo del recuadro -->
+    <solid android:color="#F5F0E5" />
+
+    <!-- Borde del recuadro -->
+    <stroke
+        android:width="4dp"
+        android:color="#A98B4F" /> <!-- Color del borde, similar a la imagen -->
+
+    <!-- Esquinas redondeadas -->
+    <corners android:radius="12dp" />
+
+</shape>

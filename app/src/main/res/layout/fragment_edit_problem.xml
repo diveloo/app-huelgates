@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F0E6"
+    tools:context=".ui.problemas.EditProblemFragment">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btn_save_problem_edit"
+        android:layout_marginBottom="16dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="16dp">
+
+            <!-- TÍTULO -->
+            <TextView
+                android:id="@+id/text_titulo_edit_problem"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/cinzel_decorative_regular"
+                android:text="Editar Problema"
+                android:textAlignment="center"
+                android:textColor="#5D4037"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- ID DEL PROBLEMA -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/input_layout_problem_id_edit"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="16dp"
+                android:hint="ID del Problema"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/text_titulo_edit_problem">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_text_problem_id_edit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ENUNCIADO -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/input_layout_enunciado_edit"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="16dp"
+                android:hint="Enunciado"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/input_layout_problem_id_edit">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_text_enunciado_edit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine"
+                    android:minLines="4" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- SOLUCIÓN -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/input_layout_solucion_edit"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="16dp"
+                android:hint="Solución"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/input_layout_enunciado_edit">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_text_solucion_edit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- PISTA -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/input_layout_pista_edit"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="16dp"
+                android:hint="Pista (opcional)"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/input_layout_solucion_edit">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_text_pista_edit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Contenedor para las opciones del problema de tipo test -->
+            <LinearLayout
+                android:id="@+id/options_container_editor"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@+id/input_layout_pista_edit"
+                app:layout_constraintStart_toStartOf="@+id/input_layout_solucion_edit"
+                app:layout_constraintEnd_toEndOf="@+id/input_layout_solucion_edit"
+                tools:visibility="visible">
+
+                <!-- Los campos de opciones se añadirán aquí dinámicamente -->
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btn_add_option_edit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Añadir opción"
+                android:visibility="gone"
+                android:layout_marginTop="8dp"
+                app:layout_constraintTop_toBottomOf="@+id/options_container_editor"
+                app:layout_constraintStart_toStartOf="@+id/options_container_editor"
+                tools:visibility="visible"/>
+
+            <!-- INICIO: Contenido para adjuntar imagen -->
+            <Button
+                android:id="@+id/btn_adjuntar_imagen_edit"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="24dp"
+                android:text="Adjuntar Imagen"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btn_add_option_edit" />
+
+            <ImageView
+                android:id="@+id/image_preview_edit"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_marginTop="16dp"
+                android:scaleType="centerCrop"
+                android:src="@android:drawable/ic_menu_gallery"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btn_adjuntar_imagen_edit"
+                tools:visibility="visible" />
+            <!-- FIN: Contenido para adjuntar imagen -->
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <!-- BOTÓN GUARDAR -->
+    <Button
+        android:id="@+id/btn_save_problem_edit"
+        android:layout_width="200dp"
+        android:layout_height="60dp"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#C1A467"
+        android:fontFamily="@font/crimson_text_bold"
+        android:text="Guardar Cambios"
+        android:textAllCaps="false"
+        android:textColor="@android:color/white"
+        android:textSize="18sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- BOTÓN ATRÁS -->
+    <ImageButton
+        android:id="@+id/btn_back_edit_problem"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Volver sin guardar"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="#C1A467"
+        app:layout_constraintBottom_toBottomOf="@id/btn_save_problem_edit"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btn_save_problem_edit"
+        app:layout_constraintEnd_toStartOf="@id/btn_save_problem_edit"
+        app:layout_constraintHorizontal_bias="0.2"/>
+
+    <!-- BARRA DE PROGRESO -->
+    <ProgressBar
+        android:id="@+id/progress_bar_edit"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

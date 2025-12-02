@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="light1">#F5F0E6</color>
+    <color name="light2">#E7DDC8</color>
+    <color name="light3">#D8C9A9</color>
+    <color name="light4">#C6A664</color>
+    <color name="light5">#A6B28F</color>
+    <color name="light6">#8C6F4A</color>
+    <color name="light7">#5E503F</color>
+    <color name="dark1">#1F1F1F</color>
+    <color name="dark2">#5E503F</color>
+    <color name="dark3">#A9927D</color>
+    <!-- Colores para la pantalla de código -->
+    <color name="background_cream">#F5F0E6</color>
+    <color name="dark2_transparente">#804A4A4A</color>
+
+    <!-- Colores para el Ranking -->
+    <color name="ranking_gold">#BFA13A</color>
+    <color name="ranking_silver">#A8A8A8</color>
+    <color name="ranking_bronze">#A97142</color>
+    <color name="ranking_default">#8D8170</color>
+    <color name="ranking_card_background">#ECE5D8</color>
+    <color name="ranking_team_name">#5D4037</color>
+    <color name="ranking_score">#756658</color>
+
+</resources>

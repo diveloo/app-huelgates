@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.salaPiano.SalaPianoFragment">
+
+    <!-- 1. ScrollView para la imagen deslizable -->
+    <HorizontalScrollView
+        android:id="@+id/horizontal_scroll_view_piano"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- 2. Contenedor ConstraintLayout para la imagen y las áreas clicables -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+
+            <!-- La imagen de fondo -->
+            <ImageView
+                android:id="@+id/sala_piano_background_image"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:scaleType="fitCenter"
+                android:src="@drawable/salapiano_sin"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- 3a. ZONA CLICABLE: Partitura -->
+            <ImageButton
+                android:id="@+id/button_partitura"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Ver partitura"
+                app:layout_constraintBottom_toTopOf="@id/guideline_vertical_68"
+                app:layout_constraintEnd_toStartOf="@id/guideline_horizontal_52"
+                app:layout_constraintStart_toStartOf="@id/guideline_horizontal_42"
+                app:layout_constraintTop_toTopOf="@id/guideline_vertical_50" />
+
+            <!-- 3b. ZONA CLICABLE: Cajón del mueble -->
+            <ImageButton
+                android:id="@+id/button_abrir_cajon_piano"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Ver cajón del mueble"
+                app:layout_constraintBottom_toTopOf="@id/guideline_cajon_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guideline_cajon_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_cajon_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_cajon_top" />
+
+            <!-- ✅ 3c. NUEVO: Gema Morada (Debajo del taburete) -->
+            <ImageButton
+                android:id="@+id/button_gema_morada"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Gema Morada"
+                android:scaleType="fitCenter"
+                android:src="@drawable/gema_morada"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@id/guideline_gema_bottom"
+                app:layout_constraintEnd_toEndOf="@id/guideline_gema_right"
+                app:layout_constraintStart_toStartOf="@id/guideline_gema_left"
+                app:layout_constraintTop_toTopOf="@id/guideline_gema_top"
+                tools:visibility="visible" />
+
+
+            <!-- 4. GUÍAS -->
+
+            <!-- Guías Partitura -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_horizontal_42"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.38" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_horizontal_52"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.56" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_vertical_50"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.53" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_vertical_68"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.68" />
+
+            <!-- Guías Cajón -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cajon_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.87" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cajon_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="1" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cajon_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.62" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_cajon_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.78" />
+
+            <!-- ✅ NUEVAS GUÍAS GEMA (Ajústalas a tu imagen) -->
+            <!-- Se asume que el taburete está cerca del suelo -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_gema_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.71" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_gema_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.78" />
+
+            <!-- Posición horizontal aproximada (ajusta izquierda/derecha) -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_gema_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.35" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_gema_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.45" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </HorizontalScrollView>
+
+    <!-- Botón de volver (fijo fuera del scroll) -->
+    <ImageButton
+        android:id="@+id/button_back_to_pasillo"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginBottom="24dp"
+        android:layout_marginStart="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Volver al pasillo"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:tint="@color/light2" />
+
+    <ImageButton
+        android:id="@+id/btn_hint_piano"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_boton_pista"
+        android:padding="10dp"
+        android:elevation="6dp"
+        android:src="@drawable/ic_pista"
+        android:scaleType="fitCenter"
+        android:contentDescription="Mostrar pista"
+        app:tint="@android:color/black"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

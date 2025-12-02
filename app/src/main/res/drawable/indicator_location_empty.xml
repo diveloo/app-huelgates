@@ -1,0 +1,12 @@
+<!-- res/drawable/indicator_location_empty.xml -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <!-- Tono verde oliva/caqui -->
+    <solid android:color="#6B7259" />
+
+    <size
+        android:width="24dp"
+        android:height="24dp" />
+
+</shape>

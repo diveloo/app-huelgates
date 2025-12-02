@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Contenedor para el fragmento actual (El juego en sí) -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/game_nav_host_fragment"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:defaultNavHost="true"
+        app:layout_constraintBottom_toTopOf="@+id/bottomNavContainer"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navGraph="@navigation/game_bottom_navigation" />
+
+    <!-- ============================================================== -->
+    <!-- MENÚ FLOTANTE DE HERRAMIENTAS -->
+    <!-- ============================================================== -->
+
+    <!-- Contenedor de los botones de herramientas -->
+
+    <!-- Botón Principal de Acción (Mano/Herramienta) -->
+    <!-- Usamos FloatingActionButton normal con tamaño personalizado -->
+
+    <LinearLayout
+        android:id="@+id/tools_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:elevation="10dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/fab_action"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:visibility="visible">
+
+        <!-- Botón LINTERNA -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_tool_linterna"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:src="@drawable/linterna"
+            android:visibility="gone"
+            app:backgroundTint="#F5F0E5"
+            app:fabSize="mini"
+            app:maxImageSize="28dp"
+            tools:visibility="visible" />
+
+        <!-- Botón ALICATES / CIZALLA -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_tool_alicates"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:src="@drawable/alicates"
+            android:visibility="gone"
+            app:backgroundTint="#F5F0E5"
+            app:fabSize="mini"
+            app:maxImageSize="28dp"
+            tools:visibility="visible" />
+
+        <!-- Botón LLAVE -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_tool_llave"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:src="@drawable/llave"
+            android:visibility="gone"
+            app:backgroundTint="#F5F0E5"
+            app:fabSize="mini"
+            app:maxImageSize="28dp"
+            tools:visibility="visible" />
+
+        <!-- Botón PALA -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_tool_pala"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:src="@drawable/pala"
+            android:visibility="gone"
+            app:backgroundTint="#F5F0E5"
+            app:fabSize="mini"
+            app:maxImageSize="28dp"
+            tools:visibility="visible" />
+
+        <!-- Botón PARTITURA -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_tool_partitura"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:src="@drawable/partitura"
+            android:visibility="gone"
+            app:backgroundTint="#F5F0E5"
+            app:fabSize="mini"
+            app:maxImageSize="28dp"
+            tools:visibility="visible" />
+
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_action"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="24dp"
+        android:backgroundTint="#F5F0E5"
+        android:src="@drawable/mano"
+        app:tint="@null"
+        app:fabCustomSize="50dp"
+        app:maxImageSize="40dp"
+        android:elevation="10dp"
+        app:layout_constraintBottom_toTopOf="@+id/bottomNavContainer"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ============================================================== -->
+
+    <!-- Contenedor del BottomNavigation (Menú inferior) -->
+    <FrameLayout
+        android:id="@+id/bottomNavContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?><androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.map.MapFragment">
+
+    <!-- IMAGEN DEL MAPA ADAPTABLE -->
+
+    <!-- ==================================================================== -->
+    <!-- LABELS (TEXTOS) - Posicionadas según la NUEVA imagen de referencia    -->
+    <!-- ==================================================================== -->
+
+    <ImageView
+        android:id="@+id/map_image"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/descripcion_mapa"
+        android:scaleType="fitCenter"
+        android:src="@drawable/mapa"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintDimensionRatio="9:16"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <TextView
+        android:id="@+id/label_claustro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/map_label_background"
+        android:fontFamily="serif"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="CLAUSTRO"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.664"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.191" />
+
+    <TextView
+        android:id="@+id/label_sepulcro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/map_label_background"
+        android:fontFamily="serif"
+        android:gravity="center"
+        android:lineSpacingMultiplier="0.9"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="SALA DEL\nSEPULCRO"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.033"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.338" />
+
+
+    <!-- ==================================================================== -->
+    <!-- INDICATORS (CÍRCULOS) - Posicionados independientemente             -->
+    <!-- ==================================================================== -->
+
+    <TextView
+        android:id="@+id/label_iglesia"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/map_label_background"
+        android:fontFamily="serif"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="IGLESIA"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.204"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.505" />
+
+    <TextView
+        android:id="@+id/label_sotano"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/map_label_background"
+        android:fontFamily="serif"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="SÓTANO"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.605"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.447" />
+
+    <TextView
+        android:id="@+id/label_pasillo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/map_label_background"
+        android:fontFamily="serif"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="PASILLO"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.362"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.618" />
+
+    <TextView
+        android:id="@+id/label_piano"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/map_label_background"
+        android:fontFamily="serif"
+        android:gravity="center"
+        android:lineSpacingMultiplier="0.9"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="SALA DEL\nPIANO"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.151"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.747" />
+
+    <TextView
+        android:id="@+id/label_capitular"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/map_label_background"
+        android:fontFamily="serif"
+        android:gravity="center"
+        android:lineSpacingMultiplier="0.9"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="SALA\nCAPITULAR"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.779"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.659" />
+
+    <TextView
+        android:id="@+id/label_camino"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/map_label_background"
+        android:fontFamily="serif"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="CAMINO"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.635"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.822" />
+
+    <TextView
+        android:id="@+id/label_arco"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/map_label_background"
+        android:fontFamily="serif"
+        android:gravity="center"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="ARCO\nMUDÉJAR"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.887"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.964" />
+
+    <ImageView
+        android:id="@+id/indicator_claustro"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.634"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.22" />
+
+    <ImageView
+        android:id="@+id/indicator_sepulcro"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.079"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.379" />
+
+    <ImageView
+        android:id="@+id/indicator_iglesia"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.227"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.476" />
+
+    <ImageView
+        android:id="@+id/indicator_sotano"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.598"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.476" />
+
+    <ImageView
+        android:id="@+id/indicator_pasillo"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.381"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.589" />
+
+    <ImageView
+        android:id="@+id/indicator_piano"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.227"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.704" />
+
+    <ImageView
+        android:id="@+id/indicator_capitular"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.598"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.654" />
+
+    <ImageView
+        android:id="@+id/indicator_camino"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.485"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.822" />
+
+    <ImageView
+        android:id="@+id/indicator_arco"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/indicator_location_empty"
+        app:layout_constraintBottom_toBottomOf="@id/map_image"
+        app:layout_constraintEnd_toEndOf="@id/map_image"
+        app:layout_constraintHorizontal_bias="0.682"
+        app:layout_constraintStart_toStartOf="@id/map_image"
+        app:layout_constraintTop_toTopOf="@id/map_image"
+        app:layout_constraintVertical_bias="0.943" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">HuelGates</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title">Android Studio</string>
+    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="action_settings">Settings</string>
+
+    <string name="menu_home">Volver</string>
+    <string name="menu_darkmode">Modo Oscuro</string>
+    <string name="menu_settings">Ajustes</string>
+    <string name="menu_credits">Créditos</string>
+    <string name="huelgates_title">HuelGates</string>
+    <string name="start_button_text">Comenzar la Aventura</string>
+    <string name="title_activity_narrativa">Narrativa</string>
+    <string name="narrativa_introduccion">"<![CDATA[
+    Soy <b>María de Molina</b>, la Reina de tres reyes, la que mantuvo la Corona a pesar de la adversidad.<br/><br/>
+    Antes de mi descanso eterno, escondí las gemas de mi corona. No son solo piedras preciosas, sino símbolos de mi lucha por mantener el reino de mi hijo, <b>Don Fernando IV</b>.<br/><br/>
+    Una monja cisterciense las protegió con un velo de enigmas. Solo quienes demuestren ingenio podrán recuperarlas.<br/><br/>
+    Disponéis de <b>%1$d minutos</b> para colocar todas mis gemas en la corona, el mismo tiempo que las campanas del monasterio resuenan en mi honor antes de que el silencio vuelva a ocultarlas.<br/><br/>
+    <b>¡Formad equipo y adentraros en esta aventura!</b>
+    ]]>"</string>
+    <string name="menu_gallery">Gallery</string>
+    <string name="menu_narrativa">Narrativa</string>
+    <string name="menu_slideshow">Slideshow</string>
+    <string name="descripcion_mapa">Mapa del monasterio con sus diferentes salas</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="label_sala">Orden (Sala):</string>
+</resources>

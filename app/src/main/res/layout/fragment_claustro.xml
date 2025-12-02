@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.claustro.ClaustroFragment">
+
+    <!-- 1. ScrollView para la imagen deslizable -->
+    <HorizontalScrollView
+        android:id="@+id/horizontal_scroll_view_claustro"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- 2. Contenedor ConstraintLayout para la imagen y las áreas clicables -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+
+            <!-- Imagen de fondo -->
+            <ImageView
+                android:id="@+id/claustro_background_image"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:contentDescription="Vista del Claustro"
+                android:scaleType="fitCenter"
+                android:src="@drawable/claustro"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- ======================================================= -->
+            <!-- ZONA 1: TIERRA IZQUIERDA -->
+            <!-- ======================================================= -->
+            <ImageButton
+                android:id="@+id/tierra_area_1"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Zona de tierra izquierda"
+                app:layout_constraintBottom_toTopOf="@id/guide_tierra_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guide_tierra1_right"
+                app:layout_constraintStart_toStartOf="@id/guide_tierra1_left"
+                app:layout_constraintTop_toTopOf="@id/guide_tierra_top" />
+
+            <!-- Guías IZQUIERDA -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guide_tierra1_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.69" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guide_tierra1_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.76" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guide_tierra1_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.05" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guide_tierra1_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.29" />
+
+
+            <!-- ======================================================= -->
+            <!-- ZONA 2: TIERRA CENTRO (MÁS ABAJO) -->
+            <!-- ======================================================= -->
+            <ImageButton
+                android:id="@+id/area_centro"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Zona central"
+                app:layout_constraintBottom_toTopOf="@id/guide_centro_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guide_centro_right"
+                app:layout_constraintStart_toStartOf="@id/guide_centro_left"
+                app:layout_constraintTop_toTopOf="@id/guide_centro_top" />
+
+            <!-- Guías CENTRO -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guide_centro_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.65" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guide_centro_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.76" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guide_centro_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.39" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guide_centro_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.61" />
+
+
+            <!-- ======================================================= -->
+            <!-- ZONA 3: TIERRA DERECHA -->
+            <!-- ======================================================= -->
+            <ImageButton
+                android:id="@+id/tierra_area_2"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Zona de tierra derecha"
+                app:layout_constraintBottom_toTopOf="@id/guide_tierra_bottom"
+                app:layout_constraintEnd_toStartOf="@id/guide_tierra2_right"
+                app:layout_constraintStart_toStartOf="@id/guide_tierra2_left"
+                app:layout_constraintTop_toTopOf="@id/guide_tierra_top" />
+
+            <!-- Guías DERECHA -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guide_tierra_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.69" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guide_tierra_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.80" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guide_tierra2_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.67" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guide_tierra2_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.90" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </HorizontalScrollView>
+
+    <!-- Botón de volver (fijo, fuera del ScrollView) -->
+    <ImageButton
+        android:id="@+id/button_back_to_pasillo_from_claustro"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Volver al pasillo"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- BOTÓN DE PISTA -->
+    <ImageButton
+        android:id="@+id/btn_hint_claustro"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_boton_pista"
+        android:padding="10dp"
+        android:elevation="6dp"
+        android:src="@drawable/ic_pista"
+        android:scaleType="fitCenter"
+        android:contentDescription="Mostrar pista"
+        app:tint="@android:color/black"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

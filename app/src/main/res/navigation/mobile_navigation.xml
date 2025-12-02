@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="uva.smov.huelgates.ui.home.HomeFragment"
+        android:label="@string/menu_home"
+        tools:layout="@layout/fragment_home">
+
+        <action
+            android:id="@+id/action_nav_home_to_nav_codigo_juego"
+            app:destination="@id/nav_codigo_juego" />
+
+        <action
+            android:id="@+id/action_nav_home_to_nav_inicio_sesion"
+            app:destination="@id/nav_inicio_sesion" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_codigo_juego"
+        android:name="uva.smov.huelgates.ui.juego.CodigoJuegoFragment"
+        android:label="Código de Juego"
+        tools:layout="@layout/fragment_codigo_juego">
+
+        <action
+            android:id="@+id/action_codigoJuego_to_nav_narrativa"
+            app:destination="@id/nav_narrativa" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_inicio_sesion"
+        android:name="uva.smov.huelgates.ui.login.InicioSesionFragment"
+        android:label="Iniciar Sesión"
+        tools:layout="@layout/fragment_inicio_sesion">
+
+        <action
+            android:id="@+id/action_login_to_registro"
+            app:destination="@id/nav_registro" />
+
+        <action
+            android:id="@+id/action_login_to_sesiones"
+            app:destination="@id/nav_sesiones"
+            app:popUpTo="@id/nav_inicio_sesion"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="uva.smov.huelgates.ui.settings.SettingsFragment"
+        android:label="@string/menu_darkmode"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/nav_credits"
+        android:name="uva.smov.huelgates.ui.credits.CreditsFragment"
+        android:label="@string/menu_settings"
+        tools:layout="@layout/fragment_credits" />
+
+    <fragment
+        android:id="@+id/nav_narrativa"
+        android:name="uva.smov.huelgates.ui.narrativa.NarrativaFragment"
+        android:label="@string/menu_narrativa"
+        tools:layout="@layout/fragment_narrativa">
+        <action
+            android:id="@+id/action_narrativa_to_crearEquipo"
+            app:destination="@id/nav_crear_equipo" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_registro"
+        android:name="uva.smov.huelgates.ui.login.RegistroFragment"
+        android:label="Crear Cuenta"
+        tools:layout="@layout/fragment_registro" />
+
+    <fragment
+        android:id="@+id/nav_sesiones"
+        android:name="uva.smov.huelgates.ui.sesiones.SesionesFragment"
+        android:label="Sesiones"
+        tools:layout="@layout/fragment_sesiones">
+
+        <action
+            android:id="@+id/action_sesiones_to_problem_list"
+            app:destination="@+id/nav_problem_list" />
+
+        <action
+            android:id="@+id/action_sesiones_to_create_sesion"
+            app:destination="@id/nav_create_sesion" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_problem_list"
+        android:name="uva.smov.huelgates.ui.sesiones.ProblemListFragment"
+        android:label="{nombreSesion}"
+        tools:layout="@layout/fragment_problem_list">
+        <argument
+            android:name="templateId"
+            app:argType="string" />
+        <argument
+            android:name="nombreSesion"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_problemListFragment_to_problemViewerFragment"
+            app:destination="@id/nav_problem_viewer" />
+        <action
+            android:id="@+id/action_problemListFragment_to_createProblemFragment"
+            app:destination="@id/nav_create_problem" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_problem_viewer"
+        android:name="uva.smov.huelgates.ui.problemas.ProblemViewerFragment"
+        android:label="{categoryName}"
+        tools:layout="@layout/fragment_problem_viewer">
+        <argument
+            android:name="templateId"
+            app:argType="string" />
+        <argument
+            android:name="categoryOrder"
+            app:argType="integer" />
+        <argument
+            android:name="categoryName"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_problemViewerFragment_to_editProblemFragment"
+            app:destination="@id/nav_edit_problem" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_edit_problem"
+        android:name="uva.smov.huelgates.ui.problemas.EditProblemFragment"
+        android:label="Editar Problema"
+        tools:layout="@layout/fragment_edit_problem">
+        <argument
+            android:name="templateId"
+            app:argType="string" />
+        <argument
+            android:name="documentId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_create_problem"
+        android:name="uva.smov.huelgates.ui.problemas.CreateProblemFragment"
+        android:label="Crear Problema"
+        tools:layout="@layout/fragment_create_problem">
+        <argument
+            android:name="templateId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_create_sesion"
+        android:name="uva.smov.huelgates.ui.sesiones.CreateSesionFragment"
+        android:label="Crear Sesión"
+        tools:layout="@layout/fragment_create_sesion" />
+
+    <fragment
+        android:id="@+id/nav_crear_equipo"
+        android:name="uva.smov.huelgates.ui.crearEquipo.CrearEquipoFragment"
+        android:label="Crear Equipo"
+        tools:layout="@layout/fragment_crear_equipo">
+        <action
+            android:id="@+id/action_crearEquipo_to_instrucciones"
+            app:destination="@id/nav_instrucciones" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_instrucciones"
+        android:name="uva.smov.huelgates.ui.instrucciones.InstruccionesFragment"
+        android:label="Instrucciones"
+        tools:layout="@layout/fragment_instrucciones">
+        <action
+            android:id="@+id/action_instrucciones_to_game"
+            app:destination="@id/nav_game" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_game"
+        android:name="uva.smov.huelgates.ui.GameHostFragment"
+        android:label="Juego"
+        tools:layout="@layout/fragment_game_host" >
+
+        <action
+            android:id="@+id/action_game_to_gameOver"
+            app:destination="@id/nav_game_over"
+            app:popUpTo="@id/nav_game"
+            app:popUpToInclusive="true"
+            app:enterAnim="@android:anim/fade_in"
+            app:exitAnim="@android:anim/fade_out"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_game_over"
+        android:name="uva.smov.huelgates.ui.GameOverFragment"
+        android:label="Fin del Juego"
+        tools:layout="@layout/fragment_game_over">
+
+        <argument
+            android:name="hasWon"
+            app:argType="boolean"
+            android:defaultValue="false" />
+
+        <action
+            android:id="@+id/action_gameOver_to_home"
+            app:destination="@id/nav_home"
+            app:popUpTo="@id/nav_home"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_stats_final"
+        android:name="uva.smov.huelgates.ui.stats.StatsFragment"
+        android:label="Estadísticas Finales"
+        tools:layout="@layout/fragment_stats">
+
+        <action
+            android:id="@+id/action_stats_to_home"
+            app:destination="@id/nav_home"
+            app:popUpTo="@id/nav_home"
+            app:popUpToInclusive="true"/>
+    </fragment>
+</navigation>

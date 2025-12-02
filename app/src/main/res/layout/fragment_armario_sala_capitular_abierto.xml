@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.salaCapitular.armarioDer.ArmarioDerAbiertoFragment">
+
+    <!-- Imagen de fondo del armario. Se iniciará con el armario ya abierto. -->
+    <ImageView
+        android:id="@+id/armario_background_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/sala_capitular_armario_abierto"
+        android:scaleType="centerCrop"
+        android:contentDescription="Vista del armario abierto en la sala capitular" />
+
+    <View
+        android:id="@+id/clickable_gema"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_gravity="bottom|center"
+        android:layout_marginBottom="120dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Coger la gema" />
+
+
+    <!-- Botón de volver (fijo) -->
+    <ImageButton
+        android:id="@+id/button_back_to_capitular_from_abierto"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Cerrar armario"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"/>
+
+</FrameLayout>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F0E5"
+    android:padding="16dp"
+    tools:context=".ui.inventory.InventoryFragment">
+
+    <!-- 1. IMAGEN MOCHILA -->
+    <ImageView
+        android:id="@+id/backpack_image"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="Mochila del inventario"
+        android:src="@drawable/mochila"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.35"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintBottom_toTopOf="@id/title_tools"/>
+
+    <!-- 2. TÍTULO ÚTILES -->
+    <TextView
+        android:id="@+id/title_tools"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="serif"
+        android:text="Útiles"
+        android:textColor="#5D4037"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/flow_tools"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/backpack_image" />
+
+    <!-- 3. FLOW ÚTILES -->
+    <androidx.constraintlayout.helper.widget.Flow
+        android:id="@+id/flow_tools"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:constraint_referenced_ids="item_pala,item_llave,item_partitura,item_linterna,item_alicates"
+        app:flow_horizontalGap="10dp"
+        app:flow_verticalGap="10dp"
+        app:flow_horizontalStyle="packed"
+        app:flow_maxElementsWrap="3"
+        app:flow_wrapMode="chain"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title_tools"
+        app:layout_constraintBottom_toTopOf="@id/title_quest_items"/>
+
+    <!-- ITEMS ÚTILES (Cambiado tools:src a android:src) -->
+    <ImageView
+        android:id="@+id/item_pala"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Pala"
+        android:padding="10dp"
+        android:src="@drawable/pala" />
+
+    <ImageView
+        android:id="@+id/item_llave"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Llave"
+        android:padding="10dp"
+        android:src="@drawable/llave" />
+
+    <ImageView
+        android:id="@+id/item_partitura"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Partitura"
+        android:padding="10dp"
+        android:src="@drawable/partitura"/>
+
+    <ImageView
+        android:id="@+id/item_linterna"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Linterna"
+        android:padding="10dp"
+        android:src="@drawable/linterna"/>
+
+    <ImageView
+        android:id="@+id/item_alicates"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Alicates"
+        android:padding="10dp"
+        android:src="@drawable/alicates"/>
+
+
+    <!-- 4. TÍTULO OBJETOS DE MISIÓN -->
+    <TextView
+        android:id="@+id/title_quest_items"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="serif"
+        android:text="Gemas de la corona"
+        android:textColor="#5D4037"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/flow_tools"
+        app:layout_constraintBottom_toTopOf="@id/flow_quest_items"/>
+
+    <!-- 5. FLOW GEMAS -->
+    <androidx.constraintlayout.helper.widget.Flow
+        android:id="@+id/flow_quest_items"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:constraint_referenced_ids="item_gema_roja,item_gema_azul,item_gema_morada,item_gema_naranja,item_gema_verde"
+        app:flow_horizontalGap="10dp"
+        app:flow_verticalGap="10dp"
+        app:flow_horizontalStyle="packed"
+        app:flow_maxElementsWrap="3"
+        app:flow_wrapMode="chain"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title_quest_items"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <!-- ITEMS GEMAS (Cambiado tools:src a android:src) -->
+    <ImageView
+        android:id="@+id/item_gema_roja"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Gema Roja"
+        android:padding="12dp"
+        android:src="@drawable/gema_roja" />
+
+    <ImageView
+        android:id="@+id/item_gema_azul"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Gema Azul"
+        android:padding="12dp"
+        android:src="@drawable/gema_azul" />
+
+    <ImageView
+        android:id="@+id/item_gema_morada"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Gema Morada"
+        android:padding="12dp"
+        android:src="@drawable/gema_morada" />
+
+    <ImageView
+        android:id="@+id/item_gema_naranja"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Gema Naranja"
+        android:padding="12dp"
+        android:src="@drawable/gema_naranja" />
+
+    <ImageView
+        android:id="@+id/item_gema_verde"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/inventory_slot_background"
+        android:contentDescription="Gema Verde"
+        android:padding="12dp"
+        android:src="@drawable/gema_verde" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
