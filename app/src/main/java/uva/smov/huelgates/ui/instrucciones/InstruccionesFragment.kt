@@ -48,33 +48,39 @@ class InstruccionesFragment : Fragment() {
     }
 
     private fun prepararInstrucciones() {
-        // Aquí puedes definir las 4 páginas. Uso datos de ejemplo.
         instruccionesList.add(
             InstruccionItem(
-                R.drawable.ic_launcher_foreground, // Reemplazar con tus imágenes
-                "Explora el Entorno",
-                "Toca los objetos y elementos del escenario para interactuar con ellos y encontrar pistas."
+                R.drawable.instruccion1,
+                "Desliza por el Entorno",
+                "Deslízate por las diferentes salas en busca de los objetos y gemas para alzarte con la victoria"
             )
         )
         instruccionesList.add(
             InstruccionItem(
-                R.drawable.ic_launcher_foreground,
+                R.drawable.instruccion2,
                 "Resuelve los Puzzles",
                 "Usa tu ingenio y los objetos de tu inventario para resolver los acertijos que bloquean tu camino."
             )
         )
         instruccionesList.add(
             InstruccionItem(
-                R.drawable.ic_launcher_foreground,
-                "Revisa tu Inventario",
-                "Los objetos que recojas se guardarán aquí. ¡Puede que tengas la llave que necesitas!"
+                R.drawable.instruccion3,
+                "¿Estás atascado?",
+                "Hay pistas disponibles en la esquina superior derecha. ¿Estás dispuesto a pagar el precio?"
             )
         )
         instruccionesList.add(
             InstruccionItem(
-                R.drawable.ic_launcher_foreground,
+                R.drawable.instruccion4,
+                "Álzate con la Victoria",
+                "Tanto los errores como las pistas penalizan puntos, aunque un menor tiempo será mejor recompensado"
+            )
+        )
+        instruccionesList.add(
+            InstruccionItem(
+                R.drawable.instruccion5,
                 "¡Comienza la Aventura!",
-                "El tiempo corre en tu contra. ¿Estás listo para descubrir los secretos de Huelgates?"
+                "El tiempo corre en tu contra. ¿Estás listo para descubrir los secretos de Huelgates y alzarte con la victoria?"
             )
         )
     }
@@ -103,7 +109,6 @@ class InstruccionesFragment : Fragment() {
     }
 
     private fun navegarAlJuego() {
-        // Navega desde CrearEquipo a la partida. Asegúrate de que el ID de la acción es correcto.
         findNavController().navigate(R.id.action_instrucciones_to_game)
     }
 
