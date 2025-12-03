@@ -71,7 +71,7 @@ class EditProblemFragment : Fragment() {
         }
 
         if (templateId == null || problemId == null) {
-            Toast.makeText(context, "Error: No se pudo cargar el problema.", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, R.string.error_cargar_problema.toString(), Toast.LENGTH_LONG).show()
             findNavController().navigateUp()
             return
         }
@@ -120,9 +120,9 @@ class EditProblemFragment : Fragment() {
                     binding.optionsContainerEditor.visibility = View.VISIBLE
                     if (problem.ordenInt == 5) {
                         binding.btnAddOptionEdit.visibility = View.VISIBLE
-                        binding.inputLayoutSolucionEdit.hint = "Solución (índice 0-3)"
+                        binding.inputLayoutSolucionEdit.hint = R.string.hint_solucion_indice_test.toString()
                     } else {
-                        binding.inputLayoutSolucionEdit.hint = "Solución (índice 0-1)"
+                        binding.inputLayoutSolucionEdit.hint = R.string.hint_solucion_indice_vf.toString()
                     }
                     problem.opciones?.forEachIndexed { index, option ->
                         addOptionField(option, index)
@@ -130,11 +130,11 @@ class EditProblemFragment : Fragment() {
                 }
 
             } else {
-                Toast.makeText(context, "No se encontró el problema.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.error_problema_no_encontrado.toString(), Toast.LENGTH_SHORT).show()
             }
         }, { 
             error ->
-            Toast.makeText(context, "Error al cargar: ${error.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.error_cargar.toString()+" ${error.message}", Toast.LENGTH_SHORT).show()
         })
     }
 
@@ -144,13 +144,13 @@ class EditProblemFragment : Fragment() {
             val inflater = LayoutInflater.from(requireContext())
             val newOptionLayout = inflater.inflate(R.layout.item_create_option, binding.optionsContainerEditor, false) as TextInputLayout
             val optionIndex = if (index != -1) index else optionsCount
-            newOptionLayout.hint = "Opción $optionIndex"
+            newOptionLayout.hint = R.string.opcion.toString()+" $optionIndex"
             if (text != null) {
                 newOptionLayout.editText?.setText(text)
             }
             binding.optionsContainerEditor.addView(newOptionLayout)
         } else {
-            Toast.makeText(context, "Máximo 4 opciones permitidas", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.error_max_options.toString(), Toast.LENGTH_SHORT).show()
         }
 
         if (binding.optionsContainerEditor.childCount >= 4) {
@@ -165,7 +165,7 @@ class EditProblemFragment : Fragment() {
         val nuevaPista = binding.editTextPistaEdit.text.toString().trim()
 
         if (nuevoProblemId.isEmpty() || nuevoEnunciado.isEmpty() || nuevaSolucion.isEmpty()) {
-            Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.completa_campos, Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -183,12 +183,12 @@ class EditProblemFragment : Fragment() {
             }
             if (orden == 5) { // Tipo Test
                 if (nuevasOpciones.size < 2) {
-                    Toast.makeText(context, "Deben haber al menos 2 opciones.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.error_opciones_min.toString(), Toast.LENGTH_SHORT).show()
                     return
                 }
             } else { // V/F
                 if (nuevasOpciones.size != 2) {
-                    Toast.makeText(context, "Debe haber exactamente 2 opciones.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.error_exact_opciones, Toast.LENGTH_SHORT).show()
                     return
                 }
             }
@@ -228,12 +228,12 @@ class EditProblemFragment : Fragment() {
                         updateProblemInFirestore(updates)
                     }.addOnFailureListener {
                         binding.progressBarEdit.isVisible = false
-                        Toast.makeText(context, "Error al obtener la URL de la imagen", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, R.string.error_url_imagen.toString(), Toast.LENGTH_SHORT).show()
                     }
                 }
                 .addOnFailureListener { 
                     binding.progressBarEdit.isVisible = false
-                    Toast.makeText(context, "Error al subir la imagen", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.error_subir_imagen.toString(), Toast.LENGTH_SHORT).show()
                 }
         }
     }
@@ -278,14 +278,14 @@ class EditProblemFragment : Fragment() {
         val imageRef = try {
             storage.getReferenceFromUrl(imageUrl)
         } catch (e: IllegalArgumentException) {
-            Log.e("EditProblemFragment", "URL de imagen no válida para borrado: $imageUrl", e)
+            Log.e("EditProblemFragment", R.string.url_no_valida.toString()+" $imageUrl", e)
             return
         }
 
         imageRef.delete().addOnSuccessListener {
-            Log.d("EditProblemFragment", "Imagen antigua eliminada con éxito: $imageUrl")
+            Log.d("EditProblemFragment", R.string.imagen_antigua.toString()+" $imageUrl")
         }.addOnFailureListener {
-            Log.w("EditProblemFragment", "Error al eliminar la imagen antigua: $imageUrl", it)
+            Log.w("EditProblemFragment", R.string.error_eliminar_imagen_antigua.toString()+" $imageUrl", it)
         }
     }
 
@@ -303,10 +303,10 @@ class EditProblemFragment : Fragment() {
         firestoreRepository.updateProblem(templateId!!, this.problemId!!, problemUpdates) { success, error ->
             binding.progressBarEdit.isVisible = false
             if (success) {
-                Toast.makeText(context, "Problema actualizado", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.msg_problema_actualizado.toString(), Toast.LENGTH_SHORT).show()
                 findNavController().navigateUp()
             } else {
-                Toast.makeText(context, "Error al guardar: ${error?.message}", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, R.string.error_guardar_form.toString()+" ${error?.message}", Toast.LENGTH_LONG).show()
             }
         }
     }

@@ -27,7 +27,7 @@ class IglesiaFragment : Fragment() {
 
     // ViewModel Local (Scope: Fragment)
     private val viewModel: IglesiaViewModel by viewModels {
-        IglesiaViewModelFactory(sharedGameViewModel)
+        IglesiaViewModelFactory(requireActivity().application, sharedGameViewModel)
     }
 
     override fun onCreateView(
@@ -68,14 +68,14 @@ class IglesiaFragment : Fragment() {
     private fun setupListeners() {
         // Volver al pasillo
         binding.buttonBackToPasilloFromIglesia.setOnClickListener {
-            locationViewModel.updateLocation("PASILLO")
+            locationViewModel.updateLocation(getString(R.string.location_pasillo))
             findNavController().popBackStack()
         }
 
         // Ir al Sepulcro
         binding.clickAreaPuertaSepulcro.setOnClickListener {
             SoundManager.playSound(requireContext(), R.raw.abrir_puerta)
-            locationViewModel.updateLocation("SEPULCRO")
+            locationViewModel.updateLocation(getString(R.string.location_sepulcro))
             findNavController().navigate(R.id.action_iglesiaFragment_to_salaSepulcroFragment)
         }
 
@@ -93,13 +93,13 @@ class IglesiaFragment : Fragment() {
 
     // ★ Función para mostrar el diálogo de pista
     private fun showHintDialog() {
-        val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
+        val currentHint = viewModel.hintText.value ?: getString(R.string.no_pista_disponible)
 
         AlertDialog.Builder(requireContext())
-            .setTitle("Pista")
+            .setTitle(R.string.pista)
             .setIcon(R.drawable.ic_pista)
             .setMessage(currentHint)
-            .setPositiveButton("Entendido") { dialog, _ ->
+            .setPositiveButton(R.string.entendido) { dialog, _ ->
                 dialog.dismiss()
             }
             .create()

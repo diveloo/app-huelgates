@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.iglesia.candelabros
 
+import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -133,7 +134,7 @@ class CandelabrosViewModel(
         if (questionsList.isNotEmpty()) {
             loadQuestion()
         } else {
-            _questionText.value = R.string.msg_loading_questions.toString()
+            _questionText.value = gameViewModel.getApplication<Application>().getString(R.string.msg_loading_questions)
         }
     }
     
@@ -143,18 +144,21 @@ class CandelabrosViewModel(
         if (currentQuestionIndex < questionsList.size) {
             val q = questionsList[currentQuestionIndex]
             
-            _progressText.value = "Pregunta ${correctAnswersCount + 1}/$TOTAL_QUESTIONS_TO_WIN"
+            _progressText.value = gameViewModel.getApplication<Application>().getString(R.string.candelabros_progress, correctAnswersCount + 1, TOTAL_QUESTIONS_TO_WIN)
             
             val rawText = q.enunciado
             val formattedText = rawText.replace("\\n", "\n")
-            _questionText.value = if (formattedText.isBlank()) "..." else formattedText
+            _questionText.value = if (formattedText.isBlank()) gameViewModel.getApplication<Application>().getString(R.string.ellipsis) else formattedText
 
             // Cargar opciones del array, o usar defecto (Manejo seguro de nulos)
             val opts = q.opciones
             if (!opts.isNullOrEmpty() && opts.size >= 2) {
                 _answerOptions.value = opts
             } else {
-                _answerOptions.value = listOf(R.string.btn_coste_fijo.toString(), R.string.btn_coste_variable.toString())
+                _answerOptions.value = listOf(
+                    gameViewModel.getApplication<Application>().getString(R.string.btn_coste_fijo),
+                    gameViewModel.getApplication<Application>().getString(R.string.btn_coste_variable)
+                )
             }
         }
     }
@@ -180,7 +184,7 @@ class CandelabrosViewModel(
                 opts[selectedIndex]
             } else {
                 // Si no hay opciones dinámicas, usamos los valores por defecto "F" / "V" legacy
-                if (selectedIndex == OPTION_INDEX_0) "F" else "V"
+                if (selectedIndex == OPTION_INDEX_0) gameViewModel.getApplication<Application>().getString(R.string.option_f) else gameViewModel.getApplication<Application>().getString(R.string.option_v)
             }
 
             // Comparamos el texto seleccionado con la solución almacenada
@@ -188,7 +192,7 @@ class CandelabrosViewModel(
             
             // 3. Fallback Legacy: Si falló arriba y no había opciones, probamos F/V explícitamente
             if (!isCorrect && opts.isNullOrEmpty()) {
-                val legacyCode = if (selectedIndex == OPTION_INDEX_0) "F" else "V"
+                val legacyCode = if (selectedIndex == OPTION_INDEX_0) gameViewModel.getApplication<Application>().getString(R.string.option_f) else gameViewModel.getApplication<Application>().getString(R.string.option_v)
                 isCorrect = currentQ.solucion.toString().trim().equals(legacyCode, ignoreCase = true)
             }
         }
@@ -226,21 +230,21 @@ class CandelabrosViewModel(
         if (success) {
             gameViewModel.setCandelabrosPuzzleSolved(true)
             _isGemaNaranjaVisible.value = true
-            _messageEvent.value = R.string.msg_gem_appeared.toString()
+            _messageEvent.value = gameViewModel.getApplication<Application>().getString(R.string.msg_gem_appeared)
         }
     }
 
     fun onGemaClicked() {
-        gameViewModel.addItem("GEMA_NARANJA")
+        gameViewModel.addItem(gameViewModel.getApplication<Application>().getString(R.string.item_gema_naranja))
         _isGemaNaranjaVisible.value = false
         _soundEvent.value = R.raw.item_pickup
-        _messageEvent.value = R.string.msg_got_orange_gem.toString()
+        _messageEvent.value = gameViewModel.getApplication<Application>().getString(R.string.msg_got_orange_gem)
     }
     
     fun checkInitialState() {
         // Aparece si: Puzzle Candelabros resuelto Y NO tenemos la gema
         val isSolved = gameViewModel.isCandelabrosPuzzleSolved.value == true
-        val hasGema = gameViewModel.hasItem("GEMA_NARANJA")
+        val hasGema = gameViewModel.hasItem(gameViewModel.getApplication<Application>().getString(R.string.item_gema_naranja))
 
         if (isSolved && !hasGema) {
             _isGemaNaranjaVisible.value = true
@@ -252,7 +256,7 @@ class CandelabrosViewModel(
     private fun showMessageWithDelay(message: Int) {
         val currentTime = System.currentTimeMillis()
         if (currentTime - lastMessageTime > MESSAGE_DELAY) {
-            _messageEvent.value = message.toString()
+            _messageEvent.value = gameViewModel.getApplication<Application>().getString(message)
             lastMessageTime = currentTime
         }
     }

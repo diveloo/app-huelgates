@@ -31,7 +31,7 @@ class ClaustroSinCajaFragment : Fragment() {
         // Configura el botón para volver a la vista del claustro.
         binding.buttonBackToClaustroFromSinCaja.setOnClickListener {
             // Actualiza la ubicación de vuelta a "CLAUSTRO".
-            locationViewModel.updateLocation("CLAUSTRO")
+            locationViewModel.updateLocation(getString(R.string.location_claustro))
             // Navega hacia atrás.
             findNavController().popBackStack()
         }

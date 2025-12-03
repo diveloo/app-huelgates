@@ -18,7 +18,9 @@ class CodigoJuegoFragment : Fragment() {
     private var _binding: FragmentCodigoJuegoBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: CodigoJuegoViewModel by viewModels()
+    private val viewModel: CodigoJuegoViewModel by viewModels {
+        CodigoJuegoViewModelFactory(requireActivity().application)
+    }
     private val gameViewModel: GameViewModel by activityViewModels()
 
     override fun onCreateView(

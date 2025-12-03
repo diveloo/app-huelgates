@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import uva.smov.huelgates.R
 import uva.smov.huelgates.data.Template
 import uva.smov.huelgates.databinding.ItemSesionBinding
 
@@ -29,18 +30,18 @@ class SesionesAdapter(
             // Cambiar el texto y estilo visual según el estado de la sesión
             if (template.activa) {
                 // Estado ACTIVADO
-                binding.btnActivar.text = "Desactivar"
+                binding.btnActivar.text = R.string.desactivar.toString()
                 binding.btnActivar.setBackgroundColor(Color.parseColor("#D32F2F")) // Rojo oscuro para acción de detener/desactivar
                 
-                binding.textEstadoSesion.text = "● ACTIVA"
+                binding.textEstadoSesion.text = R.string.estado_activa.toString()
                 binding.textEstadoSesion.setTextColor(Color.parseColor("#388E3C")) // Verde
                 binding.textEstadoSesion.visibility = View.VISIBLE
             } else {
                 // Estado DESACTIVADO
-                binding.btnActivar.text = "Activar"
+                binding.btnActivar.text = R.string.activar.toString()
                 binding.btnActivar.setBackgroundColor(Color.parseColor("#C1A467")) // Dorado original para acción normal
                 
-                binding.textEstadoSesion.text = "● INACTIVA"
+                binding.textEstadoSesion.text = R.string.estado_inactiva.toString()
                 binding.textEstadoSesion.setTextColor(Color.parseColor("#757575")) // Gris
                 binding.textEstadoSesion.visibility = View.VISIBLE
             }
@@ -58,12 +59,12 @@ class SesionesAdapter(
             // Asignar el listener de eliminación al botón de la papelera
             binding.btnDeleteSesion.setOnClickListener {
                 AlertDialog.Builder(itemView.context)
-                    .setTitle("Eliminar Sesión")
-                    .setMessage("¿Estás seguro de que quieres eliminar esta sesión y todos sus problemas? Esta acción es irreversible.")
-                    .setPositiveButton("Eliminar") { _, _ ->
+                    .setTitle(R.string.dialog_eliminar_sesion_titulo.toString())
+                    .setMessage(R.string.dialog_eliminar_sesion_msg.toString())
+                    .setPositiveButton(R.string.eliminar.toString()) { _, _ ->
                         onDeleteClick(template)
                     }
-                    .setNegativeButton("Cancelar", null)
+                    .setNegativeButton(R.string.cancelar.toString(), null)
                     .show()
             }
         }

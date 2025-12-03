@@ -26,7 +26,7 @@ class ClaustroFragment : Fragment() {
 
     // 2. Inicializamos el ViewModel Local usando el FACTORY
     private val viewModel: ClaustroViewModel by viewModels {
-        ClaustroViewModelFactory(sharedGameViewModel, sharedLocationViewModel)
+        ClaustroViewModelFactory(requireActivity().application, sharedGameViewModel, sharedLocationViewModel)
     }
 
     override fun onCreateView(
@@ -89,13 +89,13 @@ class ClaustroFragment : Fragment() {
     }
 
     private fun showHintDialog() {
-        val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
+        val currentHint = viewModel.hintText.value ?: getString(R.string.no_pista_disponible)
 
         AlertDialog.Builder(requireContext())
-            .setTitle("Pista")
+            .setTitle(R.string.pista)
             .setIcon(R.drawable.ic_pista)
             .setMessage(currentHint)
-            .setPositiveButton("Entendido") { dialog, _ ->
+            .setPositiveButton(R.string.entendido) { dialog, _ ->
                 dialog.dismiss()
             }
             .create()

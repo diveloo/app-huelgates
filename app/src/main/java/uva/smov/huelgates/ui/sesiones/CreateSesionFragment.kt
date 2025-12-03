@@ -10,6 +10,7 @@ import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.ktx.Firebase
+import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.databinding.FragmentCreateSesionBinding
 
@@ -47,19 +48,19 @@ class CreateSesionFragment : Fragment() {
         val codigo = binding.editTextCodigoCreate.text.toString().trim()
 
         if (nombre.isEmpty() || tiempoStr.isEmpty() || codigo.isEmpty()) {
-            Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.completa_campos.toString(), Toast.LENGTH_SHORT).show()
             return
         }
 
         val tiempo = tiempoStr.toIntOrNull()
         if (tiempo == null || tiempo <= 0) {
-            Toast.makeText(context, "El tiempo debe ser un número positivo", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.error_positive_time.toString(), Toast.LENGTH_SHORT).show()
             return
         }
 
         val creatorId = Firebase.auth.currentUser?.uid
         if (creatorId == null) {
-            Toast.makeText(context, "Error: Usuario no autenticado.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.error_usuario_no_auth.toString(), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -69,26 +70,26 @@ class CreateSesionFragment : Fragment() {
 
             if (isUnique) {
                 val templateData = mapOf(
-                    "nombreSesion" to nombre,
-                    "tiempoLimiteMin" to tiempo,
-                    "codigoAcceso" to codigo,
-                    "creadorId" to creatorId,
-                    "activa" to false,
-                    "fechaCreacion" to FieldValue.serverTimestamp() // Timestamp del servidor
+                    R.string.nombre_sesion.toString() to nombre,
+                    R.string.tiempo_limite_min.toString() to tiempo,
+                    R.string.codigo_acceso.toString() to codigo,
+                    R.string.creador_id.toString() to creatorId,
+                    R.string.activa_minus.toString() to false,
+                    R.string.fecha_creacion.toString() to FieldValue.serverTimestamp() // Timestamp del servidor
                 )
 
                 firestoreRepository.createTemplate(templateData) { success, error ->
                     if (!isAdded) return@createTemplate // Evita el crash
 
                     if (success) {
-                        Toast.makeText(context, "Sesión creada con éxito", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, R.string.session_created.toString(), Toast.LENGTH_SHORT).show()
                         findNavController().navigateUp()
                     } else {
-                        Toast.makeText(context, "Error al crear la sesión: ${error?.message}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, R.string.error_crear_sesion.toString()+"${error?.message}", Toast.LENGTH_LONG).show()
                     }
                 }
             } else {
-                Toast.makeText(context, "El código de acceso '$codigo' ya está en uso. Por favor, elige otro.", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, R.string.codigo_acceso_en_uso_1.toString()+ "'$codigo' " + R.string.codigo_acceso_en_uso_2.toString(), Toast.LENGTH_LONG).show()
             }
         }
     }

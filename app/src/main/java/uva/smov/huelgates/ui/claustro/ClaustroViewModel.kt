@@ -1,5 +1,5 @@
-package uva.smov.huelgates.ui.claustro
-
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -18,9 +18,10 @@ sealed class ClaustroNavigationEvent {
 }
 
 class ClaustroViewModel(
+    application: Application,
     private val gameViewModel: GameViewModel,
     private val locationViewModel: LocationViewModel
-) : ViewModel() {
+) : AndroidViewModel(application) {
 
     // Navegación
     private val _navigationEvent = MutableLiveData<ClaustroNavigationEvent?>()
@@ -59,7 +60,7 @@ class ClaustroViewModel(
         gameViewModel.applyPenaltyLocationHint()
     }
     fun checkHintState() {
-        val hasBlueGem = gameViewModel.hasItem("GEMA_AZUL")
+        val hasBlueGem = gameViewModel.hasItem(getApplication<Application>().getString(R.string.item_gema_azul))
         
         if (hasBlueGem) {
             // Si ya tenemos la gema azul, ocultamos la pista
@@ -67,14 +68,14 @@ class ClaustroViewModel(
         } else {
             // Si no, mostramos la pista por defecto
             _isHintVisible.value = true
-            _hintText.value = R.string.hint_claustro_paper.toString()
+            _hintText.value = getApplication<Application>().getString(R.string.hint_claustro_paper)
         }
     }
 
     // --- Acciones de Usuario ---
 
     fun onBackClicked() {
-        locationViewModel.updateLocation("PASILLO")
+        locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_pasillo))
         _navigationEvent.value = ClaustroNavigationEvent.BackToPasillo
     }
 
@@ -99,14 +100,15 @@ class ClaustroViewModel(
 
 // Factory
 class ClaustroViewModelFactory(
+    private val application: Application,
     private val gameViewModel: GameViewModel,
     private val locationViewModel: LocationViewModel
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         if (modelClass.isAssignableFrom(ClaustroViewModel::class.java)) {
-            return ClaustroViewModel(gameViewModel, locationViewModel) as T
+            return ClaustroViewModel(application, gameViewModel, locationViewModel) as T
         }
-        throw IllegalArgumentException("Unknown ViewModel class")
+        throw IllegalArgumentException(application.getString(R.string.unknown_viewmodel_class))
     }
 }

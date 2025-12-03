@@ -24,7 +24,7 @@ class ClaustroCajaFragment : Fragment() {
 
     private val sharedGameViewModel: GameViewModel by activityViewModels()
     private val viewModel: ClaustroCajaViewModel by viewModels {
-        ClaustroCajaViewModelFactory(sharedGameViewModel)
+        ClaustroCajaViewModelFactory(requireActivity().application, sharedGameViewModel)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {

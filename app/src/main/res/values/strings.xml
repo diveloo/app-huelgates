@@ -18,7 +18,6 @@
     <string name="abrir">ABRIR</string>
     <string name="pista">Pista</string>
     <string name="codigo">Código:</string>
-    <string name="id_fmt">ID: %s</string>
     <string name="puntos_abreviados">%d\nptos</string>
 
     <string name="navigation_drawer_open">Abrir menú de navegación</string>
@@ -44,6 +43,7 @@
     <string name="contrasenas_no_coinciden">Las contraseñas no coinciden</string>
     <string name="registro_exitoso">Registro exitoso. Ahora puedes iniciar sesión.</string>
     <string name="error_guardar_usuario">Error al guardar usuario: %s</string>
+    <string name="error_guardar_form">Error al guardar: </string>
     <string name="fallo_registro">Fallo en el registro: %s</string>
     <string name="completa_campos">Por favor, completa todos los campos</string>
     <string name="usuario">Usuario</string>
@@ -298,7 +298,7 @@
     <string name="problem_created">Problema creado correctamente</string>
     <string name="problem_updated">Problema actualizado</string>
     <string name="error_min_options_test">Debes añadir al menos 2 opciones para un problema de tipo test</string>
-    <string name="error_solution_range_fmt">La solución debe ser un número entre 0 y %d</string>
+    <string name="error_solution_range_fmt">La solución debe ser un número entre 0 y </string>
     <string name="error_exact_options_vf">Debe haber exactamente 2 opciones para un problema de V/F</string>
     <string name="error_solution_binary">La solución debe ser 0 o 1</string>
     <string name="error_max_options">Máximo 4 opciones permitidas</string>
@@ -396,6 +396,7 @@
 
     <string name="error_partida_no_iniciada">Error: No se ha iniciado una partida.</string>
     <string name="error_cargar_partida">Error al cargar la partida.</string>
+    <string name="error_cargar_detalles_sesion">Error al cargar los detalles de la sesión</string>
     <string name="error_datos_problema">Error: No se encontraron datos del problema.</string>
     <string name="error_conexion_codigo">Error de conexión. Código manual requerido.</string>
 
@@ -475,4 +476,111 @@
 
     <string name="sesion_prueba_larga">Sesión de Prueba Larga Para Ver Cómo Queda</string>
     <string name="cincuenta_min">50 MIN</string>
+
+    <string name="texto_no_hay_pistas">No hay pistas disponibles.</string>
+    <string name="confirmar_eliminar">Eliminar</string>
+    <string name="confirmar_cancelar">Cancelar</string>
+
+    <string name="btn_activar_caps">Activar</string>
+    <string name="btn_desactivar_caps">Desactivar</string>
+    <string name="msg_sesion_eliminada">Sesión eliminada</string>
+    <string name="msg_problema_creado">Problema creado correctamente</string>
+    <string name="msg_problema_actualizado">Problema actualizado</string>
+    <string name="error_nombre_sesion_existe">Ya tienes una sesión con este nombre.</string>
+
+    <string name="hint_solucion_indice_4">Solución (índice 0-3)</string>
+    <string name="hint_solucion_indice_2">Solución (índice 0-1)</string>
+    <string name="error_url_imagen">Error al obtener la URL de la imagen</string>
+    <string name="error_cargar_problema">Error: No se pudo cargar el problema.</string>
+
+    <string name="error_conexion_manual">Error de conexión. Código manual requerido.</string>
+    <string name="error_verificar_codigo">Error al verificar el código: %s</string>
+    <string name="error_autenticacion">Error de autenticación: %s</string>
+    <string name="error_equipo_vacio">El nombre del equipo no puede estar vacío.</string>
+    <string name="error_problemas_insuficientes">No hay suficientes problemas en la plantilla para crear la partida.</string>
+
+    <string name="msg_gema_verde_conseguida">Has conseguido la Gema Verde</string>
+    <string name="msg_no_pistas_problema">No hay pistas disponibles para este problema.</string>
+
+    <string name="stat_puntuacion_fmt">Puntuación: %d</string>
+    <string name="stat_tiempo_fmt">Tiempo: %02d:%02d</string>
+    <string name="stat_pistas_ubic_fmt">Pistas Ubic.: %d</string>
+    <string name="stat_pistas_form_fmt">Pistas Fórm.: %d</string>
+    <string name="ranking_posicion_fmt">%dº</string>
+
+    <string name="nombre_sesion_template">nombreSesion</string>
+    <string name="tiempo_limite_min">tiempoLimiteMin</string>
+    <string name="codigo_acceso">codigoAcceso</string>
+    <string name="creador_id">creadorId</string>
+    <string name="activa_minus">activa</string>
+    <string name="fecha_creacion">fechaCreacion</string>
+    <string name="error_crear_sesion">Error al crear la sesion:</string>
+    <string name="codigo_acceso_en_uso_1">El código de acceso </string>
+    <string name="codigo_acceso_en_uso_2">ya está en uso. Porfavor elige otro</string>
+
+    <string name="error_id_sesion">Error: No se ha podido identificar la sesión.</string>
+    <string name="opcion">Opcion</string>
+    <string name="error_crear_problema">Error al crear el problema: </string>
+
+    <string name="error_problema_no_encontrado">No se encontró el problema.</string>
+    <string name="error_cargar">Error al cargar: </string>
+    <string name="error_opciones_min">Deben haber al menos 2 opciones.</string>
+    <string name="error_exact_opciones">Debe haber exactamente 2 opciones.</string>
+    <string name="url_no_valida">URL de imagen no válida para borrado:</string>
+    <string name="imagen_antigua">Imagen antigua eliminada con éxito:</string>
+    <string name="error_eliminar_imagen_antigua">Error al eliminar imagen antigua:</string>
+
+    <string name="problemas">Problemas</string>
+    <string name="argumentos_faltan">Faltan argumentos para cargar los problemas.</string>
+    <string name="eliminar_img">No se puedo eliminar la imagen: </string>
+    <string name="error_eliminar">Error al eliminar:</string>
+    <string name="error_cargar_problemas">Error al cargar problemas:</string>
+
+    <string name="id_form">ID:</string>
+    <string name="solucion_form">Solucion:</string>
+    <string name="pista_form">Pista:</string>
+
+    <string name="candelabros_progress">Pregunta %1$d/%2$d</string>
+    <string name="ellipsis">...</string>
+    <string name="option_f">F</string>
+    <string name="option_v">V</string>
+    <string name="item_gema_naranja">GEMA_NARANJA</string>
+
+    <string name="location_camino">CAMINO</string>
+    <string name="unknown_viewmodel_class">Unknown ViewModel class</string>
+
+    <string name="item_pala">PALA</string>
+    <string name="location_arco">ARCO</string>
+    <string name="location_pasillo">PASILLO</string>
+
+    <string name="item_gema_azul">GEMA_AZUL</string>
+    <string name="location_claustro">CLAUSTRO</string>
+
+    <string name="hint_with_placeholder">Pista: %s</string>
+
+    <string name="error_creating_game">Error al crear la partida: %s</string>
+
+    <string name="this_is_slideshow_fragment">This is slideshow Fragment</string>
+
+    <string name="location_sepulcro">SEPULCRO</string>
+
+    <string name="item_llave">LLAVE</string>
+    <string name="item_partitura">PARTITURA</string>
+    <string name="item_linterna">LINTERNA</string>
+    <string name="item_alicates">ALICATES</string>
+    <string name="item_gema_roja">GEMA_ROJA</string>
+    <string name="item_gema_morada">GEMA_MORADA</string>
+    <string name="item_gema_verde">GEMA_VERDE</string>
+
+    <string name="error_verifying_code">Error al verificar el código: %s</string>
+    <string name="error_authenticating">Error de autenticación: %s</string>
+
+    <string name="location_sotano">SOTANO</string>
+    <string name="location_iglesia">IGLESIA</string>
+    <string name="location_piano">PIANO</string>
+    <string name="location_capitular">CAPITULAR</string>
+
+    <string name="error_loading_narrative">Error cargando la narrativa.</string>
+
+    <string name="option_with_index">%1$d - %2$s</string>
 </resources>

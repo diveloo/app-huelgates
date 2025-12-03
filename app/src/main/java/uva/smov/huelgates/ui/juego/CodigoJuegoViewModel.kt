@@ -1,13 +1,16 @@
 package uva.smov.huelgates.ui.juego
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import uva.smov.huelgates.R
 
-class CodigoJuegoViewModel : ViewModel() {
+class CodigoJuegoViewModel(application: Application) : AndroidViewModel(application) {
 
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
@@ -23,7 +26,7 @@ class CodigoJuegoViewModel : ViewModel() {
 
     fun verificarCodigo(codigo: String) {
         if (codigo.isBlank()) {
-            _errorMessage.value = R.string.error_enter_code.toString()
+            _errorMessage.value = getApplication<Application>().getString(R.string.error_enter_code)
             return
         }
 
@@ -43,12 +46,12 @@ class CodigoJuegoViewModel : ViewModel() {
                     signInAnonymouslyAndNavigate(templateId)
                 } else {
                     _isLoading.value = false
-                    _errorMessage.value = R.string.error_invalid_code.toString()
+                    _errorMessage.value = getApplication<Application>().getString(R.string.error_invalid_code)
                 }
             }
             .addOnFailureListener { exception ->
                 _isLoading.value = false
-                _errorMessage.value = "Error al verificar el código: ${exception.message}"
+                _errorMessage.value = getApplication<Application>().getString(R.string.error_verifying_code, exception.message)
             }
     }
 
@@ -68,7 +71,7 @@ class CodigoJuegoViewModel : ViewModel() {
             }
             .addOnFailureListener { e ->
                 _isLoading.value = false
-                _errorMessage.value = "Error de autenticación: ${e.message}"
+                _errorMessage.value = getApplication<Application>().getString(R.string.error_authenticating, e.message)
             }
     }
 
@@ -78,5 +81,14 @@ class CodigoJuegoViewModel : ViewModel() {
 
     fun onErrorShown() {
         _errorMessage.value = null
+    }
+}
+
+class CodigoJuegoViewModelFactory(private val application: Application) : ViewModelProvider.Factory {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (modelClass.isAssignableFrom(CodigoJuegoViewModel::class.java)) {
+            return CodigoJuegoViewModel(application) as T
+        }
+        throw IllegalArgumentException("Unknown ViewModel class")
     }
 }
