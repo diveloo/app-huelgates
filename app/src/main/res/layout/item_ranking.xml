@@ -47,7 +47,7 @@
             app:layout_constraintEnd_toStartOf="@+id/tvScore"
             app:layout_constraintStart_toEndOf="@+id/tvPosition"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Equipo Valientes" />
+            tools:text="@string/equipo_valientes" />
 
         <!-- 3. Puntuación del Equipo -->
         <TextView
@@ -63,7 +63,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="72\nptos" />
+            tools:text="@string/setentaydos" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

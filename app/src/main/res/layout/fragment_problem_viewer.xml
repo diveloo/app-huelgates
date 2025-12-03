@@ -22,7 +22,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:text="Sala Piano" />
+        tools:text="@string/sala_piano" />
 
     <!-- LISTA DE PROBLEMAS (RecyclerView) -->
     <androidx.recyclerview.widget.RecyclerView
@@ -45,7 +45,7 @@
         android:layout_marginStart="20dp"
         android:layout_marginBottom="20dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Volver"
+        android:contentDescription="@string/volver"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
         app:layout_constraintBottom_toBottomOf="parent"

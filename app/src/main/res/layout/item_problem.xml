@@ -24,7 +24,7 @@
             android:fontFamily="@font/crimson_text_bold"
             android:minWidth="0dp"
             android:paddingHorizontal="16dp"
-            android:text="Editar"
+            android:text="@string/editar"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
             android:textSize="14sp"
@@ -38,7 +38,7 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Eliminar Problema"
+            android:contentDescription="@string/dialog_eliminar_problema_titulo"
             android:padding="8dp"
             android:scaleType="fitCenter"
             android:src="@drawable/papelera"
@@ -85,7 +85,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/image_problem"
-            tools:text="Este es el enunciado de un problema de ejemplo. Debería ser lo suficientemente largo como para ocupar un par de líneas." />
+            tools:text="@string/enunciado_problema" />
 
         <!-- Contenedor para las opciones de tipo test -->
         <LinearLayout
@@ -110,7 +110,7 @@
             android:textSize="16sp"
             android:visibility="gone"
             app:layout_constraintTop_toBottomOf="@+id/options_container"
-            tools:text="Pista: Esta es una pista de ejemplo." />
+            tools:text="@string/pista_ejemplo" />
 
         <!-- Solución del Problema -->
         <TextView
@@ -126,7 +126,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/text_problem_hint"
-            tools:text="Solución: 42" />
+            tools:text="@string/solucion_42" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

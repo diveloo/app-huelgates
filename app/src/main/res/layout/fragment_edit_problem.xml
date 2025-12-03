@@ -201,7 +201,7 @@
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Volver sin guardar"
+        android:contentDescription="@string/volver_sin_guardar"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
         app:tint="#C1A467"

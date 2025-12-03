@@ -15,7 +15,7 @@
         android:layout_height="match_parent"
         android:scaleType="fitCenter"
         android:src="@drawable/cerradura_cofre"
-        android:contentDescription="Fondo del cofre"
+        android:contentDescription="@string/fondo_cofre"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -64,7 +64,7 @@
                 android:id="@+id/puzzle_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Introduce el código"
+                android:text="@string/introduce_codigo"
                 android:gravity="center"
                 android:textStyle="bold"
                 android:textSize="18sp"
@@ -87,7 +87,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="start|top"
                     android:fontFamily="monospace"
-                    android:text="Cargando problema..."
+                    android:text="@string/cargando_problema"
                     android:textColor="#5D4037"
                     android:textSize="15sp"
                     android:lineSpacingExtra="4dp"/>
@@ -105,7 +105,7 @@
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Respuesta">
+                    android:hint="@string/respuesta">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edit_text_code"
@@ -123,7 +123,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="ABRIR COFRE"
+                    android:text="@string/abrir_cofre"
                     android:backgroundTint="#5D4037"
                     android:textColor="#FFFFFF"/>
             </LinearLayout>
@@ -160,7 +160,7 @@
         android:elevation="21dp"
         app:layout_constraintStart_toStartOf="@id/imagen_adjunta_problema_sotano"
         app:layout_constraintTop_toTopOf="@id/imagen_adjunta_problema_sotano"
-        android:contentDescription="Cerrar imagen"
+        android:contentDescription="@string/cerrar_imagen"
         tools:visibility="gone" />
 
     <!-- 4. Botón Volver -->
@@ -186,7 +186,7 @@
         android:layout_height="48dp"
         android:layout_margin="16dp"
         android:background="@drawable/bg_boton_pista"
-        android:contentDescription="Mostrar pista del puzle"
+        android:contentDescription="@string/mostrar_pista_puzle"
         android:elevation="13dp"
         android:padding="10dp"
         android:scaleType="fitCenter"

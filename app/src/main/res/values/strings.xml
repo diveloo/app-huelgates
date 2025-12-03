@@ -287,6 +287,7 @@
     <string name="codigo_acceso">Código de Acceso</string>
     <string name="crear_sesion">Crear Sesión</string>
     <string name="error_positive_time">El tiempo debe ser un número positivo</string>
+    <string name="tiempo_agotado">El tiempo se ha agotado</string>
     <string name="error_user_not_authenticated">Error: Usuario no autenticado.</string>
     <string name="session_created">Sesión creada con éxito</string>
     <string name="error_code_in_use_fmt">El código de acceso \'%s\' ya está en uso. Por favor, elige otro.</string>
@@ -399,4 +400,79 @@
     <string name="error_conexion_codigo">Error de conexión. Código manual requerido.</string>
 
     <string name="msg_cajon_vacio">El cajón está vacío.</string>
+
+    <string name="cargando_preguntas">Cargando preguntas...</string>
+    <string name="titulo_pista">Pista</string>
+    <string name="texto_pista_no_disponible">No hay pistas disponibles.</string>
+    <string name="texto_progreso_quiz">Pregunta %1$d/%2$d</string> <string name="btn_entendido">Entendido</string>
+    <string name="error_campos_vacios">Por favor, completa todos los campos</string>
+    <string name="error_tiempo_invalido">El tiempo debe ser un número positivo</string>
+    <string name="error_usuario_no_auth">Error: Usuario no autenticado.</string>
+
+    <string name="estado_activa_caps">● ACTIVA</string>
+    <string name="estado_inactiva_caps">● INACTIVA</string>
+    <string name="btn_desactivar">Desactivar</string>
+     <string name="duracion_min_fmt">%d MIN</string>
+    <string name="msg_sesion_nombre_existe">Ya tienes una sesión con este nombre.</string>
+    <string name="msg_codigo_existe">El código de acceso ya existe. Elige otro.</string>
+    <string name="categoria_problemas">Problemas</string>
+
+    <string name="instr_titulo_1">Desliza por el Entorno</string>
+    <string name="instr_titulo_2">Resuelve los Puzzles</string>
+    <string name="instr_titulo_3">¿Estás atascado?</string>
+    <string name="instr_titulo_5">¡Comienza la Aventura!</string>
+    <string name="btn_comenzar_caps">Comenzar</string> <string name="placeholder_timer">00:00</string> <string name="texto_introduce_codigo">Introduce el código</string>
+    <string name="texto_cargando_problema">Cargando problema...</string>
+    <string name="hint_respuesta">Respuesta</string>
+    <string name="btn_abrir_cofre_caps">ABRIR COFRE</string>
+    <string name="btn_abrir_caps">ABRIR</string>
+    <string name="titulo_problema_economia">Problema de Economía</string>
+    <string name="hint_introduce_codigo_simple">Introduce el código</string>
+    <string name="msg_error_numero">Introduce un número</string>
+    <string name="texto_pista_prefijo">Pista: %s</string>
+
+    <string name="posicion_ranking">%dº</string>
+    <string name="puntuacion_0">Puntuación: 0</string>
+    <string name="tiempo_inicial">Tiempo: 00:00</string>
+    <string name="pistas_0">Pistas Juego: 0</string>
+
+    <string name="vista_iglesia">Vista de la iglesia</string>
+    <string name="entrar_sepulcro">Entrar a la Sala del Sepulcro</string>
+    <string name="volver_iglesia">Volver a la iglesia</string>
+    <string name="examinar_copa">Examinar la copa</string>
+
+    <string name="abrir_libro_costes">Abrir libro de costes</string>
+    <string name="gema_naranja">Gema naranja</string>
+
+    <string name="utiles">Útiles</string>
+    <string name="llave">Llave</string>
+    <string name="gemas_corona">Gemas de la corona</string>
+
+    <string name="vista_panoramica_pasillo">Vista panorámica del pasillo del monasterio</string>
+    <string name="entrar_sala_piano">Entrar a la Sala del Piano</string>
+    <string name="entrar_sala_capitular">Entrar a la Sala Capitular</string>
+    <string name="entrar_iglesia">Entrar a la Iglesia</string>
+    <string name="entrar_sotano">Entrar al Sótano</string>
+    <string name="entrar_claustro">Entrar al Claustro</string>
+    <string name="examinar_cajon_izq">Examinar cajón izquierdo</string>
+    <string name="examinar_cajon_der">Examinar cajón derecho</string>
+    <string name="volver_camino">Volver al camino</string>
+
+    <string name="mostrar_pista_puzzle">Mostrar pista del puzle</string>
+
+    <string name="sala_piano">Sala piano</string>
+
+    <string name="descripcion_instruccion">Esta es una descripción detallada de lo que el usuario debe hacer en este paso de las instrucciones.</string>
+    <string name="enunciado_problema">Este es el enunciado de un problema de ejemplo. Debería ser lo suficientemente largo como para ocupar un par de líneas.</string>
+    <string name="pista_ejemplo">Pista: Esta es una pista de ejemplo.</string>
+    <string name="solucion_42">Solucion: 42</string>
+
+    <string name="sala_piano_msg">Sala Piano (resultado numerico)</string>
+    <string name="dos_problemas">2 problemas definidos</string>
+
+    <string name="equipo_valientes">Equipo Valientes</string>
+    <string name="setentaydos">72\nptos</string>
+
+    <string name="sesion_prueba_larga">Sesión de Prueba Larga Para Ver Cómo Queda</string>
+    <string name="cincuenta_min">50 MIN</string>
 </resources>

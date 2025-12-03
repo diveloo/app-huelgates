@@ -42,7 +42,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/btn_delete_sesion"
-            tools:text="Sesión de Prueba Larga Para Ver Cómo Queda" />
+            tools:text="@string/sesion_prueba_larga" />
 
         <!-- Etiqueta Código -->
         <TextView
@@ -82,7 +82,7 @@
             android:textSize="16sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/text_label_codigo"
-            tools:text="50 MIN" />
+            tools:text="@string/cincuenta_min" />
 
         <!-- Indicador de Estado (Nuevo) -->
         <TextView
