@@ -16,6 +16,8 @@ import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentClaustroCajaBinding
 import uva.smov.huelgates.ui.GameViewModel
 import uva.smov.huelgates.ui.SoundManager
+import uva.smov.huelgates.ui.claustro.claustroCaja.ClaustroCajaViewModel
+import uva.smov.huelgates.ui.claustro.claustroCaja.ClaustroCajaViewModelFactory
 
 class ClaustroCajaFragment : Fragment() {
 
@@ -24,7 +26,7 @@ class ClaustroCajaFragment : Fragment() {
 
     private val sharedGameViewModel: GameViewModel by activityViewModels()
     private val viewModel: ClaustroCajaViewModel by viewModels {
-        ClaustroCajaViewModelFactory(sharedGameViewModel)
+        ClaustroCajaViewModelFactory(requireActivity().application, sharedGameViewModel)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -155,7 +157,13 @@ class ClaustroCajaFragment : Fragment() {
 
         viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
             msg?.let {
-                Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
+                // Check if the message is an Integer (Resource ID) or a String
+                val messageText = if (it is Int) {
+                    getString(it)
+                } else {
+                    it.toString()
+                }
+                Toast.makeText(requireContext(), messageText, Toast.LENGTH_SHORT).show()
                 viewModel.onMessageHandled()
             }
         }

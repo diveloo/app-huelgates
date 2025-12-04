@@ -13,7 +13,7 @@
         android:layout_height="match_parent"
         android:scaleType="centerCrop"
         android:src="@drawable/cajon_pasillo_der"
-        android:contentDescription="Vista de cerca del cajón derecho del pasillo." />
+        android:contentDescription="@string/vista_cajon_derecho" />
 
     <!-- 2. Botón para volver al PasilloFragment -->
     <ImageButton
@@ -24,7 +24,7 @@
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
-        android:contentDescription="Volver al Pasillo"
+        android:contentDescription="@string/volver_pasillo"
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"

@@ -32,7 +32,7 @@
                 android:layout_marginTop="20dp"
                 android:accessibilityHeading="true"
                 android:fontFamily="@font/cinzel_decorative_regular"
-                android:text="Crear Nuevo Problema"
+                android:text="@string/crear_nuevo_problema"
                 android:textAlignment="center"
                 android:textColor="#5D4037"
                 android:textSize="32sp"
@@ -49,7 +49,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="16dp"
-                android:hint="ID del Problema (Ej: Puerta_1)"
+                android:hint="@string/id_problema_ejemplo"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/text_titulo_create_problem">
@@ -71,7 +71,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="16dp"
-                android:hint="Enunciado"
+                android:hint="@string/enunciado"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/input_layout_problem_id">
@@ -93,7 +93,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="16dp"
-                android:hint="Solución"
+                android:hint="@string/solucion"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/input_layout_enunciado">
@@ -115,7 +115,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="16dp"
-                android:hint="Pista (opcional)"
+                android:hint="@string/pista_opcional"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/input_layout_solucion">
@@ -137,7 +137,7 @@
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="16dp"
                 android:labelFor="@id/spinner_categoria"
-                android:text="Categoría:"
+                android:text="@string/categoria"
                 android:textColor="#5D4037"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/input_layout_pista" />
@@ -170,7 +170,7 @@
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Opción 0">
+                    android:hint="@string/opcion_0">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"
@@ -184,7 +184,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:hint="Opción 1">
+                    android:hint="@string/opcion_1">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"
@@ -201,7 +201,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:minHeight="48dp"
-                android:text="Añadir opción"
+                android:text="@string/anadir_opcion"
                 android:visibility="gone"
                 app:layout_constraintStart_toStartOf="@+id/options_container_creator"
                 app:layout_constraintTop_toBottomOf="@+id/options_container_creator"
@@ -214,7 +214,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="24dp"
-                android:text="Adjuntar Imagen"
+                android:text="@string/adjuntar_imagen"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/btn_add_option" />
@@ -243,7 +243,7 @@
         android:layout_marginBottom="16dp"
         android:backgroundTint="#C1A467"
         android:fontFamily="@font/crimson_text_bold"
-        android:text="Crear Problema"
+        android:text="@string/crear_nuevo_problema"
         android:textAllCaps="false"
         android:textColor="@android:color/white"
         android:textSize="16sp"
@@ -258,7 +258,7 @@
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Volver sin guardar"
+        android:contentDescription="@string/volver_sin_guardar"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
         app:layout_constraintBottom_toTopOf="@+id/btn_create_problem_confirm"

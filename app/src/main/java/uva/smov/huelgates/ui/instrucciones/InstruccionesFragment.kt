@@ -51,36 +51,36 @@ class InstruccionesFragment : Fragment() {
         instruccionesList.add(
             InstruccionItem(
                 R.drawable.instruccion1,
-                "Desliza por el Entorno",
-                "Deslízate por las diferentes salas en busca de los objetos y gemas para alzarte con la victoria"
+                getString(R.string.instr_title_1),
+                        getString(R.string.instr_desc_1)
             )
         )
         instruccionesList.add(
             InstruccionItem(
                 R.drawable.instruccion2,
-                "Resuelve los Puzzles",
-                "Usa tu ingenio y los objetos de tu inventario para resolver los acertijos que bloquean tu camino."
+                getString(R.string.instr_title_2),
+                getString(R.string.instr_desc_2)
             )
         )
         instruccionesList.add(
             InstruccionItem(
                 R.drawable.instruccion3,
-                "¿Estás atascado?",
-                "Hay pistas disponibles en la esquina superior derecha. ¿Estás dispuesto a pagar el precio?"
+                getString(R.string.instr_title_3),
+                getString(R.string.instr_desc_3)
             )
         )
         instruccionesList.add(
             InstruccionItem(
                 R.drawable.instruccion4,
-                "Álzate con la Victoria",
-                "Tanto los errores como las pistas penalizan puntos, aunque un menor tiempo será mejor recompensado"
+                getString(R.string.instr_title_4),
+                getString(R.string.instr_desc_4)
             )
         )
         instruccionesList.add(
             InstruccionItem(
                 R.drawable.instruccion5,
-                "¡Comienza la Aventura!",
-                "El tiempo corre en tu contra. ¿Estás listo para descubrir los secretos de Huelgates y alzarte con la victoria?"
+                getString(R.string.instr_title_5),
+                getString(R.string.instr_desc_5)
             )
         )
     }
@@ -102,9 +102,9 @@ class InstruccionesFragment : Fragment() {
 
     private fun actualizarTextoBoton(position: Int) {
         if (position == instruccionesList.size - 1) {
-            binding.btnContinuar.text = "Comenzar"
+            binding.btnContinuar.text = getString(R.string.comenzar)
         } else {
-            binding.btnContinuar.text = "Continuar"
+            binding.btnContinuar.text = getString(R.string.continuar)
         }
     }
 

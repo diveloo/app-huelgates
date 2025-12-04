@@ -2,18 +2,21 @@
 
 package uva.smov.huelgates.ui.arco
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import uva.smov.huelgates.R
 import uva.smov.huelgates.ui.GameViewModel
 
 // El ViewModel ahora recibe GameViewModel para poder aplicar penalizaciones.
-class ArcoViewModel(private val gameViewModel: GameViewModel) : ViewModel() {
+class ArcoViewModel(application: Application, private val gameViewModel: GameViewModel) : AndroidViewModel(application) {
 
     // LiveData para el texto de la pista (sin cambios)
     private val _hintText = MutableLiveData<String>().apply {
-        value = "Sigue la senda del camino"
+        value = application.getString(R.string.sigue_senda_camino)
     }
     val hintText: LiveData<String> = _hintText
 
@@ -30,12 +33,12 @@ class ArcoViewModel(private val gameViewModel: GameViewModel) : ViewModel() {
  * Factory necesaria para crear una instancia de ArcoViewModel,
  * pasándole el GameViewModel como parámetro en su constructor.
  */
-class ArcoViewModelFactory(private val gameViewModel: GameViewModel) : ViewModelProvider.Factory {
+class ArcoViewModelFactory(private val application: Application, private val gameViewModel: GameViewModel) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(ArcoViewModel::class.java)) {
-            return ArcoViewModel(gameViewModel) as T
+            return ArcoViewModel(application, gameViewModel) as T
         }
-        throw IllegalArgumentException("Unknown ViewModel class")
+        throw IllegalArgumentException(application.getString(R.string.unknown_viewmodel_class))
     }
 }

@@ -21,7 +21,7 @@
             android:layout_width="35dp"
             android:layout_height="35dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Eliminar Sesión"
+            android:contentDescription="@string/msg_delete_session"
             android:padding="4dp"
             android:scaleType="fitCenter"
             android:src="@drawable/papelera"
@@ -42,7 +42,8 @@
             app:layout_constraintEnd_toStartOf="@+id/btn_delete_sesion"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Sesión de Prueba" />
+            app:layout_constraintEnd_toStartOf="@+id/btn_delete_sesion"
+            tools:text="@string/sesion_prueba_larga" />
 
         <TextView
             android:id="@+id/text_label_codigo"
@@ -50,7 +51,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:fontFamily="@font/crimson_text_bold"
-            android:text="Código: "
+            android:text="@string/codigo"
             android:textColor="#5D4037"
             android:textSize="18sp"
             android:textStyle="bold"
@@ -81,7 +82,22 @@
             app:layout_constraintTop_toBottomOf="@+id/text_label_codigo"
             tools:text="50 MIN" />
 
-        <!-- 2. Botón Activar/Desactivar - ABAJO DERECHA -->
+        <!-- Indicador de Estado (Nuevo) -->
+        <TextView
+            android:id="@+id/text_estado_sesion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:fontFamily="@font/crimson_text_bold"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_activar"
+            app:layout_constraintTop_toTopOf="@+id/btn_activar"
+            app:layout_constraintEnd_toStartOf="@+id/btn_activar"
+            tools:text="@string/estado_inactiva"
+            tools:textColor="#757575" />
+
+        <!-- Botón Activar/Desactivar -->
         <Button
             android:id="@+id/btn_activar"
             android:layout_width="90dp"
@@ -90,7 +106,7 @@
             android:backgroundTint="#C1A467"
             android:fontFamily="@font/crimson_text_bold"
             android:padding="0dp"
-            android:text="Activar"
+            android:text="@string/activar"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
             android:textSize="12sp"
