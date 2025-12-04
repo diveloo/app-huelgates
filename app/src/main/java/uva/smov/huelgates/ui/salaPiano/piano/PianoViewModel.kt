@@ -74,7 +74,7 @@ class PianoViewModel(
         val isSolved = gameViewModel.isPianoPuzzleSolved.value == true
 
         if (isSolved) {
-            showMessageWithDelay("Ya he tocado esta melodía.")
+            showMessageWithDelay(R.string.msg_melody_played.toString())
             return
         }
 
@@ -85,10 +85,10 @@ class PianoViewModel(
             if (gameViewModel.isItemEquipped("PARTITURA")) {
                 gameViewModel.setPartituraPlaced(true)
                 _pianoImage.value = R.drawable.piano_partitura
-                showMessageWithDelay("Has colocado la partitura.")
+                showMessageWithDelay(R.string.msg_sheet_placed.toString())
                 gameViewModel.removeItem("PARTITURA")
             } else {
-                showMessageWithDelay("Necesitas una partitura.")
+                showMessageWithDelay(R.string.msg_need_sheet.toString())
             }
         }
     }
@@ -164,11 +164,11 @@ class PianoViewModel(
             _puzzleSolvedEvent.value = true
             _isPuzzleVisible.value = false
             _isHintAvailable.value = false
-            _messageEvent.value = "¡Melodía Correcta! Mira debajo del asiento del piano."
+            _messageEvent.value = R.string.msg_melody_correct.toString()
             _pianoImage.value = R.drawable.piano_partitura
             gameViewModel.setToolsVisible(true)
         } else {
-            showMessageWithDelay("Melodía incorrecta")
+            showMessageWithDelay(R.string.msg_melody_incorrect.toString())
             gameViewModel.applyPenaltyWrongAnswer()
             inputActual = ""
             _puzzleDisplayText.value = ""

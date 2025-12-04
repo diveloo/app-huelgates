@@ -25,7 +25,7 @@
             android:id="@+id/monastery_image"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:contentDescription="Ilustración de un monasterio"
+            android:contentDescription="@string/ilustracion_monasterio"
             android:scaleType="centerCrop"
             android:src="@drawable/monasterio" />
 
@@ -49,7 +49,6 @@
         app:layout_constraintTop_toBottomOf="@id/monastery_card"
         app:layout_constraintHeight_default="percent"
         app:layout_constraintHeight_percent="0.30">
-        >
 
         <ScrollView
             android:layout_width="match_parent"
@@ -60,7 +59,7 @@
                 android:id="@+id/narrative_text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Soy María de Molina, la Reina de tres reyes, la que mantuvo la Corona a pesar de la adversidad.\n\nAntes de mi descanso eterno, escondí las gemas de mi corona. No son solo piedras preciosas, sino símbolos de mi lucha por mantener el reino de mi hijo, Don Fernando IV.\n\nUna monja cisterciense las protegió con un velo de enigmas. Solo quienes demuestren ingenio económico podrán recuperarlas.\n\nDisponéis de cincuenta minutos para colocar todas mis gemas en la corona, el mismo tiempo que las campanas del monasterio resuenan en mi honor antes de que el silencio vuelva a ocultarlas.\n\n¡Formad equipo y adentraros en esta aventura!"
+                android:text="@string/narrativa_introduccion"
                 android:textColor="#3D352E"
                 android:textSize="16sp" />
         </ScrollView>

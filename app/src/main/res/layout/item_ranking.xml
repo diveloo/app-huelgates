@@ -42,7 +42,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/tvScore"
             app:layout_constraintStart_toEndOf="@+id/tvPosition"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/equipo_valientes" />
 
             <!-- 2. Nombre del Equipo -->
             <TextView
@@ -85,7 +86,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/btn_delete_game"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="72\nptos" />
+            tools:text="@string/setentaydos" />
 
         <!-- 5. Botón de Eliminar (oculto por defecto) -->
         <ImageButton

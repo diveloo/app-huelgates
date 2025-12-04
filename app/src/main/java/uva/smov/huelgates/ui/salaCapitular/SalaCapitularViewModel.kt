@@ -6,6 +6,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import uva.smov.huelgates.R
 import uva.smov.huelgates.ui.GameViewModel
 
 // Se añade gameViewModel al constructor para poder aplicar penalizaciones.
@@ -37,18 +38,11 @@ class SalaCapitularViewModel(private val gameViewModel: GameViewModel) : ViewMod
         //   - Si YA tiene la llave -> Debe usarla (en el armario derecho).
 
         val text = when {
-            // Si ya tiene la gema roja, ha terminado esta sala (o casi).
-            isRedGemFound -> ""
-
-            // Si NO tiene la gema roja:
-            // A) Si tiene la llave (o ya la usó), debe centrarse en los armarios.
-            isKeyFound -> "Revisa bien en los armarios"
-
-            // B) Si NO tiene la llave, debe buscarla primero.
-            else -> "Mira bien en los asientos de la sala..."
+            !hasRedGem -> R.string.hint_capitular_wardrobes
+            hasRedGem && !hasKey -> R.string.hint_capitular_seats
+            else -> ""
         }
-
-        _hintText.value = text
+        _hintText.value = text.toString()
     }
 
     /**

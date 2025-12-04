@@ -23,7 +23,7 @@ class CreditsFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         val creditsViewModel =
-            ViewModelProvider(this).get(CreditsViewModel::class.java)
+            ViewModelProvider(this, CreditsViewModelFactory(requireActivity().application)).get(CreditsViewModel::class.java)
 
         _binding = FragmentCreditsBinding.inflate(inflater, container, false)
         val root: View = binding.root

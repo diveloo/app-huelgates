@@ -65,9 +65,9 @@ class SepulcroFragment : Fragment(R.layout.fragment_sala_sepulcro) {
         } else {
             // Faltan gemas
             val mensaje = if (cantidadFaltante == 1) {
-                "Te falta 1 gema para completar el desafío."
+                R.string.msg_missing_one_gem.toString()
             } else {
-                "Te faltan $cantidadFaltante gemas para completar el desafío."
+                getString(R.string.msg_missing_gems_fmt, cantidadFaltante)
             }
             Toast.makeText(requireContext(), mensaje, Toast.LENGTH_SHORT).show()
         }

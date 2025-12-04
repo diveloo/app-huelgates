@@ -82,24 +82,24 @@ class SalaPianoViewModel(
             _isHintVisible.value = true
 
             if (isPuzzleSolved && !hasGema) {
-                // Si resolvió el puzzle pero no cogió la gema
-                _hintText.value = "¡Mira debajo del taburete!"
+                 // Si resolvió el puzzle pero no cogió la gema
+                 _hintText.value = R.string.hint_piano_solved.toString()
             } else if (isPartituraPlaced && !isPuzzleSolved) {
-                // Si la partitura está colocada pero el puzzle no está resuelto
-                _hintText.value = "Intenta tocar la melodía de la partitura."
+                 // Si la partitura está colocada pero el puzzle no está resuelto
+                 _hintText.value = R.string.hint_piano_sheet_placed.toString()
             } else if (hasPartitura && !isPartituraPlaced) {
-                // Tiene partitura en mano pero NO la ha colocado
-                _hintText.value = "¿No falta algo en el piano...?"
+                 // Tiene partitura pero NO la ha colocado
+                 _hintText.value = R.string.hint_piano_missing_sheet.toString()
             } else {
-                // No tiene partitura colocada ni en mano
-                if (!isLinternaFound) {
-                    // Si NO ha encontrado la linterna, pista sobre cajones
-                    _hintText.value = "¿Qué habrá en los cajones de las estanterias?"
-                } else {
-                    // Si ya encontró la linterna (y no tiene partitura)
-                    // Evitar pista de cajones. Mostrar pista genérica sobre el piano.
-                    _hintText.value = "¿No falta algo en el piano...?"
-                }
+                 // No tiene partitura
+                 if (!hasLinterna) {
+                     // Si NO tiene la linterna, pista sobre cajones
+                     _hintText.value = R.string.hint_piano_drawers.toString()
+                 } else {
+                     // Si ya tiene la linterna (y no tiene partitura)
+                     // Evitar pista de cajones. Mostrar pista sobre el piano.
+                     _hintText.value = R.string.hint_piano_missing_sheet.toString()
+                 }
             }
         }
     }
@@ -122,7 +122,7 @@ class SalaPianoViewModel(
         // Recoger la gema
         gameViewModel.addItem("GEMA_MORADA")
         _soundEvent.value = R.raw.item_pickup
-        _messageEvent.value = "¡Has conseguido la GEMA MORADA!"
+        _messageEvent.value = R.string.msg_got_purple_gem.toString()
         
         // Actualizar estado visual llamando a checkHintState para evaluar todo
         checkHintState()

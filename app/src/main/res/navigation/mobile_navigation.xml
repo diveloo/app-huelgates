@@ -8,7 +8,7 @@
     <fragment
         android:id="@+id/nav_home"
         android:name="uva.smov.huelgates.ui.home.HomeFragment"
-        android:label="@string/menu_home"
+        android:label="@string/volver"
         tools:layout="@layout/fragment_home">
 
         <action
@@ -57,7 +57,7 @@
     <fragment
         android:id="@+id/nav_credits"
         android:name="uva.smov.huelgates.ui.credits.CreditsFragment"
-        android:label="@string/menu_settings"
+        android:label="@string/action_settings"
         tools:layout="@layout/fragment_credits" />
 
     <fragment

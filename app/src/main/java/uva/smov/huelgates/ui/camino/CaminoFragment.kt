@@ -26,7 +26,7 @@ class CaminoFragment : Fragment() {
 
     // 2. Inicializamos el ViewModel Local USANDO EL FACTORY para pasarle las dependencias
     private val viewModel: CaminoViewModel by viewModels {
-        CaminoViewModelFactory(sharedGameViewModel, sharedLocationViewModel)
+        CaminoViewModelFactory(requireActivity().application, sharedGameViewModel, sharedLocationViewModel)
     }
 
     override fun onCreateView(
@@ -69,13 +69,13 @@ class CaminoFragment : Fragment() {
     // ★ Función para mostrar el diálogo de pista
     private fun showHintDialog() {
         // Obtenemos el valor actual del LiveData de la pista
-        val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
+        val currentHint = viewModel.hintText.value ?: getString(R.string.no_pista_disponible)
 
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Pista")
+            .setTitle(R.string.pista)
             .setIcon(R.drawable.ic_pista) // Tu icono en el título
             .setMessage(currentHint)
-            .setPositiveButton("Entendido") { dialog, _ ->
+            .setPositiveButton(R.string.entendido) { dialog, _ ->
                 dialog.dismiss()
             }
             .show()

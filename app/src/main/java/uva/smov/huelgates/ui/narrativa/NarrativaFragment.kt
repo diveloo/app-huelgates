@@ -90,8 +90,18 @@ class NarrativaFragment : Fragment() {
     private fun loadNarrativeText() {
         // (Sin cambios en esta función)
         val templateId = gameViewModel.currentTemplateId.value
-        if (templateId == null) { setFormattedText(50); return }
-        repository.getTemplateById(templateId, { t -> setFormattedText(t?.tiempoLimiteMin ?: 50) }, { setFormattedText(50) })
+        if (templateId == null) {
+            setFormattedText(50)
+            Toast.makeText(context, R.string.error_loading_narrative, Toast.LENGTH_SHORT).show()
+            return
+        }
+        repository.getTemplateById(
+            templateId,
+            { t -> setFormattedText(t?.tiempoLimiteMin ?: 50) },
+            {
+                setFormattedText(50)
+                Toast.makeText(context, R.string.error_loading_narrative, Toast.LENGTH_SHORT).show()
+            })
     }
 
     private fun setFormattedText(minutes: Int) {
