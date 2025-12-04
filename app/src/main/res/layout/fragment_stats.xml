@@ -1,13 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F0E5"
     tools:context=".ui.stats.StatsFragment">
 
-    <!-- Imagen del trofeo en la parte superior (Se mantiene igual) -->
+    <!-- 1. NUEVO: Botón Atrás (Igual que en Sesiones) -->
+    <ImageButton
+        android:id="@+id/btn_back_stats"
+        android:layout_width="50dp"        android:layout_height="50dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="#C1A467"
+        android:scaleType="fitCenter"
+        android:contentDescription="Volver"
+
+        android:visibility="gone"
+
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 2. Imagen del trofeo (Ajustamos top para que no choque) -->
     <ImageView
         android:id="@+id/trophy_image"
         android:layout_width="150dp"
@@ -19,10 +35,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!--
-        RecyclerView para mostrar la lista dinámica de equipos.
-        Reemplaza el ScrollView con el LinearLayout estático.
-    -->
+    <!-- RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerRanking"
         android:layout_width="0dp"
@@ -38,7 +51,7 @@
         tools:itemCount="5"
         tools:listitem="@layout/item_ranking" />
 
-    <!-- Barra de progreso para indicar la carga de datos -->
+    <!-- Barra de progreso -->
     <ProgressBar
         android:id="@+id/progressBar"
         style="?android:attr/progressBarStyle"
@@ -51,7 +64,7 @@
         app:layout_constraintTop_toBottomOf="@id/trophy_image"
         tools:visibility="visible" />
 
-    <!-- TextView para mostrar cuando no hay equipos en la clasificación -->
+    <!-- Mensaje vacío -->
     <TextView
         android:id="@+id/emptyView"
         android:layout_width="wrap_content"

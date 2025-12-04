@@ -14,20 +14,16 @@ class SesionesAdapter(
     private var templates: List<Template>,
     private val onEditClick: (Template) -> Unit,
     private val onActivateClick: (Template) -> Unit,
-    private val onDeleteClick: (Template) -> Unit // Nuevo listener
+    private val onDeleteClick: (Template) -> Unit,
+    private val onRankingClick: (String) -> Unit // Listener para el ranking
 ) : RecyclerView.Adapter<SesionesAdapter.SesionViewHolder>() {
 
-    /**
-     * ViewHolder que contiene las vistas para cada item de la sesión.
-     * Utiliza ViewBinding para acceder a las vistas de forma segura.
-     */
     inner class SesionViewHolder(private val binding: ItemSesionBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(template: Template) {
             binding.textNombreSesion.text = template.nombreSesion
             binding.textCodigoValor.text = template.codigoAcceso
             binding.textDuracion.text = "${template.tiempoLimiteMin} MIN"
 
-            // Cambiar el texto y estilo visual según el estado de la sesión
             if (template.activa) {
                 // Estado ACTIVADO
                 binding.btnActivar.text = R.string.desactivar.toString()
@@ -46,17 +42,9 @@ class SesionesAdapter(
                 binding.textEstadoSesion.visibility = View.VISIBLE
             }
 
-            // Asignar el listener de edición a toda la caja
-            itemView.setOnClickListener {
-                onEditClick(template)
-            }
+            itemView.setOnClickListener { onEditClick(template) }
+            binding.btnActivar.setOnClickListener { onActivateClick(template) }
 
-            // Asignar el listener de activación solo al botón
-            binding.btnActivar.setOnClickListener {
-                onActivateClick(template)
-            }
-
-            // Asignar el listener de eliminación al botón de la papelera
             binding.btnDeleteSesion.setOnClickListener {
                 AlertDialog.Builder(itemView.context)
                     .setTitle(R.string.eliminar_sesion_titulo.toString())
@@ -66,6 +54,11 @@ class SesionesAdapter(
                     }
                     .setNegativeButton(R.string.cancelar.toString(), null)
                     .show()
+            }
+
+            // Listener del Trofeo
+            binding.btnRankingSesion.setOnClickListener {
+                onRankingClick(template.templateId)
             }
         }
     }
@@ -81,9 +74,6 @@ class SesionesAdapter(
 
     override fun getItemCount(): Int = templates.size
 
-    /**
-     * Actualiza la lista de templates en el adaptador y notifica al RecyclerView para que se redibuje.
-     */
     fun updateTemplates(newTemplates: List<Template>) {
         templates = newTemplates
         notifyDataSetChanged()

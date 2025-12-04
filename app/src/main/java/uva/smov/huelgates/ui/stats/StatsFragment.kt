@@ -8,6 +8,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentStatsBinding // Asegúrate de tener ViewBinding
@@ -18,13 +19,11 @@ class StatsFragment : Fragment() {
     private var _binding: FragmentStatsBinding? = null
     private val binding get() = _binding!!
 
-    // ViewModel local para la lógica de esta pantalla
     private val viewModel: StatsViewModel by viewModels()
-
-    // ViewModel compartido para obtener datos de la sesión (templateId)
     private val gameViewModel: GameViewModel by activityViewModels()
 
     private lateinit var rankingAdapter: RankingAdapter
+    private var isOwner: Boolean = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -37,20 +36,36 @@ class StatsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        val idFromArgs = arguments?.getString("templateId")
+        val idFromGame = gameViewModel.currentTemplateId.value
+
+        isOwner = idFromArgs != null
+
+        if (isOwner) {
+            binding.btnBackStats.visibility = View.VISIBLE
+            binding.btnBackStats.setOnClickListener {
+                findNavController().navigateUp()
+            }
+        } else {
+            binding.btnBackStats.visibility = View.GONE
+        }
+
         setupRecyclerView()
         setupObservers()
 
-        // Pedimos al ViewModel que cargue los datos
-        val templateId = gameViewModel.currentTemplateId.value
-        if (templateId != null) {
-            viewModel.loadLeaderboard(templateId)
+        val idToLoad = idFromArgs ?: idFromGame
+
+        if (!idToLoad.isNullOrBlank()) {
+            viewModel.loadLeaderboard(idToLoad)
         } else {
             Toast.makeText(context, R.string.error_no_session_id.toString(), Toast.LENGTH_LONG).show()
         }
     }
 
     private fun setupRecyclerView() {
-        rankingAdapter = RankingAdapter()
+        rankingAdapter = RankingAdapter(isOwner) { game ->
+            viewModel.deleteGame(game)
+        }
         binding.recyclerRanking.apply {
             adapter = rankingAdapter
             layoutManager = LinearLayoutManager(context)
@@ -59,19 +74,24 @@ class StatsFragment : Fragment() {
 
     private fun setupObservers() {
         viewModel.leaderboard.observe(viewLifecycleOwner) { gameList ->
-            // Cuando la lista de juegos llegue, la pasamos al adapter
             rankingAdapter.submitList(gameList)
             binding.emptyView.visibility = if (gameList.isEmpty()) View.VISIBLE else View.GONE
         }
 
         viewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
-            // Muestra un ProgressBar mientras se carga
             binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
         }
 
         viewModel.errorMessage.observe(viewLifecycleOwner) { error ->
             error?.let {
                 Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        viewModel.gameDeletedEvent.observe(viewLifecycleOwner) { hasBeenDeleted ->
+            if (hasBeenDeleted) {
+                Toast.makeText(context, "Equipo eliminado correctamente", Toast.LENGTH_SHORT).show()
+                viewModel.onGameDeleted()
             }
         }
     }

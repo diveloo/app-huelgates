@@ -193,6 +193,16 @@ class CreateProblemFragment : Fragment() {
                     return
                 }
             }
+        } else if (orden in 1..3) { // Validación para problemas numéricos
+            if (!solucion.all { it.isDigit() }) {
+                Toast.makeText(context, "La solución debe ser un número.", Toast.LENGTH_LONG).show()
+                return
+            }
+            // Validación específica para la longitud del orden 3
+            if (orden == 3 && solucion.length != 4) {
+                Toast.makeText(context, "La solución debe tener exactamente 4 cifras.", Toast.LENGTH_LONG).show()
+                return
+            }
         }
 
         binding.progressBarCreate.isVisible = true

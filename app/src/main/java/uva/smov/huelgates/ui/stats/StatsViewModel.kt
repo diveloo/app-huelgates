@@ -12,7 +12,6 @@ class StatsViewModel : ViewModel() {
 
     private val repository = FirestoreRepository()
 
-    // El LiveData ahora contendrá una lista de RankedGame
     private val _leaderboard = MutableLiveData<List<RankedGame>>()
     val leaderboard: LiveData<List<RankedGame>> = _leaderboard
 
@@ -22,7 +21,13 @@ class StatsViewModel : ViewModel() {
     private val _errorMessage = MutableLiveData<String?>()
     val errorMessage: LiveData<String?> = _errorMessage
 
+    private val _gameDeletedEvent = MutableLiveData<Boolean>()
+    val gameDeletedEvent: LiveData<Boolean> = _gameDeletedEvent
+
+    private var currentTemplateId: String? = null
+
     fun loadLeaderboard(templateId: String) {
+        currentTemplateId = templateId
         if (templateId.isBlank()) {
             _errorMessage.value = "No se ha podido identificar la sesión."
             return
@@ -31,7 +36,6 @@ class StatsViewModel : ViewModel() {
         _isLoading.value = true
         repository.getLeaderboardForTemplate(templateId,
             onResult = { games ->
-                // Procesamos la lista para calcular los rangos correctamente
                 _leaderboard.value = calculateRanks(games)
                 _isLoading.value = false
             },
@@ -43,30 +47,36 @@ class StatsViewModel : ViewModel() {
         )
     }
 
-    /**
-     * Calcula el rango para cada equipo usando ranking "denso".
-     * Si hay empate, comparten puesto, y el siguiente ocupa el inmediato posterior.
-     * Ejemplo: 100, 90, 90, 80 -> Rangos resultantes: 1º, 2º, 2º, 3º
-     */
+    fun deleteGame(game: Game) {
+        _isLoading.value = true
+        repository.deleteGame(game.gameId) { success, exception ->
+            if (success) {
+                _gameDeletedEvent.value = true
+            } else {
+                _errorMessage.value = "Error al eliminar el equipo: ${exception?.message}"
+            }
+            _isLoading.value = false
+        }
+    }
+
+    fun onGameDeleted() {
+        _gameDeletedEvent.value = false
+        currentTemplateId?.let { loadLeaderboard(it) }
+    }
+
     private fun calculateRanks(games: List<Game>): List<RankedGame> {
         val rankedList = mutableListOf<RankedGame>()
         if (games.isEmpty()) {
             return rankedList
         }
 
-        // Empezamos con el rango 1
         var currentRank = 1
-
-        // Añadimos el primer equipo directamente
         rankedList.add(RankedGame(games[0], currentRank))
 
-        // Recorremos desde el segundo equipo en adelante
         for (i in 1 until games.size) {
             val previousGame = games[i - 1]
             val currentGame = games[i]
 
-            // Si la puntuación es menor que la del anterior, avanzamos el rango en 1.
-            // Si es igual, no hacemos nada (se mantiene el mismo rango).
             if (currentGame.puntuacion < previousGame.puntuacion) {
                 currentRank++
             }

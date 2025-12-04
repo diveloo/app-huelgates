@@ -54,6 +54,13 @@ class FirestoreRepository {
             }
     }
 
+    fun deleteGame(gameId: String, onComplete: (Boolean, Exception?) -> Unit) {
+        db.collection("Game").document(gameId)
+            .delete()
+            .addOnSuccessListener { onComplete(true, null) }
+            .addOnFailureListener { e -> onComplete(false, e) }
+    }
+
     fun createUser(userId: String, nombreUsuario: String, onSuccess: () -> Unit, onFailure: (Exception) -> Unit) {
         val user = hashMapOf(
             "userId" to userId,

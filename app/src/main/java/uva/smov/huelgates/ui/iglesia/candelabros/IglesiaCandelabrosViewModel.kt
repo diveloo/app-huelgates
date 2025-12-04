@@ -9,9 +9,16 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
 import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
-import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.data.ProblemOrder
 import uva.smov.huelgates.ui.GameViewModel
+
+// Data class para manejar la pregunta con su imagen específica
+data class Question(
+    val text: String,
+    val options: List<String>,
+    val solution: String,
+    val imageUrl: String? = null // <--- Nuevo campo para la imagen
+)
 
 class CandelabrosViewModel(
     application: Application,
@@ -30,7 +37,7 @@ class CandelabrosViewModel(
     private val _progressText = MutableLiveData<String>()
     val progressText: LiveData<String> = _progressText
 
-    // NUEVO: Opciones dinámicas para los botones
+    // Opciones dinámicas para los botones
     private val _answerOptions = MutableLiveData<List<String>>()
     val answerOptions: LiveData<List<String>> = _answerOptions
 
@@ -50,6 +57,14 @@ class CandelabrosViewModel(
     private val _soundEvent = MutableLiveData<Int?>()
     val soundEvent: LiveData<Int?> = _soundEvent
 
+    // ★ NUEVO: URL de la imagen adjunta al problema actual
+    private val _problemImageUrl = MutableLiveData<String?>()
+    val problemImageUrl: LiveData<String?> = _problemImageUrl
+
+    // ★ NUEVO: Visibilidad del overlay de la imagen
+    private val _isImageVisible = MutableLiveData<Boolean>(false)
+    val isImageVisible: LiveData<Boolean> = _isImageVisible
+
     // --- LÓGICA INTERNA ---
     private var currentQuestionIndex = 0
     private var correctAnswersCount = 0
@@ -62,7 +77,8 @@ class CandelabrosViewModel(
     private var lastMessageTime: Long = 0
     private val MESSAGE_DELAY = 1500L
 
-    private var questionsList: MutableList<Problem> = mutableListOf()
+    // Usamos nuestra data class Question en lugar de Problem directo
+    private var questionsList: MutableList<Question> = mutableListOf()
 
     // --- INICIALIZACIÓN ---
     private fun loadQuestionsFromGame() {
@@ -86,9 +102,26 @@ class CandelabrosViewModel(
                 val candelabrosProblems = game.problems.filter { it.ordenInt == ProblemOrder.IGLESIA.id }
 
                 if (candelabrosProblems.isNotEmpty()) {
+                    // Mapeamos los problemas de Firebase a nuestra clase Question
+                    val mappedQuestions = candelabrosProblems.map { problem ->
+                        val opts = problem.opciones
+                        val safeOptions = if (!opts.isNullOrEmpty() && opts.size >= 2) {
+                            opts
+                        } else {
+                            listOf("Coste Fijo", "Coste Variable")
+                        }
+
+                        Question(
+                            text = problem.enunciado,
+                            options = safeOptions,
+                            solution = problem.solucion.toString().trim(),
+                            imageUrl = problem.urlImagenAdjunta // <--- Guardamos la URL
+                        )
+                    }
+
                     questionsList.clear()
-                    questionsList.addAll(candelabrosProblems.shuffled()) // Barajamos para que el orden varíe
-                    
+                    questionsList.addAll(mappedQuestions.shuffled())
+
                     TOTAL_QUESTIONS_TO_WIN = questionsList.size
 
                     if (_isQuizVisible.value == true) {
@@ -104,7 +137,7 @@ class CandelabrosViewModel(
             }
         )
     }
-    
+
     // --- ACCIONES ---
     fun onLibroClicked() {
         val isSolved = gameViewModel.isCandelabrosPuzzleSolved.value == true
@@ -119,15 +152,23 @@ class CandelabrosViewModel(
             }
         }
     }
-    
+
+    // ★ NUEVO: Alternar visibilidad de la imagen
+    fun onToggleImageClicked() {
+        if (_problemImageUrl.value != null) {
+            _isImageVisible.value = !(_isImageVisible.value ?: false)
+        }
+    }
+
     fun onBackClicked() {
         _navigateBack.value = true
     }
-    
+
     fun onCloseQuizClicked() {
         _isQuizVisible.value = false
+        _isImageVisible.value = false // Asegurar que se cierra la imagen también
     }
-    
+
     private fun startQuiz() {
         _isQuizVisible.value = true
         currentQuestionIndex = 0
@@ -139,7 +180,7 @@ class CandelabrosViewModel(
             _questionText.value = getApplication<Application>().getString(R.string.msg_loading_questions)
         }
     }
-    
+
     private fun loadQuestion() {
         if (questionsList.isEmpty()) return
 
@@ -171,11 +212,10 @@ class CandelabrosViewModel(
         val currentQ = questionsList[currentQuestionIndex]
         var isCorrect = false
 
-        // 1. Comprobación por ÍNDICE (Caso "solucion": "1")
-        val solutionIndex = currentQ.solucion.toString().trim().toIntOrNull()
+        // 1. Comprobación por ÍNDICE
+        val solutionIndex = currentQ.solution.toIntOrNull()
 
         if (solutionIndex != null) {
-            // Si solutionIndex es 0 o 1, comparamos con el índice del botón pulsado
             isCorrect = (selectedIndex == solutionIndex)
         } else {
             // 2. Comprobación por TEXTO (Fallback)
@@ -229,6 +269,7 @@ class CandelabrosViewModel(
 
     private fun finishQuiz(success: Boolean) {
         _isQuizVisible.value = false
+        _isImageVisible.value = false
         if (success) {
             gameViewModel.setCandelabrosPuzzleSolved(true)
             _isGemaNaranjaVisible.value = true
@@ -242,9 +283,8 @@ class CandelabrosViewModel(
         _soundEvent.value = R.raw.item_pickup
         _messageEvent.value = getApplication<Application>().getString(R.string.msg_got_orange_gem)
     }
-    
+
     fun checkInitialState() {
-        // Aparece si: Puzzle Candelabros resuelto Y NO tenemos la gema
         val isSolved = gameViewModel.isCandelabrosPuzzleSolved.value == true
         val hasGema = gameViewModel.hasItem(getApplication<Application>().getString(R.string.item_gema_naranja))
 

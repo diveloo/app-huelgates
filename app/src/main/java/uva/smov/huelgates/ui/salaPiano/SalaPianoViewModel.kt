@@ -46,11 +46,16 @@ class SalaPianoViewModel(
 
     // --- Lógica de Inicialización ---
     fun checkHintState() {
+        // Estado de la Partitura
         val hasPartitura = gameViewModel.hasItem("PARTITURA")
-        val hasLinterna = gameViewModel.hasItem("LINTERNA")
         val isPartituraPlaced = gameViewModel.isPartituraPlaced.value == true
-        
-        // Comprobar si el puzzle del piano ya fue resuelto
+
+        // CORRECCIÓN: Comprobamos si la linterna se tiene O se ha consumido
+        val hasLinternaInventory = gameViewModel.hasItem("LINTERNA")
+        val hasLinternaConsumed = gameViewModel.hasConsumedItem("LINTERNA")
+        val isLinternaFound = hasLinternaInventory || hasLinternaConsumed
+
+        // Estado del Puzzle y Gema
         val isPuzzleSolved = gameViewModel.isPianoPuzzleSolved.value == true
         val hasGema = gameViewModel.hasItem("GEMA_MORADA")
 
@@ -69,12 +74,13 @@ class SalaPianoViewModel(
         }
 
         // 3. Lógica de Pistas y Visibilidad del Botón
-        if (hasGema && hasLinterna) {
-            // Si ya tiene la gema y la linterna, ocultamos el botón de pista
+        // Si ya tiene la gema (puzzle piano hecho) Y ya encontró la linterna (cajones hechos)
+        // entonces ya ha completado esta sala.
+        if (hasGema && isLinternaFound) {
             _isHintVisible.value = false
         } else {
             _isHintVisible.value = true
-            
+
             if (isPuzzleSolved && !hasGema) {
                  // Si resolvió el puzzle pero no cogió la gema
                  _hintText.value = R.string.hint_piano_solved.toString()
