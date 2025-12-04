@@ -41,7 +41,7 @@
         android:layout_width="80dp"
         android:layout_height="80dp"
         android:background="@android:color/transparent"
-        android:contentDescription="@string/gema_naranja"
+        android:contentDescription="Gema naranja"
         android:scaleType="fitCenter"
         android:src="@drawable/gema_naranja"
         android:visibility="gone"

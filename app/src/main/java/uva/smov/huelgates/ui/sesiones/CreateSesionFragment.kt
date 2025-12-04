@@ -60,7 +60,7 @@ class CreateSesionFragment : Fragment() {
 
         val creatorId = Firebase.auth.currentUser?.uid
         if (creatorId == null) {
-            Toast.makeText(context, R.string.error_usuario_no_auth.toString(), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.error_user_not_authenticated.toString(), Toast.LENGTH_SHORT).show()
             return
         }
 

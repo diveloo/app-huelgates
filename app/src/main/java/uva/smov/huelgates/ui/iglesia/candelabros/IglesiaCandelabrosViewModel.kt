@@ -146,7 +146,7 @@ class CandelabrosViewModel(
         if (currentQuestionIndex < questionsList.size) {
             val q = questionsList[currentQuestionIndex]
             
-            _progressText.value = getApplication<Application>().getString(R.string.candelabros_progress, correctAnswersCount + 1, TOTAL_QUESTIONS_TO_WIN)
+            _progressText.value = getApplication<Application>().getString(R.string.pregunta_formato, correctAnswersCount + 1, TOTAL_QUESTIONS_TO_WIN)
             
             val rawText = q.enunciado
             val formattedText = rawText.replace("\\n", "\n")

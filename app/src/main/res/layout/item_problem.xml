@@ -38,7 +38,7 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/dialog_eliminar_problema_titulo"
+            android:contentDescription="@string/eliminar_problema_titulo"
             android:padding="8dp"
             android:scaleType="fitCenter"
             android:src="@drawable/papelera"

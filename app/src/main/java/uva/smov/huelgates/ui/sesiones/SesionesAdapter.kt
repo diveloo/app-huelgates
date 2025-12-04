@@ -59,8 +59,8 @@ class SesionesAdapter(
             // Asignar el listener de eliminación al botón de la papelera
             binding.btnDeleteSesion.setOnClickListener {
                 AlertDialog.Builder(itemView.context)
-                    .setTitle(R.string.dialog_eliminar_sesion_titulo.toString())
-                    .setMessage(R.string.dialog_eliminar_sesion_msg.toString())
+                    .setTitle(R.string.eliminar_sesion_titulo.toString())
+                    .setMessage(R.string.msg_delete_session.toString())
                     .setPositiveButton(R.string.eliminar.toString()) { _, _ ->
                         onDeleteClick(template)
                     }

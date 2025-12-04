@@ -182,7 +182,7 @@ class ClaustroCajaViewModel(
             gameViewModel.applyPenaltyFormulaHint()
 
             // Mostramos la pista al usuario (Fixed syntax error)
-            showMessageWithDelay(getApplication<Application>().getString(R.string.hint_with_placeholder, pistaProblema))
+            showMessageWithDelay(getApplication<Application>().getString(R.string.texto_pista_prefijo, pistaProblema))
         } else {
             showMessageWithDelay(R.string.no_pista_disponible)
         }

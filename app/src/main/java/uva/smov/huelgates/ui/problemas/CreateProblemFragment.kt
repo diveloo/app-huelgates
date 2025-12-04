@@ -141,7 +141,7 @@ class CreateProblemFragment : Fragment() {
             newOptionLayout.hint = R.string.opcion.toString() +"$optionsCount"
             binding.optionsContainerCreator.addView(newOptionLayout)
         } else {
-            Toast.makeText(context, R.string.error_max_opciones.toString(), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.error_max_options.toString(), Toast.LENGTH_SHORT).show()
         }
 
         if (binding.optionsContainerCreator.childCount >= 4) {

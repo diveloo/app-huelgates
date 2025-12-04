@@ -191,7 +191,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:backgroundTint="@color/light2"
-        android:text="@string/btn_mas_jugador"
+        android:text="@string/anadir_jugador"
         android:textColor="@color/dark2"
         app:cornerRadius="12dp"
         app:layout_constraintEnd_toEndOf="@id/jugadores_container"

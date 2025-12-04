@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.settings
 
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -86,8 +87,7 @@ class SettingsFragment : Fragment() {
         val index = when (currentLang) {
             "en" -> 1
             "fr" -> 2
-            "pt" -> 3
-            else -> 0
+            else -> 0 // "es" por defecto
         }
         binding.languageSpinner.setSelection(index)
 
@@ -96,10 +96,10 @@ class SettingsFragment : Fragment() {
                 val selectedLang = when (position) {
                     1 -> "en"
                     2 -> "fr"
-                    3 -> "pt"
                     else -> "es"
                 }
 
+                // Solo cambiamos si el idioma seleccionado es diferente al actual
                 if (selectedLang != Locale.getDefault().language) {
                     setLocale(selectedLang)
                 }
@@ -112,9 +112,14 @@ class SettingsFragment : Fragment() {
     private fun setLocale(language: String) {
         val locale = Locale(language)
         Locale.setDefault(locale)
-        val config = resources.configuration
+        
+        val config = Configuration(resources.configuration)
         config.setLocale(locale)
+        
+        // Actualizamos la configuración del contexto de la aplicación para que afecte a toda la app
+        requireContext().createConfigurationContext(config)
         resources.updateConfiguration(config, resources.displayMetrics)
+        requireContext().applicationContext.resources.updateConfiguration(config, resources.displayMetrics)
         
         // Recrear la actividad para aplicar los cambios
         requireActivity().recreate()

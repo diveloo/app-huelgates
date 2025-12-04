@@ -113,7 +113,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="@string/texto_progreso_quiz"
+            android:text="@string/pregunta_formato"
             android:textColor="@color/light2"
             android:textSize="18sp"
             android:textStyle="bold"

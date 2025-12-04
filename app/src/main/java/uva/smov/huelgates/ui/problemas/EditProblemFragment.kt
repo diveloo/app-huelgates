@@ -71,7 +71,7 @@ class EditProblemFragment : Fragment() {
         }
 
         if (templateId == null || problemId == null) {
-            Toast.makeText(context, R.string.error_cargar_problema.toString(), Toast.LENGTH_LONG).show()
+            Toast.makeText(context, R.string.error_cargar_problemas.toString(), Toast.LENGTH_LONG).show()
             findNavController().navigateUp()
             return
         }

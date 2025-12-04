@@ -22,7 +22,7 @@ class ProblemAdapter(
         fun bind(problem: Problem) {
             binding.textProblemId.text = R.string.id_form.toString()+" ${problem.problemId}"
             binding.textProblemDescription.text = problem.enunciado
-            binding.textProblemSolution.text = R.string.solution_fmt.toString()+" ${problem.solucion.toString()}"
+            binding.textProblemSolution.text = R.string.solucion_form.toString()+" ${problem.solucion.toString()}"
 
             // Cargar imagen si existe
             if (problem.urlImagenAdjunta.isNotEmpty()) {
