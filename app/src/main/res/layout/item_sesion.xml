@@ -42,7 +42,6 @@
             app:layout_constraintEnd_toStartOf="@+id/btn_delete_sesion"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/btn_delete_sesion"
             tools:text="@string/sesion_prueba_larga" />
 
         <TextView
@@ -136,21 +135,6 @@
             app:layout_constraintBottom_toTopOf="@+id/btn_activar"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/btn_delete_sesion" />
-
-        <!-- Indicador de Estado (A la izquierda del botón activar) -->
-        <TextView
-            android:id="@+id/text_estado_sesion"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="12dp"
-            android:fontFamily="@font/crimson_text_bold"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@+id/btn_activar"
-            app:layout_constraintEnd_toStartOf="@+id/btn_activar"
-            app:layout_constraintTop_toTopOf="@+id/btn_activar"
-            tools:text="● INACTIVA"
-            tools:textColor="#757575" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.cardview.widget.CardView>

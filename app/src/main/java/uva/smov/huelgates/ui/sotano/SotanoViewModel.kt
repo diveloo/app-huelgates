@@ -119,7 +119,7 @@ class SotanoViewModel(
     private fun updateHint(hasLinternaFound: Boolean, isLightOn: Boolean) {
         _hintText.value = when {
             isLightOn -> R.string.hint_sotano_light_on.toString() // Luz encendida: objetivo cofres
-            hasLinterna -> R.string.hint_sotano_flashlight.toString() // Luz apagada pero tengo linterna
+            hasLinternaFound -> R.string.hint_sotano_flashlight.toString() // Luz apagada pero tengo linterna
             else -> R.string.hint_sotano_dark.toString() // Luz apagada y sin linterna
         }
     }

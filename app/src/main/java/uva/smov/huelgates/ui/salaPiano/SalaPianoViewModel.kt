@@ -92,7 +92,7 @@ class SalaPianoViewModel(
                  _hintText.value = R.string.hint_piano_missing_sheet.toString()
             } else {
                  // No tiene partitura
-                 if (!hasLinterna) {
+                 if (!isLinternaFound) {
                      // Si NO tiene la linterna, pista sobre cajones
                      _hintText.value = R.string.hint_piano_drawers.toString()
                  } else {
