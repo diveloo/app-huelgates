@@ -1,3 +1,5 @@
+package uva.smov.huelgates.ui.camino
+
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData

@@ -10,6 +10,7 @@ import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.ktx.Firebase
+import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.databinding.FragmentRegistroBinding
 

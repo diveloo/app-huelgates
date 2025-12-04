@@ -25,13 +25,8 @@ class ProblemListFragment : Fragment() {
     private var templateId: String? = null
 
     // Lista de nombres de categorías para pasar al siguiente fragmento
-    private val categoryNames = arrayListOf(
-        R.string.cat_piano.toString(),
-        R.string.cat_claustro.toString(),
-        R.string.cat_sotano.toString(),
-        R.string.cat_iglesia.toString(),
-        R.string.cat_capitular
-    )
+    // Inicializada en onViewCreated para tener acceso a context y getString()
+    private lateinit var categoryNames: ArrayList<String>
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -43,6 +38,15 @@ class ProblemListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // Inicializamos la lista con los Strings reales obtenidos de los recursos
+        categoryNames = arrayListOf(
+            getString(R.string.cat_piano),
+            getString(R.string.cat_claustro),
+            getString(R.string.cat_sotano),
+            getString(R.string.cat_iglesia),
+            getString(R.string.cat_capitular)
+        )
 
         firestoreRepository = FirestoreRepository()
 

@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
+import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentClaustroSinCajaBinding
 
 class ClaustroSinCajaFragment : Fragment() {

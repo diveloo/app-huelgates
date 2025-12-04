@@ -16,6 +16,8 @@ import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentClaustroCajaBinding
 import uva.smov.huelgates.ui.GameViewModel
 import uva.smov.huelgates.ui.SoundManager
+import uva.smov.huelgates.ui.claustro.claustroCaja.ClaustroCajaViewModel
+import uva.smov.huelgates.ui.claustro.claustroCaja.ClaustroCajaViewModelFactory
 
 class ClaustroCajaFragment : Fragment() {
 

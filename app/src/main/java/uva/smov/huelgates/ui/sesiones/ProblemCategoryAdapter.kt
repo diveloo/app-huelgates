@@ -7,7 +7,7 @@ import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.databinding.ItemProblemCategoryBinding
 
 class ProblemCategoryAdapter(
-    private val categoryNames: ArrayList<ERROR>, // Lista de nombres de categorías
+    private val categoryNames: ArrayList<String>, // Lista de nombres de categorías
     private val onCategoryClick: (Int) -> Unit
 ) : RecyclerView.Adapter<ProblemCategoryAdapter.CategoryViewHolder>() {
 

@@ -49,7 +49,6 @@
         app:layout_constraintTop_toBottomOf="@id/monastery_card"
         app:layout_constraintHeight_default="percent"
         app:layout_constraintHeight_percent="0.30">
-        >
 
         <ScrollView
             android:layout_width="match_parent"

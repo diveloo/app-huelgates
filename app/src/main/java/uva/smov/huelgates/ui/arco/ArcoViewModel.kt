@@ -2,10 +2,13 @@
 
 package uva.smov.huelgates.ui.arco
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import uva.smov.huelgates.R
 import uva.smov.huelgates.ui.GameViewModel
 
 // El ViewModel ahora recibe GameViewModel para poder aplicar penalizaciones.

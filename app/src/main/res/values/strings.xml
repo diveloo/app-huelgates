@@ -284,7 +284,7 @@
     <string name="nueva_sesion">Nueva Sesión</string>
     <string name="nombre_sesion">Nombre de la Sesión</string>
     <string name="tiempo_limite">Tiempo Límite (min)</string>
-    <string name="codigo_acceso">Código de Acceso</string>
+    <string name="codigo_de_acceso">Código de Acceso</string>
     <string name="crear_sesion">Crear Sesión</string>
     <string name="error_positive_time">El tiempo debe ser un número positivo</string>
     <string name="tiempo_agotado">El tiempo se ha agotado</string>
@@ -583,4 +583,9 @@
     <string name="error_loading_narrative">Error cargando la narrativa.</string>
 
     <string name="option_with_index">%1$d - %2$s</string>
+    <string name="timer_format">%02d:%02d</string>
+    <string name="timer_finished">00:00</string>
+    <string name="item_type_gem">GEMA</string>
+    <string name="firestore_field_pistas_ubicacion">pistasUbicacion</string>
+    <string name="firestore_field_pistas_formula">pistasFormula</string>
 </resources>

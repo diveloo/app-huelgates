@@ -160,6 +160,6 @@ class PasilloViewModelFactory(
         if (modelClass.isAssignableFrom(PasilloViewModel::class.java)) {
             return PasilloViewModel(application, gameViewModel, locationViewModel) as T
         }
-        throw IllegalArgumentException(getApplication<Application>().getString(R.string.unknown_viewmodel_class))
+        throw IllegalArgumentException(application.getString(R.string.unknown_viewmodel_class))
     }
 }

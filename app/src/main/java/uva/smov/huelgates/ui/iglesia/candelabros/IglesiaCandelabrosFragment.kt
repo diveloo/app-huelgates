@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -13,7 +14,6 @@ import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.databinding.FragmentIglesiaCandelabrosBinding
 import uva.smov.huelgates.ui.GameViewModel
 import uva.smov.huelgates.ui.SoundManager
-import uva.smov.huelgates.util.showCustomToast
 
 class IglesiaCandelabrosFragment : Fragment() {
 
@@ -22,7 +22,7 @@ class IglesiaCandelabrosFragment : Fragment() {
 
     private val sharedGameViewModel: GameViewModel by activityViewModels()
     private val viewModel: CandelabrosViewModel by viewModels {
-        CandelabrosViewModelFactory(sharedGameViewModel)
+        CandelabrosViewModelFactory(requireActivity().application, sharedGameViewModel)
     }
 
     override fun onCreateView(
@@ -89,7 +89,7 @@ class IglesiaCandelabrosFragment : Fragment() {
 
         viewModel.messageEvent.observe(viewLifecycleOwner) { message ->
             message?.let {
-                showCustomToast(requireContext(), it)
+                Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
                 viewModel.onMessageHandled()
             }
         }
