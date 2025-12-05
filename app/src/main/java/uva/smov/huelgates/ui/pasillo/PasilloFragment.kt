@@ -25,7 +25,7 @@ class PasilloFragment : Fragment() {
     private val sharedLocationViewModel: LocationViewModel by activityViewModels()
 
     private val viewModel: PasilloViewModel by viewModels {
-        PasilloViewModelFactory(requireActivity().application, sharedGameViewModel, sharedLocationViewModel)
+        PasilloViewModelFactory(sharedGameViewModel, sharedLocationViewModel)
     }
 
     override fun onCreateView(
@@ -81,13 +81,13 @@ class PasilloFragment : Fragment() {
 
     // ★ Función para mostrar el diálogo
     private fun showHintDialog() {
-        val currentHint = viewModel.hintText.value ?: getString(R.string.no_pista_disponible)
+        val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
 
         AlertDialog.Builder(requireContext())
-            .setTitle(R.string.pista)
+            .setTitle("Pista")
             .setIcon(R.drawable.ic_pista)
             .setMessage(currentHint)
-            .setPositiveButton(R.string.entendido) { dialog, _ ->
+            .setPositiveButton("Entendido") { dialog, _ ->
                 dialog.dismiss()
             }
             .create()

@@ -45,7 +45,7 @@ class SillaFragment : Fragment() {
         binding.buttonCogerLlave.setOnClickListener {
             viewModel.onCogerLlaveClicked()
             // Feedback visual inmediato (Toast) - Opcional, podrías moverlo a un LiveData en el VM
-            Toast.makeText(context, R.string.msg_got_old_key, Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Has recogido una LLAVE ANTIGUA", Toast.LENGTH_SHORT).show()
         }
 
         binding.buttonBack.setOnClickListener {

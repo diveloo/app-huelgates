@@ -35,7 +35,8 @@ class RankingAdapter(
 
             binding.tvTeamName.text = game.nombreEquipo
             binding.tvPosition.text = "${rankedGame.rank}º"
-            binding.tvScore.text = context.getString(R.string.puntos_abreviados, game.puntuacion.toInt())
+            binding.tvScore.text = "${game.puntuacion.toInt()}\nptos"
+            binding.tvTeamMembers.text = game.integrantes.joinToString(", ")
 
             val positionColor = when (rankedGame.rank) {
                 1 -> R.color.ranking_gold

@@ -1,7 +1,5 @@
 package uva.smov.huelgates.ui.pasillo
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -24,10 +22,9 @@ sealed class PasilloNavigationEvent {
 }
 
 class PasilloViewModel(
-    application: Application,
     private val gameViewModel: GameViewModel,
     private val locationViewModel: LocationViewModel
-) : AndroidViewModel(application) {
+) : ViewModel() {
 
     // Navegación
     private val _navigationEvent = MutableLiveData<PasilloNavigationEvent?>()
@@ -51,16 +48,22 @@ class PasilloViewModel(
 
     // ★ NUEVO: Lógica de Inicialización
     fun checkInitialState() {
-        val hasPartitura = gameViewModel.hasItem(getApplication<Application>().getString(R.string.item_partitura))
-        updateHintText(hasPartitura)
+        // CORRECCIÓN: Comprobamos si la tiene actualmente O si ya la gastó
+        val hasPartitura = gameViewModel.hasItem("PARTITURA")
+        val consumedPartitura = gameViewModel.hasConsumedItem("PARTITURA")
+
+        // Consideramos que "ya la encontró" en cualquiera de los dos casos
+        val isPartituraFound = hasPartitura || consumedPartitura
+
+        updateHintText(isPartituraFound)
     }
 
     // ★ Función auxiliar para decidir el texto
     private fun updateHintText(hasPartitura: Boolean) {
         if (hasPartitura) {
-            _hintText.value = getApplication<Application>().getString(R.string.hint_pasillo_explore)
+            _hintText.value = "Explora las distintas puertas del monasterio"
         } else {
-            _hintText.value = getApplication<Application>().getString(R.string.hint_pasillo_furniture)
+            _hintText.value = "Revisa en los muebles"
         }
     }
 
@@ -78,10 +81,10 @@ class PasilloViewModel(
         if (isUnlocked) {
             // CASO 1: La puerta YA estaba abierta de antes -> Entrar directo
             _soundEvent.value = R.raw.abrir_puerta
-            locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_iglesia))
+            locationViewModel.updateLocation("IGLESIA")
             _navigationEvent.value = PasilloNavigationEvent.ToIglesia
         }
-        else if (gameViewModel.isItemEquipped(getApplication<Application>().getString(R.string.item_llave))) {
+        else if (gameViewModel.isItemEquipped("LLAVE")) {
             // CASO 2: La puerta estaba cerrada, pero tengo la llave EQUIPADA -> Abrir y guardar estado
             _soundEvent.value = R.raw.abrir_puerta
 
@@ -89,16 +92,16 @@ class PasilloViewModel(
             gameViewModel.setChurchDoorUnlocked(true)
 
             // Gastamos la llave
-            gameViewModel.removeItem(getApplication<Application>().getString(R.string.item_llave))
+            gameViewModel.removeItem("LLAVE")
 
-            locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_iglesia))
+            locationViewModel.updateLocation("IGLESIA")
             _navigationEvent.value = PasilloNavigationEvent.ToIglesia
         } else {
             // CASO 4: No tengo la llave y está cerrada
             val currentTime = System.currentTimeMillis()
             if (currentTime - lastMessageTime > MESSAGE_COOLDOWN) {
                 _soundEvent.value = R.raw.puerta_cerrada
-                _messageEvent.value = getApplication<Application>().getString(R.string.msg_door_locked)
+                _messageEvent.value = "La puerta está cerrada con llave."
                 lastMessageTime = currentTime
             }
         }
@@ -108,30 +111,30 @@ class PasilloViewModel(
 
     fun onPuertaPianoClicked() {
         _soundEvent.value = R.raw.abrir_puerta
-        locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_piano))
+        locationViewModel.updateLocation("PIANO")
         _navigationEvent.value = PasilloNavigationEvent.ToPiano
     }
 
     fun onPuertaCapitularClicked() {
         _soundEvent.value = R.raw.abrir_puerta
-        locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_capitular))
+        locationViewModel.updateLocation("CAPITULAR")
         _navigationEvent.value = PasilloNavigationEvent.ToCapitular
     }
 
     fun onPuertaSotanoClicked() {
         _soundEvent.value = R.raw.abrir_puerta
-        locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_sotano))
+        locationViewModel.updateLocation("SOTANO")
         _navigationEvent.value = PasilloNavigationEvent.ToSotano
     }
 
     fun onPuertaClaustroClicked() {
         _soundEvent.value = R.raw.abrir_puerta
-        locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_claustro))
+        locationViewModel.updateLocation("CLAUSTRO")
         _navigationEvent.value = PasilloNavigationEvent.ToClaustro
     }
 
     fun onBackClicked() {
-        locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_camino))
+        locationViewModel.updateLocation("CAMINO")
         _navigationEvent.value = PasilloNavigationEvent.ToCamino
     }
 
@@ -151,15 +154,14 @@ class PasilloViewModel(
 
 // Factory (Sin cambios, solo se incluye para completitud)
 class PasilloViewModelFactory(
-    private val application: Application,
     private val gameViewModel: GameViewModel,
     private val locationViewModel: LocationViewModel
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         if (modelClass.isAssignableFrom(PasilloViewModel::class.java)) {
-            return PasilloViewModel(application, gameViewModel, locationViewModel) as T
+            return PasilloViewModel(gameViewModel, locationViewModel) as T
         }
-        throw IllegalArgumentException(application.getString(R.string.unknown_viewmodel_class))
+        throw IllegalArgumentException("Unknown ViewModel class")
     }
 }

@@ -11,7 +11,6 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentInventoryBinding
 import uva.smov.huelgates.ui.GameViewModel
 
@@ -49,18 +48,18 @@ class InventoryFragment : Fragment() {
         val consumedItems = gameViewModel.consumedItems.value ?: emptySet()
 
         // 1. ÚTILES
-        updateItemView(binding.itemPala, getString(R.string.item_pala), currentItems, consumedItems)
-        updateItemView(binding.itemLlave, getString(R.string.item_llave), currentItems, consumedItems)
-        updateItemView(binding.itemPartitura, getString(R.string.item_partitura), currentItems, consumedItems)
-        updateItemView(binding.itemLinterna, getString(R.string.item_linterna), currentItems, consumedItems)
-        updateItemView(binding.itemAlicates, getString(R.string.item_alicates), currentItems, consumedItems)
+        updateItemView(binding.itemPala, "PALA", currentItems, consumedItems)
+        updateItemView(binding.itemLlave, "LLAVE", currentItems, consumedItems)
+        updateItemView(binding.itemPartitura, "PARTITURA", currentItems, consumedItems)
+        updateItemView(binding.itemLinterna, "LINTERNA", currentItems, consumedItems)
+        updateItemView(binding.itemAlicates, "ALICATES", currentItems, consumedItems)
 
         // 2. GEMAS
-        updateItemView(binding.itemGemaRoja, getString(R.string.item_gema_roja), currentItems, consumedItems)
-        updateItemView(binding.itemGemaAzul, getString(R.string.item_gema_azul), currentItems, consumedItems)
-        updateItemView(binding.itemGemaMorada, getString(R.string.item_gema_morada), currentItems, consumedItems)
-        updateItemView(binding.itemGemaNaranja, getString(R.string.item_gema_naranja), currentItems, consumedItems)
-        updateItemView(binding.itemGemaVerde, getString(R.string.item_gema_verde), currentItems, consumedItems)
+        updateItemView(binding.itemGemaRoja, "GEMA_ROJA", currentItems, consumedItems)
+        updateItemView(binding.itemGemaAzul, "GEMA_AZUL", currentItems, consumedItems)
+        updateItemView(binding.itemGemaMorada, "GEMA_MORADA", currentItems, consumedItems)
+        updateItemView(binding.itemGemaNaranja, "GEMA_NARANJA", currentItems, consumedItems)
+        updateItemView(binding.itemGemaVerde, "GEMA_VERDE", currentItems, consumedItems)
     }
 
     /**

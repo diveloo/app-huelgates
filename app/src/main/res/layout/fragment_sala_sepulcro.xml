@@ -54,7 +54,7 @@
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
-        android:contentDescription="@string/volver_iglesia"
+        android:contentDescription="Volver a la Iglesia"
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"

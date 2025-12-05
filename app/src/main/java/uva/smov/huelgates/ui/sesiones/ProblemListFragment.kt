@@ -26,9 +26,13 @@ class ProblemListFragment : Fragment() {
     private lateinit var categoryAdapter: ProblemCategoryAdapter
     private var templateId: String? = null
 
-    // Lista de nombres de categorías para pasar al siguiente fragmento
-    // Inicializada en onViewCreated para tener acceso a context y getString()
-    private lateinit var categoryNames: ArrayList<String>
+    private val categoryNames = arrayListOf(
+        "1 - Sala Piano (resultado numerico)",
+        "2 - Claustro (resultado numerico)",
+        "3 - Sótano (resultado numerico 4 cifras)",
+        "4 - Iglesia (V o F)",
+        "5 - Sala Capitular (tipo test)"
+    )
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -40,15 +44,6 @@ class ProblemListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        // Inicializamos la lista con los Strings reales obtenidos de los recursos
-        categoryNames = arrayListOf(
-            getString(R.string.cat_piano),
-            getString(R.string.cat_claustro),
-            getString(R.string.cat_sotano),
-            getString(R.string.cat_iglesia),
-            getString(R.string.cat_capitular)
-        )
 
         firestoreRepository = FirestoreRepository()
 
@@ -107,7 +102,7 @@ class ProblemListFragment : Fragment() {
             val bundle = Bundle().apply {
                 putString("templateId", templateId)
                 putInt("categoryOrder", categoryOrder)
-                putString("categoryName", categoryName as String?)
+                putString("categoryName", categoryName)
             }
             findNavController().navigate(R.id.action_problemListFragment_to_problemViewerFragment, bundle)
         }
@@ -125,7 +120,7 @@ class ProblemListFragment : Fragment() {
             },
             onError = { error ->
                 if (_binding == null) return@getProblemsForTemplate
-                Log.e("ProblemListFragment", R.string.error_loading_problems.toString(), error)
+                Log.e("ProblemListFragment", "Error al cargar los problemas", error)
                 categoryAdapter.updateProblems(emptyList())
             }
         )
@@ -142,7 +137,7 @@ class ProblemListFragment : Fragment() {
             }
         }, {
             error ->
-            Log.e("ProblemListFragment", R.string.error_cargar_detalles_sesion.toString(), error)
+            Log.e("ProblemListFragment", "Error al cargar los detalles de la sesión", error)
         })
     }
 
@@ -152,13 +147,13 @@ class ProblemListFragment : Fragment() {
         val codigo = binding.editTextCodigo.text.toString().trim()
 
         if (nombre.isBlank() || tiempoStr.isBlank() || codigo.isBlank()) {
-            Toast.makeText(context, R.string.completa_campos, Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
             return
         }
 
         val tiempo = tiempoStr.toIntOrNull()
         if (tiempo == null || tiempo <= 0) {
-            Toast.makeText(context, R.string.error_tiempo_invalido.toString(), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "El tiempo debe ser un número positivo", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -168,20 +163,20 @@ class ProblemListFragment : Fragment() {
         if (localTemplateId != null && creatorId != null) {
             firestoreRepository.isTemplateDataUnique(creatorId, localTemplateId, nombre, codigo) { isNameUnique, isCodeUnique ->
                 if (!isNameUnique) {
-                    Toast.makeText(context, R.string.msg_sesion_nombre_existe.toString(), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Ya tienes una sesión con este nombre.", Toast.LENGTH_SHORT).show()
                     return@isTemplateDataUnique
                 }
                 if (!isCodeUnique) {
-                    Toast.makeText(context, R.string.msg_codigo_existe.toString(), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "El código de acceso ya existe. Elige otro.", Toast.LENGTH_SHORT).show()
                     return@isTemplateDataUnique
                 }
 
                 firestoreRepository.updateTemplateDetails(localTemplateId, nombre, tiempo, codigo, {
-                    Toast.makeText(context, R.string.session_saved, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Sesión guardada correctamente", Toast.LENGTH_SHORT).show()
                     findNavController().navigateUp()
                 }, {
                     error ->
-                    Toast.makeText(context, R.string.error_guardar_form.toString()+ "${error.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Error al guardar: ${error.message}", Toast.LENGTH_SHORT).show()
                 })
             }
         }

@@ -8,7 +8,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import uva.smov.huelgates.LocationViewModel
-import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentClaustroSinCajaBinding
 
 class ClaustroSinCajaFragment : Fragment() {
@@ -32,7 +31,7 @@ class ClaustroSinCajaFragment : Fragment() {
         // Configura el botón para volver a la vista del claustro.
         binding.buttonBackToClaustroFromSinCaja.setOnClickListener {
             // Actualiza la ubicación de vuelta a "CLAUSTRO".
-            locationViewModel.updateLocation(getString(R.string.location_claustro))
+            locationViewModel.updateLocation("CLAUSTRO")
             // Navega hacia atrás.
             findNavController().popBackStack()
         }

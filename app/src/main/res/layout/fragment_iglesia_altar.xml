@@ -24,7 +24,7 @@
         android:layout_gravity="center"
         android:layout_marginBottom="-150dp"
         android:background="@android:color/transparent"
-        android:contentDescription="@string/examinar_copa" />
+        android:contentDescription="Examinar la copa" />
 
     <!-- Botón para volver a la vista principal de la iglesia -->
     <ImageButton
@@ -35,7 +35,7 @@
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
-        android:contentDescription="@string/volver_iglesia"
+        android:contentDescription="Volver a la iglesia"
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"

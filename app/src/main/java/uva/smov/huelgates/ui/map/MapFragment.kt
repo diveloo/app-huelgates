@@ -53,15 +53,15 @@ class MapFragment : Fragment() {
 
         // Luego, establece el indicador "seleccionado" solo para la ubicación actual usando el String
         when (locationName) {
-            getString(R.string.location_arco) -> binding.indicatorArco.setImageResource(R.drawable.indicator_location)
-            getString(R.string.location_camino) -> binding.indicatorCamino.setImageResource(R.drawable.indicator_location)
-            getString(R.string.location_claustro) -> binding.indicatorClaustro.setImageResource(R.drawable.indicator_location)
-            getString(R.string.location_sotano) -> binding.indicatorSotano.setImageResource(R.drawable.indicator_location)
-            getString(R.string.location_iglesia) -> binding.indicatorIglesia.setImageResource(R.drawable.indicator_location)
-            getString(R.string.location_piano) -> binding.indicatorPiano.setImageResource(R.drawable.indicator_location)
-            getString(R.string.location_sepulcro) -> binding.indicatorSepulcro.setImageResource(R.drawable.indicator_location)
-            getString(R.string.location_capitular) -> binding.indicatorCapitular.setImageResource(R.drawable.indicator_location)
-            getString(R.string.location_pasillo) -> binding.indicatorPasillo.setImageResource(R.drawable.indicator_location)
+            "ARCO" -> binding.indicatorArco.setImageResource(R.drawable.indicator_location)
+            "CAMINO" -> binding.indicatorCamino.setImageResource(R.drawable.indicator_location)
+            "CLAUSTRO" -> binding.indicatorClaustro.setImageResource(R.drawable.indicator_location)
+            "SOTANO" -> binding.indicatorSotano.setImageResource(R.drawable.indicator_location)
+            "IGLESIA" -> binding.indicatorIglesia.setImageResource(R.drawable.indicator_location)
+            "PIANO" -> binding.indicatorPiano.setImageResource(R.drawable.indicator_location)
+            "SEPULCRO" -> binding.indicatorSepulcro.setImageResource(R.drawable.indicator_location)
+            "CAPITULAR" -> binding.indicatorCapitular.setImageResource(R.drawable.indicator_location)
+            "PASILLO" -> binding.indicatorPasillo.setImageResource(R.drawable.indicator_location)
         }
     }
 

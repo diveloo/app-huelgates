@@ -58,6 +58,6 @@
         app:layout_constraintTop_toBottomOf="@+id/text_titulo_instruccion"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        tools:text="@string/descripcion_instruccion" />
+        tools:text="Esta es una descripción detallada de lo que el usuario debe hacer en este paso de las instrucciones." />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

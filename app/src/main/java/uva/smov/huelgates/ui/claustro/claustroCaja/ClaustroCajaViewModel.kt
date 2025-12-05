@@ -1,7 +1,5 @@
 package uva.smov.huelgates.ui.claustro.claustroCaja
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -13,10 +11,9 @@ import uva.smov.huelgates.data.ProblemOrder
 import uva.smov.huelgates.ui.GameViewModel
 
 class ClaustroCajaViewModel(
-    application: Application,
     private val gameViewModel: GameViewModel, // Ya tenemos acceso al GameViewModel
     private val repository: FirestoreRepository
-) : AndroidViewModel(application) {
+) : ViewModel() {
 
     // --- LiveData Visuales existentes ---
     private val _backgroundImage = MutableLiveData<Int>()
@@ -31,9 +28,8 @@ class ClaustroCajaViewModel(
     private val _isGemaVisible = MutableLiveData<Boolean>(false)
     val isGemaVisible: LiveData<Boolean> = _isGemaVisible
 
-    // Changed to Any? to support both Int (R.string.id) and String
-    private val _messageEvent = MutableLiveData<Any?>()
-    val messageEvent: LiveData<Any?> = _messageEvent
+    private val _messageEvent = MutableLiveData<String?>()
+    val messageEvent: LiveData<String?> = _messageEvent
 
     private val _soundEvent = MutableLiveData<Int?>()
     val soundEvent: LiveData<Int?> = _soundEvent
@@ -66,7 +62,7 @@ class ClaustroCajaViewModel(
     fun checkInitialState() {
         val isDugUp = gameViewModel.isClaustroChestDugUp.value == true
         val isPuzzleSolved = gameViewModel.isClaustroPuzzleSolved.value == true
-        val hasGema = gameViewModel.hasItem(getApplication<Application>().getString(R.string.item_gema_azul))
+        val hasGema = gameViewModel.hasItem("GEMA_AZUL")
 
         _showPuzzle.value = false
 
@@ -91,15 +87,15 @@ class ClaustroCajaViewModel(
 
     // --- ACCIONES ---
     fun onInteractClicked() {
-        if (gameViewModel.isItemEquipped(getApplication<Application>().getString(R.string.item_pala))) {
+        if (gameViewModel.isItemEquipped("PALA")) {
             gameViewModel.setClaustroChestDugUp(true)
             checkInitialState()
             _soundEvent.value = R.raw.excavar
-            showMessageWithDelay(R.string.msg_chest_dug_up)
+            showMessageWithDelay("Has desenterrado un cofre antiguo.")
 
-            gameViewModel.removeItem(getApplication<Application>().getString(R.string.item_pala))
+            gameViewModel.removeItem("PALA")
         } else {
-            showMessageWithDelay(R.string.msg_earth_too_hard)
+            showMessageWithDelay("La tierra está muy dura. Necesito una herramienta.")
         }
     }
 
@@ -118,7 +114,7 @@ class ClaustroCajaViewModel(
         val gameId = gameViewModel.currentGameId.value
         if (gameId == null) {
             _isLoading.value = false
-            showMessageWithDelay(R.string.error_loading_problems)
+            showMessageWithDelay("Error: No se ha iniciado una partida.")
             return
         }
 
@@ -126,7 +122,7 @@ class ClaustroCajaViewModel(
             onSuccess = { game ->
                 _isLoading.value = false
                 if (game == null) {
-                    showMessageWithDelay(R.string.error_loading_game)
+                    showMessageWithDelay("Error al cargar la partida.")
                     return@getGameById
                 }
 
@@ -145,7 +141,7 @@ class ClaustroCajaViewModel(
                 } else {
                     _isHintAvailable.value = false
                     _problemImageUrl.value = null
-                    showMessageWithDelay(R.string.error_loading_claustro_problem)
+                    showMessageWithDelay("No se encontró el problema del claustro. Usando código por defecto.")
                 }
 
                 _showPuzzle.value = true
@@ -154,7 +150,7 @@ class ClaustroCajaViewModel(
                 _isLoading.value = false
                 _isHintAvailable.value = false
                 _showPuzzle.value = true
-                showMessageWithDelay(R.string.error_conexion)
+                showMessageWithDelay("Error de conexión. Usando sistema de respaldo.")
             }
         )
     }
@@ -169,9 +165,9 @@ class ClaustroCajaViewModel(
     // --- ACCIÓN MODIFICADA ---
     fun onGemaClicked() {
         // <<-- PUNTUACIÓN (YA FUNCIONA): `addItem` suma puntos si es una gema -->>
-        gameViewModel.addItem(getApplication<Application>().getString(R.string.item_gema_azul))
+        gameViewModel.addItem("GEMA_AZUL")
         _soundEvent.value = R.raw.item_pickup
-        showMessageWithDelay(R.string.msg_got_blue_gem)
+        showMessageWithDelay("Has conseguido la Gema Azul")
         checkInitialState()
     }
 
@@ -181,10 +177,10 @@ class ClaustroCajaViewModel(
             // <<-- 1. APLICAMOS LA PENALIZACIÓN POR PISTA -->>
             gameViewModel.applyPenaltyFormulaHint()
 
-            // Mostramos la pista al usuario (Fixed syntax error)
-            showMessageWithDelay(getApplication<Application>().getString(R.string.texto_pista_prefijo, pistaProblema))
+            // Mostramos la pista al usuario
+            showMessageWithDelay("Pista: $pistaProblema")
         } else {
-            showMessageWithDelay(R.string.no_pista_disponible)
+            showMessageWithDelay("No hay pistas disponibles.")
         }
     }
 
@@ -196,12 +192,12 @@ class ClaustroCajaViewModel(
             _showPuzzle.value = false
             _isHintAvailable.value = false
             _soundEvent.value = R.raw.abrir_monasterio
-            _messageEvent.value = R.string.msg_chest_opened // Pass ID directly
+            _messageEvent.value = "¡El cofre se ha abierto!"
             gameViewModel.setToolsVisible(true)
             checkInitialState()
         } else {
             // Acción si el código es incorrecto
-            showMessageWithDelay(R.string.msg_wrong_code_penalty)
+            showMessageWithDelay("Código incorrecto. ¡Has perdido puntos!")
 
             // <<-- 2. APLICAMOS LA PENALIZACIÓN POR RESPUESTA INCORRECTA -->>
             gameViewModel.applyPenaltyWrongAnswer()
@@ -214,8 +210,7 @@ class ClaustroCajaViewModel(
         _isHintAvailable.value = false
     }
 
-    // Updated to accept Any (Int or String)
-    private fun showMessageWithDelay(message: Any) {
+    private fun showMessageWithDelay(message: String) {
         val currentTime = System.currentTimeMillis()
         if (currentTime - lastMessageTime > MESSAGE_DELAY) {
             _messageEvent.value = message
@@ -227,10 +222,10 @@ class ClaustroCajaViewModel(
     fun onSoundHandled() { _soundEvent.value = null }
 }
 
-class ClaustroCajaViewModelFactory(private val application: Application, private val gameViewModel: GameViewModel) : ViewModelProvider.Factory {
+class ClaustroCajaViewModelFactory(private val gameViewModel: GameViewModel) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val repository = FirestoreRepository()
-        return ClaustroCajaViewModel(application, gameViewModel, repository) as T
+        return ClaustroCajaViewModel(gameViewModel, repository) as T
     }
 }

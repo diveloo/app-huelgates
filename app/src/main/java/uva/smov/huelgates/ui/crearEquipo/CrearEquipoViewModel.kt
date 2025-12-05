@@ -2,20 +2,16 @@
 
 package uva.smov.huelgates.ui.crearEquipo
 
-import android.app.Application
 import android.util.Log
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import com.google.firebase.auth.FirebaseAuth
-import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.data.Game
 import uva.smov.huelgates.data.Problem
 
-class CrearEquipoViewModel(application: Application) : AndroidViewModel(application) {
+class CrearEquipoViewModel : ViewModel() {
 
     private val repository = FirestoreRepository()
 
@@ -30,7 +26,7 @@ class CrearEquipoViewModel(application: Application) : AndroidViewModel(applicat
 
     fun crearNuevaPartida(templateId: String, nombreEquipo: String, integrantes: List<String>) {
         if (nombreEquipo.isBlank()) {
-            _error.value = getApplication<Application>().getString(R.string.error_empty_team_name)
+            _error.value = "El nombre del equipo no puede estar vacío."
             return
         }
 
@@ -43,7 +39,7 @@ class CrearEquipoViewModel(application: Application) : AndroidViewModel(applicat
                 getProblemsAndCreateGame(templateId, nombreEquipo, integrantes)
             } else {
                 _isLoading.value = false
-                _error.value = getApplication<Application>().getString(R.string.error_team_name_in_use)
+                _error.value = "El nombre del equipo ya está en uso. Por favor, elige otro."
             }
         }
     }
@@ -57,7 +53,7 @@ class CrearEquipoViewModel(application: Application) : AndroidViewModel(applicat
 
                 if (selectedProblems == null) {
                     _isLoading.value = false
-                    _error.value = getApplication<Application>().getString(R.string.error_not_enough_problems)
+                    _error.value = "No hay suficientes problemas en la plantilla para crear la partida."
                     return@getAllProblemsForTemplateOnce
                 }
 
@@ -69,13 +65,13 @@ class CrearEquipoViewModel(application: Application) : AndroidViewModel(applicat
                     },
                     onFailure = { exception ->
                         _isLoading.value = false
-                        _error.value = getApplication<Application>().getString(R.string.error_creating_game, exception.message)
+                        _error.value = "Error al crear la partida: ${exception.message}"
                     }
                 )
             },
             onError = { exception ->
                 _isLoading.value = false
-                _error.value = getApplication<Application>().getString(R.string.error_loading_problems, exception.message)
+                _error.value = "Error al cargar los problemas: ${exception.message}"
             }
         )
     }
@@ -108,14 +104,5 @@ class CrearEquipoViewModel(application: Application) : AndroidViewModel(applicat
 
     fun onErrorHandled() {
         _error.value = null
-    }
-}
-
-class CrearEquipoViewModelFactory(private val application: Application) : ViewModelProvider.Factory {
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        if (modelClass.isAssignableFrom(CrearEquipoViewModel::class.java)) {
-            return CrearEquipoViewModel(application) as T
-        }
-        throw IllegalArgumentException("Unknown ViewModel class")
     }
 }

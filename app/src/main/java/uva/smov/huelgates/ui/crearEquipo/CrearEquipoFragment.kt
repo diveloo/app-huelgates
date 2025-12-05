@@ -20,9 +20,7 @@ class CrearEquipoFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val gameViewModel: GameViewModel by activityViewModels()
-    private val crearEquipoViewModel: CrearEquipoViewModel by viewModels {
-        CrearEquipoViewModelFactory(requireActivity().application)
-    }
+    private val crearEquipoViewModel: CrearEquipoViewModel by viewModels()
 
     private lateinit var playerFields: List<TextInputLayout>
     private var currentPlayerCount = 1
@@ -86,8 +84,8 @@ class CrearEquipoFragment : Fragment() {
     private fun crearPartidaYEmpezar() {
         val teamName = binding.equipoNameLayout.editText?.text.toString().trim()
         if (teamName.isEmpty()) {
-            binding.equipoNameLayout.error = getString(R.string.field_required)
-            Toast.makeText(context, R.string.error_team_name_required, Toast.LENGTH_SHORT).show()
+            binding.equipoNameLayout.error = "Este campo es obligatorio"
+            Toast.makeText(context, "El nombre del equipo es obligatorio.", Toast.LENGTH_SHORT).show()
             return
         } else {
             binding.equipoNameLayout.error = null
@@ -98,8 +96,8 @@ class CrearEquipoFragment : Fragment() {
             .filter { it.isNotEmpty() }
 
         if (playerNames.isEmpty()) {
-            binding.jugador1Layout.error = getString(R.string.field_required)
-            Toast.makeText(context, R.string.error_min_one_player, Toast.LENGTH_SHORT).show()
+            binding.jugador1Layout.error = "Este campo es obligatorio"
+            Toast.makeText(context, "Debes añadir al menos un jugador.", Toast.LENGTH_SHORT).show()
             return
         } else {
             binding.jugador1Layout.error = null
@@ -107,7 +105,7 @@ class CrearEquipoFragment : Fragment() {
 
         val templateId = gameViewModel.currentTemplateId.value
         if (templateId == null) {
-            Toast.makeText(context, R.string.error_falta_template, Toast.LENGTH_LONG).show()
+            Toast.makeText(context, "Error: No se pudo identificar el juego. Vuelve a intentarlo.", Toast.LENGTH_LONG).show()
             return
         }
 

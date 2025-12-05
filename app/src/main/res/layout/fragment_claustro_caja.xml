@@ -26,7 +26,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="@android:color/transparent"
-        android:contentDescription="@string/excavar_tierra"
+        android:contentDescription="Excavar tierra"
         app:layout_constraintBottom_toBottomOf="@id/guideline_tierra_bottom"
         app:layout_constraintEnd_toEndOf="@id/guideline_tierra_right"
         app:layout_constraintStart_toStartOf="@id/guideline_tierra_left"
@@ -71,7 +71,7 @@
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
-        android:contentDescription="@string/volver_claustro"
+        android:contentDescription="Volver al claustro"
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
@@ -129,7 +129,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp" 
                 android:layout_marginBottom="12dp"
-                android:text="@string/problema_economia"
+                android:text="Problema de Economía"
                 android:textAlignment="center"
                 android:textColor="#5D4037"
                 android:textSize="20sp"
@@ -151,7 +151,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif"
                     android:lineSpacingExtra="4dp"
-                    android:text="@string/cargando_enunciado"
+                    android:text="Cargando enunciado..."
                     android:textColor="#3E2723"
                     android:textSize="14sp" />
             </ScrollView>
@@ -229,7 +229,7 @@
         android:elevation="21dp"
         app:layout_constraintStart_toStartOf="@id/imagen_adjunta_problema_claustro"
         app:layout_constraintTop_toTopOf="@id/imagen_adjunta_problema_claustro"
-        android:contentDescription="@string/cerrar_imagen"
+        android:contentDescription="Cerrar imagen"
         tools:visibility="gone" />
 
     <!-- BOTÓN DE PISTA (FUERA DEL CARD) -->
@@ -239,7 +239,7 @@
         android:layout_height="48dp"
         android:layout_margin="16dp"
         android:background="@drawable/bg_boton_pista"
-        android:contentDescription="@string/mostrar_pista_puzle"
+        android:contentDescription="Mostrar pista del puzle"
         android:elevation="13dp" 
         android:padding="10dp"
         android:scaleType="fitCenter"
@@ -260,7 +260,7 @@
         android:elevation="13dp"
         android:src="@drawable/ic_menu_gallery"
         android:scaleType="fitCenter"
-        android:contentDescription="@string/mostrar_imagen_adjunta"
+        android:contentDescription="Mostrar imagen adjunta"
         app:tint="@android:color/black"
         app:layout_constraintTop_toBottomOf="@id/btn_hint_puzzle_claustro"
         app:layout_constraintEnd_toEndOf="parent"

@@ -128,12 +128,12 @@ class CofrePuzzleViewModel(
         if (input.trim() == correctCode) {
             gameViewModel.setSotanoPuzzleSolved(true)
             _soundEvent.value = R.raw.abrir_monasterio
-            _messageEvent.value = R.string.msg_code_correct_chest.toString()
+            _messageEvent.value = "¡Código correcto! El cofre se ha abierto."
             checkInitialState()
         } else {
             gameViewModel.applyPenaltyWrongAnswer()
             _soundEvent.value = R.raw.puerta_cerrada
-            _messageEvent.value = R.string.msg_code_incorrect.toString()
+            _messageEvent.value = "Código incorrecto. Revisa tus cálculos."
         }
     }
 

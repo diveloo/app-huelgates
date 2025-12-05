@@ -6,7 +6,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import uva.smov.huelgates.R
 import uva.smov.huelgates.data.Template
 import uva.smov.huelgates.databinding.ItemSesionBinding
 
@@ -25,20 +24,16 @@ class SesionesAdapter(
             binding.textDuracion.text = "${template.tiempoLimiteMin} MIN"
 
             if (template.activa) {
-                // Estado ACTIVADO
-                binding.btnActivar.text = R.string.desactivar.toString()
-                binding.btnActivar.setBackgroundColor(Color.parseColor("#D32F2F")) // Rojo oscuro para acción de detener/desactivar
-                
-                binding.textEstadoSesion.text = R.string.estado_activa.toString()
-                binding.textEstadoSesion.setTextColor(Color.parseColor("#388E3C")) // Verde
+                binding.btnActivar.text = "Desactivar"
+                binding.btnActivar.setBackgroundColor(Color.parseColor("#D32F2F"))
+                binding.textEstadoSesion.text = "● ACTIVA"
+                binding.textEstadoSesion.setTextColor(Color.parseColor("#388E3C"))
                 binding.textEstadoSesion.visibility = View.VISIBLE
             } else {
-                // Estado DESACTIVADO
-                binding.btnActivar.text = R.string.activar.toString()
-                binding.btnActivar.setBackgroundColor(Color.parseColor("#C1A467")) // Dorado original para acción normal
-                
-                binding.textEstadoSesion.text = R.string.estado_inactiva.toString()
-                binding.textEstadoSesion.setTextColor(Color.parseColor("#757575")) // Gris
+                binding.btnActivar.text = "Activar"
+                binding.btnActivar.setBackgroundColor(Color.parseColor("#C1A467"))
+                binding.textEstadoSesion.text = "● INACTIVA"
+                binding.textEstadoSesion.setTextColor(Color.parseColor("#757575"))
                 binding.textEstadoSesion.visibility = View.VISIBLE
             }
 
@@ -47,12 +42,10 @@ class SesionesAdapter(
 
             binding.btnDeleteSesion.setOnClickListener {
                 AlertDialog.Builder(itemView.context)
-                    .setTitle(R.string.eliminar_sesion_titulo.toString())
-                    .setMessage(R.string.msg_delete_session.toString())
-                    .setPositiveButton(R.string.eliminar.toString()) { _, _ ->
-                        onDeleteClick(template)
-                    }
-                    .setNegativeButton(R.string.cancelar.toString(), null)
+                    .setTitle("Eliminar Sesión")
+                    .setMessage("¿Estás seguro de que quieres eliminar esta sesión y todos sus problemas?")
+                    .setPositiveButton("Eliminar") { _, _ -> onDeleteClick(template) }
+                    .setNegativeButton("Cancelar", null)
                     .show()
             }
 

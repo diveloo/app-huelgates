@@ -61,7 +61,7 @@ class ArmarioDerAbiertoViewModel(
 
         // 3. Feedback
         _soundEvent.value = R.raw.item_pickup
-        _messageEvent.value = R.string.msg_got_red_gem.toString()
+        _messageEvent.value = "¡Has conseguido la GEMA ROJA de la corona!"
     }
 
     fun onBackClicked() {

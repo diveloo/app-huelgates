@@ -66,13 +66,13 @@ class ArmarioDerechoViewModel(
 
             // Feedback
             _soundEvent.value = R.raw.cadenas // Sonido de romper cadenas
-            _messageEvent.value = R.string.msg_chains_broken.toString()
+            _messageEvent.value = "Has roto las cadenas con los alicates."
             gameViewModel.removeItem("ALICATES")
 
         } else {
             // B) NO TENEMOS ALICATES -> Error
             _soundEvent.value = R.raw.puerta_cerrada // O sonido metálico si tienes
-            _messageEvent.value = R.string.msg_chains_locked.toString()
+            _messageEvent.value = "Está cerrado con cadenas. Necesito algo para cortarlas."
         }
     }
 

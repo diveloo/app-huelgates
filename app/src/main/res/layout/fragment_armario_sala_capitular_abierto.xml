@@ -13,7 +13,7 @@
         android:layout_height="match_parent"
         android:src="@drawable/sala_capitular_armario_abierto"
         android:scaleType="centerCrop"
-        android:contentDescription="@string/vista_armario_abierto" />
+        android:contentDescription="Vista del armario abierto en la sala capitular" />
 
     <View
         android:id="@+id/clickable_gema"
@@ -22,7 +22,7 @@
         android:layout_gravity="bottom|center"
         android:layout_marginBottom="120dp"
         android:background="@android:color/transparent"
-        android:contentDescription="@string/coger_gema" />
+        android:contentDescription="Coger la gema" />
 
 
     <!-- Botón de volver (fijo) -->
@@ -34,7 +34,7 @@
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
-        android:contentDescription="@string/cerrar_armario"
+        android:contentDescription="Cerrar armario"
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
