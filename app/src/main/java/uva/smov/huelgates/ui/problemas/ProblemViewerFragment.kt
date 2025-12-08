@@ -84,7 +84,7 @@ class ProblemViewerFragment : Fragment() {
 
     private fun deleteProblem(problem: Problem) {
         val imageUrl = problem.urlImagenAdjunta
-        if (imageUrl.isNotEmpty()) {
+        if (!imageUrl.isNullOrEmpty()) {
             firestoreRepository.deleteImage(imageUrl) { success, error ->
                 if (!success) {
                     Log.w("ProblemViewerFragment", "No se pudo eliminar la imagen: ${error?.message}")
@@ -101,8 +101,8 @@ class ProblemViewerFragment : Fragment() {
 
     private fun deleteProblemFromFirestore(problem: Problem) {
         templateId?.let { tid ->
-            problem.documentId?.let { pid ->
-                firestoreRepository.deleteProblem(tid, pid) { success, error ->
+            if (problem.documentId.isNotEmpty()) {
+                firestoreRepository.deleteProblem(tid, problem.documentId) { success, error ->
                     if (success) {
                         Toast.makeText(context, "Problema eliminado", Toast.LENGTH_SHORT).show()
                         // No es necesario el navigateUp si la lista se actualiza sola

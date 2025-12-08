@@ -34,7 +34,7 @@ class EditProblemFragment : Fragment() {
 
     private lateinit var firestoreRepository: FirestoreRepository
     private var templateId: String? = null
-    private var problemId: String? = null
+    private var problemID: String? = null
     private var currentProblem: Problem? = null
 
     private var selectedImageUri: Uri? = null
@@ -67,10 +67,10 @@ class EditProblemFragment : Fragment() {
 
         arguments?.let {
             templateId = it.getString("templateId")
-            problemId = it.getString("problemId")
+            problemID = it.getString("problemId")
         }
 
-        if (templateId == null || problemId == null) {
+        if (templateId == null || problemID == null) {
             Toast.makeText(context, "Error: No se pudo cargar el problema.", Toast.LENGTH_LONG).show()
             findNavController().navigateUp()
             return
@@ -100,16 +100,16 @@ class EditProblemFragment : Fragment() {
     }
 
     private fun loadProblemData() {
-        firestoreRepository.getProblemById(templateId!!, problemId!!, {
+        firestoreRepository.getProblemById(templateId!!, problemID!!, {
             problem ->
             if (problem != null) {
                 currentProblem = problem
-                binding.editTextProblemIdEdit.setText(problem.problemId)
+                binding.editTextProblemIdEdit.setText(problem.problemID)
                 binding.editTextEnunciadoEdit.setText(problem.enunciado)
                 binding.editTextSolucionEdit.setText(problem.solucion?.toString() ?: "")
                 binding.editTextPistaEdit.setText(problem.pista ?: "")
 
-                if (problem.urlImagenAdjunta.isNotEmpty()) {
+                if (!problem.urlImagenAdjunta.isNullOrEmpty()) {
                     binding.imagePreviewEdit.visibility = View.VISIBLE
                     Glide.with(this@EditProblemFragment)
                         .load(problem.urlImagenAdjunta)
@@ -159,12 +159,12 @@ class EditProblemFragment : Fragment() {
     }
 
     private fun saveProblemChanges() {
-        val nuevoProblemId = binding.editTextProblemIdEdit.text.toString().trim()
+        val nuevoProblemID = binding.editTextProblemIdEdit.text.toString().trim()
         val nuevoEnunciado = binding.editTextEnunciadoEdit.text.toString().trim()
         val nuevaSolucion = binding.editTextSolucionEdit.text.toString().trim()
         val nuevaPista = binding.editTextPistaEdit.text.toString().trim()
 
-        if (nuevoProblemId.isEmpty() || nuevoEnunciado.isEmpty() || nuevaSolucion.isEmpty()) {
+        if (nuevoProblemID.isEmpty() || nuevoEnunciado.isEmpty() || nuevaSolucion.isEmpty()) {
             Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
             return
         }
@@ -195,24 +195,17 @@ class EditProblemFragment : Fragment() {
         }
 
         binding.progressBarEdit.isVisible = true
-        val problemUpdates = mutableMapOf<String, Any?>(
-            "problemId" to nuevoProblemId,
-            "enunciado" to nuevoEnunciado,
-            "solucion" to nuevaSolucion,
-            "pista" to nuevaPista,
-            "opciones" to nuevasOpciones
-        )
 
         if (selectedImageUri != null) {
-            uploadImageAndUpdateProblem(nuevoProblemId, nuevoEnunciado, nuevaSolucion, nuevasOpciones)
+            uploadImageAndUpdateProblem(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevasOpciones)
         } else {
-            val updates = createProblemUpdateMap(nuevoProblemId, nuevoEnunciado, nuevaSolucion, nuevasOpciones, currentProblem?.urlImagenAdjunta ?: "")
+            val updates = createProblemUpdateMap(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevasOpciones, currentProblem?.urlImagenAdjunta)
             updateProblemInFirestore(updates)
         }
     }
 
-    private fun uploadImageAndUpdateProblem(problemId: String, enunciado: String, solucion: String, opciones: List<String>?) {
-        val imageRef = storage.reference.child("templates/$templateId/$problemId-${UUID.randomUUID()}.jpg")
+    private fun uploadImageAndUpdateProblem(problemID: String, enunciado: String, solucion: String, opciones: List<String>?) {
+        val imageRef = storage.reference.child("templates/$templateId/$problemID-${UUID.randomUUID()}.jpg")
         selectedImageUri?.let { uri ->
             val compressedImageBytes = getCompressedImageBytes(uri)
 
@@ -224,7 +217,7 @@ class EditProblemFragment : Fragment() {
                         if (!oldImageUrl.isNullOrEmpty()) {
                             deleteImageFromStorage(oldImageUrl)
                         }
-                        val updates = createProblemUpdateMap(problemId, enunciado, solucion, opciones, newImageUrl)
+                        val updates = createProblemUpdateMap(problemID, enunciado, solucion, opciones, newImageUrl)
                         updateProblemInFirestore(updates)
                     }.addOnFailureListener {
                         binding.progressBarEdit.isVisible = false
@@ -289,9 +282,9 @@ class EditProblemFragment : Fragment() {
         }
     }
 
-    private fun createProblemUpdateMap(problemId: String, enunciado: String, solucion: String, opciones: List<String>?, imageUrl: String): Map<String, Any?> {
+    private fun createProblemUpdateMap(problemID: String, enunciado: String, solucion: String, opciones: List<String>?, imageUrl: String?): Map<String, Any?> {
         return mutableMapOf(
-            "problemId" to problemId,
+            "problemID" to problemID,
             "enunciado" to enunciado,
             "solucion" to solucion,
             "opciones" to opciones,
@@ -300,7 +293,7 @@ class EditProblemFragment : Fragment() {
     }
 
     private fun updateProblemInFirestore(problemUpdates: Map<String, Any?>) {
-        firestoreRepository.updateProblem(templateId!!, this.problemId!!, problemUpdates) { success, error ->
+        firestoreRepository.updateProblem(templateId!!, this.problemID!!, problemUpdates) { success, error ->
             binding.progressBarEdit.isVisible = false
             if (success) {
                 Toast.makeText(context, "Problema actualizado", Toast.LENGTH_SHORT).show()

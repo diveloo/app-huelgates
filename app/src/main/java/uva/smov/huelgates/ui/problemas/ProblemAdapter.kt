@@ -20,12 +20,12 @@ class ProblemAdapter(
 
     inner class ProblemViewHolder(private val binding: ItemProblemBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(problem: Problem) {
-            binding.textProblemId.text = "ID: ${problem.problemId}"
+            binding.textProblemId.text = "ID: ${problem.problemID}"
             binding.textProblemDescription.text = problem.enunciado
             binding.textProblemSolution.text = "Solución: ${problem.solucion.toString()}"
 
             // Cargar imagen si existe
-            if (problem.urlImagenAdjunta.isNotEmpty()) {
+            if (!problem.urlImagenAdjunta.isNullOrEmpty()) {
                 binding.imageProblem.visibility = View.VISIBLE
                 Glide.with(itemView.context)
                     .load(problem.urlImagenAdjunta)
