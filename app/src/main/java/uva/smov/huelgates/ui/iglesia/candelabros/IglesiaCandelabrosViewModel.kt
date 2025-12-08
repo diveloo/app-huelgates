@@ -189,12 +189,13 @@ class CandelabrosViewModel(
             
             _progressText.value = getApplication<Application>().getString(R.string.pregunta_formato, correctAnswersCount + 1, TOTAL_QUESTIONS_TO_WIN)
             
-            val rawText = q.enunciado
+            // CORREGIDO: Usar 'text' en lugar de 'enunciado' (la propiedad de nuestra clase Question)
+            val rawText = q.text
             val formattedText = rawText.replace("\\n", "\n")
             _questionText.value = if (formattedText.isBlank()) getApplication<Application>().getString(R.string.ellipsis) else formattedText
 
-            // Cargar opciones del array, o usar defecto (Manejo seguro de nulos)
-            val opts = q.opciones
+            // CORREGIDO: Usar 'options' en lugar de 'opciones'
+            val opts = q.options
             if (!opts.isNullOrEmpty() && opts.size >= 2) {
                 _answerOptions.value = opts
             } else {
@@ -219,8 +220,8 @@ class CandelabrosViewModel(
             isCorrect = (selectedIndex == solutionIndex)
         } else {
             // 2. Comprobación por TEXTO (Fallback)
-            // Obtenemos el texto de la opción pulsada de forma segura
-            val opts = currentQ.opciones
+            // CORREGIDO: Usar 'options'
+            val opts = currentQ.options
             
             val selectedText = if (!opts.isNullOrEmpty() && selectedIndex < opts.size) {
                 opts[selectedIndex]
@@ -229,13 +230,13 @@ class CandelabrosViewModel(
                 if (selectedIndex == OPTION_INDEX_0) getApplication<Application>().getString(R.string.option_f) else getApplication<Application>().getString(R.string.option_v)
             }
 
-            // Comparamos el texto seleccionado con la solución almacenada
-            isCorrect = currentQ.solucion.toString().trim().equals(selectedText, ignoreCase = true)
+            // CORREGIDO: Usar 'solution' (no 'solucion')
+            isCorrect = currentQ.solution.trim().equals(selectedText, ignoreCase = true)
             
-            // 3. Fallback Legacy: Si falló arriba y no había opciones, probamos F/V explícitamente
+            // 3. Fallback Legacy
             if (!isCorrect && opts.isNullOrEmpty()) {
                 val legacyCode = if (selectedIndex == OPTION_INDEX_0) getApplication<Application>().getString(R.string.option_f) else getApplication<Application>().getString(R.string.option_v)
-                isCorrect = currentQ.solucion.toString().trim().equals(legacyCode, ignoreCase = true)
+                isCorrect = currentQ.solution.trim().equals(legacyCode, ignoreCase = true)
             }
         }
 

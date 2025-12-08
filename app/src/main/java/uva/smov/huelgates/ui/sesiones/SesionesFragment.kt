@@ -91,6 +91,17 @@ class SesionesFragment : Fragment() {
                         Toast.makeText(context, "Error al eliminar la sesión: ${error?.message}", Toast.LENGTH_LONG).show()
                     }
                 }
+            },
+            onRankingClick = { templateId ->
+                // Navegar a la pantalla de ranking global (historial) para esta sesión
+                val bundle = Bundle().apply {
+                    putString("templateId", templateId)
+                }
+                // Asegúrate de que esta acción existe en tu nav_graph
+                // Si no tienes una pantalla específica para "Historial de Ranking", podrías reusar StatsFragment
+                // o crear un nuevo RankingHistorialFragment.
+                // Por ahora asumiremos que vas a stats
+                findNavController().navigate(R.id.action_sesiones_to_stats, bundle)
             }
         )
 
