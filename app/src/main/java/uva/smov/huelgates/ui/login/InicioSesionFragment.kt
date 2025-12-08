@@ -60,7 +60,7 @@ class InicioSesionFragment : Fragment() {
         val contrasena = binding.edittextPassword.text.toString().trim()
 
         if (usuarioUnico.isEmpty() || contrasena.isEmpty()) {
-            Toast.makeText(requireContext(), R.string.completa_campos, Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -72,12 +72,12 @@ class InicioSesionFragment : Fragment() {
                 if (!isAdded) return@addOnCompleteListener
 
                 if (task.isSuccessful) {
-                    Toast.makeText(requireContext(), R.string.inicio_sesion_exitoso, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "Inicio de sesión exitoso.", Toast.LENGTH_SHORT).show()
                     // Navegar a la pantalla de Sesiones
                     findNavController().navigate(R.id.action_login_to_sesiones)
                 } else {
                     Log.e("InicioSesion", "Error en el inicio de sesión", task.exception)
-                    Toast.makeText(requireContext(), getString(R.string.fallo_inicio_sesion, task.exception?.message), Toast.LENGTH_LONG).show()
+                    Toast.makeText(requireContext(), "Fallo en el inicio de sesión: ${task.exception?.message}", Toast.LENGTH_LONG).show()
                 }
             }
     }

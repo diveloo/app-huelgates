@@ -29,7 +29,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="serif"
-        android:text="@string/utiles"
+        android:text="Útiles"
         android:textColor="#5D4037"
         android:textSize="20sp"
         android:textStyle="bold"
@@ -70,7 +70,7 @@
         android:layout_width="60dp"
         android:layout_height="60dp"
         android:background="@drawable/inventory_slot_background"
-        android:contentDescription="@string/llave"
+        android:contentDescription="Llave"
         android:padding="10dp"
         android:src="@drawable/llave" />
 
@@ -109,7 +109,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:fontFamily="serif"
-        android:text="@string/gemas_corona"
+        android:text="Gemas de la corona"
         android:textColor="#5D4037"
         android:textSize="20sp"
         android:textStyle="bold"

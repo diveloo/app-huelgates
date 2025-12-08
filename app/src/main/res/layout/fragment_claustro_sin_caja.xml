@@ -12,7 +12,7 @@
         android:id="@+id/sin_caja_background"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:contentDescription="@string/vista_tierra_claustro"
+        android:contentDescription="Vista de una zona de tierra en el claustro"
         android:scaleType="centerCrop"
         android:src="@drawable/claustro_sin_cofre_der" />
 
@@ -25,7 +25,7 @@
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
-        android:contentDescription="@string/volver_claustro"
+        android:contentDescription="Volver al claustro"
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"

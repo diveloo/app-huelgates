@@ -70,7 +70,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="@font/cinzel_regular"
-        android:text="@string/no_hay_equipos"
+        android:text="Aún no hay equipos en esta sesión."
         android:textColor="#5D4037"
         android:textSize="18sp"
         android:visibility="gone"

@@ -10,8 +10,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import uva.smov.huelgates.R
-import uva.smov.huelgates.databinding.FragmentStatsBinding // Asegúrate de tener ViewBinding
+import uva.smov.huelgates.databinding.FragmentStatsBinding
 import uva.smov.huelgates.ui.GameViewModel
 
 class StatsFragment : Fragment() {
@@ -58,7 +57,7 @@ class StatsFragment : Fragment() {
         if (!idToLoad.isNullOrBlank()) {
             viewModel.loadLeaderboard(idToLoad)
         } else {
-            Toast.makeText(context, R.string.error_no_session_id.toString(), Toast.LENGTH_LONG).show()
+            Toast.makeText(context, "No se encontró ID de la sesión", Toast.LENGTH_LONG).show()
         }
     }
 

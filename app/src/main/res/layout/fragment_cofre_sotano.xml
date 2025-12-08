@@ -12,7 +12,7 @@
         android:id="@+id/cofre_background"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:contentDescription="@string/vista_cofre_sotano"
+        android:contentDescription="Vista cercana del cofre del sótano"
         android:scaleType="centerCrop"
         android:src="@drawable/cofre" />
 
@@ -25,7 +25,7 @@
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
         android:background="@android:color/transparent"
-        android:contentDescription="@string/volver_sotano"
+        android:contentDescription="Volver al sótano"
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"

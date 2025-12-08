@@ -1,17 +1,14 @@
 package uva.smov.huelgates.ui.settings
 
-import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentSettingsBinding
-import java.util.Locale
 
 class SettingsFragment : Fragment() {
 
@@ -81,48 +78,6 @@ class SettingsFragment : Fragment() {
         )
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.languageSpinner.adapter = adapter
-
-        // Seleccionar el idioma actual
-        val currentLang = Locale.getDefault().language
-        val index = when (currentLang) {
-            "en" -> 1
-            "fr" -> 2
-            else -> 0 // "es" por defecto
-        }
-        binding.languageSpinner.setSelection(index)
-
-        binding.languageSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                val selectedLang = when (position) {
-                    1 -> "en"
-                    2 -> "fr"
-                    else -> "es"
-                }
-
-                // Solo cambiamos si el idioma seleccionado es diferente al actual
-                if (selectedLang != Locale.getDefault().language) {
-                    setLocale(selectedLang)
-                }
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>?) {}
-        }
-    }
-
-    private fun setLocale(language: String) {
-        val locale = Locale(language)
-        Locale.setDefault(locale)
-        
-        val config = Configuration(resources.configuration)
-        config.setLocale(locale)
-        
-        // Actualizamos la configuración del contexto de la aplicación para que afecte a toda la app
-        requireContext().createConfigurationContext(config)
-        resources.updateConfiguration(config, resources.displayMetrics)
-        requireContext().applicationContext.resources.updateConfiguration(config, resources.displayMetrics)
-        
-        // Recrear la actividad para aplicar los cambios
-        requireActivity().recreate()
     }
 
     override fun onDestroyView() {

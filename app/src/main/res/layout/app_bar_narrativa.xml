@@ -39,7 +39,7 @@
                     android:layout_marginStart="16dp"
                     android:src="@drawable/ic_menu"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/navigation_drawer_open"
+                    android:contentDescription="Abrir menú de navegación"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent" />
