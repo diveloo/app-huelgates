@@ -9,7 +9,6 @@ import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.data.ProblemOrder
 import uva.smov.huelgates.ui.GameViewModel
-import kotlin.math.abs
 
 class CofrePuzzleViewModel(
     private val gameViewModel: GameViewModel
@@ -27,8 +26,9 @@ class CofrePuzzleViewModel(
     private val _isGemVisible = MutableLiveData<Boolean>(false)
     val isGemVisible: LiveData<Boolean> = _isGemVisible
 
-    private val _messageEvent = MutableLiveData<String?>()
-    val messageEvent: LiveData<String?> = _messageEvent
+    // Changed to Any? so it can hold String or Int (Resource ID)
+    private val _messageEvent = MutableLiveData<Any?>()
+    val messageEvent: LiveData<Any?> = _messageEvent
 
     private val _soundEvent = MutableLiveData<Int?>()
     val soundEvent: LiveData<Int?> = _soundEvent
@@ -114,7 +114,7 @@ class CofrePuzzleViewModel(
                     _isHintAvailable.value = false
                 }
             },
-            onFailure = { // <-- CORREGIDO
+            onFailure = {
                 _isLoading.value = false
                 _problemEnunciado.value = "Error de conexión. Código manual requerido."
                 correctCode = "70000"
@@ -128,12 +128,12 @@ class CofrePuzzleViewModel(
         if (input.trim() == correctCode) {
             gameViewModel.setSotanoPuzzleSolved(true)
             _soundEvent.value = R.raw.abrir_monasterio
-            _messageEvent.value = "¡Código correcto! El cofre se ha abierto."
+            _messageEvent.value = R.string.msg_code_correct_chest
             checkInitialState()
         } else {
             gameViewModel.applyPenaltyWrongAnswer()
             _soundEvent.value = R.raw.puerta_cerrada
-            _messageEvent.value = "Código incorrecto. Revisa tus cálculos."
+            _messageEvent.value = R.string.msg_code_incorrect
         }
     }
 
@@ -156,7 +156,7 @@ class CofrePuzzleViewModel(
     fun onGemClicked() {
         gameViewModel.addItem("GEMA_VERDE")
         _soundEvent.value = R.raw.item_pickup
-        _messageEvent.value = "Has conseguido la Gema Verde"
+        _messageEvent.value = R.string.msg_got_green_gem // Use Resource ID
         checkInitialState()
     }
 
