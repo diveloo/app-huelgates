@@ -42,8 +42,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/tvScore"
             app:layout_constraintStart_toEndOf="@+id/tvPosition"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="@string/equipo_valientes" />
+            app:layout_constraintTop_toTopOf="parent">
 
             <!-- 2. Nombre del Equipo -->
             <TextView
@@ -55,7 +54,7 @@
                 android:maxLines="1"
                 android:textColor="@color/ranking_team_name"
                 android:textSize="18sp"
-                tools:text="Equipo Valientes" />
+                tools:text="@string/nombre_equipo" />
 
             <!-- 3. Nombres de Integrantes -->
             <TextView
@@ -68,7 +67,7 @@
                 android:maxLines="4"
                 android:textColor="@color/dark3"
                 android:textSize="14sp"
-                tools:text="Ana, Juan, María, Pedro" />
+                tools:text="@string/integrantes_equipo" />
         </LinearLayout>
 
         <!-- 4. Puntuación del Equipo -->
@@ -86,7 +85,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/btn_delete_game"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="@string/setentaydos" />
+            tools:text="72\nptos" />
 
         <!-- 5. Botón de Eliminar (oculto por defecto) -->
         <ImageButton
@@ -94,7 +93,7 @@
             android:layout_width="35dp"
             android:layout_height="35dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Eliminar equipo"
+            android:contentDescription="@string/eliminar_jugador"
             android:padding="4dp"
             android:scaleType="fitCenter"
             android:src="@drawable/papelera"

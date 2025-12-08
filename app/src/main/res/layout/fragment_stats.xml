@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"    xmlns:app="http://schemas.android.com/apk/res-auto"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F0E5"
+    android:background="@color/background_cream"
     tools:context=".ui.stats.StatsFragment">
 
     <!-- 1. NUEVO: Botón Atrás (Igual que en Sesiones) -->
     <ImageButton
         android:id="@+id/btn_back_stats"
-        android:layout_width="50dp"        android:layout_height="50dp"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:src="@drawable/ic_arrow_back"
-        app:tint="#C1A467"
+        android:contentDescription="@string/volver"
         android:scaleType="fitCenter"
-        android:contentDescription="Volver"
-
+        android:src="@drawable/ic_arrow_back"
         android:visibility="gone"
-
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="#C1A467" />
 
     <!-- 2. Imagen del trofeo (Ajustamos top para que no choque) -->
     <ImageView
@@ -29,7 +29,7 @@
         android:layout_width="150dp"
         android:layout_height="150dp"
         android:layout_marginTop="24dp"
-        android:contentDescription="Trofeo de clasificación"
+        android:contentDescription="@string/ranking_global"
         android:src="@drawable/trofeo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

@@ -73,7 +73,7 @@ class ProblemListFragment : Fragment() {
     private fun setupObservers() {
         viewModel.sessionDeactivated.observe(viewLifecycleOwner) { wasDeactivated ->
             if (wasDeactivated) {
-                Toast.makeText(context, "Sesión desactivada. Recuerda volver a activarla si quieres que esté disponible.", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, R.string.sesion_desactivada, Toast.LENGTH_LONG).show()
             }
         }
     }

@@ -438,4 +438,6 @@
     <string name="nav_item_inventory">Inventory</string>
     <string name="nav_item_map">Map</string>
     <string name="nav_item_stats">Statistics</string>
+
+    <string name="sesion_desactivada">Session disabled. Remember to re-enable it if you want it to be available.</string>
 </resources>

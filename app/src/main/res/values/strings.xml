@@ -437,4 +437,6 @@
     <string name="nav_item_map">Mapa</string>
     <string name="nav_item_stats">Estadísticas</string>
 
+    <string name="sesion_desactivada">Sesión desactivada. Recuerda volver a activarla si quieres que esté disponible.</string>
+
 </resources>

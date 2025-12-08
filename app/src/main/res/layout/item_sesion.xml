@@ -42,7 +42,6 @@
             app:layout_constraintEnd_toStartOf="@+id/btn_delete_sesion"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/btn_delete_sesion"
             tools:text="@string/sesion_prueba_larga" />
 
         <TextView
@@ -82,21 +81,6 @@
             app:layout_constraintTop_toBottomOf="@+id/text_label_codigo"
             tools:text="50 MIN" />
 
-        <!-- Indicador de Estado (Nuevo) -->
-        <TextView
-            android:id="@+id/text_estado_sesion"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="12dp"
-            android:fontFamily="@font/crimson_text_bold"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@+id/btn_activar"
-            app:layout_constraintTop_toTopOf="@+id/btn_activar"
-            app:layout_constraintEnd_toStartOf="@+id/btn_activar"
-            tools:text="@string/estado_inactiva"
-            tools:textColor="#757575" />
-
         <!-- Botón Activar/Desactivar -->
         <Button
             android:id="@+id/btn_activar"
@@ -115,13 +99,12 @@
             app:layout_constraintEnd_toEndOf="parent" />
 
         <!-- 3. BOTÓN TROFEO / CLASIFICACIÓN (EN MEDIO VERTICALMENTE) -->
-        <!-- Se ancla 'top' a la papelera y 'bottom' al botón de activar para quedar centrado entre ellos -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_ranking_sesion"
             android:layout_width="50dp"
             android:layout_height="35dp"
             android:backgroundTint="#C1A467"
-            android:contentDescription="Ver Clasificación"
+            android:contentDescription="@string/ranking_global"
             android:padding="0dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
@@ -137,7 +120,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/btn_delete_sesion" />
 
-        <!-- Indicador de Estado (A la izquierda del botón activar) -->
+        <!-- Indicador de Estado -->
         <TextView
             android:id="@+id/text_estado_sesion"
             android:layout_width="wrap_content"
@@ -149,7 +132,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/btn_activar"
             app:layout_constraintEnd_toStartOf="@+id/btn_activar"
             app:layout_constraintTop_toTopOf="@+id/btn_activar"
-            tools:text="● INACTIVA"
+            tools:text="@string/estado_inactiva"
             tools:textColor="#757575" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
