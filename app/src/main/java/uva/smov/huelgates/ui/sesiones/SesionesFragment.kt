@@ -42,8 +42,9 @@ class SesionesFragment : Fragment() {
 
         val userId = Firebase.auth.currentUser?.uid
         if (userId != null) {
-            templatesListener = firestoreRepository.getTemplatesForUser(userId, { templates ->
-                if (!isAdded) return@getTemplatesForUser
+            templatesListener = firestoreRepository.getTemplatesForUser(userId, {
+                templates ->
+                if (!isAdded) return@getTemplatesForUser // Evita el crash
                 if (templates.isEmpty()) {
                     binding.recyclerSesiones.visibility = View.GONE
                     binding.textNoSesiones.visibility = View.VISIBLE
@@ -52,15 +53,21 @@ class SesionesFragment : Fragment() {
                     binding.textNoSesiones.visibility = View.GONE
                     sesionesAdapter.updateTemplates(templates)
                 }
-            }, { error ->
+            }, {
+                error ->
                 Log.e("SesionesFragment", "Error al cargar las sesiones", error)
             })
         } else {
             Log.e("SesionesFragment", "No se pudo obtener el ID del usuario actual.")
         }
 
-        binding.btnBackSesiones.setOnClickListener { findNavController().navigateUp() }
-        binding.btnNuevaSesion.setOnClickListener { findNavController().navigate(R.id.action_sesiones_to_create_sesion) }
+        binding.btnBackSesiones.setOnClickListener {
+            findNavController().navigateUp()
+        }
+
+        binding.btnNuevaSesion.setOnClickListener {
+            findNavController().navigate(R.id.action_sesiones_to_create_sesion)
+        }
     }
 
     private fun setupRecyclerView() {
@@ -73,20 +80,27 @@ class SesionesFragment : Fragment() {
                 }
                 findNavController().navigate(R.id.action_sesiones_to_problem_list, bundle)
             },
-            onActivateClick = { template -> handleActivationToggle(template) },
+            onActivateClick = { template ->
+                handleActivationToggle(template)
+            },
             onDeleteClick = { template ->
                 firestoreRepository.deleteTemplate(template.templateId) { success, error ->
-                    if (success) Toast.makeText(context, "Sesión eliminada", Toast.LENGTH_SHORT).show()
-                    else Toast.makeText(context, "Error: ${error?.message}", Toast.LENGTH_LONG).show()
+                    if (success) {
+                        Toast.makeText(context, getString(R.string.session_deleted), Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(context, "Error al eliminar la sesión: ${error?.message}", Toast.LENGTH_LONG).show()
+                    }
                 }
             },
-            // Lógica de clic en el Trofeo
             onRankingClick = { templateId ->
-                // FORMA MANUAL (Funciona siempre)
+                // Navegar a la pantalla de ranking global (historial) para esta sesión
                 val bundle = Bundle().apply {
                     putString("templateId", templateId)
                 }
-                // Usamos el ID numérico de la acción definido en mobile_navigation.xml
+                // Asegúrate de que esta acción existe en tu nav_graph
+                // Si no tienes una pantalla específica para "Historial de Ranking", podrías reusar StatsFragment
+                // o crear un nuevo RankingHistorialFragment.
+                // Por ahora asumiremos que vas a stats
                 findNavController().navigate(R.id.action_sesiones_to_stats, bundle)
             }
         )
@@ -98,15 +112,18 @@ class SesionesFragment : Fragment() {
     }
 
     private fun handleActivationToggle(template: Template) {
+        // Si la sesión ya está activa, la desactivamos sin comprobaciones
         if (template.activa) {
-            firestoreRepository.toggleTemplateActivation(template, {}, { Log.e("SesionesFragment", "Error", it) })
+            firestoreRepository.toggleTemplateActivation(template, {},
+                { error -> Log.e("SesionesFragment", "Error al desactivar", error) })
             return
         }
 
+        // Si se va a activar, comprobamos que esté completa
         firestoreRepository.getAllProblemsForTemplateOnce(template.templateId, { problems ->
             if (!isAdded) return@getAllProblemsForTemplateOnce
-            val problemsByOrder = problems.groupBy { it.ordenInt }
 
+            val problemsByOrder = problems.groupBy { it.ordenInt }
             val hasMinProblemsOrder1 = (problemsByOrder[1]?.size ?: 0) >= 1
             val hasMinProblemsOrder2 = (problemsByOrder[2]?.size ?: 0) >= 1
             val hasMinProblemsOrder3 = (problemsByOrder[3]?.size ?: 0) >= 1
@@ -114,18 +131,21 @@ class SesionesFragment : Fragment() {
             val hasMinProblemsOrder5 = (problemsByOrder[5]?.size ?: 0) >= 5
 
             if (hasMinProblemsOrder1 && hasMinProblemsOrder2 && hasMinProblemsOrder3 && hasMinProblemsOrder4 && hasMinProblemsOrder5) {
-                firestoreRepository.toggleTemplateActivation(template, {}, { Log.e("SesionesFragment", "Error", it) })
+                firestoreRepository.toggleTemplateActivation(template, {}, 
+                    { error -> Log.e("SesionesFragment", "Error al activar", error) })
             } else {
-                Toast.makeText(context, "La sesión debe tener al menos:\n1 problema de orden 1, 2 y 3.\n5 problemas de orden 4 y 5.", Toast.LENGTH_LONG).show()
+                val message = getString(R.string.error_session_requirements)
+                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
             }
         }, { error ->
-            if (isAdded) Toast.makeText(context, "Error: ${error.message}", Toast.LENGTH_LONG).show()
+            if (!isAdded) return@getAllProblemsForTemplateOnce
+            Toast.makeText(context, "Error al comprobar los problemas: ${error.message}", Toast.LENGTH_LONG).show()
         })
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        templatesListener?.remove()
+        templatesListener?.remove() // Cancela la suscripción a los cambios
         _binding = null
     }
 }

@@ -21,8 +21,8 @@ class SotanoViewModel(
     private val _isCofreEnabled = MutableLiveData<Boolean>()
     val isCofreEnabled: LiveData<Boolean> = _isCofreEnabled
 
-    private val _messageEvent = MutableLiveData<String?>()
-    val messageEvent: LiveData<String?> = _messageEvent
+    private val _messageEvent = MutableLiveData<Any?>()
+    val messageEvent: LiveData<Any?> = _messageEvent
 
     private val _soundEvent = MutableLiveData<Int?>()
     val soundEvent: LiveData<Int?> = _soundEvent
@@ -33,11 +33,11 @@ class SotanoViewModel(
     private val _navigateBack = MutableLiveData<Boolean>()
     val navigateBack: LiveData<Boolean> = _navigateBack
 
-    // LiveData para el texto de la pista
-    private val _hintText = MutableLiveData<String>()
-    val hintText: LiveData<String> = _hintText
+    // LiveData para el texto de la pista (Resource ID)
+    private val _hintText = MutableLiveData<Int>()
+    val hintText: LiveData<Int> = _hintText
 
-    // LiveData para la visibilidad del botón de pista
+    // ★ NUEVO: LiveData para la visibilidad del botón de pista
     private val _isHintVisible = MutableLiveData<Boolean>()
     val isHintVisible: LiveData<Boolean> = _isHintVisible
 
@@ -45,27 +45,24 @@ class SotanoViewModel(
     private var lastMessageTime: Long = 0
     private val MESSAGE_COOLDOWN = 2000L // 2 segundos de espera
 
+    // CONSTANTES DE IDs FIJOS (Independientes del idioma)
+    private val ID_LINTERNA = "LINTERNA"
+
     // --- INICIALIZACIÓN ---
     fun checkInitialState() {
         val isLightOn = gameViewModel.isSotanoLightOn.value == true
-
-        // CORRECCIÓN: Comprobamos si la tiene o si ya la ha usado
-        val hasLinternaInventory = gameViewModel.hasItem("LINTERNA")
-        val hasLinternaConsumed = gameViewModel.hasConsumedItem("LINTERNA")
-        val isLinternaFound = hasLinternaInventory || hasLinternaConsumed
+        val hasLinterna = gameViewModel.hasItem(ID_LINTERNA)
 
         // Actualizamos la pista y su visibilidad
-        updateHint(isLinternaFound, isLightOn)
-
-        // Mostramos el botón de pista si hay luz O si hemos encontrado la linterna
-        _isHintVisible.value = (isLinternaFound || isLightOn)
+        updateHint(hasLinterna, isLightOn)
+        _isHintVisible.value = (hasLinterna || isLightOn)
 
         if (isLightOn) {
             _backgroundImage.value = R.drawable.sotano
             _isInterruptorEnabled.value = false
             _isCofreEnabled.value = true
         }
-        else if (gameViewModel.isItemEquipped("LINTERNA")) {
+        else if (gameViewModel.isItemEquipped(ID_LINTERNA)) {
             _backgroundImage.value = R.drawable.sotano_interruptor
             _isInterruptorEnabled.value = true
             _isCofreEnabled.value = false
@@ -79,18 +76,14 @@ class SotanoViewModel(
 
     fun refreshState() {
         val isLightOn = gameViewModel.isSotanoLightOn.value == true
-        val isLanternEquipped = gameViewModel.isItemEquipped("LINTERNA")
-
-        // CORRECCIÓN: Comprobamos inventario y consumidos
-        val hasLinternaInventory = gameViewModel.hasItem("LINTERNA")
-        val hasLinternaConsumed = gameViewModel.hasConsumedItem("LINTERNA")
-        val isLinternaFound = hasLinternaInventory || hasLinternaConsumed
+        val isLanternEquipped = gameViewModel.isItemEquipped(ID_LINTERNA)
+        val hasLinternaInInventory = gameViewModel.hasItem(ID_LINTERNA)
 
         // Actualizamos la pista
-        updateHint(isLinternaFound, isLightOn)
+        updateHint(hasLinternaInInventory, isLightOn)
 
-        // Lógica de visibilidad de la pista
-        _isHintVisible.value = (isLinternaFound || isLightOn)
+        // Lógica de visibilidad de la pista (si hay luz o tenemos linterna aunque no esté equipada)
+        _isHintVisible.value = (hasLinternaInInventory || isLightOn)
 
         if (isLightOn) {
             // CASO 1: Luz encendida -> Vemos
@@ -115,12 +108,11 @@ class SotanoViewModel(
     fun onHintRequested() {
         gameViewModel.applyPenaltyLocationHint()
     }
-
-    private fun updateHint(hasLinternaFound: Boolean, isLightOn: Boolean) {
+    private fun updateHint(hasLinterna: Boolean, isLightOn: Boolean) {
         _hintText.value = when {
-            isLightOn -> "¿Habrá algo en los cofres?" // Luz encendida: objetivo cofres
-            hasLinternaFound -> "Debería buscar un interruptor..." // Luz apagada pero tengo (o tuve) linterna
-            else -> "Está muy oscuro. Necesito una fuente de luz." // Luz apagada y sin linterna
+            isLightOn -> R.string.hint_sotano_light_on // Luz encendida: objetivo cofres
+            hasLinterna -> R.string.hint_sotano_flashlight // Luz apagada pero tengo linterna
+            else -> R.string.hint_sotano_dark // Luz apagada y sin linterna
         }
     }
 
@@ -128,16 +120,16 @@ class SotanoViewModel(
 
     fun onInterruptorClicked() {
         gameViewModel.setSotanoLightOn(true)
-        gameViewModel.removeItem("LINTERNA")
+        // No consumimos la linterna (herramienta)
         _soundEvent.value = R.raw.interruptor
 
         _backgroundImage.value = R.drawable.sotano
         _isInterruptorEnabled.value = false
         _isCofreEnabled.value = true
-
+        
         // Al encender la luz, aseguramos que la pista es visible y correcta
         _isHintVisible.value = true
-        _hintText.value = "¿Habrá algo en los cofres?"
+        _hintText.value = R.string.hint_sotano_light_on
     }
 
     fun onCofreClicked() {
@@ -151,23 +143,16 @@ class SotanoViewModel(
     fun onScreenClickedEnOscuridad() {
         // 1. Obtenemos estado
         val isLightOn = gameViewModel.isSotanoLightOn.value == true
+        val hasLinterna = gameViewModel.hasItem(ID_LINTERNA)
 
-        // CORRECCIÓN: Usamos la lógica compuesta
-        val hasLinternaInventory = gameViewModel.hasItem("LINTERNA")
-        val hasLinternaConsumed = gameViewModel.hasConsumedItem("LINTERNA")
-        val isLinternaFound = hasLinternaInventory || hasLinternaConsumed
-
-        // 2. Solo si está oscuro y NO hemos encontrado la linterna nunca
-        // (Si ya la tenemos pero no está equipada, no mostramos mensaje de "necesito luz",
-        //  el usuario ya sabe que la tiene que equipar o buscar interruptor por la pista).
-        if (!isLightOn && !isLinternaFound) {
+        // 2. Solo si está oscuro y no tenemos luz
+        if (!isLightOn && !hasLinterna) {
 
             // 3. Comprobamos COOLDOWN
             val currentTime = System.currentTimeMillis()
             if (currentTime - lastMessageTime > MESSAGE_COOLDOWN) {
 
-                _messageEvent.value = "Está demasiado oscuro. Necesito una fuente de luz."
-
+                _messageEvent.value = R.string.hint_sotano_dark
                 // Actualizamos el tiempo
                 lastMessageTime = currentTime
             }
