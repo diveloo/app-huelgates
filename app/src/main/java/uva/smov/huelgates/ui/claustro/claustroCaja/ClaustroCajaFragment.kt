@@ -40,65 +40,49 @@ class ClaustroCajaFragment : Fragment() {
     }
 
     private fun setupListeners() {
-        // Volver
         binding.buttonBackToClaustro.setOnClickListener { findNavController().popBackStack() }
-        // Tierra
         binding.buttonInteractuarTierra.setOnClickListener { viewModel.onInteractClicked() }
-        // Abrir Puzzle (Click en cofre)
         binding.clickAreaAbrirPuzzle.setOnClickListener {
             viewModel.onCofreCerradoClicked()
             binding.editTextCode.text?.clear()
         }
-        // Gema
         binding.buttonGemaAzul.setOnClickListener { viewModel.onGemaClicked() }
-
-        // Botón Pista
         binding.btnHintPuzzleClaustro.setOnClickListener { viewModel.onHintClicked() }
 
-        // ★ NUEVO: Listeners para la imagen superpuesta
+        // Listeners para la imagen a pantalla completa
         binding.btnShowImageClaustro.setOnClickListener { viewModel.onToggleImageClicked() }
-        binding.btnCloseImageOverlayClaustro.setOnClickListener { viewModel.onToggleImageClicked() }
+        binding.btnCloseFullscreenImageClaustro.setOnClickListener { viewModel.onToggleImageClicked() }
         
-        // NUEVO: Listener para volver del puzzle (flecha)
         binding.btnBackPuzzleClaustro.setOnClickListener { 
             viewModel.onClosePuzzleClicked()
             hideKeyboard()
         }
 
-        // --- PUZZLE (Ahora usando EditText) ---
-
-        // Botón ABRIR
         binding.btnPuzzleSubmit.setOnClickListener {
             val input = binding.editTextCode.text.toString()
             viewModel.onPuzzleSubmitClicked(input)
             hideKeyboard()
         }
-
-        // Botón CANCELAR (Eliminado del layout pero se mantiene la lógica si se necesitara)
-        // binding.btnPuzzleCancel.setOnClickListener { ... } 
     }
 
     private fun setupObservers() {
-        // 1. Fondo y Área Click Puzzle
         viewModel.backgroundImage.observe(viewLifecycleOwner) { resId ->
             binding.cajaBackground.setImageResource(resId)
-
             val isCofreCerrado = (resId == R.drawable.cerradura_claustro)
-            val isPuzzleShowing = viewModel.showPuzzle.value == true
-            binding.clickAreaAbrirPuzzle.visibility =
-                if (isCofreCerrado && !isPuzzleShowing) View.VISIBLE else View.GONE
+            if (!viewModel.showPuzzle.value!!) {
+                binding.clickAreaAbrirPuzzle.visibility = if (isCofreCerrado) View.VISIBLE else View.GONE
+            }
         }
 
         viewModel.problemEnunciado.observe(viewLifecycleOwner) { enunciado ->
             binding.puzzleText.text = enunciado
         }
 
-        // 2. Visibilidad del CardView del Puzzle
         viewModel.showPuzzle.observe(viewLifecycleOwner) { show ->
             binding.cardViewPuzzle.visibility = if (show) View.VISIBLE else View.GONE
             binding.buttonBackToClaustro.visibility = if (show) View.GONE else View.VISIBLE
             binding.btnBackPuzzleClaustro.visibility = if (show) View.VISIBLE else View.GONE
-
+            updateHelperButtonsVisibility()
             if (show) {
                 binding.clickAreaAbrirPuzzle.visibility = View.GONE
             } else {
@@ -109,32 +93,19 @@ class ClaustroCajaFragment : Fragment() {
             }
         }
 
-        viewModel.isHintAvailable.observe(viewLifecycleOwner) { isAvailable ->
-            binding.btnHintPuzzleClaustro.visibility = if (isAvailable) View.VISIBLE else View.GONE
-        }
+        viewModel.isHintAvailable.observe(viewLifecycleOwner) { updateHelperButtonsVisibility() }
 
         viewModel.problemImageUrl.observe(viewLifecycleOwner) { imageUrl ->
+            updateHelperButtonsVisibility()
             if (!imageUrl.isNullOrEmpty()) {
-                binding.btnShowImageClaustro.visibility = View.VISIBLE
                 Glide.with(this)
                     .load(imageUrl)
-                    .into(binding.imagenAdjuntaProblemaClaustro)
-            } else {
-                binding.btnShowImageClaustro.visibility = View.GONE
-                binding.imagenAdjuntaProblemaClaustro.visibility = View.GONE
+                    .into(binding.fullscreenImageClaustro)
             }
         }
 
-        // ★ NUEVO: Observer para la visibilidad de la imagen Overlay
-        viewModel.isImageVisible.observe(viewLifecycleOwner) { isVisible ->
-            val hasImage = !viewModel.problemImageUrl.value.isNullOrEmpty()
-            if (isVisible && hasImage) {
-                binding.imagenAdjuntaProblemaClaustro.visibility = View.VISIBLE
-                binding.btnCloseImageOverlayClaustro.visibility = View.VISIBLE
-            } else {
-                binding.imagenAdjuntaProblemaClaustro.visibility = View.GONE
-                binding.btnCloseImageOverlayClaustro.visibility = View.GONE
-            }
+        viewModel.isImageVisible.observe(viewLifecycleOwner) {
+            isVis -> binding.fullscreenImageContainerClaustro.visibility = if (isVis) View.VISIBLE else View.GONE
         }
 
         viewModel.hideInteractButton.observe(viewLifecycleOwner) { hide ->
@@ -159,6 +130,15 @@ class ClaustroCajaFragment : Fragment() {
                 viewModel.onMessageHandled()
             }
         }
+    }
+
+    private fun updateHelperButtonsVisibility() {
+        val puzzleVisible = viewModel.showPuzzle.value == true
+        val hintAvailable = viewModel.isHintAvailable.value == true
+        val imageAvailable = !viewModel.problemImageUrl.value.isNullOrEmpty()
+
+        binding.btnHintPuzzleClaustro.visibility = if (puzzleVisible && hintAvailable) View.VISIBLE else View.GONE
+        binding.btnShowImageClaustro.visibility = if (puzzleVisible && imageAvailable) View.VISIBLE else View.GONE
     }
 
     private fun hideKeyboard() {

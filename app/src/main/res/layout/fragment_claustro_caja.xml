@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:contentDescription="Vista del cofre"
-        android:scaleType="fitXY"
+        android:scaleType="centerCrop"
         android:src="@drawable/cofre_claustro_abierto"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -79,7 +79,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:tint="@color/light2" />
         
-    <!-- NUEVO: Botón Volver del Puzle (Flecha inferior) -->
+    <!-- Botón Volver del Puzle (Flecha inferior) -->
     <ImageButton
         android:id="@+id/btn_back_puzzle_claustro"
         android:layout_width="64dp"
@@ -99,7 +99,7 @@
         tools:visibility="visible" />
 
     <!-- ============================================================ -->
-    <!-- CONTENEDOR DEL PUZLE (MODIFICADO) -->
+    <!-- CONTENEDOR DEL PUZLE -->
     <!-- ============================================================ -->
     <androidx.cardview.widget.CardView
         android:id="@+id/card_view_puzzle"
@@ -123,7 +123,6 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-            <!-- Título -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -135,7 +134,6 @@
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <!-- CAJA DE TEXTO DESLIZABLE (ScrollView) -->
             <ScrollView
                 android:layout_width="match_parent"
                 android:layout_height="160dp" 
@@ -156,7 +154,6 @@
                     android:textSize="14sp" />
             </ScrollView>
             
-            <!-- INPUT TEXT (Teclado del móvil) -->
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
@@ -177,15 +174,12 @@
                     android:textStyle="bold" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Botones de Acción -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:gravity="center"
                 android:orientation="horizontal">
-                
-                <!-- Botón Cancelar ELIMINADO (Solo submit) -->
 
                 <Button
                     android:id="@+id/btn_puzzle_submit"
@@ -199,40 +193,8 @@
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>
-    
-    <!-- ★ IMAGEN ADJUNTA OVERLAY (Fuera del CardView) -->
-    <ImageView
-        android:id="@+id/imagen_adjunta_problema_claustro"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_margin="24dp"
-        android:scaleType="fitCenter"
-        android:visibility="gone"
-        android:background="#EE000000"
-        android:elevation="20dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:src="@drawable/ic_launcher_background"
-        tools:visibility="gone" />
 
-    <!-- ★ BOTÓN X PARA CERRAR IMAGEN (Sobre la imagen) -->
-    <ImageButton
-        android:id="@+id/btn_close_image_overlay_claustro"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="@android:color/transparent"
-        android:src="@android:drawable/ic_menu_close_clear_cancel"
-        app:tint="@android:color/white"
-        android:visibility="gone"
-        android:elevation="21dp"
-        app:layout_constraintStart_toStartOf="@id/imagen_adjunta_problema_claustro"
-        app:layout_constraintTop_toTopOf="@id/imagen_adjunta_problema_claustro"
-        android:contentDescription="Cerrar imagen"
-        tools:visibility="gone" />
-
-    <!-- BOTÓN DE PISTA (FUERA DEL CARD) -->
+    <!-- BOTÓN DE PISTA -->
     <ImageButton
         android:id="@+id/btn_hint_puzzle_claustro"
         android:layout_width="48dp"
@@ -250,7 +212,7 @@
         app:tint="@android:color/black"
         tools:visibility="visible" />
         
-    <!-- ★ NUEVO: Botón Mostrar Imagen (Debajo del de pista) -->
+    <!-- Botón Mostrar Imagen -->
     <ImageButton
         android:id="@+id/btn_show_image_claustro"
         android:layout_width="48dp"
@@ -269,6 +231,35 @@
         android:visibility="gone"
         tools:visibility="visible"/>
 
+    <!-- Contenedor para la imagen a pantalla completa -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/fullscreen_image_container_claustro"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC000000"
+        android:visibility="gone"
+        android:elevation="20dp">
+
+        <com.github.chrisbanes.photoview.PhotoView
+            android:id="@+id/fullscreen_image_claustro"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@+id/btn_close_fullscreen_image_claustro"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_margin="24dp"
+            android:background="@drawable/big_close_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- GUÍAS -->
     <androidx.constraintlayout.widget.Guideline
