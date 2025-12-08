@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
@@ -49,7 +50,6 @@ class ClaustroCajaFragment : Fragment() {
         binding.buttonGemaAzul.setOnClickListener { viewModel.onGemaClicked() }
         binding.btnHintPuzzleClaustro.setOnClickListener { viewModel.onHintClicked() }
 
-        // Listeners para la imagen a pantalla completa
         binding.btnShowImageClaustro.setOnClickListener { viewModel.onToggleImageClicked() }
         binding.btnCloseFullscreenImageClaustro.setOnClickListener { viewModel.onToggleImageClicked() }
         
@@ -69,7 +69,7 @@ class ClaustroCajaFragment : Fragment() {
         viewModel.backgroundImage.observe(viewLifecycleOwner) { resId ->
             binding.cajaBackground.setImageResource(resId)
             val isCofreCerrado = (resId == R.drawable.cerradura_claustro)
-            if (!viewModel.showPuzzle.value!!) {
+            if (viewModel.showPuzzle.value == false) {
                 binding.clickAreaAbrirPuzzle.visibility = if (isCofreCerrado) View.VISIBLE else View.GONE
             }
         }
@@ -104,8 +104,8 @@ class ClaustroCajaFragment : Fragment() {
             }
         }
 
-        viewModel.isImageVisible.observe(viewLifecycleOwner) {
-            isVis -> binding.fullscreenImageContainerClaustro.visibility = if (isVis) View.VISIBLE else View.GONE
+        viewModel.isImageVisible.observe(viewLifecycleOwner) { isVisible ->
+            binding.fullscreenImageContainerClaustro.visibility = if (isVisible) View.VISIBLE else View.GONE
         }
 
         viewModel.hideInteractButton.observe(viewLifecycleOwner) { hide ->
@@ -139,6 +139,20 @@ class ClaustroCajaFragment : Fragment() {
 
         binding.btnHintPuzzleClaustro.visibility = if (puzzleVisible && hintAvailable) View.VISIBLE else View.GONE
         binding.btnShowImageClaustro.visibility = if (puzzleVisible && imageAvailable) View.VISIBLE else View.GONE
+        
+        if (imageAvailable && puzzleVisible) {
+            val params = binding.btnShowImageClaustro.layoutParams as ConstraintLayout.LayoutParams
+            if (hintAvailable) {
+                params.topToBottom = R.id.btn_hint_puzzle_claustro
+                params.topToTop = ConstraintLayout.LayoutParams.UNSET
+                params.topMargin = (8 * resources.displayMetrics.density).toInt()
+            } else {
+                params.topToBottom = ConstraintLayout.LayoutParams.UNSET
+                params.topToTop = ConstraintLayout.LayoutParams.PARENT_ID
+                params.topMargin = (16 * resources.displayMetrics.density).toInt()
+            }
+            binding.btnShowImageClaustro.layoutParams = params
+        }
     }
 
     private fun hideKeyboard() {
