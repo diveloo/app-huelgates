@@ -186,9 +186,12 @@ class GameViewModel : ViewModel() {
         return _consumedItems.value?.contains(itemId) == true
     }
 
+    // --- CORRECCIÓN: Notificación explícita de cambios al LiveData ---
     fun addItem(itemId: String) {
         val currentItems = _inventoryItems.value.orEmpty().toMutableSet()
+        // Solo actualizamos si el ítem no estaba ya
         if (currentItems.add(itemId)) {
+            // Asignamos el NUEVO set para disparar observers
             _inventoryItems.value = currentItems
 
             if (itemId.contains("GEMA", ignoreCase = true)) {
@@ -197,24 +200,24 @@ class GameViewModel : ViewModel() {
         }
     }
 
-    // --- NUEVA FUNCIÓN: ELIMINAR ÍTEM ---
+    // --- NUEVA FUNCIÓN: ELIMINAR ÍTEM (MODIFICADA PARA NO ELIMINAR DEL INVENTARIO) ---
     fun removeItem(itemId: String) {
-        val currentItems = _inventoryItems.value.orEmpty().toMutableSet()
+        // MODIFICACIÓN SOLICITADA:
+        // El usuario quiere que los objetos NO se eliminen del inventario al usarse.
+        // Por tanto, simplemente registramos que se ha usado en 'consumedItems'
+        // pero NO lo quitamos de 'inventoryItems'.
+
+        // 1. Añadimos a la lista de "usados" para lógica de puzzles
         val currentConsumed = _consumedItems.value.orEmpty().toMutableSet()
+        currentConsumed.add(itemId)
+        _consumedItems.value = currentConsumed
 
-        // Intentamos eliminar el ítem del inventario actual
-        if (currentItems.remove(itemId)) {
-            _inventoryItems.value = currentItems
-
-            // 1. Lo añadimos a la lista de consumidos para recordarlo
-            currentConsumed.add(itemId)
-            _consumedItems.value = currentConsumed
-
-            // 2. Si estaba seleccionado, limpiamos la mano
-            if (_selectedItem.value == itemId) {
-                _selectedItem.value = null
-            }
+        // 2. Solo deseleccionamos el objeto de la mano, pero sigue disponible
+        if (_selectedItem.value == itemId) {
+            _selectedItem.value = null
         }
+
+        // NO eliminamos de _inventoryItems
     }
 
     fun hasItem(itemId: String): Boolean {

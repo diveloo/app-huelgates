@@ -52,9 +52,10 @@ class SalaCapitularFragment : Fragment() {
             viewModel.checkHints()
         }
 
-        // Se observa si hay una pista disponible para mostrar el botón (sin cambios).
-        viewModel.hintText.observe(viewLifecycleOwner) { hint ->
-            binding.btnHintSalaCapitular.isVisible = hint.isNotEmpty()
+        // Se observa si hay una pista disponible para mostrar el botón.
+        viewModel.hintText.observe(viewLifecycleOwner) { hintResId ->
+            // Mostramos el botón solo si tenemos un ID válido (!= 0)
+            binding.btnHintSalaCapitular.isVisible = (hintResId != null && hintResId != 0)
         }
 
         // Se modifica el listener del botón de pista.
@@ -98,12 +99,15 @@ class SalaCapitularFragment : Fragment() {
     }
 
     private fun showHintDialog() {
-        val currentHint = viewModel.hintText.value ?: return
+        val currentHintId = viewModel.hintText.value ?: return
+        if (currentHintId == 0) return
+        
+        val currentHintString = getString(currentHintId)
 
         AlertDialog.Builder(requireContext())
             .setTitle("Pista")
             .setIcon(R.drawable.ic_pista)
-            .setMessage(currentHint)
+            .setMessage(currentHintString)
             .setPositiveButton("Entendido") { dialog, _ ->
                 dialog.dismiss()
             }
