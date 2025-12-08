@@ -93,8 +93,6 @@
                     android:lineSpacingExtra="4dp"/>
             </ScrollView>
 
-            <!-- Imagen adjunta (Ya no va aquí dentro, ahora es un Overlay fuera del CardView) -->
-            
             <!-- ÁREA DE RESPUESTA (Fija abajo) -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -130,38 +128,6 @@
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>
-    
-    <!-- ★ IMAGEN ADJUNTA OVERLAY (Fuera del CardView) -->
-    <ImageView
-        android:id="@+id/imagen_adjunta_problema_sotano"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_margin="24dp"
-        android:scaleType="fitCenter"
-        android:visibility="gone"
-        android:background="#EE000000"
-        android:elevation="20dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:src="@drawable/ic_launcher_background"
-        tools:visibility="gone" />
-        
-    <!-- ★ BOTÓN X PARA CERRAR IMAGEN (Sobre la imagen) -->
-    <ImageButton
-        android:id="@+id/btn_close_image_overlay_sotano"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="@android:color/transparent"
-        android:src="@android:drawable/ic_menu_close_clear_cancel"
-        app:tint="@android:color/white"
-        android:visibility="gone"
-        android:elevation="21dp"
-        app:layout_constraintStart_toStartOf="@id/imagen_adjunta_problema_sotano"
-        app:layout_constraintTop_toTopOf="@id/imagen_adjunta_problema_sotano"
-        android:contentDescription="Cerrar imagen"
-        tools:visibility="gone" />
 
     <!-- 4. Botón Volver -->
     <ImageButton
@@ -197,7 +163,7 @@
         app:tint="@android:color/black"
         tools:visibility="visible" />
 
-    <!-- ★ NUEVO: Botón Mostrar Imagen (Debajo del de pista) -->
+    <!-- Botón Mostrar Imagen -->
     <ImageButton
         android:id="@+id/btn_show_image_sotano"
         android:layout_width="48dp"
@@ -215,5 +181,35 @@
         android:layout_marginTop="8dp"
         android:visibility="gone"
         tools:visibility="visible"/>
+
+    <!-- Contenedor para la imagen a pantalla completa -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/fullscreen_image_container_sotano"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC000000"
+        android:visibility="gone"
+        android:elevation="20dp">
+
+        <com.github.chrisbanes.photoview.PhotoView
+            android:id="@+id/fullscreen_image_sotano"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@+id/btn_close_fullscreen_image_sotano"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_margin="24dp"
+            android:background="@drawable/big_close_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
