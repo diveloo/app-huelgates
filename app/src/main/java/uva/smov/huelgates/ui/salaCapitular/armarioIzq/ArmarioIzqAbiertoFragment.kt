@@ -9,8 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.bumptech.glide.Glide
-import uva.smov.huelgates.databinding.FragmentArmarioIzqAbiertoBinding // Asegúrate de que este nombre coincida con tu XML
+import uva.smov.huelgates.databinding.FragmentArmarioIzqAbiertoBinding
 import uva.smov.huelgates.ui.GameViewModel
 import uva.smov.huelgates.ui.SoundManager
 
@@ -19,9 +18,12 @@ class ArmarioIzqAbiertoFragment : Fragment() {
     private var _binding: FragmentArmarioIzqAbiertoBinding? = null
     private val binding get() = _binding!!
 
-    private val gameViewModel: GameViewModel by activityViewModels()
+    // 1. GameViewModel Compartido
+    private val sharedGameViewModel: GameViewModel by activityViewModels()
+
+    // 2. ViewModel Local
     private val viewModel: ArmarioIzqViewModel by viewModels {
-        ArmarioIzqViewModelFactory(gameViewModel)
+        ArmarioIzqViewModelFactory(sharedGameViewModel)
     }
 
     override fun onCreateView(
@@ -35,132 +37,109 @@ class ArmarioIzqAbiertoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Importante: Chequear el estado inicial cada vez que entramos
+        // Inicializar estado (¿Cerrado? ¿Abierto? ¿Vacío?)
         viewModel.checkInitialState()
 
-        setupListeners()
+        setupClickListeners()
         setupObservers()
     }
 
-    private fun setupListeners() {
-        // 1. Botón volver atrás
+    private fun setupClickListeners() {
+        // Botón Volver
         binding.buttonBack.setOnClickListener {
-            findNavController().popBackStack()
+            viewModel.onBackClicked()
         }
 
-        // 2. Área invisible para interactuar con el cofre
+        // Interacción principal con el cofre (la lógica está en el VM)
         binding.buttonClickCofre.setOnClickListener {
             viewModel.onCofreClicked()
         }
 
-        // 3. Botón cerrar Quiz (X)
+        // Botón Cerrar Quiz (X)
         binding.btnCerrarQuiz.setOnClickListener {
             viewModel.onCloseQuizClicked()
         }
 
-        // 4. Opciones del Quiz
+        // Opciones del Quiz
         binding.btnOption1.setOnClickListener { viewModel.onAnswerSelected(0) }
         binding.btnOption2.setOnClickListener { viewModel.onAnswerSelected(1) }
         binding.btnOption3.setOnClickListener { viewModel.onAnswerSelected(2) }
         binding.btnOption4.setOnClickListener { viewModel.onAnswerSelected(3) }
-
-        // ★ NUEVO: Listeners para la Imagen Adjunta
-        binding.btnShowImage.setOnClickListener { viewModel.onToggleImageClicked() }
-        binding.btnCloseImageOverlay.setOnClickListener { viewModel.onToggleImageClicked() }
     }
 
     private fun setupObservers() {
-        // 1. Fondo del armario (Cerrado, Abierto, Vacío)
+        // 1. Imagen de Fondo
         viewModel.backgroundImage.observe(viewLifecycleOwner) { resId ->
             binding.armarioBackground.setImageResource(resId)
         }
 
-        // 2. Visibilidad de botones principales
+        // 2. Visibilidad del Quiz
+        viewModel.isQuizVisible.observe(viewLifecycleOwner) { isVisible ->
+            binding.layoutQuizContainer.visibility = if (isVisible) View.VISIBLE else View.GONE
+        }
+
+        // 3. Visibilidad Botón Volver (se oculta durante el quiz)
         viewModel.isBackVisible.observe(viewLifecycleOwner) { isVisible ->
             binding.buttonBack.visibility = if (isVisible) View.VISIBLE else View.GONE
         }
 
-        // 3. Visibilidad del contenedor del Quiz
-        viewModel.isQuizVisible.observe(viewLifecycleOwner) { isVisible ->
-            binding.layoutQuizContainer.visibility = if (isVisible) View.VISIBLE else View.GONE
-
-            if (isVisible) {
-                // Si el quiz está visible, comprobamos si hay imagen para mostrar el botón "ojo"
-                if (!viewModel.problemImageUrl.value.isNullOrEmpty()) {
-                    binding.btnShowImage.visibility = View.VISIBLE
-                } else {
-                    binding.btnShowImage.visibility = View.GONE
-                }
-            } else {
-                // Si el quiz se cierra, el botón "ojo" también
-                binding.btnShowImage.visibility = View.GONE
-            }
-        }
-
-        // 4. Datos del Quiz (Pregunta y Progreso)
+        // 4. Datos de la Pregunta
         viewModel.currentQuestion.observe(viewLifecycleOwner) { question ->
-            binding.textQuizQuestion.text = question.text
+            // 1. Asignar el texto de la pregunta
+                binding.textQuizQuestion.text = question.text
 
-            // Asignar texto a botones
-            val buttons = listOf(binding.btnOption1, binding.btnOption2, binding.btnOption3, binding.btnOption4)
-            // Resetear visibilidad
-            buttons.forEach { it.visibility = View.GONE }
+            // 2. Lista de botones de opción (asegúrate de tenerlos referenciados)
+            val optionButtons = listOf(
+                binding.btnOption1,
+                binding.btnOption2,
+                binding.btnOption3,
+                binding.btnOption4
+            )
 
-            // Mostrar solo las opciones necesarias
-            question.options.forEachIndexed { index, text ->
-                if (index < buttons.size) {
-                    buttons[index].text = text
-                    buttons[index].visibility = View.VISIBLE
+            // 3. Iterar sobre los botones para asignar texto o ocultarlos
+            optionButtons.forEachIndexed { index, button ->
+                if (index < question.options.size) {
+                    // Si hay opción para este botón, la mostramos
+                    button.text = question.options[index]
+                    button.visibility = View.VISIBLE
+                    button.isEnabled = true
+
+                    // Resetear color si es necesario (por si quedó rojo/verde de la anterior)
+                    // button.setBackgroundColor(...)
+                } else {
+                    // Si la pregunta tiene menos opciones (ej: solo 2), ocultamos el botón sobrante
+                    button.visibility = View.GONE
                 }
             }
         }
 
+        // 5. Progreso del Quiz
         viewModel.progressText.observe(viewLifecycleOwner) { progress ->
             binding.textQuizProgress.text = progress
         }
 
-        // ★ NUEVO: Observer de la URL de la imagen
-        viewModel.problemImageUrl.observe(viewLifecycleOwner) { imageUrl ->
-            if (!imageUrl.isNullOrEmpty()) {
-                // Cargar imagen con Glide en el overlay (aunque esté oculto)
-                Glide.with(this)
-                    .load(imageUrl)
-                    .into(binding.imagenAdjuntaProblema)
-
-                // Si el quiz ya estaba abierto, mostrar el botón
-                if (viewModel.isQuizVisible.value == true) {
-                    binding.btnShowImage.visibility = View.VISIBLE
-                }
-            } else {
-                binding.btnShowImage.visibility = View.GONE
+        // 6. Sonidos
+        viewModel.soundEvent.observe(viewLifecycleOwner) { soundId ->
+            soundId?.let {
+                SoundManager.playSound(requireContext(), it)
+                viewModel.onSoundHandled()
             }
         }
 
-        // ★ NUEVO: Observer para mostrar/ocultar el Overlay grande
-        viewModel.isImageVisible.observe(viewLifecycleOwner) { isVisible ->
-            val hasImage = !viewModel.problemImageUrl.value.isNullOrEmpty()
-
-            if (isVisible && hasImage) {
-                binding.imagenAdjuntaProblema.visibility = View.VISIBLE
-                binding.btnCloseImageOverlay.visibility = View.VISIBLE
-            } else {
-                binding.imagenAdjuntaProblema.visibility = View.GONE
-                binding.btnCloseImageOverlay.visibility = View.GONE
-            }
-        }
-
-        // Mensajes y Sonidos
+        // 7. Mensajes
         viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
             msg?.let {
-                Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
+                val messageText = if (it is Int) getString(it) else it.toString()
+                Toast.makeText(requireContext(), messageText, Toast.LENGTH_SHORT).show()
                 viewModel.onMessageHandled()
             }
         }
 
-        viewModel.soundEvent.observe(viewLifecycleOwner) { soundRes ->
-            soundRes?.let {
-                SoundManager.playSound(requireContext(), it)
-                viewModel.onSoundHandled()
+        // 8. Navegación
+        viewModel.navigateBack.observe(viewLifecycleOwner) { navigate ->
+            if (navigate) {
+                findNavController().popBackStack()
+                viewModel.onNavigationHandled()
             }
         }
     }

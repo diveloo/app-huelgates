@@ -20,9 +20,10 @@ class ProblemAdapter(
 
     inner class ProblemViewHolder(private val binding: ItemProblemBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(problem: Problem) {
-            binding.textProblemId.text = R.string.id_form.toString()+" ${problem.problemId}"
+            val context = itemView.context
+            binding.textProblemId.text = context.getString(R.string.id_form) + " ${problem.problemId}"
             binding.textProblemDescription.text = problem.enunciado
-            binding.textProblemSolution.text = R.string.solucion_form.toString()+" ${problem.solucion.toString()}"
+            binding.textProblemSolution.text = context.getString(R.string.solucion_form) + " ${problem.solucion.toString()}"
 
             // Cargar imagen si existe
             if (problem.urlImagenAdjunta.isNotEmpty()) {
@@ -35,7 +36,7 @@ class ProblemAdapter(
             }
             if (!problem.pista.isNullOrEmpty()) {
                 binding.textProblemHint.visibility = View.VISIBLE
-                binding.textProblemHint.text = R.string.pista_form.toString()+" ${problem.pista}"
+                binding.textProblemHint.text = context.getString(R.string.pista_form) + " ${problem.pista}"
             } else {
                 binding.textProblemHint.visibility = View.GONE
             }
@@ -48,12 +49,12 @@ class ProblemAdapter(
             // Configurar el listener para el botón de eliminación
             binding.btnDeleteProblem.setOnClickListener {
                 AlertDialog.Builder(itemView.context)
-                    .setTitle(R.string.dialog_eliminar_problema_titulo.toString())
-                    .setMessage(R.string.dialog_eliminar_problema_msg.toString())
-                    .setPositiveButton(R.string.eliminar.toString()) { _, _ ->
+                    .setTitle(R.string.dialog_eliminar_problema_titulo)
+                    .setMessage(R.string.dialog_eliminar_problema_msg)
+                    .setPositiveButton(R.string.eliminar) { _, _ ->
                         onDeleteClick(problem)
                     }
-                    .setNegativeButton(R.string.cancelar.toString(), null)
+                    .setNegativeButton(R.string.cancelar, null)
                     .show()
             }
 

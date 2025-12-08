@@ -72,11 +72,9 @@ class IglesiaFragment : Fragment() {
             findNavController().popBackStack()
         }
 
-        // Ir al Sepulcro
+        // Ir al Sepulcro (Cambiamos el listener directo por una llamada al ViewModel)
         binding.clickAreaPuertaSepulcro.setOnClickListener {
-            SoundManager.playSound(requireContext(), R.raw.abrir_puerta)
-            locationViewModel.updateLocation(getString(R.string.location_sepulcro))
-            findNavController().navigate(R.id.action_iglesiaFragment_to_salaSepulcroFragment)
+            viewModel.onPuertaSepulcroClicked()
         }
 
         // Ir al Altar (Donde está el libro de candelabros)
@@ -107,6 +105,19 @@ class IglesiaFragment : Fragment() {
     }
 
     private fun setupObservers() {
+        // Navegación (Nuevo)
+        viewModel.navigationEvent.observe(viewLifecycleOwner) { event ->
+            event?.let {
+                when (it) {
+                    IglesiaNavigationEvent.ToSepulcro -> {
+                        locationViewModel.updateLocation(getString(R.string.location_sepulcro))
+                        findNavController().navigate(R.id.action_iglesiaFragment_to_salaSepulcroFragment)
+                    }
+                }
+                viewModel.onNavigationHandled()
+            }
+        }
+
         // Observar mensajes (Toast)
         viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
             msg?.let {

@@ -37,11 +37,15 @@ class CaminoViewModel(
     private val _hintText = MutableLiveData<String>()
     val hintText: LiveData<String> = _hintText
 
+    // CONSTANTES DE IDs FIJOS (Independientes del idioma)
+    private val ID_PALA = "PALA"
+
     // --- Lógica de Inicialización ---
     fun checkInitialState() {
         // CAMBIO: Consultamos si la tiene O si ya la ha usado (consumido)
-        val hasShovel = gameViewModel.hasItem(getApplication<Application>().getString(R.string.item_pala))
-        val consumedShovel = gameViewModel.hasConsumedItem(getApplication<Application>().getString(R.string.item_pala))
+        // Usamos ID FIJO
+        val hasShovel = gameViewModel.hasItem(ID_PALA)
+        val consumedShovel = gameViewModel.hasConsumedItem(ID_PALA)
 
         // Consideramos que "ya la encontró" si la tiene o la gastó
         val isShovelFound = hasShovel || consumedShovel
@@ -61,13 +65,16 @@ class CaminoViewModel(
     }
 
     fun onCarretillaClicked() {
+        // Usamos ID FIJO
+        val shovelId = ID_PALA
+        
         // CAMBIO: Comprobamos también si está consumida para evitar bugs
-        val hasShovel = gameViewModel.hasItem(getApplication<Application>().getString(R.string.item_pala))
-        val consumedShovel = gameViewModel.hasConsumedItem(getApplication<Application>().getString(R.string.item_pala))
+        val hasShovel = gameViewModel.hasItem(shovelId)
+        val consumedShovel = gameViewModel.hasConsumedItem(shovelId)
 
         if (!hasShovel && !consumedShovel) {
             // 1. Añadir al inventario global
-            gameViewModel.addItem(getApplication<Application>().getString(R.string.item_pala))
+            gameViewModel.addItem(shovelId)
 
             // 2. Feedback visual y sonoro
             _soundEvent.value = R.raw.item_pickup

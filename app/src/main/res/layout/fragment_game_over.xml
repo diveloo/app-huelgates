@@ -131,7 +131,7 @@
                         android:id="@+id/tv_stat_hint_form"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Pistas Problema: 0"
+                        android:text="@string/pistas_0"
                         android:textSize="11sp"
                         android:textColor="#5D4037"/>
                 </LinearLayout>

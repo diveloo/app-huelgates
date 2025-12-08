@@ -101,7 +101,7 @@ class ProblemListFragment : Fragment() {
             val categoryName = if (categoryOrder > 0 && categoryOrder <= categoryNames.size) {
                 categoryNames[categoryOrder - 1]
             } else {
-                "Problemas"
+                getString(R.string.problemas)
             }
 
             val bundle = Bundle().apply {
@@ -125,7 +125,7 @@ class ProblemListFragment : Fragment() {
             },
             onError = { error ->
                 if (_binding == null) return@getProblemsForTemplate
-                Log.e("ProblemListFragment", R.string.error_loading_problems.toString(), error)
+                Log.e("ProblemListFragment", getString(R.string.error_loading_problems), error)
                 categoryAdapter.updateProblems(emptyList())
             }
         )
@@ -142,7 +142,7 @@ class ProblemListFragment : Fragment() {
             }
         }, {
             error ->
-            Log.e("ProblemListFragment", R.string.error_cargar_detalles_sesion.toString(), error)
+            Log.e("ProblemListFragment", getString(R.string.error_cargar_detalles_sesion), error)
         })
     }
 
@@ -158,7 +158,7 @@ class ProblemListFragment : Fragment() {
 
         val tiempo = tiempoStr.toIntOrNull()
         if (tiempo == null || tiempo <= 0) {
-            Toast.makeText(context, R.string.error_tiempo_invalido.toString(), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, getString(R.string.error_tiempo_invalido), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -168,20 +168,20 @@ class ProblemListFragment : Fragment() {
         if (localTemplateId != null && creatorId != null) {
             firestoreRepository.isTemplateDataUnique(creatorId, localTemplateId, nombre, codigo) { isNameUnique, isCodeUnique ->
                 if (!isNameUnique) {
-                    Toast.makeText(context, R.string.msg_sesion_nombre_existe.toString(), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, getString(R.string.msg_sesion_nombre_existe), Toast.LENGTH_SHORT).show()
                     return@isTemplateDataUnique
                 }
                 if (!isCodeUnique) {
-                    Toast.makeText(context, R.string.msg_codigo_existe.toString(), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, getString(R.string.msg_codigo_existe), Toast.LENGTH_SHORT).show()
                     return@isTemplateDataUnique
                 }
 
                 firestoreRepository.updateTemplateDetails(localTemplateId, nombre, tiempo, codigo, {
-                    Toast.makeText(context, R.string.session_saved, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, getString(R.string.session_saved), Toast.LENGTH_SHORT).show()
                     findNavController().navigateUp()
                 }, {
                     error ->
-                    Toast.makeText(context, R.string.error_guardar_form.toString()+ "${error.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, getString(R.string.error_guardar_form)+ "${error.message}", Toast.LENGTH_SHORT).show()
                 })
             }
         }

@@ -26,18 +26,18 @@ class SesionesAdapter(
 
             if (template.activa) {
                 // Estado ACTIVADO
-                binding.btnActivar.text = R.string.desactivar.toString()
+                binding.btnActivar.setText(R.string.desactivar)
                 binding.btnActivar.setBackgroundColor(Color.parseColor("#D32F2F")) // Rojo oscuro para acción de detener/desactivar
                 
-                binding.textEstadoSesion.text = R.string.estado_activa.toString()
+                binding.textEstadoSesion.setText(R.string.estado_activa)
                 binding.textEstadoSesion.setTextColor(Color.parseColor("#388E3C")) // Verde
                 binding.textEstadoSesion.visibility = View.VISIBLE
             } else {
                 // Estado DESACTIVADO
-                binding.btnActivar.text = R.string.activar.toString()
+                binding.btnActivar.setText(R.string.activar)
                 binding.btnActivar.setBackgroundColor(Color.parseColor("#C1A467")) // Dorado original para acción normal
                 
-                binding.textEstadoSesion.text = R.string.estado_inactiva.toString()
+                binding.textEstadoSesion.setText(R.string.estado_inactiva)
                 binding.textEstadoSesion.setTextColor(Color.parseColor("#757575")) // Gris
                 binding.textEstadoSesion.visibility = View.VISIBLE
             }
@@ -47,12 +47,12 @@ class SesionesAdapter(
 
             binding.btnDeleteSesion.setOnClickListener {
                 AlertDialog.Builder(itemView.context)
-                    .setTitle(R.string.eliminar_sesion_titulo.toString())
-                    .setMessage(R.string.msg_delete_session.toString())
-                    .setPositiveButton(R.string.eliminar.toString()) { _, _ ->
+                    .setTitle(R.string.eliminar_sesion_titulo)
+                    .setMessage(R.string.msg_delete_session)
+                    .setPositiveButton(R.string.eliminar) { _, _ ->
                         onDeleteClick(template)
                     }
-                    .setNegativeButton(R.string.cancelar.toString(), null)
+                    .setNegativeButton(R.string.cancelar, null)
                     .show()
             }
 

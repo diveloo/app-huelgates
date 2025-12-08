@@ -24,8 +24,9 @@ class CajonPianoViewModel(
     private val _soundEvent = MutableLiveData<Int?>()
     val soundEvent: LiveData<Int?> = _soundEvent
 
-    private val _messageEvent = MutableLiveData<String?>()
-    val messageEvent: LiveData<String?> = _messageEvent
+    // Changed to Int? to handle resource IDs correctly
+    private val _messageEvent = MutableLiveData<Int?>()
+    val messageEvent: LiveData<Int?> = _messageEvent
 
     private val _navigateBack = MutableLiveData<Boolean>()
     val navigateBack: LiveData<Boolean> = _navigateBack
@@ -95,10 +96,10 @@ class CajonPianoViewModel(
         _navigateBack.value = true
     }
 
-    private fun showMessageWithDelay(message: Int) {
+    private fun showMessageWithDelay(messageResId: Int) {
         val currentTime = System.currentTimeMillis()
         if (currentTime - lastMessageTime > MESSAGE_DELAY) {
-            _messageEvent.value = message.toString()
+            _messageEvent.value = messageResId
             lastMessageTime = currentTime
         }
     }

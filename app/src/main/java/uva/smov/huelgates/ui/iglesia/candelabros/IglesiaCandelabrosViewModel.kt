@@ -278,7 +278,8 @@ class CandelabrosViewModel(
     }
 
     fun onGemaClicked() {
-        gameViewModel.addItem(getApplication<Application>().getString(R.string.item_gema_naranja))
+        // CORREGIDO: Usamos el ID fijo "GEMA_NARANJA" en lugar de string localizado
+        gameViewModel.addItem("GEMA_NARANJA")
         _isGemaNaranjaVisible.value = false
         _soundEvent.value = R.raw.item_pickup
         _messageEvent.value = getApplication<Application>().getString(R.string.msg_got_orange_gem)
@@ -286,7 +287,8 @@ class CandelabrosViewModel(
 
     fun checkInitialState() {
         val isSolved = gameViewModel.isCandelabrosPuzzleSolved.value == true
-        val hasGema = gameViewModel.hasItem(getApplication<Application>().getString(R.string.item_gema_naranja))
+        // CORREGIDO: Usamos el ID fijo "GEMA_NARANJA"
+        val hasGema = gameViewModel.hasItem("GEMA_NARANJA")
 
         if (isSolved && !hasGema) {
             _isGemaNaranjaVisible.value = true

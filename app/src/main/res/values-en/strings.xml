@@ -370,14 +370,14 @@
     <string name="cat_iglesia">4 - Church (T or F)</string>
     <string name="cat_capitular">5 - Chapter House (multiple choice)</string>
 
-    <string name="nombre_sesion_template">nombreSesion</string>
-    <string name="tiempo_limite_min">tiempoLimiteMin</string>
-    <string name="codigo_acceso">codigoAcceso</string>
-    <string name="creador_id">creadorId</string>
-    <string name="activa_minus">activa</string>
-    <string name="fecha_creacion">fechaCreacion</string>
-    <string name="firestore_field_pistas_ubicacion">pistasUbicacion</string>
-    <string name="firestore_field_pistas_formula">pistasFormula</string>
+    <string name="nombre_sesion_template">nameSession</string>
+    <string name="tiempo_limite_min">minLimitTime</string>
+    <string name="codigo_acceso">accessCode</string>
+    <string name="creador_id">creatorID</string>
+    <string name="activa_minus">active</string>
+    <string name="fecha_creacion">creationDate</string>
+    <string name="firestore_field_pistas_ubicacion">locationHints</string>
+    <string name="firestore_field_pistas_formula">formulaHints</string>
 
     <string name="duracion_min_fmt">%d MIN</string>
     <string name="placeholder_timer">00:00</string>

@@ -49,9 +49,14 @@ class PasilloViewModel(
     private var lastMessageTime: Long = 0
     private val MESSAGE_COOLDOWN = 2000L // 2 segundos de espera
 
-    // ★ NUEVO: Lógica de Inicialización
-    fun checkInitialState() {
-        val hasPartitura = gameViewModel.hasItem(getApplication<Application>().getString(R.string.item_partitura))
+    // CONSTANTES DE IDs FIJOS (Independientes del idioma)
+    private val ID_PARTITURA = "PARTITURA"
+    private val ID_LLAVE = "LLAVE"
+
+    // ★ NUEVO: Lógica de Pistas Dinámica
+    fun checkHintState(inventory: Set<String>) {
+        // Usamos ID FIJO
+        val hasPartitura = inventory.contains(ID_PARTITURA)
         updateHintText(hasPartitura)
     }
 
@@ -80,28 +85,49 @@ class PasilloViewModel(
             _soundEvent.value = R.raw.abrir_puerta
             locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_iglesia))
             _navigationEvent.value = PasilloNavigationEvent.ToIglesia
-        }
-        else if (gameViewModel.isItemEquipped(getApplication<Application>().getString(R.string.item_llave))) {
-            // CASO 2: La puerta estaba cerrada, pero tengo la llave EQUIPADA -> Abrir y guardar estado
-            _soundEvent.value = R.raw.abrir_puerta
-
-            // Marcamos la puerta como abierta para siempre
-            gameViewModel.setChurchDoorUnlocked(true)
-
-            // Gastamos la llave
-            gameViewModel.removeItem(getApplication<Application>().getString(R.string.item_llave))
-
-            locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_iglesia))
-            _navigationEvent.value = PasilloNavigationEvent.ToIglesia
         } else {
-            // CASO 4: No tengo la llave y está cerrada
-            val currentTime = System.currentTimeMillis()
-            if (currentTime - lastMessageTime > MESSAGE_COOLDOWN) {
-                _soundEvent.value = R.raw.puerta_cerrada
-                _messageEvent.value = getApplication<Application>().getString(R.string.msg_door_locked)
-                lastMessageTime = currentTime
+            // MODIFICACIÓN: Chequeo más robusto de la llave
+            // Usamos ID FIJO
+            val llaveId = ID_LLAVE
+            
+            // Verificar si la tiene EQUIPADA (prioridad) o si simplemente la tiene en el inventario
+            val isEquipped = gameViewModel.isItemEquipped(llaveId)
+            val hasItem = gameViewModel.hasItem(llaveId)
+
+            if (isEquipped) {
+                // CASO 2: Tiene la llave EQUIPADA -> Abrir
+                openChurchDoor(llaveId)
+            } else if (hasItem) {
+                // CASO 3: Tiene la llave PERO NO EQUIPADA -> Avisar al usuario
+                val currentTime = System.currentTimeMillis()
+                if (currentTime - lastMessageTime > MESSAGE_COOLDOWN) {
+                    _soundEvent.value = R.raw.puerta_cerrada
+                    _messageEvent.value = getApplication<Application>().getString(R.string.msg_door_locked)
+                    lastMessageTime = currentTime
+                }
+            } else {
+                // CASO 4: No tiene la llave
+                val currentTime = System.currentTimeMillis()
+                if (currentTime - lastMessageTime > MESSAGE_COOLDOWN) {
+                    _soundEvent.value = R.raw.puerta_cerrada
+                    _messageEvent.value = getApplication<Application>().getString(R.string.msg_door_locked)
+                    lastMessageTime = currentTime
+                }
             }
         }
+    }
+
+    private fun openChurchDoor(llaveId: String) {
+        _soundEvent.value = R.raw.abrir_puerta
+
+        // Marcamos la puerta como abierta para siempre
+        gameViewModel.setChurchDoorUnlocked(true)
+
+        // Gastamos la llave (Item de un solo uso)
+        gameViewModel.removeItem(llaveId)
+
+        locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_iglesia))
+        _navigationEvent.value = PasilloNavigationEvent.ToIglesia
     }
 
     // --- RESTO DE ACCIONES (Navegación simple) ---

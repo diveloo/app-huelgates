@@ -25,8 +25,8 @@ class ArmarioDerAbiertoViewModel(
     private val _soundEvent = MutableLiveData<Int?>()
     val soundEvent: LiveData<Int?> = _soundEvent
 
-    private val _messageEvent = MutableLiveData<String?>()
-    val messageEvent: LiveData<String?> = _messageEvent
+    private val _messageEvent = MutableLiveData<Any?>()
+    val messageEvent: LiveData<Any?> = _messageEvent
 
     private val _navigateBack = MutableLiveData<Boolean>()
     val navigateBack: LiveData<Boolean> = _navigateBack
@@ -61,7 +61,7 @@ class ArmarioDerAbiertoViewModel(
 
         // 3. Feedback
         _soundEvent.value = R.raw.item_pickup
-        _messageEvent.value = R.string.msg_got_red_gem.toString()
+        _messageEvent.value = R.string.msg_got_red_gem
     }
 
     fun onBackClicked() {

@@ -12,8 +12,8 @@ import uva.smov.huelgates.ui.GameViewModel
 // Se añade gameViewModel al constructor para poder aplicar penalizaciones.
 class SalaCapitularViewModel(private val gameViewModel: GameViewModel) : ViewModel() {
 
-    private val _hintText = MutableLiveData<String>()
-    val hintText: LiveData<String> = _hintText
+    private val _hintText = MutableLiveData<Int>()
+    val hintText: LiveData<Int> = _hintText
 
     /**
      * Evalúa qué pista mostrar. (La lógica interna no cambia)
@@ -37,12 +37,20 @@ class SalaCapitularViewModel(private val gameViewModel: GameViewModel) : ViewMod
         //   - Si NO ha encontrado la llave -> Probablemente la necesita para abrir algo (ej. silla -> armario).
         //   - Si YA tiene la llave -> Debe usarla (en el armario derecho).
 
-        val text = when {
+        val textResId = when {
             !hasRedGem -> R.string.hint_capitular_wardrobes
             hasRedGem && !hasKey -> R.string.hint_capitular_seats
-            else -> ""
+            else -> 0 // 0 indica sin pista
         }
-        _hintText.value = text.toString()
+        
+        if (textResId != 0) {
+            _hintText.value = textResId
+        } else {
+             // Opcional: manejar el caso de "sin pista" si es necesario, 
+             // pero el Fragment chequea isNotEmpty() en el código original. 
+             // Ahora checkearemos null o 0.
+             _hintText.value = 0
+        }
     }
 
     /**
