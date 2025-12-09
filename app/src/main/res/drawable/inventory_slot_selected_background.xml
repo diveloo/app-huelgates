@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Color de fondo para selección (Amarillo/Dorado semitransparente) -->
+    <solid android:color="#80FFD700" />
+
+    <!-- Borde del recuadro (Mismo que el normal) -->
+    <stroke
+        android:width="4dp"
+        android:color="#A98B4F" />
+
+    <!-- Esquinas redondeadas -->
+    <corners android:radius="12dp" />
+
+</shape>

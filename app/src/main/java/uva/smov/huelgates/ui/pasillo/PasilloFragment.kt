@@ -39,12 +39,17 @@ class PasilloFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // ★ Inicializamos el estado de la pista
-        viewModel.checkInitialState()
+        // ★ Inicializamos el estado de la pista y observamos cambios
+        // viewModel.checkInitialState() -> YA NO ES NECESARIO LLAMARLO AQUÍ SI OBSERVAMOS EL INVENTARIO
 
         setupInitialScroll()
         setupClickListeners()
         setupObservers()
+        
+        // Observamos el inventario para actualizar la pista en tiempo real
+        sharedGameViewModel.inventoryItems.observe(viewLifecycleOwner) { items ->
+             viewModel.checkHintState(items)
+        }
     }
 
     private fun setupInitialScroll() {

@@ -32,11 +32,15 @@ class CajonIzquierdoViewModel(
     // 0: Cerrado, 1: Abierto con partitura, 2: Vacío
     private var estadoLocal = 0
 
+    // CONSTANTES DE IDs FIJOS (Independientes del idioma)
+    private val ID_PARTITURA = "PARTITURA"
+
     // --- INICIALIZACIÓN ---
     fun checkInitialState() {
         // CAMBIO: Comprobamos si la tiene actualmente O si ya la gastó
-        val hasPartitura = gameViewModel.hasItem("PARTITURA")
-        val consumedPartitura = gameViewModel.hasConsumedItem("PARTITURA")
+        // Usamos ID FIJO
+        val hasPartitura = gameViewModel.hasItem(ID_PARTITURA)
+        val consumedPartitura = gameViewModel.hasConsumedItem(ID_PARTITURA)
 
         val yaRecogida = hasPartitura || consumedPartitura
 
@@ -71,15 +75,16 @@ class CajonIzquierdoViewModel(
 
     fun onCogerPartituraClicked() {
         // CAMBIO: Doble comprobación de seguridad
-        val hasPartitura = gameViewModel.hasItem("PARTITURA")
-        val consumedPartitura = gameViewModel.hasConsumedItem("PARTITURA")
+        // Usamos ID FIJO
+        val hasPartitura = gameViewModel.hasItem(ID_PARTITURA)
+        val consumedPartitura = gameViewModel.hasConsumedItem(ID_PARTITURA)
 
         if (estadoLocal == 1 && !hasPartitura && !consumedPartitura) {
             // Coger partitura
             estadoLocal = 2
 
             // 1. Añadir al inventario global
-            gameViewModel.addItem("PARTITURA")
+            gameViewModel.addItem(ID_PARTITURA)
             gameViewModel.setPartituraPicked(true)
 
             // 2. Actualizar vista
