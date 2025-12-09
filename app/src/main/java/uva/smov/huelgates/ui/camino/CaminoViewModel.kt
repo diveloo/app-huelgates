@@ -29,6 +29,10 @@ class CaminoViewModel(
     private val _soundEvent = MutableLiveData<Int?>()
     val soundEvent: LiveData<Int?> = _soundEvent
 
+    // Evento para mensajes (Toast)
+    private val _messageEvent = MutableLiveData<Int?>()
+    val messageEvent: LiveData<Int?> = _messageEvent
+
     // Estado visual: ¿Debe mostrarse la pala en la escena?
     private val _showShovelInScene = MutableLiveData<Boolean>()
     val showShovelInScene: LiveData<Boolean> = _showShovelInScene
@@ -79,8 +83,11 @@ class CaminoViewModel(
             // 2. Feedback visual y sonoro
             _soundEvent.value = R.raw.item_pickup
             _showShovelInScene.value = false // Ocultar pala de la escena
+            
+            // 3. Mensaje Toast
+            _messageEvent.value = R.string.msg_got_shovel
 
-            // 3. ★ Al coger la pala, actualizamos la pista inmediatamente
+            // 4. ★ Al coger la pala, actualizamos la pista inmediatamente
             updateHintText(true)
         }
     }
@@ -107,6 +114,7 @@ class CaminoViewModel(
     // Limpieza de eventos
     fun onNavigationHandled() { _navigationEvent.value = null }
     fun onSoundHandled() { _soundEvent.value = null }
+    fun onMessageHandled() { _messageEvent.value = null }
 }
 
 // FACTORY: Necesario para poder pasar argumentos al ViewModel

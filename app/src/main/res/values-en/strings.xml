@@ -182,6 +182,7 @@
     <string name="msg_got_old_key">You picked up an OLD KEY</string>
     <string name="msg_got_sheet_music">You picked up SHEET MUSIC</string>
     <string name="msg_got_pliers">You picked up PLIERS</string>
+    <string name="msg_got_shovel">You picked up a SHOVEL</string>
     <string name="msg_chest_dug_up">You dug up an old chest.</string>
     <string name="coger_gema">Pick up gem</string>
     <string name="coger_linterna">Pick up flashlight</string>
@@ -440,4 +441,11 @@
     <string name="nav_item_stats">Statistics</string>
 
     <string name="sesion_desactivada">Session disabled. Remember to re-enable it if you want it to be available.</string>
+    <string name="equipo_eliminado">Team successfully removed</string>
+
+    <string name="eliminar_equipo_titulo">Delete Team</string>
+    <string name="msg_delete_team">Are you sure you want to remove \'%s\' from the ranking? This action cannot be undone.</string>
+    <string name="titulo_generico">Generic issue</string>
+    <string name="dos_problemas">2 issues</string>
+
 </resources>

@@ -182,6 +182,7 @@
     <string name="msg_got_old_key">Vous avez ramassé une VIEILLE CLÉ</string>
     <string name="msg_got_sheet_music">Vous avez ramassé une PARTITION</string>
     <string name="msg_got_pliers">Vous avez ramassé une PINCE</string>
+    <string name="msg_got_shovel">Vous avez ramassé une PELLE</string>
     <string name="msg_chest_dug_up">Vous avez déterré un vieux coffre.</string>
     <string name="coger_gema">Prendre la gemme</string>
     <string name="coger_linterna">Prendre la lampe</string>
@@ -440,4 +441,10 @@
     <string name="nav_item_stats">Statistiques</string>
 
     <string name="sesion_desactivada">Session désactivée. N\'oubliez pas de la réactiver si vous souhaitez qu\'elle soit disponible.</string>
+    <string name="equipo_eliminado">Équipe supprimée avec succès</string>
+    <string name="eliminar_equipo_titulo">Supprimer l\'équipe</string>
+    <string name="msg_delete_team">Êtes-vous sûr de vouloir supprimer \'%s\' du classement ? Cette action est irréversible.</string>
+    <string name="titulo_generico">Problème générique</string>
+    <string name="dos_problemas">2 problèmes</string>
+
 </resources>

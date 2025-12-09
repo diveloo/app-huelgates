@@ -59,7 +59,7 @@
             app:layout_constraintEnd_toStartOf="@+id/btn_edit_problem"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@+id/btn_edit_problem"
-            tools:text="ID: problem_abc_123" />
+            tools:text="@string/id_problema_ejemplo" />
 
         <!-- Imagen del Problema -->
         <ImageView

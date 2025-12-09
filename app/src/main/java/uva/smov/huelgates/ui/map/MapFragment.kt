@@ -49,9 +49,11 @@ class MapFragment : Fragment() {
         binding.indicatorIglesia.setImageResource(R.drawable.indicator_location_empty)
         binding.indicatorPiano.setImageResource(R.drawable.indicator_location_empty)
         binding.indicatorSepulcro.setImageResource(R.drawable.indicator_location_empty)
-        // Añade aquí el resto de indicadores que tengas (ej. binding.indicatorTuSala.setImageResource(...))
-
+        binding.indicatorCapitular.setImageResource(R.drawable.indicator_location_empty)
+        binding.indicatorPasillo.setImageResource(R.drawable.indicator_location_empty)
+        
         // Luego, establece el indicador "seleccionado" solo para la ubicación actual usando el String
+        // Usamos IDs internos (Keys) en lugar de Strings traducidos para evitar problemas con el idioma
         when (locationName) {
             "ARCO" -> binding.indicatorArco.setImageResource(R.drawable.indicator_location)
             "CAMINO" -> binding.indicatorCamino.setImageResource(R.drawable.indicator_location)
@@ -62,6 +64,16 @@ class MapFragment : Fragment() {
             "SEPULCRO" -> binding.indicatorSepulcro.setImageResource(R.drawable.indicator_location)
             "CAPITULAR" -> binding.indicatorCapitular.setImageResource(R.drawable.indicator_location)
             "PASILLO" -> binding.indicatorPasillo.setImageResource(R.drawable.indicator_location)
+            // Fallback por si acaso se sigue usando el sistema antiguo (Strings traducidos)
+            getString(R.string.location_arco) -> binding.indicatorArco.setImageResource(R.drawable.indicator_location)
+            getString(R.string.location_camino) -> binding.indicatorCamino.setImageResource(R.drawable.indicator_location)
+            getString(R.string.location_claustro) -> binding.indicatorClaustro.setImageResource(R.drawable.indicator_location)
+            getString(R.string.location_sotano) -> binding.indicatorSotano.setImageResource(R.drawable.indicator_location)
+            getString(R.string.location_iglesia) -> binding.indicatorIglesia.setImageResource(R.drawable.indicator_location)
+            getString(R.string.location_piano) -> binding.indicatorPiano.setImageResource(R.drawable.indicator_location)
+            getString(R.string.location_sepulcro) -> binding.indicatorSepulcro.setImageResource(R.drawable.indicator_location)
+            getString(R.string.location_capitular) -> binding.indicatorCapitular.setImageResource(R.drawable.indicator_location)
+            getString(R.string.location_pasillo) -> binding.indicatorPasillo.setImageResource(R.drawable.indicator_location)
         }
     }
 

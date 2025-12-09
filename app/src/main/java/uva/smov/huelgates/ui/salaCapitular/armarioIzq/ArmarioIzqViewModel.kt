@@ -213,6 +213,9 @@ class ArmarioIzqViewModel(
         val currentQ = questionsList[currentQuestionIndex]
 
         if (selectedIndex == currentQ.correctOptionIndex) {
+            // ★ NUEVO: Feedback de acierto
+            _messageEvent.value = R.string.msg_correct
+            
             correctAnswersCount++
             currentQuestionIndex++
             if (correctAnswersCount >= TOTAL_QUESTIONS_TO_WIN) {
@@ -222,7 +225,7 @@ class ArmarioIzqViewModel(
             }
         } else {
             gameViewModel.applyPenaltyWrongAnswer()
-            _messageEvent.value = "Incorrecto. ¡Debes empezar de nuevo!"
+            _messageEvent.value = R.string.msg_incorrect_restart
             _soundEvent.value = R.raw.puerta_cerrada
             restartQuiz()
         }

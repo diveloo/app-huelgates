@@ -181,6 +181,7 @@
     <string name="msg_got_old_key">Has recogido una LLAVE ANTIGUA</string>
     <string name="msg_got_sheet_music">Has recogido una PARTITURA</string>
     <string name="msg_got_pliers">Has recogido unos ALICATES</string>
+    <string name="msg_got_shovel">Has recogido una PALA</string>
     <string name="msg_chest_dug_up">Has desenterrado un cofre antiguo.</string>
     <string name="coger_gema">Coger la gema</string>
     <string name="coger_linterna">Coger linterna</string>
@@ -195,7 +196,7 @@
     <string name="msg_need_sheet">Necesitas una partitura.</string>
     <string name="msg_melody_correct">¡Melodía Correcta! Mira debajo del asiento del piano.</string>
     <string name="msg_melody_incorrect">Melodía incorrecta</string>
-    <string name="mueble_sala_piano">Mueble de la sala del piano</string>
+    <string name="mueble_sala_piano">Mueble de la salle del piano</string>
     <string name="abrir_puerta_derecha">Abrir puerta derecha</string>
     <string name="volver_sala_piano">Volver a la sala del piano</string>
     <string name="entrar_sala_piano">Entrar a la Sala del Piano</string>
@@ -438,5 +439,10 @@
     <string name="nav_item_stats">Estadísticas</string>
 
     <string name="sesion_desactivada">Sesión desactivada. Recuerda volver a activarla si quieres que esté disponible.</string>
+    <string name="equipo_eliminado">Equipo eliminado correctamente</string>
+    <string name="eliminar_equipo_titulo">Eliminar Equipo</string>
+    <string name="msg_delete_team">¿Estás seguro de que quieres eliminar a \'%s\' del ranking? Esta acción no se puede deshacer.</string>
 
+    <string name="titulo_generico">Problema generico</string>
+    <string name="dos_problemas">2 problemas</string>
 </resources>

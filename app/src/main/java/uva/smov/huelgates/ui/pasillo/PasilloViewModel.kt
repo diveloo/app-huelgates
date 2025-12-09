@@ -83,7 +83,7 @@ class PasilloViewModel(
         if (isUnlocked) {
             // CASO 1: La puerta YA estaba abierta de antes -> Entrar directo
             _soundEvent.value = R.raw.abrir_puerta
-            locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_iglesia))
+            locationViewModel.updateLocation("IGLESIA") // <--- FIX: USAR ID INTERNO
             _navigationEvent.value = PasilloNavigationEvent.ToIglesia
         } else {
             // MODIFICACIÓN: Chequeo más robusto de la llave
@@ -126,7 +126,7 @@ class PasilloViewModel(
         // Gastamos la llave (Item de un solo uso)
         gameViewModel.removeItem(llaveId)
 
-        locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_iglesia))
+        locationViewModel.updateLocation("IGLESIA") // <--- FIX: USAR ID INTERNO
         _navigationEvent.value = PasilloNavigationEvent.ToIglesia
     }
 
@@ -134,30 +134,30 @@ class PasilloViewModel(
 
     fun onPuertaPianoClicked() {
         _soundEvent.value = R.raw.abrir_puerta
-        locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_piano))
+        locationViewModel.updateLocation("PIANO") // <--- FIX: USAR ID INTERNO
         _navigationEvent.value = PasilloNavigationEvent.ToPiano
     }
 
     fun onPuertaCapitularClicked() {
         _soundEvent.value = R.raw.abrir_puerta
-        locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_capitular))
+        locationViewModel.updateLocation("CAPITULAR") // <--- FIX: USAR ID INTERNO
         _navigationEvent.value = PasilloNavigationEvent.ToCapitular
     }
 
     fun onPuertaSotanoClicked() {
         _soundEvent.value = R.raw.abrir_puerta
-        locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_sotano))
+        locationViewModel.updateLocation("SOTANO") // <--- FIX: USAR ID INTERNO
         _navigationEvent.value = PasilloNavigationEvent.ToSotano
     }
 
     fun onPuertaClaustroClicked() {
         _soundEvent.value = R.raw.abrir_puerta
-        locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_claustro))
+        locationViewModel.updateLocation("CLAUSTRO") // <--- FIX: USAR ID INTERNO
         _navigationEvent.value = PasilloNavigationEvent.ToClaustro
     }
 
     fun onBackClicked() {
-        locationViewModel.updateLocation(getApplication<Application>().getString(R.string.location_camino))
+        locationViewModel.updateLocation("CAMINO") // <--- FIX: USAR ID INTERNO
         _navigationEvent.value = PasilloNavigationEvent.ToCamino
     }
 
