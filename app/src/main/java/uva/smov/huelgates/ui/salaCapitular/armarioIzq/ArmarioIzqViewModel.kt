@@ -9,12 +9,11 @@ import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.data.ProblemOrder
 import uva.smov.huelgates.ui.GameViewModel
 
-// 1. CAMBIO: Añadimos 'imageUrl' a la clase Question
 data class Question(
     val text: String,
     val options: List<String>,
     val correctOptionIndex: Int,
-    val imageUrl: String? = null // <--- Nuevo campo
+    val imageUrl: String? = null
 )
 
 class ArmarioIzqViewModel(
@@ -23,7 +22,6 @@ class ArmarioIzqViewModel(
 
     private val repository = FirestoreRepository()
 
-    // --- LIVEDATA (Estados Visuales) ---
     private val _backgroundImage = MutableLiveData<Int>()
     val backgroundImage: LiveData<Int> = _backgroundImage
 
@@ -39,7 +37,6 @@ class ArmarioIzqViewModel(
     private val _isBackVisible = MutableLiveData<Boolean>(true)
     val isBackVisible: LiveData<Boolean> = _isBackVisible
 
-    // --- LIVEDATA (Quiz) ---
     private val _currentQuestion = MutableLiveData<Question>()
     val currentQuestion: LiveData<Question> = _currentQuestion
 
@@ -49,7 +46,6 @@ class ArmarioIzqViewModel(
     private val _isLoading = MutableLiveData<Boolean>(false)
     val isLoading: LiveData<Boolean> = _isLoading
 
-    // --- EVENTOS ---
     private val _messageEvent = MutableLiveData<String?>()
     val messageEvent: LiveData<String?> = _messageEvent
 
@@ -59,7 +55,6 @@ class ArmarioIzqViewModel(
     private val _navigateBack = MutableLiveData<Boolean>()
     val navigateBack: LiveData<Boolean> = _navigateBack
 
-    // --- LÓGICA INTERNA ---
     private var TOTAL_QUESTIONS_TO_WIN = 5
     private var currentQuestionIndex = 0
     private var correctAnswersCount = 0
@@ -68,7 +63,6 @@ class ArmarioIzqViewModel(
 
     private var questionsList: MutableList<Question> = mutableListOf()
 
-    // --- INICIALIZACIÓN ---
     fun checkInitialState() {
         val hasAlicates = gameViewModel.hasItem("ALICATES")
         val consumedAlicates = gameViewModel.hasConsumedItem("ALICATES")
@@ -94,7 +88,6 @@ class ArmarioIzqViewModel(
         _isImageVisible.value = false
     }
 
-    // --- CARGA DE DATOS ---
     private fun loadQuestionsFromGame() {
         _isLoading.value = true
         val gameId = gameViewModel.currentGameId.value
@@ -114,9 +107,6 @@ class ArmarioIzqViewModel(
 
                 val quizProblems = game.problems.filter { it.ordenInt == ProblemOrder.CAPITULAR.id }
 
-                // ELIMINADO: Ya no cogemos la "firstProblemWithImage" aquí.
-                // Lo hacemos individualmente en el mapNotNull de abajo.
-
                 val mappedQuestions = quizProblems.mapNotNull { problem ->
                     val opts = problem.opciones
                     if (!opts.isNullOrEmpty() && problem.solucion.toString().isNotEmpty()) {
@@ -124,12 +114,11 @@ class ArmarioIzqViewModel(
                         if (solucionNum != null){
                             val correctIndex = solucionNum
                             if (correctIndex >= 0 && correctIndex < opts.size) {
-                                // 2. CAMBIO: Guardamos la URL específica de ESTE problema
                                 Question(
                                     text = problem.enunciado,
                                     options = opts,
                                     correctOptionIndex = correctIndex,
-                                    imageUrl = problem.urlImagenAdjunta // <--- AQUÍ
+                                    imageUrl = problem.urlImagenAdjunta
                                 )
                             } else { null }
                         } else { null }
@@ -190,7 +179,6 @@ class ArmarioIzqViewModel(
         loadQuestion()
     }
 
-    // 3. CAMBIO: Actualizar la URL visible según la pregunta actual
     private fun loadQuestion() {
         if (questionsList.isEmpty()) return
         if (currentQuestionIndex >= questionsList.size) currentQuestionIndex = 0
@@ -198,11 +186,8 @@ class ArmarioIzqViewModel(
         val q = questionsList[currentQuestionIndex]
         _currentQuestion.value = q
 
-        // AQUÍ ESTÁ LA CLAVE:
-        // Actualizamos el LiveData con la imagen de la pregunta actual (o null si no tiene)
         _problemImageUrl.value = q.imageUrl
 
-        // Si cambiamos de pregunta, ocultamos el overlay de imagen por si estaba abierto
         _isImageVisible.value = false
 
         _progressText.value = "Pregunta ${correctAnswersCount + 1}/$TOTAL_QUESTIONS_TO_WIN"
