@@ -17,8 +17,8 @@ class ArmarioDerechoViewModel(
     val backgroundImage: LiveData<Int> = _backgroundImage
 
     // Eventos
-    private val _messageEvent = MutableLiveData<String?>()
-    val messageEvent: LiveData<String?> = _messageEvent
+    private val _messageEvent = MutableLiveData<Any?>()
+    val messageEvent: LiveData<Any?> = _messageEvent
 
     private val _soundEvent = MutableLiveData<Int?>()
     val soundEvent: LiveData<Int?> = _soundEvent
@@ -66,13 +66,15 @@ class ArmarioDerechoViewModel(
 
             // Feedback
             _soundEvent.value = R.raw.cadenas // Sonido de romper cadenas
-            _messageEvent.value = "Has roto las cadenas con los alicates."
-            gameViewModel.removeItem("ALICATES")
+            _messageEvent.value = R.string.msg_chains_broken
+            
+            // NO consumimos los alicates, es una herramienta
+            // gameViewModel.removeItem("ALICATES") 
 
         } else {
             // B) NO TENEMOS ALICATES -> Error
             _soundEvent.value = R.raw.puerta_cerrada // O sonido metálico si tienes
-            _messageEvent.value = "Está cerrado con cadenas. Necesito algo para cortarlas."
+            _messageEvent.value = R.string.msg_chains_locked
         }
     }
 

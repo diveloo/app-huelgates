@@ -21,9 +21,12 @@ class ArmarioIzqAbiertoFragment : Fragment() {
     private var _binding: FragmentArmarioIzqAbiertoBinding? = null
     private val binding get() = _binding!!
 
-    private val gameViewModel: GameViewModel by activityViewModels()
+    // 1. GameViewModel Compartido
+    private val sharedGameViewModel: GameViewModel by activityViewModels()
+
+    // 2. ViewModel Local
     private val viewModel: ArmarioIzqViewModel by viewModels {
-        ArmarioIzqViewModelFactory(gameViewModel)
+        ArmarioIzqViewModelFactory(sharedGameViewModel)
     }
 
     override fun onCreateView(
@@ -39,7 +42,7 @@ class ArmarioIzqAbiertoFragment : Fragment() {
 
         viewModel.checkInitialState()
 
-        setupListeners()
+        setupClickListeners()
         setupObservers()
     }
 
@@ -85,6 +88,7 @@ class ArmarioIzqAbiertoFragment : Fragment() {
             updateHelperButtonsVisibility()
         }
 
+        // 5. Progreso del Quiz
         viewModel.progressText.observe(viewLifecycleOwner) { progress ->
             binding.textQuizProgress.text = progress
         }
@@ -104,15 +108,17 @@ class ArmarioIzqAbiertoFragment : Fragment() {
 
         viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
             msg?.let {
-                Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
+                val messageText = if (it is Int) getString(it) else it.toString()
+                Toast.makeText(requireContext(), messageText, Toast.LENGTH_SHORT).show()
                 viewModel.onMessageHandled()
             }
         }
 
-        viewModel.soundEvent.observe(viewLifecycleOwner) { soundRes ->
-            soundRes?.let {
-                SoundManager.playSound(requireContext(), it)
-                viewModel.onSoundHandled()
+        // 8. Navegación
+        viewModel.navigateBack.observe(viewLifecycleOwner) { navigate ->
+            if (navigate) {
+                findNavController().popBackStack()
+                viewModel.onNavigationHandled()
             }
         }
 

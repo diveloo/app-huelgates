@@ -154,7 +154,7 @@ class ArmarioIzqViewModel(
                 }
             }
             1 -> pickUpAlicates()
-            2 -> _messageEvent.value = "El cofre ya está vacío."
+            2 -> _messageEvent.value = R.string.msg_chest_empty
         }
     }
 
@@ -166,7 +166,7 @@ class ArmarioIzqViewModel(
             gameViewModel.addItem("ALICATES")
             estadoCofre = 2
             _backgroundImage.value = R.drawable.cofre_alicates_vacio
-            _messageEvent.value = "Has recogido unos ALICATES"
+            _messageEvent.value = R.string.msg_got_pliers
             _soundEvent.value = R.raw.item_pickup
         }
     }
@@ -229,7 +229,7 @@ class ArmarioIzqViewModel(
         estadoCofre = 1
         _backgroundImage.value = R.drawable.cofre_alicates_abierto
 
-        _messageEvent.value = "¡Has abierto el cofre!"
+        _messageEvent.value = R.string.msg_chest_opened_excl
         _soundEvent.value = R.raw.abrir_monasterio
     }
 

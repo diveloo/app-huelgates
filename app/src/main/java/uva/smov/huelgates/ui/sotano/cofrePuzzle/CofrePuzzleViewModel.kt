@@ -9,7 +9,6 @@ import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.data.ProblemOrder
 import uva.smov.huelgates.ui.GameViewModel
-import kotlin.math.abs
 
 class CofrePuzzleViewModel(
     private val gameViewModel: GameViewModel
@@ -107,7 +106,7 @@ class CofrePuzzleViewModel(
         } else {
             gameViewModel.applyPenaltyWrongAnswer()
             _soundEvent.value = R.raw.puerta_cerrada
-            _messageEvent.value = "Código incorrecto. Revisa tus cálculos."
+            _messageEvent.value = R.string.msg_code_incorrect
         }
     }
 
@@ -124,6 +123,13 @@ class CofrePuzzleViewModel(
         if (_problemImageUrl.value != null) {
             _isImageVisible.value = !(_isImageVisible.value ?: false)
         }
+    }
+
+    fun onGemClicked() {
+        gameViewModel.addItem("GEMA_VERDE")
+        _soundEvent.value = R.raw.item_pickup
+        _messageEvent.value = R.string.msg_got_green_gem // Use Resource ID
+        checkInitialState()
     }
 
     fun onBackClicked() {
