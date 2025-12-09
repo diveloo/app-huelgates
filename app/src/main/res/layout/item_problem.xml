@@ -65,9 +65,9 @@
         <ImageView
             android:id="@+id/image_problem"
             android:layout_width="match_parent"
-            android:layout_height="180dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:scaleType="centerCrop"
+            android:scaleType="fitCenter"
             android:visibility="gone"
             app:layout_constraintTop_toBottomOf="@+id/btn_edit_problem"
             tools:src="@tools:sample/backgrounds/scenic"
