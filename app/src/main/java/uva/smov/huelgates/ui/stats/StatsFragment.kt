@@ -89,7 +89,7 @@ class StatsFragment : Fragment() {
 
         viewModel.gameDeletedEvent.observe(viewLifecycleOwner) { hasBeenDeleted ->
             if (hasBeenDeleted) {
-                Toast.makeText(context, "Equipo eliminado correctamente", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.equipo_eliminado , Toast.LENGTH_SHORT).show()
                 viewModel.onGameDeleted()
             }
         }

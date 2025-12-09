@@ -88,9 +88,11 @@ class CajonPianoFragment : Fragment() {
         }
 
         // 5. Mensajes
-        viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
-            msg?.let {
-                Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
+        viewModel.messageEvent.observe(viewLifecycleOwner) { msgResId ->
+            msgResId?.let {
+                // Obtenemos el texto real usando el ID
+                val messageText = getString(it)
+                Toast.makeText(requireContext(), messageText, Toast.LENGTH_SHORT).show()
                 viewModel.onMessageHandled()
             }
         }

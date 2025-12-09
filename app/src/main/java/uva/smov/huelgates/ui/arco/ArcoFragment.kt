@@ -30,7 +30,7 @@ class ArcoFragment : Fragment() {
 
     // ViewModel específico de esta pantalla, creado con la Factory para poder pasarle el gameViewModel.
     private val arcoViewModel: ArcoViewModel by viewModels {
-        ArcoViewModelFactory(gameViewModel)
+        ArcoViewModelFactory(requireActivity().application, gameViewModel)
     }
 
     override fun onCreateView(
@@ -58,7 +58,7 @@ class ArcoFragment : Fragment() {
         // Lógica de Navegación (sin cambios)
         binding.buttonToCamino.setOnClickListener {
             SoundManager.playSound(requireContext(), R.raw.footsteps)
-            locationViewModel.updateLocation("CAMINO")
+            locationViewModel.updateLocation(getString(R.string.location_camino))
             findNavController().navigate(R.id.action_arcoFragment_to_caminoFragment)
         }
 
@@ -74,13 +74,14 @@ class ArcoFragment : Fragment() {
 
     private fun showHintDialog() {
         // Lógica para mostrar el diálogo (sin cambios)
-        val hint = arcoViewModel.hintText.value ?: "No hay pista disponible."
+        val hintResId = arcoViewModel.hintResourceId.value ?: R.string.no_pista_disponible
+        val hint = getString(hintResId)
 
         AlertDialog.Builder(requireContext())
-            .setTitle("Pista")
+            .setTitle(R.string.pista)
             .setIcon(R.drawable.ic_pista)
             .setMessage(hint)
-            .setPositiveButton("Entendido") { dialog, _ ->
+            .setPositiveButton(R.string.entendido) { dialog, _ ->
                 dialog.dismiss()
             }
             .create()
