@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.bumptech.glide.Glide
 import com.google.firebase.firestore.ListenerRegistration
 import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
@@ -55,6 +56,10 @@ class ProblemViewerFragment : Fragment() {
             findNavController().navigateUp()
         }
 
+        binding.btnCloseFullscreenImageViewer.setOnClickListener {
+            binding.fullscreenImageContainerViewer.visibility = View.GONE
+        }
+
         if (templateId != null && categoryOrder != -1) {
             loadProblemsForCategory(templateId!!, categoryOrder)
         } else {
@@ -74,6 +79,12 @@ class ProblemViewerFragment : Fragment() {
             },
             onDeleteClick = { problem ->
                 deleteProblem(problem)
+            },
+            onImageClick = { imageUrl ->
+                binding.fullscreenImageContainerViewer.visibility = View.VISIBLE
+                Glide.with(this@ProblemViewerFragment)
+                    .load(imageUrl)
+                    .into(binding.fullscreenImageViewer)
             }
         )
         binding.recyclerProblems.apply {
@@ -88,13 +99,10 @@ class ProblemViewerFragment : Fragment() {
             firestoreRepository.deleteImage(imageUrl) { success, error ->
                 if (!success) {
                     Log.w("ProblemViewerFragment", "No se pudo eliminar la imagen: ${error?.message}")
-                    // Opcional: podrías mostrar un Toast aquí, pero por UX es mejor continuar
                 }
-                // Proceder a eliminar el problema de Firestore independientemente del resultado del borrado de la imagen
                 deleteProblemFromFirestore(problem)
             }
         } else {
-            // Si no hay imagen, eliminar directamente de Firestore
             deleteProblemFromFirestore(problem)
         }
     }
@@ -105,7 +113,6 @@ class ProblemViewerFragment : Fragment() {
                 firestoreRepository.deleteProblem(tid, problem.documentId) { success, error ->
                     if (success) {
                         Toast.makeText(context, "Problema eliminado", Toast.LENGTH_SHORT).show()
-                        // No es necesario el navigateUp si la lista se actualiza sola
                     } else {
                         Toast.makeText(context, "Error al eliminar: ${error?.message}", Toast.LENGTH_SHORT).show()
                     }
