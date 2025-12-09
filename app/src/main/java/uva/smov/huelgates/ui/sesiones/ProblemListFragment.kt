@@ -61,7 +61,7 @@ class ProblemListFragment : Fragment() {
             loadProblems(localTemplateId)
             loadTemplateDetails(localTemplateId)
         } else {
-            Log.e("ProblemListFragment", "templateId es null. No se pueden cargar los datos.")
+            Log.e("ProblemListFragment", "templateId es null. No se pueden cargar los datos")
         }
     }
 
