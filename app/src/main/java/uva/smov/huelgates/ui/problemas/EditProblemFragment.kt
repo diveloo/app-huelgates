@@ -53,7 +53,7 @@ class EditProblemFragment : Fragment() {
                 binding.imagePreviewEdit.visibility = View.VISIBLE
                 binding.imagePreviewEdit.setImageURI(it)
                 binding.btnDeleteImageEdit.visibility = View.VISIBLE
-                imageMarkedForDeletion = false // Si se selecciona una nueva, no se borra la anterior (se reemplaza)
+                imageMarkedForDeletion = false
             }
         }
     }
@@ -103,7 +103,7 @@ class EditProblemFragment : Fragment() {
             imageMarkedForDeletion = true
             binding.imagePreviewEdit.visibility = View.GONE
             binding.btnDeleteImageEdit.visibility = View.GONE
-            selectedImageUri = null // Limpiar la URI por si acaso
+            selectedImageUri = null
         }
     }
 
@@ -212,23 +212,22 @@ class EditProblemFragment : Fragment() {
 
         binding.progressBarEdit.isVisible = true
 
-        // Lógica de borrado y subida
         if (imageMarkedForDeletion) {
             val oldImageUrl = currentProblem?.urlImagenAdjunta
             if (!oldImageUrl.isNullOrEmpty()) {
                 deleteImageFromStorage(oldImageUrl)
             }
-            val updates = createProblemUpdateMap(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevasOpciones, null)
+            val updates = createProblemUpdateMap(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevaPista, nuevasOpciones, null)
             updateProblemInFirestore(updates)
         } else if (selectedImageUri != null) {
-            uploadImageAndUpdateProblem(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevasOpciones)
+            uploadImageAndUpdateProblem(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevaPista, nuevasOpciones)
         } else {
-            val updates = createProblemUpdateMap(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevasOpciones, currentProblem?.urlImagenAdjunta)
+            val updates = createProblemUpdateMap(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevaPista, nuevasOpciones, currentProblem?.urlImagenAdjunta)
             updateProblemInFirestore(updates)
         }
     }
 
-    private fun uploadImageAndUpdateProblem(problemID: String, enunciado: String, solucion: String, opciones: List<String>?) {
+    private fun uploadImageAndUpdateProblem(problemID: String, enunciado: String, solucion: String, pista: String, opciones: List<String>?) {
         val imageRef = storage.reference.child("templates/$templateId/$problemID-${UUID.randomUUID()}.jpg")
         selectedImageUri?.let { uri ->
             val compressedImageBytes = getCompressedImageBytes(uri)
@@ -241,7 +240,7 @@ class EditProblemFragment : Fragment() {
                         if (!oldImageUrl.isNullOrEmpty()) {
                             deleteImageFromStorage(oldImageUrl)
                         }
-                        val updates = createProblemUpdateMap(problemID, enunciado, solucion, opciones, newImageUrl)
+                        val updates = createProblemUpdateMap(problemID, enunciado, solucion, pista, opciones, newImageUrl)
                         updateProblemInFirestore(updates)
                     }.addOnFailureListener {
                         binding.progressBarEdit.isVisible = false
@@ -306,7 +305,7 @@ class EditProblemFragment : Fragment() {
         }
     }
 
-    private fun createProblemUpdateMap(problemID: String, enunciado: String, solucion: String, opciones: List<String>?, imageUrl: String?): Map<String, Any?> {
+    private fun createProblemUpdateMap(problemID: String, enunciado: String, solucion: String, pista: String, opciones: List<String>?, imageUrl: String?): Map<String, Any?> {
         val map = mutableMapOf(
             "problemID" to problemID,
             "enunciado" to enunciado,
@@ -314,6 +313,7 @@ class EditProblemFragment : Fragment() {
             "opciones" to opciones
         ).filterValues { it != null }.toMutableMap()
 
+        map["pista"] = if (pista.isNotEmpty()) pista else null
         map["urlImagenAdjunta"] = imageUrl
         return map
     }
