@@ -4,13 +4,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
-import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentIglesiaCandelabrosBinding
 import uva.smov.huelgates.ui.GameViewModel
 import uva.smov.huelgates.ui.SoundManager
@@ -41,17 +39,30 @@ class IglesiaCandelabrosFragment : Fragment() {
     }
 
     private fun setupListeners() {
-        binding.buttonBackToAltar.setOnClickListener { viewModel.onBackClicked() }
-        binding.btnLibroCostes.setOnClickListener { viewModel.onLibroClicked() }
-        binding.btnBackFromQuizIglesia.setOnClickListener { viewModel.onCloseQuizClicked() } // Botón de volver del Quiz
+        binding.buttonBackToAltar.setOnClickListener {
+            viewModel.onBackClicked()
+        }
+        binding.btnLibroCostes.setOnClickListener {
+            viewModel.onLibroClicked()
+        }
+        binding.btnCerrarQuiz.setOnClickListener {
+            viewModel.onCloseQuizClicked()
+        }
 
-        binding.btnFijo.setOnClickListener { viewModel.checkAnswer(viewModel.OPTION_INDEX_0) }
-        binding.btnVariable.setOnClickListener { viewModel.checkAnswer(viewModel.OPTION_INDEX_1) }
+        binding.btnFijo.setOnClickListener {
+            viewModel.checkAnswer(viewModel.OPTION_INDEX_0)
+        }
+        binding.btnVariable.setOnClickListener {
+            viewModel.checkAnswer(viewModel.OPTION_INDEX_1)
+        }
 
-        binding.buttonGemaNaranjaCandelabros.setOnClickListener { viewModel.onGemaClicked() }
+        binding.buttonGemaNaranjaCandelabros.setOnClickListener {
+            viewModel.onGemaClicked()
+        }
 
-        binding.btnShowImageIglesia.setOnClickListener { viewModel.onToggleImageClicked() }
-        binding.btnCloseFullscreenImageIglesia.setOnClickListener { viewModel.onToggleImageClicked() }
+        // ★ NUEVO: Listeners para la imagen
+        binding.btnShowImage.setOnClickListener { viewModel.onToggleImageClicked() }
+        binding.btnCloseImageOverlay.setOnClickListener { viewModel.onToggleImageClicked() }
     }
 
     override fun onResume() {
@@ -60,9 +71,20 @@ class IglesiaCandelabrosFragment : Fragment() {
     }
 
     private fun observeViewModel() {
+        // Visibilidad del contenedor del Quiz
         viewModel.isQuizVisible.observe(viewLifecycleOwner) { isVisible ->
             binding.layoutQuizLibro.visibility = if (isVisible) View.VISIBLE else View.GONE
-            updateHelperButtonsVisibility()
+
+            // Gestionar visibilidad del botón "ojo" cuando se abre/cierra el quiz
+            if (isVisible) {
+                if (!viewModel.problemImageUrl.value.isNullOrEmpty()) {
+                    binding.btnShowImage.visibility = View.VISIBLE
+                } else {
+                    binding.btnShowImage.visibility = View.GONE
+                }
+            } else {
+                binding.btnShowImage.visibility = View.GONE
+            }
         }
 
         viewModel.questionText.observe(viewLifecycleOwner) { question ->
@@ -80,17 +102,34 @@ class IglesiaCandelabrosFragment : Fragment() {
             }
         }
 
+        // ★ NUEVO: Observer de la URL de la imagen
         viewModel.problemImageUrl.observe(viewLifecycleOwner) { imageUrl ->
-            updateHelperButtonsVisibility()
             if (!imageUrl.isNullOrEmpty()) {
+                // Cargar imagen con Glide en el overlay (aunque esté oculto)
                 Glide.with(this)
                     .load(imageUrl)
-                    .into(binding.fullscreenImageIglesia)
+                    .into(binding.imagenAdjuntaProblema)
+
+                // Si el quiz está visible, mostrar el botón
+                if (viewModel.isQuizVisible.value == true) {
+                    binding.btnShowImage.visibility = View.VISIBLE
+                }
+            } else {
+                binding.btnShowImage.visibility = View.GONE
             }
         }
 
+        // ★ NUEVO: Observer para mostrar/ocultar el Overlay grande
         viewModel.isImageVisible.observe(viewLifecycleOwner) { isVisible ->
-            binding.fullscreenImageContainerIglesia.visibility = if (isVisible) View.VISIBLE else View.GONE
+            val hasImage = !viewModel.problemImageUrl.value.isNullOrEmpty()
+
+            if (isVisible && hasImage) {
+                binding.imagenAdjuntaProblema.visibility = View.VISIBLE
+                binding.btnCloseImageOverlay.visibility = View.VISIBLE
+            } else {
+                binding.imagenAdjuntaProblema.visibility = View.GONE
+                binding.btnCloseImageOverlay.visibility = View.GONE
+            }
         }
 
         viewModel.messageEvent.observe(viewLifecycleOwner) { message ->
@@ -107,7 +146,7 @@ class IglesiaCandelabrosFragment : Fragment() {
             }
         }
 
-        viewModel.isLoading.observe(viewLifecycleOwner) { 
+        viewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
             // Puedes mostrar un ProgressBar o similar
         }
 
@@ -121,13 +160,6 @@ class IglesiaCandelabrosFragment : Fragment() {
                 viewModel.onSoundHandled()
             }
         }
-    }
-
-    private fun updateHelperButtonsVisibility() {
-        val quizVisible = viewModel.isQuizVisible.value == true
-        val imageAvailable = !viewModel.problemImageUrl.value.isNullOrEmpty()
-
-        binding.btnShowImageIglesia.visibility = if (quizVisible && imageAvailable) View.VISIBLE else View.GONE
     }
 
     override fun onDestroyView() {

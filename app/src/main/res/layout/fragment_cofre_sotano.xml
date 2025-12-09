@@ -16,19 +16,6 @@
         android:scaleType="centerCrop"
         android:src="@drawable/cofre" />
 
-    <!-- Botón para la Gema (inicialmente oculto) -->
-    <ImageButton
-        android:id="@+id/button_gema_verde"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:layout_gravity="center"
-        android:background="@android:color/transparent"
-        android:contentDescription="Gema Verde"
-        android:scaleType="fitCenter"
-        android:src="@drawable/gema_verde"
-        android:visibility="gone"
-        tools:visibility="visible" />
-
     <!-- Botón para volver a la vista del sótano -->
     <ImageButton
         android:id="@+id/button_back_to_sotano"

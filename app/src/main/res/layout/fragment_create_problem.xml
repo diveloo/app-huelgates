@@ -8,26 +8,29 @@
     android:background="#F5F0E6"
     tools:context=".ui.problemas.CreateProblemFragment">
 
+    <!-- ACCESIBILIDAD: fillViewport asegura que el scroll ocupe todo el espacio -->
     <ScrollView
         android:id="@+id/form_scroll_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginBottom="16dp"
         android:fillViewport="true"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/btn_create_problem_confirm">
+        app:layout_constraintBottom_toTopOf="@+id/btn_create_problem_confirm"
+        app:layout_constraintTop_toTopOf="parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingBottom="16dp">
 
+            <!-- TÍTULO -->
             <TextView
                 android:id="@+id/text_titulo_create_problem"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="20dp"
+                android:accessibilityHeading="true"
                 android:fontFamily="@font/cinzel_decorative_regular"
                 android:text="Crear Nuevo Problema"
                 android:textAlignment="center"
@@ -38,6 +41,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
+            <!-- ID DEL PROBLEMA -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/input_layout_problem_id"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -59,6 +63,7 @@
                     android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- ENUNCIADO -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/input_layout_enunciado"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -80,6 +85,7 @@
                     android:minLines="4" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- SOLUCIÓN -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/input_layout_solucion"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -101,6 +107,7 @@
                     android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- PISTA -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/input_layout_pista"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -122,6 +129,7 @@
                     android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- CATEGORÍA -->
             <TextView
                 android:id="@+id/label_categoria"
                 android:layout_width="wrap_content"
@@ -145,6 +153,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/label_categoria" />
 
+            <!-- Contenedor Opciones -->
             <LinearLayout
                 android:id="@+id/options_container_creator"
                 android:layout_width="0dp"
@@ -198,6 +207,18 @@
                 app:layout_constraintTop_toBottomOf="@+id/options_container_creator"
                 tools:visibility="visible" />
 
+            <!-- INICIO: Contenido para adjuntar imagen -->
+            <Button
+                android:id="@+id/btn_adjuntar_imagen_create"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="24dp"
+                android:text="Adjuntar Imagen"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btn_add_option" />
+
             <ImageView
                 android:id="@+id/image_preview_create"
                 android:layout_width="150dp"
@@ -208,53 +229,46 @@
                 android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btn_add_option" 
+                app:layout_constraintTop_toBottomOf="@id/btn_adjuntar_imagen_create"
                 tools:visibility="visible" />
-
-            <Button
-                android:id="@+id/btn_adjuntar_imagen_create"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Adjuntar Imagen"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/image_preview_create" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 
+    <!-- BOTÓN CREAR -->
     <Button
         android:id="@+id/btn_create_problem_confirm"
         android:layout_width="200dp"
         android:layout_height="60dp"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="16dp"
         android:backgroundTint="#C1A467"
         android:fontFamily="@font/crimson_text_bold"
         android:text="Crear Problema"
         android:textAllCaps="false"
         android:textColor="@android:color/white"
-        android:textSize="18sp"
+        android:textSize="16sp"
         app:cornerRadius="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
+    <!-- BOTÓN ATRÁS -->
     <ImageButton
         android:id="@+id/btn_back_create_problem"
         android:layout_width="50dp"
         android:layout_height="50dp"
-        android:layout_marginStart="20dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="Volver sin guardar"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
-        app:tint="#C1A467"
+        app:layout_constraintBottom_toTopOf="@+id/btn_create_problem_confirm"
+        app:layout_constraintEnd_toStartOf="@+id/btn_create_problem_confirm"
+        app:layout_constraintHorizontal_bias="0.2"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btn_create_problem_confirm"
-        app:layout_constraintBottom_toBottomOf="@id/btn_create_problem_confirm" />
+        app:layout_constraintTop_toTopOf="@+id/btn_create_problem_confirm"
+        app:tint="#C1A467" />
 
+    <!-- BARRA DE PROGRESO -->
     <ProgressBar
         android:id="@+id/progress_bar_create"
         style="?android:attr/progressBarStyleLarge"

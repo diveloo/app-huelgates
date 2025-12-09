@@ -52,35 +52,4 @@
         app:layout_constraintStart_toStartOf="parent"
         app:tint="#C1A467" />
 
-    <!-- Contenedor para la imagen a pantalla completa -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/fullscreen_image_container_viewer"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#CC000000"
-        android:visibility="gone"
-        android:elevation="20dp"
-        tools:visibility="visible">
-
-        <com.github.chrisbanes.photoview.PhotoView
-            android:id="@+id/fullscreen_image_viewer"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_margin="16dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <ImageButton
-            android:id="@+id/btn_close_fullscreen_image_viewer"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_margin="24dp"
-            android:background="@drawable/big_close_button"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

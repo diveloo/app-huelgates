@@ -75,9 +75,6 @@ dependencies {
     // 6. Glide (Para cargar imágenes desde URL)
     implementation("com.github.bumptech.glide:glide:4.12.0")
 
-    // 7. PhotoView (Para hacer zoom en imágenes)
-    implementation("com.github.chrisbanes:PhotoView:2.3.0")
-
     // Si necesitas también Analytics (opcional)
     // implementation("com.google.firebase:firebase-analytics-ktx")
 }

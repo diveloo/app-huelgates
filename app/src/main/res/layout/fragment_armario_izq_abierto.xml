@@ -78,7 +78,7 @@
         app:layout_constraintGuide_percent="0.78" />
 
     <!-- ============================================================ -->
-    <!-- CONTENEDOR DEL QUIZ (Oculto inicialmente)        -->
+    <!-- CONTENEDOR DEL QUIZ DE ECONOMÍA (Oculto inicialmente)        -->
     <!-- ============================================================ -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layout_quiz_container"
@@ -96,21 +96,65 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:visibility="visible">
 
-        <!-- Botón Mostrar Imagen (en la esquina superior derecha) -->
+        <!-- Botón Cerrar (X) -->
         <ImageButton
-            android:id="@+id/btn_show_image_armario"
+            android:id="@+id/btn_cerrar_quiz"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="@drawable/bg_boton_pista"
-            android:contentDescription="Mostrar imagen adjunta"
-            android:elevation="6dp"
-            android:padding="10dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_menu_gallery"
-            android:visibility="gone"
+            android:background="@android:color/transparent"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="@android:color/white"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- 1. Botón Mostrar Imagen (Al lado izquierdo de la X) -->
+        <ImageButton
+            android:id="@+id/btn_show_image"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_boton_pista"
+            android:padding="10dp"
+            android:elevation="6dp"
+            android:src="@drawable/ic_menu_gallery"
+            android:scaleType="fitCenter"
+            android:contentDescription="Mostrar imagen adjunta"
             app:tint="@android:color/black"
+            app:layout_constraintTop_toTopOf="@+id/btn_cerrar_quiz"
+            app:layout_constraintEnd_toStartOf="@+id/btn_cerrar_quiz"
+            android:visibility="gone"
+            tools:visibility="visible"/>
+
+        <!-- 2. Imagen Adjunta (Overlay) -->
+        <ImageView
+            android:id="@+id/imagen_adjunta_problema"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="0dp"
+            android:background="#EE000000"
+            android:elevation="20dp"
+            android:scaleType="fitCenter"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_launcher_background"
+            tools:visibility="visible" />
+
+        <!-- 3. Botón Cerrar Imagen Overlay -->
+        <ImageButton
+            android:id="@+id/btn_close_image_overlay"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@android:color/transparent"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="@android:color/white"
+            android:visibility="gone"
+            android:elevation="21dp"
+            app:layout_constraintStart_toStartOf="@id/imagen_adjunta_problema"
+            app:layout_constraintTop_toTopOf="@id/imagen_adjunta_problema"
+            android:contentDescription="Cerrar imagen"
             tools:visibility="visible" />
 
         <!-- Título / Progreso -->
@@ -126,31 +170,17 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- NUEVO: Botón de volver del Quiz (Abajo a la izquierda) -->
-        <ImageButton
-            android:id="@+id/btn_back_from_quiz"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:background="@android:color/transparent"
-            android:contentDescription="Volver"
-            android:padding="8dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_arrow_back"
-            app:tint="@color/light2"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
-
-        <!-- ScrollView para el contenido del Quiz -->
+        <!-- SCROLLVIEW PARA ENUNCIADO Y BOTONES -->
+        <!-- Esto permite que si el texto es largo, se pueda bajar para ver las opciones -->
         <ScrollView
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp"
             android:fillViewport="true"
-            app:layout_constraintBottom_toTopOf="@id/btn_back_from_quiz"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/text_quiz_progress"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/text_quiz_progress">
+            app:layout_constraintEnd_toEndOf="parent">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -158,6 +188,7 @@
                 android:orientation="vertical"
                 android:paddingBottom="24dp">
 
+                <!-- Pregunta -->
                 <TextView
                     android:id="@+id/text_quiz_question"
                     android:layout_width="match_parent"
@@ -165,12 +196,13 @@
                     android:layout_marginTop="16dp"
                     android:layout_marginBottom="32dp"
                     android:gravity="center_horizontal"
-                    android:lineSpacingExtra="4dp"
                     android:text="¿Qué es el coste de oportunidad?"
                     android:textColor="@android:color/white"
                     android:textSize="20sp"
+                    android:lineSpacingExtra="4dp"
                     android:textStyle="bold" />
 
+                <!-- BOTÓN 1 -->
                 <Button
                     android:id="@+id/btn_option_1"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -178,13 +210,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
                     android:backgroundTint="@color/light4"
-                    android:padding="12dp"
                     android:text="Opción A"
                     android:textColor="@android:color/white"
                     android:textSize="16sp"
+                    android:padding="12dp"
                     app:strokeColor="@android:color/white"
-                    app:strokeWidth="1dp" />
+                    app:strokeWidth="1dp"/>
 
+                <!-- BOTÓN 2 -->
                 <Button
                     android:id="@+id/btn_option_2"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -192,13 +225,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
                     android:backgroundTint="@color/light4"
-                    android:padding="12dp"
                     android:text="Opción B"
                     android:textColor="@android:color/white"
                     android:textSize="16sp"
+                    android:padding="12dp"
                     app:strokeColor="@android:color/white"
-                    app:strokeWidth="1dp" />
+                    app:strokeWidth="1dp"/>
 
+                <!-- BOTÓN 3 -->
                 <Button
                     android:id="@+id/btn_option_3"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -206,13 +240,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
                     android:backgroundTint="@color/light4"
-                    android:padding="12dp"
                     android:text="Opción C"
                     android:textColor="@android:color/white"
                     android:textSize="16sp"
+                    android:padding="12dp"
                     app:strokeColor="@android:color/white"
-                    app:strokeWidth="1dp" />
+                    app:strokeWidth="1dp"/>
 
+                <!-- BOTÓN 4 (AÑADIDO) -->
                 <Button
                     android:id="@+id/btn_option_4"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -220,46 +255,17 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
                     android:backgroundTint="@color/light4"
-                    android:padding="12dp"
                     android:text="Opción D"
                     android:textColor="@android:color/white"
                     android:textSize="16sp"
+                    android:padding="12dp"
                     app:strokeColor="@android:color/white"
-                    app:strokeWidth="1dp" />
+                    app:strokeWidth="1dp"/>
 
             </LinearLayout>
         </ScrollView>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Contenedor para la imagen a pantalla completa -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/fullscreen_image_container_armario"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#CC000000"
-        android:visibility="gone"
-        android:elevation="20dp">
-
-        <com.github.chrisbanes.photoview.PhotoView
-            android:id="@+id/fullscreen_image_armario"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_margin="16dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <ImageButton
-            android:id="@+id/btn_close_fullscreen_image_armario"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_margin="24dp"
-            android:background="@drawable/big_close_button"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

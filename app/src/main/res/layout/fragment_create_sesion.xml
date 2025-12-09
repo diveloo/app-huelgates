@@ -107,7 +107,7 @@
         android:id="@+id/btn_create_sesion_confirm"
         android:layout_width="200dp"
         android:layout_height="60dp"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="16dp"
         android:backgroundTint="#C1A467"
         android:fontFamily="@font/crimson_text_bold"
         android:text="Crear Sesión"

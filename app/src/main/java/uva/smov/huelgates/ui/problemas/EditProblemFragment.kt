@@ -1,6 +1,5 @@
 package uva.smov.huelgates.ui.problemas
 
-import android.app.AlertDialog
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
@@ -35,12 +34,10 @@ class EditProblemFragment : Fragment() {
 
     private lateinit var firestoreRepository: FirestoreRepository
     private var templateId: String? = null
-    private var problemDocumentId: String? = null
+    private var problemId: String? = null
     private var currentProblem: Problem? = null
 
     private var selectedImageUri: Uri? = null
-    private var imageMarkedForDeletion = false // Flag para el borrado
-
     private lateinit var pickImageLauncher: ActivityResultLauncher<String>
     private lateinit var storage: FirebaseStorage
 
@@ -50,10 +47,8 @@ class EditProblemFragment : Fragment() {
         pickImageLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
             uri?.let {
                 selectedImageUri = it
-                binding.imagePreviewEdit.visibility = View.VISIBLE
                 binding.imagePreviewEdit.setImageURI(it)
-                binding.btnDeleteImageEdit.visibility = View.VISIBLE
-                imageMarkedForDeletion = false
+                binding.imagePreviewEdit.visibility = View.VISIBLE
             }
         }
     }
@@ -72,10 +67,10 @@ class EditProblemFragment : Fragment() {
 
         arguments?.let {
             templateId = it.getString("templateId")
-            problemDocumentId = it.getString("problemId")
+            problemId = it.getString("problemId")
         }
 
-        if (templateId == null || problemDocumentId == null) {
+        if (templateId == null || problemId == null) {
             Toast.makeText(context, "Error: No se pudo cargar el problema.", Toast.LENGTH_LONG).show()
             findNavController().navigateUp()
             return
@@ -98,13 +93,6 @@ class EditProblemFragment : Fragment() {
         binding.btnAdjuntarImagenEdit.setOnClickListener {
             openGallery()
         }
-
-        binding.btnDeleteImageEdit.setOnClickListener {
-            imageMarkedForDeletion = true
-            binding.imagePreviewEdit.visibility = View.GONE
-            binding.btnDeleteImageEdit.visibility = View.GONE
-            selectedImageUri = null
-        }
     }
 
     private fun openGallery() {
@@ -112,24 +100,20 @@ class EditProblemFragment : Fragment() {
     }
 
     private fun loadProblemData() {
-        firestoreRepository.getProblemById(templateId!!, problemDocumentId!!, {
+        firestoreRepository.getProblemById(templateId!!, problemId!!, {
             problem ->
             if (problem != null) {
                 currentProblem = problem
-                binding.editTextProblemIdEdit.setText(problem.problemID)
+                binding.editTextProblemIdEdit.setText(problem.problemId)
                 binding.editTextEnunciadoEdit.setText(problem.enunciado)
                 binding.editTextSolucionEdit.setText(problem.solucion?.toString() ?: "")
                 binding.editTextPistaEdit.setText(problem.pista ?: "")
 
-                if (!problem.urlImagenAdjunta.isNullOrEmpty()) {
+                if (problem.urlImagenAdjunta.isNotEmpty()) {
                     binding.imagePreviewEdit.visibility = View.VISIBLE
-                    binding.btnDeleteImageEdit.visibility = View.VISIBLE
                     Glide.with(this@EditProblemFragment)
                         .load(problem.urlImagenAdjunta)
                         .into(binding.imagePreviewEdit)
-                } else {
-                    binding.imagePreviewEdit.visibility = View.GONE
-                    binding.btnDeleteImageEdit.visibility = View.GONE
                 }
 
                 if (problem.ordenInt == 4 || problem.ordenInt == 5) {
@@ -175,12 +159,12 @@ class EditProblemFragment : Fragment() {
     }
 
     private fun saveProblemChanges() {
-        val nuevoProblemID = binding.editTextProblemIdEdit.text.toString().trim()
+        val nuevoProblemId = binding.editTextProblemIdEdit.text.toString().trim()
         val nuevoEnunciado = binding.editTextEnunciadoEdit.text.toString().trim()
         val nuevaSolucion = binding.editTextSolucionEdit.text.toString().trim()
         val nuevaPista = binding.editTextPistaEdit.text.toString().trim()
 
-        if (nuevoProblemID.isEmpty() || nuevoEnunciado.isEmpty() || nuevaSolucion.isEmpty()) {
+        if (nuevoProblemId.isEmpty() || nuevoEnunciado.isEmpty() || nuevaSolucion.isEmpty()) {
             Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
             return
         }
@@ -211,24 +195,24 @@ class EditProblemFragment : Fragment() {
         }
 
         binding.progressBarEdit.isVisible = true
+        val problemUpdates = mutableMapOf<String, Any?>(
+            "problemId" to nuevoProblemId,
+            "enunciado" to nuevoEnunciado,
+            "solucion" to nuevaSolucion,
+            "pista" to nuevaPista,
+            "opciones" to nuevasOpciones
+        )
 
-        if (imageMarkedForDeletion) {
-            val oldImageUrl = currentProblem?.urlImagenAdjunta
-            if (!oldImageUrl.isNullOrEmpty()) {
-                deleteImageFromStorage(oldImageUrl)
-            }
-            val updates = createProblemUpdateMap(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevaPista, nuevasOpciones, null)
-            updateProblemInFirestore(updates)
-        } else if (selectedImageUri != null) {
-            uploadImageAndUpdateProblem(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevaPista, nuevasOpciones)
+        if (selectedImageUri != null) {
+            uploadImageAndUpdateProblem(nuevoProblemId, nuevoEnunciado, nuevaSolucion, nuevasOpciones)
         } else {
-            val updates = createProblemUpdateMap(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevaPista, nuevasOpciones, currentProblem?.urlImagenAdjunta)
+            val updates = createProblemUpdateMap(nuevoProblemId, nuevoEnunciado, nuevaSolucion, nuevasOpciones, currentProblem?.urlImagenAdjunta ?: "")
             updateProblemInFirestore(updates)
         }
     }
 
-    private fun uploadImageAndUpdateProblem(problemID: String, enunciado: String, solucion: String, pista: String, opciones: List<String>?) {
-        val imageRef = storage.reference.child("templates/$templateId/$problemID-${UUID.randomUUID()}.jpg")
+    private fun uploadImageAndUpdateProblem(problemId: String, enunciado: String, solucion: String, opciones: List<String>?) {
+        val imageRef = storage.reference.child("templates/$templateId/$problemId-${UUID.randomUUID()}.jpg")
         selectedImageUri?.let { uri ->
             val compressedImageBytes = getCompressedImageBytes(uri)
 
@@ -240,7 +224,7 @@ class EditProblemFragment : Fragment() {
                         if (!oldImageUrl.isNullOrEmpty()) {
                             deleteImageFromStorage(oldImageUrl)
                         }
-                        val updates = createProblemUpdateMap(problemID, enunciado, solucion, pista, opciones, newImageUrl)
+                        val updates = createProblemUpdateMap(problemId, enunciado, solucion, opciones, newImageUrl)
                         updateProblemInFirestore(updates)
                     }.addOnFailureListener {
                         binding.progressBarEdit.isVisible = false
@@ -305,21 +289,18 @@ class EditProblemFragment : Fragment() {
         }
     }
 
-    private fun createProblemUpdateMap(problemID: String, enunciado: String, solucion: String, pista: String, opciones: List<String>?, imageUrl: String?): Map<String, Any?> {
-        val map = mutableMapOf(
-            "problemID" to problemID,
+    private fun createProblemUpdateMap(problemId: String, enunciado: String, solucion: String, opciones: List<String>?, imageUrl: String): Map<String, Any?> {
+        return mutableMapOf(
+            "problemId" to problemId,
             "enunciado" to enunciado,
             "solucion" to solucion,
-            "opciones" to opciones
-        ).filterValues { it != null }.toMutableMap()
-
-        map["pista"] = if (pista.isNotEmpty()) pista else null
-        map["urlImagenAdjunta"] = imageUrl
-        return map
+            "opciones" to opciones,
+            "urlImagenAdjunta" to imageUrl
+        ).filterValues { it != null }
     }
 
     private fun updateProblemInFirestore(problemUpdates: Map<String, Any?>) {
-        firestoreRepository.updateProblem(templateId!!, this.problemDocumentId!!, problemUpdates) { success, error ->
+        firestoreRepository.updateProblem(templateId!!, this.problemId!!, problemUpdates) { success, error ->
             binding.progressBarEdit.isVisible = false
             if (success) {
                 Toast.makeText(context, "Problema actualizado", Toast.LENGTH_SHORT).show()

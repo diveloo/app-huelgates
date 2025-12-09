@@ -14,9 +14,8 @@ import uva.smov.huelgates.databinding.ItemProblemBinding
 
 class ProblemAdapter(
     private var problems: List<Problem>,
-    private val onEditClick: (Problem) -> Unit,
-    private val onDeleteClick: (Problem) -> Unit,
-    private val onImageClick: (String) -> Unit // Listener para la imagen
+    private val onEditClick: (Problem) -> Unit, // Listener para el clic de edición
+    private val onDeleteClick: (Problem) -> Unit // Listener para el clic de eliminación
 ) : RecyclerView.Adapter<ProblemAdapter.ProblemViewHolder>() {
 
     inner class ProblemViewHolder(private val binding: ItemProblemBinding) : RecyclerView.ViewHolder(binding.root) {
@@ -26,18 +25,15 @@ class ProblemAdapter(
             binding.textProblemDescription.text = problem.enunciado
             binding.textProblemSolution.text = context.getString(R.string.solucion_form) + " ${problem.solucion.toString()}"
 
-            if (!problem.urlImagenAdjunta.isNullOrEmpty()) {
+            // Cargar imagen si existe
+            if (problem.urlImagenAdjunta.isNotEmpty()) {
                 binding.imageProblem.visibility = View.VISIBLE
                 Glide.with(itemView.context)
                     .load(problem.urlImagenAdjunta)
                     .into(binding.imageProblem)
-                binding.imageProblem.setOnClickListener { 
-                    onImageClick(problem.urlImagenAdjunta!!)
-                }
             } else {
                 binding.imageProblem.visibility = View.GONE
             }
-
             if (!problem.pista.isNullOrEmpty()) {
                 binding.textProblemHint.visibility = View.VISIBLE
                 binding.textProblemHint.text = context.getString(R.string.pista_form) + " ${problem.pista}"
@@ -45,10 +41,12 @@ class ProblemAdapter(
                 binding.textProblemHint.visibility = View.GONE
             }
 
+            // Configurar el listener para el botón de edición
             binding.btnEditProblem.setOnClickListener {
                 onEditClick(problem)
             }
 
+            // Configurar el listener para el botón de eliminación
             binding.btnDeleteProblem.setOnClickListener {
                 AlertDialog.Builder(itemView.context)
                     .setTitle(R.string.dialog_eliminar_problema_titulo)
@@ -60,7 +58,8 @@ class ProblemAdapter(
                     .show()
             }
 
-            binding.optionsContainer.removeAllViews()
+            // Mostrar opciones si es un problema de tipo test o V/F
+            binding.optionsContainer.removeAllViews() // Limpiar vistas anteriores
             if ((problem.ordenInt == 4 || problem.ordenInt == 5) && !problem.opciones.isNullOrEmpty()) {
                 binding.optionsContainer.visibility = View.VISIBLE
                 problem.opciones.forEachIndexed { index, optionText ->
