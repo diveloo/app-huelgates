@@ -169,9 +169,9 @@
 
     <Button
         android:id="@+id/btn_save_problem_edit"
-        android:layout_width="220dp"
+        android:layout_width="200dp"
         android:layout_height="60dp"
-        android:layout_marginBottom="40dp"
+        android:layout_marginBottom="20dp"
         android:backgroundTint="#C1A467"
         android:fontFamily="@font/crimson_text_bold"
         android:text="Guardar Cambios"
