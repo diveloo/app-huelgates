@@ -82,7 +82,8 @@
             app:tint="@android:color/black"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:layout_margin="16dp" />
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp" />
 
         <!-- NUEVO: Botón Mostrar Imagen -->
         <ImageButton
@@ -99,11 +100,11 @@
             app:layout_constraintTop_toBottomOf="@id/btn_hint_puzzle"
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginEnd="16dp"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="16dp"
             android:visibility="gone"
             tools:visibility="visible"/>
 
-        <!-- Botón Volver del Puzle (Flecha) reemplazando a la X -->
+        <!-- Botón Volver del Puzle (Flecha) -->
         <ImageButton
             android:id="@+id/btn_back_puzzle"
             android:layout_width="64dp"
@@ -133,7 +134,7 @@
             app:layout_constraintBottom_toTopOf="@+id/text_display_numeros"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btn_back_puzzle">
+            app:layout_constraintTop_toBottomOf="@id/btn_back_puzzle">
 
             <TextView
                 android:id="@+id/text_enunciado_piano"
@@ -197,38 +198,6 @@
                 android:text="✓"
                 android:textColor="@android:color/black" />
         </LinearLayout>
-        
-        <!-- Imagen Adjunta al Problema (Ahora Overlay) -->
-        <ImageView
-            android:id="@+id/imagen_adjunta_problema"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_margin="24dp"
-            android:background="#EE000000"
-            android:elevation="20dp"
-            android:scaleType="fitCenter"
-            android:visibility="gone"
-            app:layout_constraintBottom_toTopOf="@+id/scroll_teclado"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:src="@drawable/ic_launcher_background"
-            tools:visibility="visible" />
-            
-        <!-- Botón "X" para cerrar la imagen adjunta, visible solo cuando la imagen está visible -->
-        <ImageButton
-            android:id="@+id/btn_close_image_overlay"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="@android:color/transparent"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
-            app:tint="@android:color/white"
-            android:visibility="gone"
-            android:elevation="21dp"
-            app:layout_constraintStart_toStartOf="@id/imagen_adjunta_problema"
-            app:layout_constraintTop_toTopOf="@id/imagen_adjunta_problema"
-            android:contentDescription="Cerrar imagen"
-            tools:visibility="visible" />
 
         <!-- ScrollView horizontal del teclado -->
         <HorizontalScrollView
@@ -290,6 +259,36 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </HorizontalScrollView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Contenedor para la imagen a pantalla completa -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/fullscreen_image_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC000000"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <com.github.chrisbanes.photoview.PhotoView
+            android:id="@+id/fullscreen_image"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@+id/btn_close_fullscreen_image"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_margin="24dp"
+            android:background="@drawable/big_close_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

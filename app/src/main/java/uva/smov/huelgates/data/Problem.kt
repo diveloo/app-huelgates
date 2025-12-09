@@ -7,10 +7,10 @@ import com.google.firebase.firestore.PropertyName
 
 @IgnoreExtraProperties // Importante: Evita crashes si hay campos extra en la BD
 data class Problem(
-    @get:PropertyName("problemID") @set:PropertyName("problemID")
-    var problemId: String = "",
+    @get:Exclude var documentId: String = "", // ID del documento, solo para uso en la app
 
-    var documentId: String = "",
+    var problemID: String = "", // ID definido por el usuario
+
     val enunciado: String = "",
     val solucion: Any? = "",
     val pista: String? = "",
@@ -19,13 +19,13 @@ data class Problem(
     // Esto "se come" lo que sea que venga de Firebase (Number o String) sin explotar.
     val orden: Any? = 0,
 
-    val urlImagenAdjunta: String = "",
+    val urlImagenAdjunta: String? = null,
 
     val activa: Boolean = true,
-    val opciones: List<String>? = emptyList() // Cambiado a nullable
+    val opciones: List<String>? = emptyList()
 ) {
     // Constructor vacío OBLIGATORIO para Firebase
-    constructor() : this("", "", "", "", "", 0, "", true, emptyList())
+    constructor() : this("", "", "", "", "", 0, null, true, emptyList())
 
     // Propiedad auxiliar para usar el número limpio en tu código
     @get:Exclude
