@@ -88,14 +88,13 @@ class SotanoFragment : Fragment() {
 
     // ★ Función para mostrar el diálogo de pista
     private fun showHintDialog() {
-        val hintResId = viewModel.hintText.value
-        val currentHint = if (hintResId != null) getString(hintResId) else getString(R.string.no_hay_pistas)
+        val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
 
         AlertDialog.Builder(requireContext())
-            .setTitle(getString(R.string.pista))
+            .setTitle("Pista")
             .setIcon(R.drawable.ic_pista)
             .setMessage(currentHint)
-            .setPositiveButton(getString(R.string.entendido)) { dialog, _ ->
+            .setPositiveButton("Entendido") { dialog, _ ->
                 dialog.dismiss()
             }
             .create()
@@ -133,8 +132,7 @@ class SotanoFragment : Fragment() {
         // E. Mensajes
         viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
             msg?.let {
-                val messageText = if (it is Int) getString(it) else it.toString()
-                Toast.makeText(requireContext(), messageText, Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
                 viewModel.onMessageHandled()
             }
         }

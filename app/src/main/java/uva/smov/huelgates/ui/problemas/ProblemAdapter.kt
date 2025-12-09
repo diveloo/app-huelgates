@@ -14,52 +14,52 @@ import uva.smov.huelgates.databinding.ItemProblemBinding
 
 class ProblemAdapter(
     private var problems: List<Problem>,
-    private val onEditClick: (Problem) -> Unit, // Listener para el clic de edición
-    private val onDeleteClick: (Problem) -> Unit // Listener para el clic de eliminación
+    private val onEditClick: (Problem) -> Unit,
+    private val onDeleteClick: (Problem) -> Unit,
+    private val onImageClick: (String) -> Unit // Listener para la imagen
 ) : RecyclerView.Adapter<ProblemAdapter.ProblemViewHolder>() {
 
     inner class ProblemViewHolder(private val binding: ItemProblemBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(problem: Problem) {
-            val context = itemView.context
-            binding.textProblemId.text = context.getString(R.string.id_form) + " ${problem.problemId}"
+            binding.textProblemId.text = "ID: ${problem.problemID}"
             binding.textProblemDescription.text = problem.enunciado
-            binding.textProblemSolution.text = context.getString(R.string.solucion_form) + " ${problem.solucion.toString()}"
+            binding.textProblemSolution.text = "Solución: ${problem.solucion.toString()}"
 
-            // Cargar imagen si existe
-            if (problem.urlImagenAdjunta.isNotEmpty()) {
+            if (!problem.urlImagenAdjunta.isNullOrEmpty()) {
                 binding.imageProblem.visibility = View.VISIBLE
                 Glide.with(itemView.context)
                     .load(problem.urlImagenAdjunta)
                     .into(binding.imageProblem)
+                binding.imageProblem.setOnClickListener { 
+                    onImageClick(problem.urlImagenAdjunta!!)
+                }
             } else {
                 binding.imageProblem.visibility = View.GONE
             }
+
             if (!problem.pista.isNullOrEmpty()) {
                 binding.textProblemHint.visibility = View.VISIBLE
-                binding.textProblemHint.text = context.getString(R.string.pista_form) + " ${problem.pista}"
+                binding.textProblemHint.text = "Pista: ${problem.pista}"
             } else {
                 binding.textProblemHint.visibility = View.GONE
             }
 
-            // Configurar el listener para el botón de edición
             binding.btnEditProblem.setOnClickListener {
                 onEditClick(problem)
             }
 
-            // Configurar el listener para el botón de eliminación
             binding.btnDeleteProblem.setOnClickListener {
                 AlertDialog.Builder(itemView.context)
-                    .setTitle(R.string.dialog_eliminar_problema_titulo)
-                    .setMessage(R.string.dialog_eliminar_problema_msg)
-                    .setPositiveButton(R.string.eliminar) { _, _ ->
+                    .setTitle("Eliminar Problema")
+                    .setMessage("¿Estás seguro de que quieres eliminar este problema? Esta acción no se puede deshacer.")
+                    .setPositiveButton("Eliminar") { _, _ ->
                         onDeleteClick(problem)
                     }
-                    .setNegativeButton(R.string.cancelar, null)
+                    .setNegativeButton("Cancelar", null)
                     .show()
             }
 
-            // Mostrar opciones si es un problema de tipo test o V/F
-            binding.optionsContainer.removeAllViews() // Limpiar vistas anteriores
+            binding.optionsContainer.removeAllViews()
             if ((problem.ordenInt == 4 || problem.ordenInt == 5) && !problem.opciones.isNullOrEmpty()) {
                 binding.optionsContainer.visibility = View.VISIBLE
                 problem.opciones.forEachIndexed { index, optionText ->

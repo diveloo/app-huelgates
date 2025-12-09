@@ -27,7 +27,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="@string/titulo_generico" />
+            tools:text="Sala Piano (resultado numerico)" />
 
         <!-- Contador de Problemas Definidos -->
         <TextView
@@ -40,7 +40,7 @@
             android:textSize="16sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/text_category_title"
-            tools:text="@string/dos_problemas" />
+            tools:text="2 problemas definidos" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

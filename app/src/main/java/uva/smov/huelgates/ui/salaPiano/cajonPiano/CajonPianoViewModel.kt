@@ -24,9 +24,8 @@ class CajonPianoViewModel(
     private val _soundEvent = MutableLiveData<Int?>()
     val soundEvent: LiveData<Int?> = _soundEvent
 
-    // Changed to Int? to handle resource IDs correctly
-    private val _messageEvent = MutableLiveData<Int?>()
-    val messageEvent: LiveData<Int?> = _messageEvent
+    private val _messageEvent = MutableLiveData<String?>()
+    val messageEvent: LiveData<String?> = _messageEvent
 
     private val _navigateBack = MutableLiveData<Boolean>()
     val navigateBack: LiveData<Boolean> = _navigateBack
@@ -67,7 +66,7 @@ class CajonPianoViewModel(
             // Si ya la recogimos (o usamos), el cajón se abre pero está VACÍO
             _backgroundImage.value = R.drawable.cajon_piano_vacio
             _isLinternaButtonVisible.value = false
-            showMessageWithDelay(R.string.msg_drawer_empty)
+            showMessageWithDelay("El cajón está vacío.")
         } else {
             // Si no la hemos tocado nunca, aparece la linterna dentro
             _backgroundImage.value = R.drawable.cajon_piano_linterna
@@ -84,7 +83,7 @@ class CajonPianoViewModel(
             gameViewModel.addItem("LINTERNA")
 
             _soundEvent.value = R.raw.item_pickup
-            showMessageWithDelay(R.string.msg_got_flashlight)
+            showMessageWithDelay("Has recogido una Linterna")
 
             // Actualizamos la vista al estado vacío
             _backgroundImage.value = R.drawable.cajon_piano_vacio
@@ -96,10 +95,10 @@ class CajonPianoViewModel(
         _navigateBack.value = true
     }
 
-    private fun showMessageWithDelay(messageResId: Int) {
+    private fun showMessageWithDelay(message: String) {
         val currentTime = System.currentTimeMillis()
         if (currentTime - lastMessageTime > MESSAGE_DELAY) {
-            _messageEvent.value = messageResId
+            _messageEvent.value = message
             lastMessageTime = currentTime
         }
     }

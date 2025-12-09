@@ -54,7 +54,7 @@
                 android:maxLines="1"
                 android:textColor="@color/ranking_team_name"
                 android:textSize="18sp"
-                tools:text="@string/nombre_equipo" />
+                tools:text="Equipo Valientes" />
 
             <!-- 3. Nombres de Integrantes -->
             <TextView
@@ -67,7 +67,7 @@
                 android:maxLines="4"
                 android:textColor="@color/dark3"
                 android:textSize="14sp"
-                tools:text="@string/integrantes_equipo" />
+                tools:text="Ana, Juan, María, Pedro" />
         </LinearLayout>
 
         <!-- 4. Puntuación del Equipo -->
@@ -93,7 +93,7 @@
             android:layout_width="35dp"
             android:layout_height="35dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/eliminar_jugador"
+            android:contentDescription="Eliminar equipo"
             android:padding="4dp"
             android:scaleType="fitCenter"
             android:src="@drawable/papelera"

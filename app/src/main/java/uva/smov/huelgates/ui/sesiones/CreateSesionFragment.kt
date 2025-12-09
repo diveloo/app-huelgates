@@ -10,7 +10,6 @@ import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.ktx.Firebase
-import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
 import uva.smov.huelgates.databinding.FragmentCreateSesionBinding
 
@@ -48,19 +47,19 @@ class CreateSesionFragment : Fragment() {
         val codigo = binding.editTextCodigoCreate.text.toString().trim()
 
         if (nombre.isEmpty() || tiempoStr.isEmpty() || codigo.isEmpty()) {
-            Toast.makeText(context, R.string.completa_campos, Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
             return
         }
 
         val tiempo = tiempoStr.toIntOrNull()
         if (tiempo == null || tiempo <= 0) {
-            Toast.makeText(context, R.string.error_positive_time, Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "El tiempo debe ser un número positivo", Toast.LENGTH_SHORT).show()
             return
         }
 
         val creatorId = Firebase.auth.currentUser?.uid
         if (creatorId == null) {
-            Toast.makeText(context, R.string.error_user_not_authenticated, Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Error: Usuario no autenticado.", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -82,16 +81,14 @@ class CreateSesionFragment : Fragment() {
                     if (!isAdded) return@createTemplate // Evita el crash
 
                     if (success) {
-                        Toast.makeText(context, R.string.session_created, Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Sesión creada con éxito", Toast.LENGTH_SHORT).show()
                         findNavController().navigateUp()
                     } else {
-                        val errorMsg = getString(R.string.error_crear_sesion) + (error?.message ?: "")
-                        Toast.makeText(context, errorMsg, Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, "Error al crear la sesión: ${error?.message}", Toast.LENGTH_LONG).show()
                     }
                 }
             } else {
-                val msg = getString(R.string.codigo_acceso_en_uso_1) + " '$codigo' " + getString(R.string.codigo_acceso_en_uso_2)
-                Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                Toast.makeText(context, "El código de acceso '$codigo' ya está en uso. Por favor, elige otro.", Toast.LENGTH_LONG).show()
             }
         }
     }

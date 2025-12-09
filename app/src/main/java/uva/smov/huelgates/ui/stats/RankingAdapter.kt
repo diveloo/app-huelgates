@@ -50,12 +50,12 @@ class RankingAdapter(
                 binding.btnDeleteGame.visibility = View.VISIBLE
                 binding.btnDeleteGame.setOnClickListener {
                     AlertDialog.Builder(context)
-                        .setTitle(R.string.eliminar_equipo_titulo)
-                        .setMessage(context.getString(R.string.msg_delete_team, game.nombreEquipo))
-                        .setPositiveButton(R.string.eliminar) { _, _ ->
+                        .setTitle("Eliminar Equipo")
+                        .setMessage("¿Estás seguro de que quieres eliminar a '${game.nombreEquipo}' del ranking? Esta acción no se puede deshacer.")
+                        .setPositiveButton("Eliminar") { _, _ ->
                             onDeleteClick(game)
                         }
-                        .setNegativeButton(R.string.cancelar, null)
+                        .setNegativeButton("Cancelar", null)
                         .show()
                 }
             } else {

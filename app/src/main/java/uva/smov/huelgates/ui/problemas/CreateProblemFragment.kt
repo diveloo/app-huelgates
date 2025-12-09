@@ -72,7 +72,7 @@ class CreateProblemFragment : Fragment() {
         }
 
         if (templateId == null) {
-            Toast.makeText(context, R.string.error_id_sesion, Toast.LENGTH_LONG).show()
+            Toast.makeText(context, "Error: No se ha podido identificar la sesión.", Toast.LENGTH_LONG).show()
             findNavController().navigateUp()
             return
         }
@@ -114,17 +114,17 @@ class CreateProblemFragment : Fragment() {
                     5 -> { // "Sala Capitular (tipo test)"
                         binding.optionsContainerCreator.visibility = View.VISIBLE
                         binding.btnAddOption.visibility = View.VISIBLE
-                        binding.inputLayoutSolucion.hint = getString(R.string.hint_solucion_indice_test)
+                        binding.inputLayoutSolucion.hint = "Solución (índice 0-3)"
                     }
                     4 -> { // "Iglesia (V o F)"
                         binding.optionsContainerCreator.visibility = View.VISIBLE
                         binding.btnAddOption.visibility = View.GONE
-                        binding.inputLayoutSolucion.hint = getString(R.string.hint_solucion_indice_vf)
+                        binding.inputLayoutSolucion.hint = "Solución (índice 0-1)"
                     }
                     else -> {
                         binding.optionsContainerCreator.visibility = View.GONE
                         binding.btnAddOption.visibility = View.GONE
-                        binding.inputLayoutSolucion.hint = getString(R.string.solucion)
+                        binding.inputLayoutSolucion.hint = "Solución"
                     }
                 }
             }
@@ -138,10 +138,10 @@ class CreateProblemFragment : Fragment() {
         if (optionsCount < 4) {
             val inflater = LayoutInflater.from(requireContext())
             val newOptionLayout = inflater.inflate(R.layout.item_create_option, binding.optionsContainerCreator, false) as TextInputLayout
-            newOptionLayout.hint = getString(R.string.opcion) + " $optionsCount"
+            newOptionLayout.hint = "Opción $optionsCount"
             binding.optionsContainerCreator.addView(newOptionLayout)
         } else {
-            Toast.makeText(context, R.string.error_max_options, Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Máximo 4 opciones permitidas", Toast.LENGTH_SHORT).show()
         }
 
         if (binding.optionsContainerCreator.childCount >= 4) {
@@ -150,14 +150,14 @@ class CreateProblemFragment : Fragment() {
     }
 
     private fun saveNewProblem() {
-        val problemId = binding.editTextProblemId.text.toString().trim()
+        val problemID = binding.editTextProblemId.text.toString().trim()
         val enunciado = binding.editTextEnunciado.text.toString().trim()
         val solucion = binding.editTextSolucion.text.toString().trim()
         val pista = binding.editTextPista.text.toString().trim()
         val orden = binding.spinnerCategoria.selectedItemPosition + 1
 
-        if (problemId.isEmpty() || enunciado.isEmpty() || solucion.isEmpty()) {
-            Toast.makeText(context, R.string.error_campos_obligatorios, Toast.LENGTH_SHORT).show()
+        if (problemID.isEmpty() || enunciado.isEmpty() || solucion.isEmpty()) {
+            Toast.makeText(context, "Por favor, completa los campos obligatorios", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -174,33 +174,32 @@ class CreateProblemFragment : Fragment() {
 
             if (orden == 5) { // Validación para tipo test
                 if (opciones.size < 2) {
-                    Toast.makeText(context, R.string.error_min_options_test, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Debes añadir al menos 2 opciones para un problema de tipo test", Toast.LENGTH_SHORT).show()
                     return
                 }
                 val solInt = solucion.toIntOrNull()
                 if (solInt == null || solInt !in 0 until opciones.size) {
-                    Toast.makeText(context, getString(R.string.error_solution_range_fmt) + " ${opciones.size - 1}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "La solución debe ser un número entre 0 y ${opciones.size - 1}", Toast.LENGTH_SHORT).show()
                     return
                 }
             } else if (orden == 4) { // Validación para V/F
                 if (opciones.size != 2) {
-                    Toast.makeText(context, R.string.error_exact_options_vf, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Debe haber exactamente 2 opciones para un problema de V/F", Toast.LENGTH_SHORT).show()
                     return
                 }
                 val solInt = solucion.toIntOrNull()
                 if (solInt == null || solInt !in 0..1) {
-                    Toast.makeText(context, R.string.error_solution_binary, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "La solución debe ser 0 o 1", Toast.LENGTH_SHORT).show()
                     return
                 }
             }
         } else if (orden in 1..3) { // Validación para problemas numéricos
             if (!solucion.all { it.isDigit() }) {
-                Toast.makeText(context, "La solución debe ser un número.", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, "La solución para problemas de orden $orden debe ser un número.", Toast.LENGTH_LONG).show()
                 return
             }
-            // Validación específica para la longitud del orden 3
             if (orden == 3 && solucion.length != 4) {
-                Toast.makeText(context, "La solución debe tener exactamente 4 cifras.", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, "La solución para problemas de orden 3 debe tener exactamente 4 cifras.", Toast.LENGTH_LONG).show()
                 return
             }
         }
@@ -208,14 +207,14 @@ class CreateProblemFragment : Fragment() {
         binding.progressBarCreate.isVisible = true
 
         if (selectedImageUri != null) {
-            uploadImageAndSaveProblem(problemId, enunciado, solucion, pista, orden, opciones)
+            uploadImageAndSaveProblem(problemID, enunciado, solucion, pista, orden, opciones)
         } else {
-            saveProblemToFirestore(problemId, enunciado, solucion, pista, orden, opciones, "")
+            saveProblemToFirestore(problemID, enunciado, solucion, pista, orden, opciones, null)
         }
     }
 
-    private fun uploadImageAndSaveProblem(problemId: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>) {
-        val imageRef = storage.reference.child("templates/$templateId/$problemId-${UUID.randomUUID()}.jpg")
+    private fun uploadImageAndSaveProblem(problemID: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>) {
+        val imageRef = storage.reference.child("templates/$templateId/$problemID-${UUID.randomUUID()}.jpg")
         selectedImageUri?.let { uri ->
             val compressedImageBytes = getCompressedImageBytes(uri)
 
@@ -223,15 +222,15 @@ class CreateProblemFragment : Fragment() {
                 .addOnSuccessListener { 
                     imageRef.downloadUrl.addOnSuccessListener { downloadUri ->
                         val imageUrl = downloadUri.toString()
-                        saveProblemToFirestore(problemId, enunciado, solucion, pista, orden, opciones, imageUrl)
+                        saveProblemToFirestore(problemID, enunciado, solucion, pista, orden, opciones, imageUrl)
                     }.addOnFailureListener {
                         binding.progressBarCreate.isVisible = false
-                        Toast.makeText(context, R.string.error_url_imagen, Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Error al obtener la URL de la imagen", Toast.LENGTH_SHORT).show()
                     }
                 }
                 .addOnFailureListener { 
                     binding.progressBarCreate.isVisible = false
-                    Toast.makeText(context, R.string.error_subir_imagen, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Error al subir la imagen", Toast.LENGTH_SHORT).show()
                 }
         }
     }
@@ -271,9 +270,9 @@ class CreateProblemFragment : Fragment() {
         return outputStream.toByteArray()
     }
 
-    private fun saveProblemToFirestore(problemId: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>, imageUrl: String) {
+    private fun saveProblemToFirestore(problemID: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>, imageUrl: String?) {
         val nuevoProblema = Problem(
-            problemId = problemId,
+            problemID = problemID,
             enunciado = enunciado,
             solucion = solucion,
             pista = if (pista.isNotEmpty()) pista else null,
@@ -285,10 +284,10 @@ class CreateProblemFragment : Fragment() {
         firestoreRepository.createProblem(templateId!!, nuevoProblema) { success, error ->
             binding.progressBarCreate.isVisible = false
             if (success) {
-                Toast.makeText(context, R.string.problem_created, Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "Problema creado correctamente", Toast.LENGTH_SHORT).show()
                 findNavController().navigateUp()
             } else {
-                Toast.makeText(context, getString(R.string.error_crear_problema)+ "${error?.message}", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, "Error al crear el problema: ${error?.message}", Toast.LENGTH_LONG).show()
             }
         }
     }

@@ -27,7 +27,7 @@ class IglesiaFragment : Fragment() {
 
     // ViewModel Local (Scope: Fragment)
     private val viewModel: IglesiaViewModel by viewModels {
-        IglesiaViewModelFactory(requireActivity().application, sharedGameViewModel)
+        IglesiaViewModelFactory(sharedGameViewModel)
     }
 
     override fun onCreateView(
@@ -68,13 +68,15 @@ class IglesiaFragment : Fragment() {
     private fun setupListeners() {
         // Volver al pasillo
         binding.buttonBackToPasilloFromIglesia.setOnClickListener {
-            locationViewModel.updateLocation(getString(R.string.location_pasillo))
+            locationViewModel.updateLocation("PASILLO")
             findNavController().popBackStack()
         }
 
-        // Ir al Sepulcro (Cambiamos el listener directo por una llamada al ViewModel)
+        // Ir al Sepulcro
         binding.clickAreaPuertaSepulcro.setOnClickListener {
-            viewModel.onPuertaSepulcroClicked()
+            SoundManager.playSound(requireContext(), R.raw.abrir_puerta)
+            locationViewModel.updateLocation("SEPULCRO")
+            findNavController().navigate(R.id.action_iglesiaFragment_to_salaSepulcroFragment)
         }
 
         // Ir al Altar (Donde está el libro de candelabros)
@@ -91,13 +93,13 @@ class IglesiaFragment : Fragment() {
 
     // ★ Función para mostrar el diálogo de pista
     private fun showHintDialog() {
-        val currentHint = viewModel.hintText.value ?: getString(R.string.no_pista_disponible)
+        val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
 
         AlertDialog.Builder(requireContext())
-            .setTitle(R.string.pista)
+            .setTitle("Pista")
             .setIcon(R.drawable.ic_pista)
             .setMessage(currentHint)
-            .setPositiveButton(R.string.entendido) { dialog, _ ->
+            .setPositiveButton("Entendido") { dialog, _ ->
                 dialog.dismiss()
             }
             .create()
@@ -105,19 +107,6 @@ class IglesiaFragment : Fragment() {
     }
 
     private fun setupObservers() {
-        // Navegación (Nuevo)
-        viewModel.navigationEvent.observe(viewLifecycleOwner) { event ->
-            event?.let {
-                when (it) {
-                    IglesiaNavigationEvent.ToSepulcro -> {
-                        locationViewModel.updateLocation(getString(R.string.location_sepulcro))
-                        findNavController().navigate(R.id.action_iglesiaFragment_to_salaSepulcroFragment)
-                    }
-                }
-                viewModel.onNavigationHandled()
-            }
-        }
-
         // Observar mensajes (Toast)
         viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
             msg?.let {

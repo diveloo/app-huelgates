@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.bumptech.glide.Glide
 import com.google.firebase.firestore.ListenerRegistration
 import uva.smov.huelgates.R
 import uva.smov.huelgates.data.FirestoreRepository
@@ -47,8 +48,7 @@ class ProblemViewerFragment : Fragment() {
             categoryName = it.getString("categoryName")
         }
 
-        binding.textTituloProblemViewer.text = categoryName ?: getString(R.string.problemas)
-
+        binding.textTituloProblemViewer.text = categoryName ?: "Problemas"
 
         setupRecyclerView()
 
@@ -56,10 +56,14 @@ class ProblemViewerFragment : Fragment() {
             findNavController().navigateUp()
         }
 
+        binding.btnCloseFullscreenImageViewer.setOnClickListener {
+            binding.fullscreenImageContainerViewer.visibility = View.GONE
+        }
+
         if (templateId != null && categoryOrder != -1) {
             loadProblemsForCategory(templateId!!, categoryOrder)
         } else {
-            Log.e("ProblemViewerFragment", getString(R.string.argumentos_faltan))
+            Log.e("ProblemViewerFragment", "Faltan argumentos para cargar los problemas.")
         }
     }
 
@@ -75,6 +79,12 @@ class ProblemViewerFragment : Fragment() {
             },
             onDeleteClick = { problem ->
                 deleteProblem(problem)
+            },
+            onImageClick = { imageUrl ->
+                binding.fullscreenImageContainerViewer.visibility = View.VISIBLE
+                Glide.with(this@ProblemViewerFragment)
+                    .load(imageUrl)
+                    .into(binding.fullscreenImageViewer)
             }
         )
         binding.recyclerProblems.apply {
@@ -85,30 +95,26 @@ class ProblemViewerFragment : Fragment() {
 
     private fun deleteProblem(problem: Problem) {
         val imageUrl = problem.urlImagenAdjunta
-        if (imageUrl.isNotEmpty()) {
+        if (!imageUrl.isNullOrEmpty()) {
             firestoreRepository.deleteImage(imageUrl) { success, error ->
                 if (!success) {
-                    Log.w("ProblemViewerFragment", getString(R.string.eliminar_img)+" ${error?.message}")
-                    // Opcional: podrías mostrar un Toast aquí, pero por UX es mejor continuar
+                    Log.w("ProblemViewerFragment", "No se pudo eliminar la imagen: ${error?.message}")
                 }
-                // Proceder a eliminar el problema de Firestore independientemente del resultado del borrado de la imagen
                 deleteProblemFromFirestore(problem)
             }
         } else {
-            // Si no hay imagen, eliminar directamente de Firestore
             deleteProblemFromFirestore(problem)
         }
     }
 
     private fun deleteProblemFromFirestore(problem: Problem) {
         templateId?.let { tid ->
-            problem.documentId?.let { pid ->
-                firestoreRepository.deleteProblem(tid, pid) { success, error ->
+            if (problem.documentId.isNotEmpty()) {
+                firestoreRepository.deleteProblem(tid, problem.documentId) { success, error ->
                     if (success) {
-                        Toast.makeText(context, R.string.msg_problema_eliminado, Toast.LENGTH_SHORT).show()
-                        // No es necesario el navigateUp si la lista se actualiza sola
+                        Toast.makeText(context, "Problema eliminado", Toast.LENGTH_SHORT).show()
                     } else {
-                        Toast.makeText(context, getString(R.string.error_eliminar)+" ${error?.message}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Error al eliminar: ${error?.message}", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -123,8 +129,8 @@ class ProblemViewerFragment : Fragment() {
                 problemAdapter.updateProblems(problems)
             },
             onError = { error ->
-                Log.e("ProblemViewerFragment", getString(R.string.error_cargar_problemas), error)
-                Toast.makeText(context, R.string.error_cargar_problemas, Toast.LENGTH_SHORT).show()
+                Log.e("ProblemViewerFragment", "Error al cargar problemas", error)
+                Toast.makeText(context, "Error al cargar problemas", Toast.LENGTH_SHORT).show()
             }
         )
     }

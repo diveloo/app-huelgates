@@ -22,8 +22,8 @@ class SalaPianoViewModel(
     val navigationEvent: LiveData<String?> = _navigationEvent
 
     // LiveData para el texto de la pista
-    private val _hintText = MutableLiveData<Int>()
-    val hintText: LiveData<Int> = _hintText
+    private val _hintText = MutableLiveData<String>()
+    val hintText: LiveData<String> = _hintText
 
     // LiveData para la visibilidad del botón de pista
     private val _isHintVisible = MutableLiveData<Boolean>(true)
@@ -37,14 +37,8 @@ class SalaPianoViewModel(
     private val _backgroundRes = MutableLiveData<Int>()
     val backgroundRes: LiveData<Int> = _backgroundRes
 
-    // CAMBIO: Any? para permitir String o Int
-    private val _messageEvent = MutableLiveData<Any?>()
-    val messageEvent: LiveData<Any?> = _messageEvent
-
-    // CONSTANTES DE IDs FIJOS (Independientes del idioma)
-    private val ID_PARTITURA = "PARTITURA"
-    private val ID_LINTERNA = "LINTERNA"
-    private val ID_GEMA_MORADA = "GEMA_MORADA"
+    private val _messageEvent = MutableLiveData<String?>()
+    val messageEvent: LiveData<String?> = _messageEvent
 
     fun onHintRequested() {
         gameViewModel.applyPenaltyLocationHint()
@@ -52,15 +46,18 @@ class SalaPianoViewModel(
 
     // --- Lógica de Inicialización ---
     fun checkHintState() {
-        // Usamos ID FIJO
-        val hasPartitura = gameViewModel.hasItem(ID_PARTITURA)
-        val hasLinterna = gameViewModel.hasItem(ID_LINTERNA)
+        // Estado de la Partitura
+        val hasPartitura = gameViewModel.hasItem("PARTITURA")
         val isPartituraPlaced = gameViewModel.isPartituraPlaced.value == true
-        
-        // Comprobar si el puzzle del piano ya fue resuelto
+
+        // CORRECCIÓN: Comprobamos si la linterna se tiene O se ha consumido
+        val hasLinternaInventory = gameViewModel.hasItem("LINTERNA")
+        val hasLinternaConsumed = gameViewModel.hasConsumedItem("LINTERNA")
+        val isLinternaFound = hasLinternaInventory || hasLinternaConsumed
+
+        // Estado del Puzzle y Gema
         val isPuzzleSolved = gameViewModel.isPianoPuzzleSolved.value == true
-        // Usamos ID FIJO
-        val hasGema = gameViewModel.hasItem(ID_GEMA_MORADA)
+        val hasGema = gameViewModel.hasItem("GEMA_MORADA")
 
         // 1. Lógica de la Imagen de Fondo
         if (isPartituraPlaced) {
@@ -77,31 +74,32 @@ class SalaPianoViewModel(
         }
 
         // 3. Lógica de Pistas y Visibilidad del Botón
-        if (hasGema && hasLinterna) {
-            // Si ya tiene la gema y la linterna, ocultamos el botón de pista
+        // Si ya tiene la gema (puzzle piano hecho) Y ya encontró la linterna (cajones hechos)
+        // entonces ya ha completado esta sala.
+        if (hasGema && isLinternaFound) {
             _isHintVisible.value = false
         } else {
             _isHintVisible.value = true
-            
+
             if (isPuzzleSolved && !hasGema) {
-                 // Si resolvió el puzzle pero no cogió la gema
-                 _hintText.value = R.string.hint_piano_solved
+                // Si resolvió el puzzle pero no cogió la gema
+                _hintText.value = "¡Mira debajo del taburete!"
             } else if (isPartituraPlaced && !isPuzzleSolved) {
-                 // Si la partitura está colocada pero el puzzle no está resuelto
-                 _hintText.value = R.string.hint_piano_sheet_placed
+                // Si la partitura está colocada pero el puzzle no está resuelto
+                _hintText.value = "Intenta tocar la melodía de la partitura."
             } else if (hasPartitura && !isPartituraPlaced) {
-                 // Tiene partitura pero NO la ha colocado
-                 _hintText.value = R.string.hint_piano_missing_sheet
+                // Tiene partitura en mano pero NO la ha colocado
+                _hintText.value = "¿No falta algo en el piano...?"
             } else {
-                 // No tiene partitura
-                 if (!hasLinterna) {
-                     // Si NO tiene la linterna, pista sobre cajones
-                     _hintText.value = R.string.hint_piano_drawers
-                 } else {
-                     // Si ya tiene la linterna (y no tiene partitura)
-                     // Evitar pista de cajones. Mostrar pista sobre el piano.
-                     _hintText.value = R.string.hint_piano_missing_sheet
-                 }
+                // No tiene partitura colocada ni en mano
+                if (!isLinternaFound) {
+                    // Si NO ha encontrado la linterna, pista sobre cajones
+                    _hintText.value = "¿Qué habrá en los cajones de las estanterias?"
+                } else {
+                    // Si ya encontró la linterna (y no tiene partitura)
+                    // Evitar pista de cajones. Mostrar pista genérica sobre el piano.
+                    _hintText.value = "¿No falta algo en el piano...?"
+                }
             }
         }
     }
@@ -121,10 +119,10 @@ class SalaPianoViewModel(
     }
 
     fun onGemaMoradaClicked() {
-        // Recoger la gema - Usamos ID FIJO
-        gameViewModel.addItem(ID_GEMA_MORADA)
+        // Recoger la gema
+        gameViewModel.addItem("GEMA_MORADA")
         _soundEvent.value = R.raw.item_pickup
-        _messageEvent.value = R.string.msg_got_purple_gem
+        _messageEvent.value = "¡Has conseguido la GEMA MORADA!"
         
         // Actualizar estado visual llamando a checkHintState para evaluar todo
         checkHintState()

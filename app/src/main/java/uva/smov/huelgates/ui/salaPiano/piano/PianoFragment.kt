@@ -125,8 +125,7 @@ class PianoFragment : Fragment() {
 
         viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
             msg?.let {
-                val messageText = if (it is Int) getString(it) else it.toString()
-                Toast.makeText(requireContext(), messageText, Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
                 viewModel.onMessageHandled()
             }
         }
