@@ -1,5 +1,6 @@
 package uva.smov.huelgates.ui.problemas
 
+import android.app.AlertDialog
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
@@ -34,10 +35,12 @@ class EditProblemFragment : Fragment() {
 
     private lateinit var firestoreRepository: FirestoreRepository
     private var templateId: String? = null
-    private var problemID: String? = null
+    private var problemDocumentId: String? = null
     private var currentProblem: Problem? = null
 
     private var selectedImageUri: Uri? = null
+    private var imageMarkedForDeletion = false // Flag para el borrado
+
     private lateinit var pickImageLauncher: ActivityResultLauncher<String>
     private lateinit var storage: FirebaseStorage
 
@@ -47,8 +50,10 @@ class EditProblemFragment : Fragment() {
         pickImageLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
             uri?.let {
                 selectedImageUri = it
-                binding.imagePreviewEdit.setImageURI(it)
                 binding.imagePreviewEdit.visibility = View.VISIBLE
+                binding.imagePreviewEdit.setImageURI(it)
+                binding.btnDeleteImageEdit.visibility = View.VISIBLE
+                imageMarkedForDeletion = false // Si se selecciona una nueva, no se borra la anterior (se reemplaza)
             }
         }
     }
@@ -67,10 +72,10 @@ class EditProblemFragment : Fragment() {
 
         arguments?.let {
             templateId = it.getString("templateId")
-            problemID = it.getString("problemId")
+            problemDocumentId = it.getString("problemId")
         }
 
-        if (templateId == null || problemID == null) {
+        if (templateId == null || problemDocumentId == null) {
             Toast.makeText(context, "Error: No se pudo cargar el problema.", Toast.LENGTH_LONG).show()
             findNavController().navigateUp()
             return
@@ -93,6 +98,13 @@ class EditProblemFragment : Fragment() {
         binding.btnAdjuntarImagenEdit.setOnClickListener {
             openGallery()
         }
+
+        binding.btnDeleteImageEdit.setOnClickListener {
+            imageMarkedForDeletion = true
+            binding.imagePreviewEdit.visibility = View.GONE
+            binding.btnDeleteImageEdit.visibility = View.GONE
+            selectedImageUri = null // Limpiar la URI por si acaso
+        }
     }
 
     private fun openGallery() {
@@ -100,7 +112,7 @@ class EditProblemFragment : Fragment() {
     }
 
     private fun loadProblemData() {
-        firestoreRepository.getProblemById(templateId!!, problemID!!, {
+        firestoreRepository.getProblemById(templateId!!, problemDocumentId!!, {
             problem ->
             if (problem != null) {
                 currentProblem = problem
@@ -111,9 +123,13 @@ class EditProblemFragment : Fragment() {
 
                 if (!problem.urlImagenAdjunta.isNullOrEmpty()) {
                     binding.imagePreviewEdit.visibility = View.VISIBLE
+                    binding.btnDeleteImageEdit.visibility = View.VISIBLE
                     Glide.with(this@EditProblemFragment)
                         .load(problem.urlImagenAdjunta)
                         .into(binding.imagePreviewEdit)
+                } else {
+                    binding.imagePreviewEdit.visibility = View.GONE
+                    binding.btnDeleteImageEdit.visibility = View.GONE
                 }
 
                 if (problem.ordenInt == 4 || problem.ordenInt == 5) {
@@ -196,7 +212,15 @@ class EditProblemFragment : Fragment() {
 
         binding.progressBarEdit.isVisible = true
 
-        if (selectedImageUri != null) {
+        // Lógica de borrado y subida
+        if (imageMarkedForDeletion) {
+            val oldImageUrl = currentProblem?.urlImagenAdjunta
+            if (!oldImageUrl.isNullOrEmpty()) {
+                deleteImageFromStorage(oldImageUrl)
+            }
+            val updates = createProblemUpdateMap(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevasOpciones, null)
+            updateProblemInFirestore(updates)
+        } else if (selectedImageUri != null) {
             uploadImageAndUpdateProblem(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevasOpciones)
         } else {
             val updates = createProblemUpdateMap(nuevoProblemID, nuevoEnunciado, nuevaSolucion, nuevasOpciones, currentProblem?.urlImagenAdjunta)
@@ -283,17 +307,19 @@ class EditProblemFragment : Fragment() {
     }
 
     private fun createProblemUpdateMap(problemID: String, enunciado: String, solucion: String, opciones: List<String>?, imageUrl: String?): Map<String, Any?> {
-        return mutableMapOf(
+        val map = mutableMapOf(
             "problemID" to problemID,
             "enunciado" to enunciado,
             "solucion" to solucion,
-            "opciones" to opciones,
-            "urlImagenAdjunta" to imageUrl
-        ).filterValues { it != null }
+            "opciones" to opciones
+        ).filterValues { it != null }.toMutableMap()
+
+        map["urlImagenAdjunta"] = imageUrl
+        return map
     }
 
     private fun updateProblemInFirestore(problemUpdates: Map<String, Any?>) {
-        firestoreRepository.updateProblem(templateId!!, this.problemID!!, problemUpdates) { success, error ->
+        firestoreRepository.updateProblem(templateId!!, this.problemDocumentId!!, problemUpdates) { success, error ->
             binding.progressBarEdit.isVisible = false
             if (success) {
                 Toast.makeText(context, "Problema actualizado", Toast.LENGTH_SHORT).show()
