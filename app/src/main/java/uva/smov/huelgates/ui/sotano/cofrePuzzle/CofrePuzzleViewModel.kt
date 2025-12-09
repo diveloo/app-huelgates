@@ -18,14 +18,8 @@ class CofrePuzzleViewModel(
     private val repository = FirestoreRepository()
 
     // --- LIVEDATA ---
-    private val _backgroundImage = MutableLiveData<Int>()
-    val backgroundImage: LiveData<Int> = _backgroundImage
-
     private val _isPuzzleVisible = MutableLiveData<Boolean>(true)
     val isPuzzleVisible: LiveData<Boolean> = _isPuzzleVisible
-
-    private val _isGemVisible = MutableLiveData<Boolean>(false)
-    val isGemVisible: LiveData<Boolean> = _isGemVisible
 
     private val _messageEvent = MutableLiveData<String?>()
     val messageEvent: LiveData<String?> = _messageEvent
@@ -46,7 +40,6 @@ class CofrePuzzleViewModel(
     private val _isHintAvailable = MutableLiveData<Boolean>(false)
     val isHintAvailable: LiveData<Boolean> = _isHintAvailable
 
-    // ★ NUEVO: Visibilidad de la imagen superpuesta
     private val _isImageVisible = MutableLiveData<Boolean>(false)
     val isImageVisible: LiveData<Boolean> = _isImageVisible
 
@@ -58,25 +51,7 @@ class CofrePuzzleViewModel(
 
     // --- INICIALIZACIÓN ---
     fun checkInitialState() {
-        val isSolved = gameViewModel.isSotanoPuzzleSolved.value == true
-        val hasGem = gameViewModel.hasItem("GEMA_VERDE")
-
-        if (isSolved) {
-            _backgroundImage.value = R.drawable.cofre_sotano_abierto
-            _isPuzzleVisible.value = false
-            _isHintAvailable.value = false
-
-            if (!hasGem) {
-                _isGemVisible.value = true
-            } else {
-                _isGemVisible.value = false
-            }
-        } else {
-            _backgroundImage.value = R.drawable.cerradura_cofre
-            _isPuzzleVisible.value = true
-            _isGemVisible.value = false
-            loadFirebaseProblem()
-        }
+        loadFirebaseProblem()
     }
 
     private fun loadFirebaseProblem() {
@@ -105,7 +80,6 @@ class CofrePuzzleViewModel(
                     _problemImageUrl.value = sotanoProblem.urlImagenAdjunta
                     _isHintAvailable.value = !pistaProblema.isNullOrEmpty()
                     
-                    // Asegurar que la imagen empieza oculta
                     _isImageVisible.value = false
                 } else {
                     _problemEnunciado.value = "Error: No se encontraron datos del problema."
@@ -114,7 +88,7 @@ class CofrePuzzleViewModel(
                     _isHintAvailable.value = false
                 }
             },
-            onFailure = { // <-- CORREGIDO
+            onFailure = { 
                 _isLoading.value = false
                 _problemEnunciado.value = "Error de conexión. Código manual requerido."
                 correctCode = "70000"
@@ -128,8 +102,8 @@ class CofrePuzzleViewModel(
         if (input.trim() == correctCode) {
             gameViewModel.setSotanoPuzzleSolved(true)
             _soundEvent.value = R.raw.abrir_monasterio
-            _messageEvent.value = "¡Código correcto! El cofre se ha abierto."
-            checkInitialState()
+            _messageEvent.value = "¡El cofre se ha abierto!"
+            _navigateBack.value = true // Navegar atrás
         } else {
             gameViewModel.applyPenaltyWrongAnswer()
             _soundEvent.value = R.raw.puerta_cerrada
@@ -146,18 +120,10 @@ class CofrePuzzleViewModel(
         }
     }
 
-    // ★ NUEVO: Toggle imagen
     fun onToggleImageClicked() {
         if (_problemImageUrl.value != null) {
             _isImageVisible.value = !(_isImageVisible.value ?: false)
         }
-    }
-
-    fun onGemClicked() {
-        gameViewModel.addItem("GEMA_VERDE")
-        _soundEvent.value = R.raw.item_pickup
-        _messageEvent.value = "Has conseguido la Gema Verde"
-        checkInitialState()
     }
 
     fun onBackClicked() {
