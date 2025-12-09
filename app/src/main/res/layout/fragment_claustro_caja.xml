@@ -192,7 +192,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:backgroundTint="#33691E"
-                    android:text="@string/abrir"
+                    android:text="ABRIR"
                     android:textColor="#FFFFFF" />
             </LinearLayout>
 

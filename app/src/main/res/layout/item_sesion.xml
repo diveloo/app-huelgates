@@ -21,7 +21,7 @@
             android:layout_width="35dp"
             android:layout_height="35dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/msg_delete_session"
+            android:contentDescription="Eliminar Sesión"
             android:padding="4dp"
             android:scaleType="fitCenter"
             android:src="@drawable/papelera"
@@ -42,7 +42,7 @@
             app:layout_constraintEnd_toStartOf="@+id/btn_delete_sesion"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="@string/sesion_prueba_larga" />
+            tools:text="Sesión de Prueba" />
 
         <TextView
             android:id="@+id/text_label_codigo"
@@ -50,7 +50,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:fontFamily="@font/crimson_text_bold"
-            android:text="@string/codigo"
+            android:text="Código: "
             android:textColor="#5D4037"
             android:textSize="18sp"
             android:textStyle="bold"
@@ -81,7 +81,7 @@
             app:layout_constraintTop_toBottomOf="@+id/text_label_codigo"
             tools:text="50 MIN" />
 
-        <!-- Botón Activar/Desactivar -->
+        <!-- 2. Botón Activar/Desactivar - ABAJO DERECHA -->
         <Button
             android:id="@+id/btn_activar"
             android:layout_width="90dp"
@@ -90,7 +90,7 @@
             android:backgroundTint="#C1A467"
             android:fontFamily="@font/crimson_text_bold"
             android:padding="0dp"
-            android:text="@string/activar"
+            android:text="Activar"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
             android:textSize="12sp"
@@ -99,12 +99,13 @@
             app:layout_constraintEnd_toEndOf="parent" />
 
         <!-- 3. BOTÓN TROFEO / CLASIFICACIÓN (EN MEDIO VERTICALMENTE) -->
+        <!-- Se ancla 'top' a la papelera y 'bottom' al botón de activar para quedar centrado entre ellos -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_ranking_sesion"
             android:layout_width="50dp"
             android:layout_height="35dp"
             android:backgroundTint="#C1A467"
-            android:contentDescription="@string/ranking_global"
+            android:contentDescription="Ver Clasificación"
             android:padding="0dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
@@ -120,7 +121,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/btn_delete_sesion" />
 
-        <!-- Indicador de Estado -->
+        <!-- Indicador de Estado (A la izquierda del botón activar) -->
         <TextView
             android:id="@+id/text_estado_sesion"
             android:layout_width="wrap_content"
@@ -132,7 +133,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/btn_activar"
             app:layout_constraintEnd_toStartOf="@+id/btn_activar"
             app:layout_constraintTop_toTopOf="@+id/btn_activar"
-            tools:text="@string/estado_inactiva"
+            tools:text="● INACTIVA"
             tools:textColor="#757575" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

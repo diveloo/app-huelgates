@@ -3,7 +3,6 @@ package uva.smov.huelgates.ui.sesiones
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import uva.smov.huelgates.R
 import uva.smov.huelgates.data.Problem
 import uva.smov.huelgates.databinding.ItemProblemCategoryBinding
 
@@ -16,15 +15,14 @@ class ProblemCategoryAdapter(
 
     inner class CategoryViewHolder(private val binding: ItemProblemCategoryBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(categoryTitle: String, categoryOrder: Int) {
-            val context = itemView.context
             binding.textCategoryTitle.text = categoryTitle
             
             // Contar cuántos problemas hay para esta categoría (orden)
             val count = problems.count { it.ordenInt == categoryOrder }
             binding.textProblemCount.text = when (count) {
-                0 -> context.getString(R.string.count_no_problems)
-                1 -> context.getString(R.string.count_one_problem)
-                else -> context.getString(R.string.count_problems_fmt, count)
+                0 -> "Sin problemas definidos"
+                1 -> "1 problema definido"
+                else -> "$count problemas definidos"
             }
 
             // Configurar el click listener para toda la tarjeta

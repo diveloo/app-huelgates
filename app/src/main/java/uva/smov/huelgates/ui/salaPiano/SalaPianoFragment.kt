@@ -78,17 +78,12 @@ class SalaPianoFragment : Fragment() {
     }
 
     private fun showHintDialog() {
-        val currentHintId = viewModel.hintText.value ?: 0
-        if (currentHintId == 0) {
-            // Fallback por si acaso
-            return
-        }
-        val currentHintString = getString(currentHintId)
+        val currentHint = viewModel.hintText.value ?: "No hay pistas disponibles."
 
         AlertDialog.Builder(requireContext())
             .setTitle("Pista")
             .setIcon(R.drawable.ic_pista)
-            .setMessage(currentHintString)
+            .setMessage(currentHint)
             .setPositiveButton("Entendido") { dialog, _ ->
                 dialog.dismiss()
             }
@@ -126,9 +121,7 @@ class SalaPianoFragment : Fragment() {
         // 4. Mensajes (Toasts)
         viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
             msg?.let {
-                // Check if it's an Int (Resource ID) or String
-                val messageText = if (it is Int) getString(it) else it.toString()
-                Toast.makeText(requireContext(), messageText, Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
                 viewModel.onMessageHandled()
             }
         }

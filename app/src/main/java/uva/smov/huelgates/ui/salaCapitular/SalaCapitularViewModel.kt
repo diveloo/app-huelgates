@@ -6,14 +6,13 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import uva.smov.huelgates.R
 import uva.smov.huelgates.ui.GameViewModel
 
 // Se añade gameViewModel al constructor para poder aplicar penalizaciones.
 class SalaCapitularViewModel(private val gameViewModel: GameViewModel) : ViewModel() {
 
-    private val _hintText = MutableLiveData<Int>()
-    val hintText: LiveData<Int> = _hintText
+    private val _hintText = MutableLiveData<String>()
+    val hintText: LiveData<String> = _hintText
 
     /**
      * Evalúa qué pista mostrar. (La lógica interna no cambia)
@@ -37,20 +36,19 @@ class SalaCapitularViewModel(private val gameViewModel: GameViewModel) : ViewMod
         //   - Si NO ha encontrado la llave -> Probablemente la necesita para abrir algo (ej. silla -> armario).
         //   - Si YA tiene la llave -> Debe usarla (en el armario derecho).
 
-        val textResId = when {
-            !hasRedGem -> R.string.hint_capitular_wardrobes
-            hasRedGem && !hasKey -> R.string.hint_capitular_seats
-            else -> 0 // 0 indica sin pista
+        val text = when {
+            // Si ya tiene la gema roja, ha terminado esta sala (o casi).
+            isRedGemFound -> ""
+
+            // Si NO tiene la gema roja:
+            // A) Si tiene la llave (o ya la usó), debe centrarse en los armarios.
+            isKeyFound -> "Revisa bien en los armarios"
+
+            // B) Si NO tiene la llave, debe buscarla primero.
+            else -> "Mira bien en los asientos de la sala..."
         }
-        
-        if (textResId != 0) {
-            _hintText.value = textResId
-        } else {
-             // Opcional: manejar el caso de "sin pista" si es necesario, 
-             // pero el Fragment chequea isNotEmpty() en el código original. 
-             // Ahora checkearemos null o 0.
-             _hintText.value = 0
-        }
+
+        _hintText.value = text
     }
 
     /**

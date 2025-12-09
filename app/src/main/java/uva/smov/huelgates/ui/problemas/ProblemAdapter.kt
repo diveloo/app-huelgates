@@ -20,10 +20,9 @@ class ProblemAdapter(
 
     inner class ProblemViewHolder(private val binding: ItemProblemBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(problem: Problem) {
-            val context = itemView.context
-            binding.textProblemId.text = context.getString(R.string.id_form) + " ${problem.problemId}"
+            binding.textProblemId.text = "ID: ${problem.problemId}"
             binding.textProblemDescription.text = problem.enunciado
-            binding.textProblemSolution.text = context.getString(R.string.solucion_form) + " ${problem.solucion.toString()}"
+            binding.textProblemSolution.text = "Solución: ${problem.solucion.toString()}"
 
             // Cargar imagen si existe
             if (problem.urlImagenAdjunta.isNotEmpty()) {
@@ -36,7 +35,7 @@ class ProblemAdapter(
             }
             if (!problem.pista.isNullOrEmpty()) {
                 binding.textProblemHint.visibility = View.VISIBLE
-                binding.textProblemHint.text = context.getString(R.string.pista_form) + " ${problem.pista}"
+                binding.textProblemHint.text = "Pista: ${problem.pista}"
             } else {
                 binding.textProblemHint.visibility = View.GONE
             }
@@ -49,12 +48,12 @@ class ProblemAdapter(
             // Configurar el listener para el botón de eliminación
             binding.btnDeleteProblem.setOnClickListener {
                 AlertDialog.Builder(itemView.context)
-                    .setTitle(R.string.dialog_eliminar_problema_titulo)
-                    .setMessage(R.string.dialog_eliminar_problema_msg)
-                    .setPositiveButton(R.string.eliminar) { _, _ ->
+                    .setTitle("Eliminar Problema")
+                    .setMessage("¿Estás seguro de que quieres eliminar este problema? Esta acción no se puede deshacer.")
+                    .setPositiveButton("Eliminar") { _, _ ->
                         onDeleteClick(problem)
                     }
-                    .setNegativeButton(R.string.cancelar, null)
+                    .setNegativeButton("Cancelar", null)
                     .show()
             }
 

@@ -46,17 +46,18 @@ class GameOverFragment : Fragment(R.layout.fragment_game_over) {
         // Configurar UI Resultado (Texto e Icono)
         if (hasWon) {
             // VICTORIA
-            tvTitle.text = getString(R.string.game_over_win_title)
+            tvTitle.text = "¡MISIÓN CUMPLIDA!"
             tvTitle.setTextColor(Color.parseColor("#388E3C")) // Verde
-            tvMessage.text = getString(R.string.game_over_win_msg)
+            tvMessage.text = "Has logrado colocar todas las gemas en la corona."
 
             // Cambiar icono a corona completa
             ivIcon.setImageResource(R.drawable.corona)
         } else {
             // DERROTA
-            tvTitle.text = getString(R.string.game_over_lose_title)
+            tvTitle.text = "¡TIEMPO AGOTADO!"
             tvTitle.setTextColor(Color.parseColor("#D32F2F")) // Rojo
-            tvMessage.text = getString(R.string.game_over_lose_msg)
+            tvMessage.text = "Se acabó el tiempo. No has logrado completar la misión."
+
             // Cambiar icono a corona vacía
             ivIcon.setImageResource(R.drawable.corona_huecos)
         }
@@ -66,15 +67,15 @@ class GameOverFragment : Fragment(R.layout.fragment_game_over) {
 
         gameViewModel.finalGameStats.observe(viewLifecycleOwner) { game ->
             if (game != null) {
-                tvScore.text = getString(R.string.score_fmt, game.puntuacion.toInt())
+                tvScore.text = "Puntuación: ${game.puntuacion.toInt()}"
 
                 // Formatear tiempo (segundos a MM:SS)
                 val min = game.tiempoEmpleadoSeg / 60
                 val sec = game.tiempoEmpleadoSeg % 60
-                tvTime.text = getString(R.string.time_fmt, min, sec)
+                tvTime.text = String.format("Tiempo: %02d:%02d", min, sec)
 
-                tvLoc.text = getString(R.string.hint_loc_fmt, game.pistasUbicacion)
-                tvForm.text = getString(R.string.hint_form_fmt, game.pistasFormula)
+                tvLoc.text = "Pistas Ubic.: ${game.pistasUbicacion}"
+                tvForm.text = "Pistas Fórm.: ${game.pistasFormula}"
             }
         }
 

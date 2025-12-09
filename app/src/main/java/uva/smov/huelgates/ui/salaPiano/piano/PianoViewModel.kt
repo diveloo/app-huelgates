@@ -36,9 +36,8 @@ class PianoViewModel(
     private val _puzzleDisplayText = MutableLiveData<String>("")
     val puzzleDisplayText: LiveData<String> = _puzzleDisplayText
 
-    // CAMBIO: Any? para permitir String (mensajes dinámicos) o Int (Resource IDs)
-    private val _messageEvent = MutableLiveData<Any?>()
-    val messageEvent: LiveData<Any?> = _messageEvent
+    private val _messageEvent = MutableLiveData<String?>()
+    val messageEvent: LiveData<String?> = _messageEvent
 
     private val _isLoading = MutableLiveData<Boolean>(false)
     val isLoading: LiveData<Boolean> = _isLoading
@@ -75,7 +74,7 @@ class PianoViewModel(
         val isSolved = gameViewModel.isPianoPuzzleSolved.value == true
 
         if (isSolved) {
-            showMessageWithDelay(R.string.msg_melody_played)
+            showMessageWithDelay("Ya he tocado esta melodía.")
             return
         }
 
@@ -86,12 +85,10 @@ class PianoViewModel(
             if (gameViewModel.isItemEquipped("PARTITURA")) {
                 gameViewModel.setPartituraPlaced(true)
                 _pianoImage.value = R.drawable.piano_partitura
-                showMessageWithDelay(R.string.msg_sheet_placed)
-                
-                // Consumimos la partitura al colocarla
-                gameViewModel.removeItem("PARTITURA") 
+                showMessageWithDelay("Has colocado la partitura.")
+                gameViewModel.removeItem("PARTITURA")
             } else {
-                showMessageWithDelay(R.string.msg_need_sheet)
+                showMessageWithDelay("Necesitas una partitura.")
             }
         }
     }
@@ -167,11 +164,11 @@ class PianoViewModel(
             _puzzleSolvedEvent.value = true
             _isPuzzleVisible.value = false
             _isHintAvailable.value = false
-            _messageEvent.value = R.string.msg_melody_correct
+            _messageEvent.value = "¡Melodía Correcta! Mira debajo del asiento del piano."
             _pianoImage.value = R.drawable.piano_partitura
             gameViewModel.setToolsVisible(true)
         } else {
-            showMessageWithDelay(R.string.msg_melody_incorrect)
+            showMessageWithDelay("Melodía incorrecta")
             gameViewModel.applyPenaltyWrongAnswer()
             inputActual = ""
             _puzzleDisplayText.value = ""
@@ -198,8 +195,7 @@ class PianoViewModel(
         _puzzleDisplayText.value = ""
     }
 
-    // CAMBIO: Acepta Any para recibir String o Int
-    private fun showMessageWithDelay(message: Any) {
+    private fun showMessageWithDelay(message: String) {
         val currentTime = System.currentTimeMillis()
         if (currentTime - lastMessageTime > MESSAGE_DELAY) {
             _messageEvent.value = message
