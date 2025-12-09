@@ -150,7 +150,7 @@ class CreateProblemFragment : Fragment() {
     }
 
     private fun saveNewProblem() {
-        val problemId = binding.editTextProblemId.text.toString().trim()
+        val problemID = binding.editTextProblemId.text.toString().trim()
         val enunciado = binding.editTextEnunciado.text.toString().trim()
         val solucion = binding.editTextSolucion.text.toString().trim()
         val pista = binding.editTextPista.text.toString().trim()
@@ -195,12 +195,11 @@ class CreateProblemFragment : Fragment() {
             }
         } else if (orden in 1..3) { // Validación para problemas numéricos
             if (!solucion.all { it.isDigit() }) {
-                Toast.makeText(context, "La solución debe ser un número.", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, "La solución para problemas de orden $orden debe ser un número.", Toast.LENGTH_LONG).show()
                 return
             }
-            // Validación específica para la longitud del orden 3
             if (orden == 3 && solucion.length != 4) {
-                Toast.makeText(context, "La solución debe tener exactamente 4 cifras.", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, "La solución para problemas de orden 3 debe tener exactamente 4 cifras.", Toast.LENGTH_LONG).show()
                 return
             }
         }
@@ -208,14 +207,14 @@ class CreateProblemFragment : Fragment() {
         binding.progressBarCreate.isVisible = true
 
         if (selectedImageUri != null) {
-            uploadImageAndSaveProblem(problemId, enunciado, solucion, pista, orden, opciones)
+            uploadImageAndSaveProblem(problemID, enunciado, solucion, pista, orden, opciones)
         } else {
-            saveProblemToFirestore(problemId, enunciado, solucion, pista, orden, opciones, "")
+            saveProblemToFirestore(problemID, enunciado, solucion, pista, orden, opciones, null)
         }
     }
 
-    private fun uploadImageAndSaveProblem(problemId: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>) {
-        val imageRef = storage.reference.child("templates/$templateId/$problemId-${UUID.randomUUID()}.jpg")
+    private fun uploadImageAndSaveProblem(problemID: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>) {
+        val imageRef = storage.reference.child("templates/$templateId/$problemID-${UUID.randomUUID()}.jpg")
         selectedImageUri?.let { uri ->
             val compressedImageBytes = getCompressedImageBytes(uri)
 
@@ -223,7 +222,7 @@ class CreateProblemFragment : Fragment() {
                 .addOnSuccessListener { 
                     imageRef.downloadUrl.addOnSuccessListener { downloadUri ->
                         val imageUrl = downloadUri.toString()
-                        saveProblemToFirestore(problemId, enunciado, solucion, pista, orden, opciones, imageUrl)
+                        saveProblemToFirestore(problemID, enunciado, solucion, pista, orden, opciones, imageUrl)
                     }.addOnFailureListener {
                         binding.progressBarCreate.isVisible = false
                         Toast.makeText(context, R.string.error_url_imagen, Toast.LENGTH_SHORT).show()
@@ -271,9 +270,9 @@ class CreateProblemFragment : Fragment() {
         return outputStream.toByteArray()
     }
 
-    private fun saveProblemToFirestore(problemId: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>, imageUrl: String) {
+    private fun saveProblemToFirestore(problemID: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>, imageUrl: String?) {
         val nuevoProblema = Problem(
-            problemId = problemId,
+            problemID = problemID,
             enunciado = enunciado,
             solucion = solucion,
             pista = if (pista.isNotEmpty()) pista else null,

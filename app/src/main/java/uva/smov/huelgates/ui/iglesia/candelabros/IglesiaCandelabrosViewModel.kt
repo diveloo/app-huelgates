@@ -57,11 +57,9 @@ class CandelabrosViewModel(
     private val _soundEvent = MutableLiveData<Int?>()
     val soundEvent: LiveData<Int?> = _soundEvent
 
-    // ★ NUEVO: URL de la imagen adjunta al problema actual
     private val _problemImageUrl = MutableLiveData<String?>()
     val problemImageUrl: LiveData<String?> = _problemImageUrl
 
-    // ★ NUEVO: Visibilidad del overlay de la imagen
     private val _isImageVisible = MutableLiveData<Boolean>(false)
     val isImageVisible: LiveData<Boolean> = _isImageVisible
 
@@ -70,14 +68,12 @@ class CandelabrosViewModel(
     private var correctAnswersCount = 0
     private var TOTAL_QUESTIONS_TO_WIN = 5
 
-    // Indices de los botones (0 = Izquierda, 1 = Derecha)
     val OPTION_INDEX_0 = 0
     val OPTION_INDEX_1 = 1
 
     private var lastMessageTime: Long = 0
     private val MESSAGE_DELAY = 1500L
 
-    // Usamos nuestra data class Question en lugar de Problem directo
     private var questionsList: MutableList<Question> = mutableListOf()
 
     // --- INICIALIZACIÓN ---
@@ -98,11 +94,9 @@ class CandelabrosViewModel(
                     return@getGameById
                 }
 
-                // Filtramos por orden 4 (IGLESIA) desde la lista de la partida
                 val candelabrosProblems = game.problems.filter { it.ordenInt == ProblemOrder.IGLESIA.id }
 
                 if (candelabrosProblems.isNotEmpty()) {
-                    // Mapeamos los problemas de Firebase a nuestra clase Question
                     val mappedQuestions = candelabrosProblems.map { problem ->
                         val opts = problem.opciones
                         val safeOptions = if (!opts.isNullOrEmpty() && opts.size >= 2) {
@@ -115,7 +109,7 @@ class CandelabrosViewModel(
                             text = problem.enunciado,
                             options = safeOptions,
                             solution = problem.solucion.toString().trim(),
-                            imageUrl = problem.urlImagenAdjunta // <--- Guardamos la URL
+                            imageUrl = problem.urlImagenAdjunta
                         )
                     }
 
@@ -153,7 +147,6 @@ class CandelabrosViewModel(
         }
     }
 
-    // ★ NUEVO: Alternar visibilidad de la imagen
     fun onToggleImageClicked() {
         if (_problemImageUrl.value != null) {
             _isImageVisible.value = !(_isImageVisible.value ?: false)
@@ -166,7 +159,7 @@ class CandelabrosViewModel(
 
     fun onCloseQuizClicked() {
         _isQuizVisible.value = false
-        _isImageVisible.value = false // Asegurar que se cierra la imagen también
+        _isImageVisible.value = false
     }
 
     private fun startQuiz() {
@@ -213,7 +206,6 @@ class CandelabrosViewModel(
         val currentQ = questionsList[currentQuestionIndex]
         var isCorrect = false
 
-        // 1. Comprobación por ÍNDICE
         val solutionIndex = currentQ.solution.toIntOrNull()
 
         if (solutionIndex != null) {

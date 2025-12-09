@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
@@ -74,9 +75,8 @@ class PianoFragment : Fragment() {
         binding.btnOk.setOnClickListener { viewModel.onVerifyClicked() }
         binding.btnHintPuzzle.setOnClickListener { viewModel.onHintClicked() }
         binding.btnShowImage.setOnClickListener { viewModel.onToggleImageClicked() }
-        
-        // Listener para cerrar la imagen overlay usando el botón X
-        binding.btnCloseImageOverlay.setOnClickListener { viewModel.onToggleImageClicked() }
+
+        binding.btnCloseFullscreenImage.setOnClickListener { viewModel.onToggleImageClicked() }
 
         val botonesMap = mapOf(
             binding.btn0 to 0, binding.btn1 to 1, binding.btn2 to 2, binding.btn3 to 3,
@@ -131,31 +131,39 @@ class PianoFragment : Fragment() {
             }
         }
 
-        viewModel.isHintAvailable.observe(viewLifecycleOwner) { isAvailable ->
-            binding.btnHintPuzzle.visibility = if (isAvailable) View.VISIBLE else View.GONE
-        }
-
-        viewModel.problemImageUrl.observe(viewLifecycleOwner) { imageUrl ->
-            if (!imageUrl.isNullOrEmpty()) {
-                binding.btnShowImage.visibility = View.VISIBLE
-                Glide.with(this)
-                    .load(imageUrl)
-                    .into(binding.imagenAdjuntaProblema)
-            } else {
-                binding.btnShowImage.visibility = View.GONE
-                binding.imagenAdjuntaProblema.visibility = View.GONE
-            }
-        }
+        viewModel.isHintAvailable.observe(viewLifecycleOwner) { updateHelperButtons() }
+        viewModel.problemImageUrl.observe(viewLifecycleOwner) { updateHelperButtons() }
 
         viewModel.isImageVisible.observe(viewLifecycleOwner) { isVisible ->
-            val hasImage = !viewModel.problemImageUrl.value.isNullOrEmpty()
-            if (isVisible && hasImage) {
-                binding.imagenAdjuntaProblema.visibility = View.VISIBLE
-                binding.btnCloseImageOverlay.visibility = View.VISIBLE
+            binding.fullscreenImageContainer.visibility = if (isVisible) View.VISIBLE else View.GONE
+        }
+    }
+
+    private fun updateHelperButtons() {
+        val hintAvailable = viewModel.isHintAvailable.value == true
+        val imageAvailable = !viewModel.problemImageUrl.value.isNullOrEmpty()
+
+        binding.btnHintPuzzle.visibility = if (hintAvailable) View.VISIBLE else View.GONE
+        binding.btnShowImage.visibility = if (imageAvailable) View.VISIBLE else View.GONE
+
+        if (imageAvailable) {
+            val params = binding.btnShowImage.layoutParams as ConstraintLayout.LayoutParams
+            if (hintAvailable) {
+                // Si hay pista, se ancla al botón de pista y tiene margen pequeño
+                params.topToBottom = R.id.btn_hint_puzzle
+                params.topToTop = ConstraintLayout.LayoutParams.UNSET
+                params.topMargin = (8 * resources.displayMetrics.density).toInt()
             } else {
-                binding.imagenAdjuntaProblema.visibility = View.GONE
-                binding.btnCloseImageOverlay.visibility = View.GONE
+                // Si no hay pista, se ancla al padre y tiene margen grande
+                params.topToBottom = ConstraintLayout.LayoutParams.UNSET
+                params.topToTop = ConstraintLayout.LayoutParams.PARENT_ID
+                params.topMargin = (16 * resources.displayMetrics.density).toInt()
             }
+            binding.btnShowImage.layoutParams = params
+
+            Glide.with(this)
+                .load(viewModel.problemImageUrl.value)
+                .into(binding.fullscreenImage)
         }
     }
 

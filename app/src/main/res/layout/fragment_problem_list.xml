@@ -100,35 +100,49 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/linear_inputs_compact" />
 
+    <!-- Botón para añadir problema (Ahora con el estilo Outlined) -->
+    <Button
+        android:id="@+id/btn_crear_problema"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="20dp"
+        android:fontFamily="@font/crimson_text_bold"
+        android:text="Añadir"
+        android:textAllCaps="false"
+        android:textColor="@android:color/white"
+        android:backgroundTint="#805E2E"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_titulo_problemas"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tv_titulo_problemas" />
+
     <!-- 4. LÍNEA DIVISORIA DECORATIVA -->
     <View
         android:id="@+id/divider"
         android:layout_width="0dp"
         android:layout_height="2dp"
         android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="16dp"
         android:background="#C1A467"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_titulo_problemas" />
 
-    <!--
-         5. SCROLLVIEW CON LA LISTA
-         Ahora empieza debajo del divisor y termina encima del botón Añadir
-    -->
+    <!-- 5. SCROLLVIEW CON LA LISTA (Con padding inferior) -->
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
-        android:layout_marginBottom="8dp"
         android:clipToPadding="false"
-        app:layout_constraintBottom_toTopOf="@+id/btn_crear_problema"
+        android:paddingBottom="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/btn_guardar_sesion"
         app:layout_constraintTop_toBottomOf="@+id/divider">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recycler_problem_categories"
@@ -139,23 +153,6 @@
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
-    <!-- 6. BOTÓN CREAR PROBLEMA (Fijo) -->
-    <Button
-        android:id="@+id/btn_crear_problema"
-        android:layout_width="wrap_content"
-        android:layout_height="55dp"
-        android:layout_marginBottom="12dp"
-        android:backgroundTint="#805E2E"
-        android:fontFamily="@font/crimson_text_bold"
-        android:text="Añadir problema"
-        android:textAllCaps="false"
-        android:textColor="@android:color/white"
-        android:textSize="16sp"
-        app:cornerRadius="10dp"
-        app:layout_constraintBottom_toTopOf="@+id/btn_guardar_sesion"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
 
     <!-- 7. BOTÓN GUARDAR (Fijo) -->
     <Button
