@@ -51,8 +51,6 @@ class CofrePuzzleFragment : Fragment() {
             }
         }
 
-        binding.buttonGemaVerde.setOnClickListener { viewModel.onGemClicked() }
-
         binding.btnHintPuzzleSotano.setOnClickListener { viewModel.onHintClicked() }
 
         binding.btnShowImageSotano.setOnClickListener { viewModel.onToggleImageClicked() }
@@ -60,10 +58,6 @@ class CofrePuzzleFragment : Fragment() {
     }
 
     private fun setupObservers() {
-        viewModel.backgroundImage.observe(viewLifecycleOwner) { resId ->
-            binding.cofreBackground.setImageResource(resId)
-        }
-
         viewModel.isPuzzleVisible.observe(viewLifecycleOwner) { isVisible ->
             binding.cardPuzzleContainer.visibility = if (isVisible) View.VISIBLE else View.GONE
             updateHelperButtonsVisibility()
@@ -86,10 +80,6 @@ class CofrePuzzleFragment : Fragment() {
 
         viewModel.isImageVisible.observe(viewLifecycleOwner) { isVisible ->
             binding.fullscreenImageContainerSotano.visibility = if (isVisible) View.VISIBLE else View.GONE
-        }
-
-        viewModel.isGemVisible.observe(viewLifecycleOwner) { isVisible ->
-            binding.buttonGemaVerde.visibility = if (isVisible) View.VISIBLE else View.GONE
         }
 
         viewModel.messageEvent.observe(viewLifecycleOwner) { msg ->
