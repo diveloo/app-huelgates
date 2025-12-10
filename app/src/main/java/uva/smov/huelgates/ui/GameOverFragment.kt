@@ -96,11 +96,15 @@ class GameOverFragment : Fragment(R.layout.fragment_game_over) {
 
         // Botón volver
         btnHome.setOnClickListener {
+            // Importante: Resetear el estado del juego antes de volver al inicio
+            gameViewModel.resetGameState()
             findNavController().navigate(R.id.action_gameOver_to_home)
         }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                // Importante: Resetear el estado del juego antes de volver al inicio
+                gameViewModel.resetGameState()
                 findNavController().navigate(R.id.action_gameOver_to_home)
             }
         })
