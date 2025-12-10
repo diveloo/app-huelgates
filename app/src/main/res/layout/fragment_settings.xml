@@ -63,6 +63,19 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/text_music_toggle" />
 
+    <!-- Barra de volumen para la Música -->
+    <com.google.android.material.slider.Slider
+        android:id="@+id/slider_music_volume"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:valueFrom="0.0"
+        android:valueTo="100.0"
+        android:value="50.0"
+        android:stepSize="1.0"
+        app:layout_constraintStart_toStartOf="@id/divider_sound"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/text_music_toggle" />
+
     <!-- Opción para los Efectos de Sonido -->
     <TextView
         android:id="@+id/text_sfx_toggle"
@@ -73,7 +86,7 @@
         android:textSize="16sp"
         android:textColor="@color/light6"
         app:layout_constraintStart_toStartOf="@id/divider_sound"
-        app:layout_constraintTop_toBottomOf="@id/text_music_toggle"
+        app:layout_constraintTop_toBottomOf="@id/slider_music_volume"
         app:layout_constraintEnd_toStartOf="@id/switch_sfx"/>
 
     <com.google.android.material.switchmaterial.SwitchMaterial
@@ -84,5 +97,18 @@
         app:layout_constraintBottom_toBottomOf="@id/text_sfx_toggle"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/text_sfx_toggle" />
+
+    <!-- Barra de volumen para los Efectos -->
+    <com.google.android.material.slider.Slider
+        android:id="@+id/slider_sfx_volume"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:valueFrom="0.0"
+        android:valueTo="100.0"
+        android:value="50.0"
+        android:stepSize="1.0"
+        app:layout_constraintStart_toStartOf="@id/divider_sound"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/text_sfx_toggle" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
