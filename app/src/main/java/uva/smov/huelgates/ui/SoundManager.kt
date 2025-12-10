@@ -41,6 +41,15 @@ object SoundManager {
     }
 
     /**
+     * Reanuda la música solo si ya fue creada previamente (indicando que el juego ya empezó).
+     */
+    fun resumeMusicIfStarted(context: Context) {
+        if (backgroundMediaPlayer != null) {
+            startMusic(context)
+        }
+    }
+
+    /**
      * Pausa la música de fondo si se estaba reproduciendo.
      */
     fun pauseMusic() {

@@ -38,6 +38,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
      * Guarda la preferencia y actualiza el estado de la música.
      */
     fun onMusicSettingChanged(isEnabled: Boolean) {
+        val current = prefs.getBoolean(KEY_MUSIC_ENABLED, true)
+        if (current == isEnabled) return
+
         prefs.edit().putBoolean(KEY_MUSIC_ENABLED, isEnabled).apply()
         _musicEnabled.value = isEnabled
 
@@ -54,6 +57,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
      * Solo guarda la preferencia.
      */
     fun onSfxSettingChanged(isEnabled: Boolean) {
+        val current = prefs.getBoolean(KEY_SFX_ENABLED, true)
+        if (current == isEnabled) return
+        
         prefs.edit().putBoolean(KEY_SFX_ENABLED, isEnabled).apply()
         _sfxEnabled.value = isEnabled
     }

@@ -169,7 +169,8 @@
                     android:text="¿Qué es el coste de oportunidad?"
                     android:textColor="@android:color/white"
                     android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:textAllCaps="false" />
 
                 <Button
                     android:id="@+id/btn_option_1"
@@ -182,6 +183,7 @@
                     android:text="Opción A"
                     android:textColor="@android:color/white"
                     android:textSize="16sp"
+                    android:textAllCaps="false"
                     app:strokeColor="@android:color/white"
                     app:strokeWidth="1dp" />
 
@@ -196,6 +198,7 @@
                     android:text="Opción B"
                     android:textColor="@android:color/white"
                     android:textSize="16sp"
+                    android:textAllCaps="false"
                     app:strokeColor="@android:color/white"
                     app:strokeWidth="1dp" />
 
@@ -210,6 +213,7 @@
                     android:text="Opción C"
                     android:textColor="@android:color/white"
                     android:textSize="16sp"
+                    android:textAllCaps="false"
                     app:strokeColor="@android:color/white"
                     app:strokeWidth="1dp" />
 
@@ -224,6 +228,7 @@
                     android:text="Opción D"
                     android:textColor="@android:color/white"
                     android:textSize="16sp"
+                    android:textAllCaps="false"
                     app:strokeColor="@android:color/white"
                     app:strokeWidth="1dp" />
 

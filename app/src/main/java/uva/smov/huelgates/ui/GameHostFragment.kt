@@ -311,14 +311,11 @@ class GameHostFragment : Fragment() {
         SoundManager.startMusic(requireContext())
     }
 
-    override fun onPause() {
-        super.onPause()
-        SoundManager.pauseMusic()
-    }
-
+    // Se han eliminado onPause() y onDestroyView() que pausaban la música
+    // para que la música continúe al abrir Ajustes.
+    
     override fun onDestroyView() {
         super.onDestroyView()
-        SoundManager.pauseMusic()
         val timerTextView = activity?.findViewById<TextView>(R.id.toolbar_timer)
         timerTextView?.visibility = View.GONE
         _binding = null

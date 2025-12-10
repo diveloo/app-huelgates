@@ -9,6 +9,7 @@ import androidx.navigation.findNavController
 import androidx.navigation.ui.NavigationUI
 import com.google.android.material.navigation.NavigationView
 import uva.smov.huelgates.databinding.ActivityMainBinding
+import uva.smov.huelgates.ui.SoundManager
 
 class MainActivity : AppCompatActivity() {
 
@@ -47,8 +48,20 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Reanudamos la música si ya estaba iniciada (si el juego comenzó)
+        SoundManager.resumeMusicIfStarted(this)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        // Pausamos la música al salir de la app (Home, minimizar)
+        SoundManager.pauseMusic()
+    }
+
     override fun onDestroy() {
         super.onDestroy()
-        uva.smov.huelgates.ui.SoundManager.releaseMusic()
+        SoundManager.releaseMusic()
     }
 }

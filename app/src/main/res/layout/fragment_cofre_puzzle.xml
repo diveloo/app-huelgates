@@ -90,7 +90,8 @@
                     android:text="Cargando problema..."
                     android:textColor="#5D4037"
                     android:textSize="15sp"
-                    android:lineSpacingExtra="4dp"/>
+                    android:lineSpacingExtra="4dp"
+                    android:textAllCaps="false" />
             </ScrollView>
 
             <!-- ÁREA DE RESPUESTA (Fija abajo) -->

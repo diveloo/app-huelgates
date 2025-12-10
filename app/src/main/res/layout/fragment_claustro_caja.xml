@@ -75,9 +75,9 @@
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back"
+        app:tint="@color/light2"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:tint="@color/light2" />
+        app:layout_constraintStart_toStartOf="parent" />
         
     <!-- Botón Volver del Puzle (Flecha inferior) -->
     <ImageButton
@@ -151,7 +151,8 @@
                     android:lineSpacingExtra="4dp"
                     android:text="Cargando enunciado..."
                     android:textColor="#3E2723"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:textAllCaps="false" />
             </ScrollView>
             
             <com.google.android.material.textfield.TextInputLayout
@@ -171,7 +172,8 @@
                     android:inputType="number"
                     android:maxLength="10"
                     android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold" 
+                    android:textAllCaps="false"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <LinearLayout

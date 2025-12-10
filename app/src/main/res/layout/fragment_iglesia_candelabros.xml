@@ -181,7 +181,8 @@
                             android:text="Alquiler mensual del local. Texto largo para probar el scroll..."
                             android:textAlignment="center"
                             android:textColor="#000000"
-                            android:textSize="20sp" />
+                            android:textSize="20sp"
+                            android:textAllCaps="false" />
                     </LinearLayout>
                 </ScrollView>
 

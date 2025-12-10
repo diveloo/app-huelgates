@@ -145,7 +145,8 @@
                 android:text="Cargando enunciado..."
                 android:textColor="@android:color/white"
                 android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textStyle="bold" 
+                android:textAllCaps="false"/>
         </ScrollView>
 
         <!-- Pantalla Display -->
