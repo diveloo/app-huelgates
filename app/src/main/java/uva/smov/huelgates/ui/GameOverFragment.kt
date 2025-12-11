@@ -81,7 +81,7 @@ class GameOverFragment : Fragment(R.layout.fragment_game_over) {
 
         // 2. CARGAR RANKING (TABLA DE PUNTUACIONES)
         val rvScores = view.findViewById<RecyclerView>(R.id.rv_scores)
-        rankingAdapter = RankingAdapter()
+        rankingAdapter = RankingAdapter(isOwner = false) {}
         rvScores.adapter = rankingAdapter
         rvScores.layoutManager = LinearLayoutManager(context)
 
@@ -96,11 +96,15 @@ class GameOverFragment : Fragment(R.layout.fragment_game_over) {
 
         // Botón volver
         btnHome.setOnClickListener {
+            // Importante: Resetear el estado del juego antes de volver al inicio
+            gameViewModel.resetGameState()
             findNavController().navigate(R.id.action_gameOver_to_home)
         }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                // Importante: Resetear el estado del juego antes de volver al inicio
+                gameViewModel.resetGameState()
                 findNavController().navigate(R.id.action_gameOver_to_home)
             }
         })

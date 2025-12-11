@@ -82,25 +82,42 @@ class CrearEquipoFragment : Fragment() {
     }
 
     private fun crearPartidaYEmpezar() {
+        // 1. Limpiar todos los errores previos
+        binding.equipoNameLayout.error = null
+        playerFields.forEach { it.error = null }
+
+        var hayErrores = false
+
+        // 2. Validar nombre de equipo
         val teamName = binding.equipoNameLayout.editText?.text.toString().trim()
-        if (teamName.isEmpty()) {
+        if (teamName.isBlank()) {
             binding.equipoNameLayout.error = "Este campo es obligatorio"
-            Toast.makeText(context, "El nombre del equipo es obligatorio.", Toast.LENGTH_SHORT).show()
-            return
-        } else {
-            binding.equipoNameLayout.error = null
+            hayErrores = true
         }
 
-        val playerNames = playerFields.take(currentPlayerCount)
-            .map { it.editText?.text.toString().trim() }
-            .filter { it.isNotEmpty() }
+        // 3. Validar nombres de jugadores
+        val playerNames = mutableListOf<String>()
+        val visiblePlayerFields = playerFields.take(currentPlayerCount)
 
+        for (field in visiblePlayerFields) {
+            val playerName = field.editText?.text.toString().trim()
+            if (playerName.isBlank()) {
+                field.error = "El nombre no puede estar vacío"
+                hayErrores = true
+            } else {
+                playerNames.add(playerName)
+            }
+        }
+
+        // 4. Si se encontró algún error, mostrar un solo Toast y salir.
+        if (hayErrores) {
+            Toast.makeText(context, "Por favor, revisa los campos marcados", Toast.LENGTH_SHORT).show()
+            return
+        }
+        
         if (playerNames.isEmpty()) {
-            binding.jugador1Layout.error = "Este campo es obligatorio"
             Toast.makeText(context, "Debes añadir al menos un jugador.", Toast.LENGTH_SHORT).show()
             return
-        } else {
-            binding.jugador1Layout.error = null
         }
 
         val templateId = gameViewModel.currentTemplateId.value

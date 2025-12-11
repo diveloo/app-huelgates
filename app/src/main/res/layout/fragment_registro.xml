@@ -8,7 +8,7 @@
     android:background="#F5F0E6"
     tools:context=".ui.login.RegistroFragment">
 
-    <!-- LOGOTIPO (Un poco más pequeño o igual para que quepa todo) -->
+    <!-- LOGOTIPO -->
     <ImageView
         android:id="@+id/imageView_logo_registro"
         android:layout_width="180dp"
@@ -33,76 +33,116 @@
         android:textAlignment="center"
         android:textColor="@color/dark1"
         android:textSize="40sp"
-        app:layout_constraintBottom_toTopOf="@+id/edittext_usuario_reg"
+        app:layout_constraintBottom_toTopOf="@+id/usuario_layout_reg"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageView_logo_registro" />
 
     <!-- INPUT USUARIO -->
-    <EditText
-        android:id="@+id/edittext_usuario_reg"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/usuario_layout_reg"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="0dp"
-        android:layout_height="55dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
         android:layout_marginTop="25dp"
-        android:background="@drawable/bg_edittext_rounded"
-        android:fontFamily="@font/crimson_text_bold"
         android:hint="Usuario"
-        android:inputType="text"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:textColor="@color/dark2"
-        android:textColorHint="@color/dark2_transparente"
-        android:textSize="18sp"
-        app:layout_constraintBottom_toTopOf="@+id/edittext_password_reg"
+        app:boxStrokeWidth="0dp"
+        app:boxStrokeWidthFocused="0dp"
+        app:boxBackgroundColor="@color/light2"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:errorIconDrawable="@null"
+        app:layout_constraintBottom_toTopOf="@+id/password_layout_reg"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/text_title_registro" />
+        app:layout_constraintTop_toBottomOf="@+id/text_title_registro">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edittext_usuario_reg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/crimson_text_bold"
+            android:inputType="text"
+            android:maxLength="25"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textColor="@color/dark2"
+            android:textSize="18sp" />
+    </com.google.android.material.textfield.TextInputLayout>
 
     <!-- INPUT CONTRASEÑA -->
-    <EditText
-        android:id="@+id/edittext_password_reg"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/password_layout_reg"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="40dp"
-        android:layout_marginEnd="40dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
-        android:background="@drawable/bg_edittext_rounded"
-        android:fontFamily="@font/crimson_text_bold"
         android:hint="Contraseña"
-        android:inputType="textPassword"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:textColor="@color/dark2"
-        android:textColorHint="@color/dark2_transparente"
-        android:textSize="18sp"
-        app:layout_constraintBottom_toTopOf="@+id/edittext_password_confirm"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/edittext_usuario_reg" />
+        app:passwordToggleEnabled="true"
+        app:errorIconDrawable="@null"
+        app:boxStrokeWidth="0dp"
+        app:boxStrokeWidthFocused="0dp"
+        app:boxBackgroundColor="@color/light2"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:layout_constraintBottom_toTopOf="@+id/password_confirm_layout_reg"
+        app:layout_constraintEnd_toEndOf="@+id/usuario_layout_reg"
+        app:layout_constraintStart_toStartOf="@+id/usuario_layout_reg"
+        app:layout_constraintTop_toBottomOf="@+id/usuario_layout_reg">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edittext_password_reg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/crimson_text_bold"
+            android:inputType="textPassword"
+            android:maxLength="25"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textColor="@color/dark2"
+            android:textSize="18sp" />
+    </com.google.android.material.textfield.TextInputLayout>
 
     <!-- INPUT CONFIRMAR CONTRASEÑA -->
-    <EditText
-        android:id="@+id/edittext_password_confirm"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/password_confirm_layout_reg"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:layout_marginStart="40dp"
-        android:layout_marginEnd="40dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
-        android:background="@drawable/bg_edittext_rounded"
-        android:fontFamily="@font/crimson_text_bold"
         android:hint="Confirmar Contraseña"
-        android:inputType="textPassword"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:textColor="@color/dark2"
-        android:textColorHint="@color/dark2_transparente"
-        android:textSize="18sp"
+        app:passwordToggleEnabled="true"
+        app:errorIconDrawable="@null"
+        app:boxStrokeWidth="0dp"
+        app:boxStrokeWidthFocused="0dp"
+        app:boxBackgroundColor="@color/light2"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusBottomEnd="12dp"
         app:layout_constraintBottom_toTopOf="@+id/button_registrarse_final"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/edittext_password_reg" />
+        app:layout_constraintEnd_toEndOf="@+id/password_layout_reg"
+        app:layout_constraintStart_toStartOf="@+id/password_layout_reg"
+        app:layout_constraintTop_toBottomOf="@+id/password_layout_reg">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edittext_password_confirm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/crimson_text_bold"
+            android:inputType="textPassword"
+            android:maxLength="25"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textColor="@color/dark2"
+            android:textSize="18sp" />
+    </com.google.android.material.textfield.TextInputLayout>
 
     <!-- BOTÓN REGISTRARSE -->
     <Button
@@ -119,7 +159,7 @@
         app:cornerRadius="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/edittext_password_confirm" />
+        app:layout_constraintTop_toBottomOf="@+id/password_confirm_layout_reg" />
 
     <!-- BOTÓN ATRÁS -->
     <ImageButton

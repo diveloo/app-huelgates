@@ -6,7 +6,6 @@ import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.Query
-import com.google.firebase.firestore.WriteBatch
 import com.google.firebase.storage.FirebaseStorage
 
 class FirestoreRepository {
@@ -32,7 +31,6 @@ class FirestoreRepository {
         db.collection("Game")
             .add(gameData)
             .addOnSuccessListener { documentReference ->
-                // Éxito: Devolvemos el ID del nuevo documento
                 onSuccess(documentReference.id)
             }
             .addOnFailureListener { e ->
@@ -50,8 +48,15 @@ class FirestoreRepository {
                 onResult(documents.isEmpty)
             }
             .addOnFailureListener {
-                onResult(false) // Asumir que no es único si hay un error
+                onResult(false)
             }
+    }
+
+    fun deleteGame(gameId: String, onComplete: (Boolean, Exception?) -> Unit) {
+        db.collection("Game").document(gameId)
+            .delete()
+            .addOnSuccessListener { onComplete(true, null) }
+            .addOnFailureListener { e -> onComplete(false, e) }
     }
 
     fun createUser(userId: String, nombreUsuario: String, onSuccess: () -> Unit, onFailure: (Exception) -> Unit) {
@@ -91,7 +96,7 @@ class FirestoreRepository {
                     val template = document.toObject(Template::class.java)
                     onSuccess(template)
                 } else {
-                    onSuccess(null) // No se encontró el documento
+                    onSuccess(null)
                 }
             }
             .addOnFailureListener { e ->
@@ -134,10 +139,9 @@ class FirestoreRepository {
                 onResult(isNameUnique, false)
             }
         }.addOnFailureListener {
-            onResult(false, false) // Si la primera consulta falla, no podemos validar nada
+            onResult(false, false)
         }
     }
-
 
     fun toggleTemplateActivation(template: Template, onSuccess: (Boolean) -> Unit, onFailure: (Exception) -> Unit) {
         val docRef = db.collection("Templates").document(template.templateId)
@@ -152,8 +156,8 @@ class FirestoreRepository {
             }
     }
 
-    fun getProblemsForTemplate(templateId: String, onUpdate: (List<Problem>) -> Unit, onError: (Exception) -> Unit) {
-        db.collection("Templates").document(templateId)
+    fun getProblemsForTemplate(templateId: String, onUpdate: (List<Problem>) -> Unit, onError: (Exception) -> Unit): ListenerRegistration {
+        return db.collection("Templates").document(templateId)
             .collection("Problems")
             .orderBy("orden", Query.Direction.ASCENDING)
             .addSnapshotListener { snapshot, error ->
@@ -171,16 +175,16 @@ class FirestoreRepository {
             }
     }
 
-    fun getProblemById(templateId: String, problemId: String, onSuccess: (Problem?) -> Unit, onError: (Exception) -> Unit) {
+    fun getProblemById(templateId: String, documentId: String, onSuccess: (Problem?) -> Unit, onError: (Exception) -> Unit) {
         db.collection("Templates").document(templateId)
-            .collection("Problems").document(problemId)
+            .collection("Problems").document(documentId)
             .get()
             .addOnSuccessListener { document ->
                 if (document != null && document.exists()) {
                     val problem = document.toObject(Problem::class.java)?.copy(documentId = document.id)
                     onSuccess(problem)
                 } else {
-                    onSuccess(null) // No se encontró el documento
+                    onSuccess(null)
                 }
             }
             .addOnFailureListener { e ->
@@ -238,10 +242,9 @@ class FirestoreRepository {
             .addOnFailureListener { e -> onComplete(false, e) }
     }
 
-    // Nueva función para borrar imagen de Storage
     fun deleteImage(imageUrl: String, onComplete: (Boolean, Exception?) -> Unit) {
         if (imageUrl.isEmpty()) {
-            onComplete(true, null) // No hay nada que borrar
+            onComplete(true, null)
             return
         }
 
@@ -273,14 +276,12 @@ class FirestoreRepository {
         val templateRef = db.collection("Templates").document(templateId)
         val problemsRef = templateRef.collection("Problems")
 
-        // 1. Borra todos los documentos de la subcolección 'Problems'
         problemsRef.get().addOnSuccessListener { snapshot ->
             val batch = db.batch()
             for (document in snapshot.documents) {
                 batch.delete(document.reference)
             }
 
-            // 2. Una vez que se han borrado los problemas, borra el template
             batch.commit().addOnSuccessListener {
                 templateRef.delete()
                     .addOnSuccessListener { onComplete(true, null) }
@@ -298,7 +299,7 @@ class FirestoreRepository {
                 onResult(documents.isEmpty)
             }
             .addOnFailureListener {
-                onResult(false) // Asumir que no es único si hay un error
+                onResult(false)
             }
     }
 
@@ -320,10 +321,9 @@ class FirestoreRepository {
     fun getLeaderboardForTemplate(templateId: String, onResult: (List<Game>) -> Unit, onError: (Exception) -> Unit) {
         db.collection("Game")
             .whereEqualTo("templateId", templateId)
-            .orderBy("puntuacion", Query.Direction.DESCENDING) // Ordenar de mayor a menor
+            .orderBy("puntuacion", Query.Direction.DESCENDING)
             .get()
             .addOnSuccessListener { snapshot ->
-                // Mapeamos los documentos a nuestra data class 'Game'
                 val games = snapshot.toObjects(Game::class.java)
                 onResult(games)
             }
@@ -332,18 +332,12 @@ class FirestoreRepository {
             }
     }
 
-    /**
-     * Actualiza la puntuación y/o un contador de pistas de forma atómica.
-     * Es la función que se usará durante la partida para sumar y restar puntos.
-     */
     fun updateScoreAndHintCount(gameId: String, scoreChange: Double, hintField: String? = null) {
         val gameRef = db.collection("Game").document(gameId)
         val updates = mutableMapOf<String, Any>()
 
-        // FieldValue.increment es la forma segura de sumar/restar valores en Firestore.
         updates["puntuacion"] = FieldValue.increment(scoreChange)
 
-        // Si se usó una pista, también incrementamos su contador.
         if (hintField != null) {
             updates[hintField] = FieldValue.increment(1)
         }
@@ -353,10 +347,6 @@ class FirestoreRepository {
         }
     }
 
-    /**
-     * Guarda los datos finales cuando una partida termina con victoria.
-     * Establece la puntuación y el tiempo final de forma explícita.
-     */
     fun finalizeGameWin(gameId: String, finalScore: Double, timeInSeconds: Int) {
         val gameRef = db.collection("Game").document(gameId)
         val finalData = mapOf(
@@ -369,10 +359,6 @@ class FirestoreRepository {
         }
     }
 
-    /**
-     * Obtiene un juego específico por su ID.
-     * Necesario para mostrar las estadísticas detalladas en el Game Over.
-     */
     fun getGameById(gameId: String, onSuccess: (Game?) -> Unit, onFailure: (Exception) -> Unit) {
         db.collection("Game").document(gameId)
             .get()

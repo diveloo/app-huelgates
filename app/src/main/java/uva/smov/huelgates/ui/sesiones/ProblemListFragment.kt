@@ -1,14 +1,19 @@
 package uva.smov.huelgates.ui.sesiones
 
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.ktx.Firebase
 import uva.smov.huelgates.R
@@ -20,11 +25,11 @@ class ProblemListFragment : Fragment() {
     private var _binding: FragmentProblemListBinding? = null
     private val binding get() = _binding!!
 
+    private val viewModel: ProblemListViewModel by viewModels()
     private lateinit var firestoreRepository: FirestoreRepository
     private lateinit var categoryAdapter: ProblemCategoryAdapter
     private var templateId: String? = null
 
-    // Lista de nombres de categorías para pasar al siguiente fragmento
     private val categoryNames = arrayListOf(
         "1 - Sala Piano (resultado numerico)",
         "2 - Claustro (resultado numerico)",
@@ -50,15 +55,32 @@ class ProblemListFragment : Fragment() {
             templateId = it.getString("templateId")
         }
 
+        setupErrorHandling()
         setupRecyclerView()
         setupButtons()
+        setupObservers()
 
         val localTemplateId = templateId
         if (localTemplateId != null) {
+            viewModel.deactivateSessionIfNeeded(localTemplateId)
             loadProblems(localTemplateId)
             loadTemplateDetails(localTemplateId)
         } else {
             Log.e("ProblemListFragment", "templateId es null. No se pueden cargar los datos.")
+        }
+    }
+
+    private fun setupErrorHandling() {
+        binding.editTextNombreSesion.doOnTextChanged { _, _, _, _ -> binding.inputLayoutNombreSesion.error = null }
+        binding.editTextTiempo.doOnTextChanged { _, _, _, _ -> binding.inputLayoutTiempo.error = null }
+        binding.editTextCodigo.doOnTextChanged { _, _, _, _ -> binding.inputLayoutCodigo.error = null }
+    }
+
+    private fun setupObservers() {
+        viewModel.sessionDeactivated.observe(viewLifecycleOwner) { wasDeactivated ->
+            if (wasDeactivated) {
+                Toast.makeText(context, "Sesión desactivada, recuerda volver a activarla.", Toast.LENGTH_LONG).show()
+            }
         }
     }
 
@@ -134,15 +156,37 @@ class ProblemListFragment : Fragment() {
         val nombre = binding.editTextNombreSesion.text.toString().trim()
         val tiempoStr = binding.editTextTiempo.text.toString().trim()
         val codigo = binding.editTextCodigo.text.toString().trim()
+        
+        var hasError = false
 
-        if (nombre.isBlank() || tiempoStr.isBlank() || codigo.isBlank()) {
-            Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
-            return
+        if (nombre.isBlank()) {
+            binding.inputLayoutNombreSesion.error = "Campo obligatorio"
+            setErrorTextColor(binding.inputLayoutNombreSesion)
+            hasError = true
         }
+        if (tiempoStr.isBlank()) {
+            binding.inputLayoutTiempo.error = "Campo obligatorio"
+            setErrorTextColor(binding.inputLayoutTiempo)
+            hasError = true
+        }
+        if (codigo.isBlank()) {
+            binding.inputLayoutCodigo.error = "Campo obligatorio"
+            setErrorTextColor(binding.inputLayoutCodigo)
+            hasError = true
+        }
+
+        if (hasError) return
 
         val tiempo = tiempoStr.toIntOrNull()
         if (tiempo == null || tiempo <= 0) {
-            Toast.makeText(context, "El tiempo debe ser un número positivo", Toast.LENGTH_SHORT).show()
+            binding.inputLayoutTiempo.error = "Debe ser positivo"
+            setErrorTextColor(binding.inputLayoutTiempo)
+            return
+        }
+
+        if (tiempo > 240) {
+            binding.inputLayoutTiempo.error = "Máximo 240 min"
+            setErrorTextColor(binding.inputLayoutTiempo)
             return
         }
 
@@ -151,24 +195,34 @@ class ProblemListFragment : Fragment() {
 
         if (localTemplateId != null && creatorId != null) {
             firestoreRepository.isTemplateDataUnique(creatorId, localTemplateId, nombre, codigo) { isNameUnique, isCodeUnique ->
+                if (!isAdded) return@isTemplateDataUnique // Evita crash si el fragmento no está adjunto
+
                 if (!isNameUnique) {
-                    Toast.makeText(context, "Ya tienes una sesión con este nombre.", Toast.LENGTH_SHORT).show()
+                    binding.inputLayoutNombreSesion.error = "Ya existe una sesión con este nombre"
+                    setErrorTextColor(binding.inputLayoutNombreSesion)
                     return@isTemplateDataUnique
                 }
                 if (!isCodeUnique) {
-                    Toast.makeText(context, "El código de acceso ya existe. Elige otro.", Toast.LENGTH_SHORT).show()
+                    binding.inputLayoutCodigo.error = "El código ya existe"
+                    setErrorTextColor(binding.inputLayoutCodigo)
                     return@isTemplateDataUnique
                 }
 
                 firestoreRepository.updateTemplateDetails(localTemplateId, nombre, tiempo, codigo, {
+                    if (!isAdded) return@updateTemplateDetails
                     Toast.makeText(context, "Sesión guardada correctamente", Toast.LENGTH_SHORT).show()
                     findNavController().navigateUp()
                 }, {
                     error ->
+                    if (!isAdded) return@updateTemplateDetails
                     Toast.makeText(context, "Error al guardar: ${error.message}", Toast.LENGTH_SHORT).show()
                 })
             }
         }
+    }
+    
+    private fun setErrorTextColor(textInputLayout: TextInputLayout) {
+        textInputLayout.setErrorTextColor(ColorStateList.valueOf(Color.RED))
     }
 
     override fun onDestroyView() {

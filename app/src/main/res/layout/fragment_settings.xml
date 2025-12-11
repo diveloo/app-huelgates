@@ -8,61 +8,15 @@
     tools:context=".ui.settings.SettingsFragment"
     android:background="@color/light1">
 
-    <!-- SECCIÓN DE IDIOMA (Sin cambios) -->
-    <ImageView
-        android:id="@+id/icon_language"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:src="@drawable/ic_language"
-        app:tint="@color/light7"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/label_language"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:text="Idioma"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="@color/light7"
-        app:layout_constraintBottom_toBottomOf="@id/icon_language"
-        app:layout_constraintStart_toEndOf="@id/icon_language"
-        app:layout_constraintTop_toTopOf="@id/icon_language" />
-
-    <View
-        android:id="@+id/divider_language"
-        android:layout_width="0dp"
-        android:layout_height="1dp"
-        android:layout_marginTop="8dp"
-        android:background="@color/light7"
-        app:layout_constraintStart_toStartOf="@id/icon_language"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/icon_language" />
-
-    <Spinner
-        android:id="@+id/language_spinner"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:minHeight="48dp"
-        android:paddingStart="0dp"
-        android:paddingEnd="0dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@id/divider_language"
-        app:layout_constraintTop_toBottomOf="@id/divider_language" />
-
     <!-- ★ SECCIÓN UNIFICADA DE SONIDO ★ -->
     <ImageView
         android:id="@+id/icon_sound"
         android:layout_width="32dp"
         android:layout_height="32dp"
-        android:layout_marginTop="32dp"
         android:src="@drawable/ic_music"
         app:tint="@color/light7"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/language_spinner" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/label_sound"
@@ -109,6 +63,19 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/text_music_toggle" />
 
+    <!-- Barra de volumen para la Música -->
+    <com.google.android.material.slider.Slider
+        android:id="@+id/slider_music_volume"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:valueFrom="0.0"
+        android:valueTo="100.0"
+        android:value="50.0"
+        android:stepSize="1.0"
+        app:layout_constraintStart_toStartOf="@id/divider_sound"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/text_music_toggle" />
+
     <!-- Opción para los Efectos de Sonido -->
     <TextView
         android:id="@+id/text_sfx_toggle"
@@ -119,7 +86,7 @@
         android:textSize="16sp"
         android:textColor="@color/light6"
         app:layout_constraintStart_toStartOf="@id/divider_sound"
-        app:layout_constraintTop_toBottomOf="@id/text_music_toggle"
+        app:layout_constraintTop_toBottomOf="@id/slider_music_volume"
         app:layout_constraintEnd_toStartOf="@id/switch_sfx"/>
 
     <com.google.android.material.switchmaterial.SwitchMaterial
@@ -130,5 +97,18 @@
         app:layout_constraintBottom_toBottomOf="@id/text_sfx_toggle"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/text_sfx_toggle" />
+
+    <!-- Barra de volumen para los Efectos -->
+    <com.google.android.material.slider.Slider
+        android:id="@+id/slider_sfx_volume"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:valueFrom="0.0"
+        android:valueTo="100.0"
+        android:value="50.0"
+        android:stepSize="1.0"
+        app:layout_constraintStart_toStartOf="@id/divider_sound"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/text_sfx_toggle" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

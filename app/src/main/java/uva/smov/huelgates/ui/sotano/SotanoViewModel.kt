@@ -48,6 +48,7 @@ class SotanoViewModel(
     // --- INICIALIZACIÓN ---
     fun checkInitialState() {
         val isLightOn = gameViewModel.isSotanoLightOn.value == true
+        val isPuzzleSolved = gameViewModel.isSotanoPuzzleSolved.value == true
 
         // CORRECCIÓN: Comprobamos si la tiene o si ya la ha usado
         val hasLinternaInventory = gameViewModel.hasItem("LINTERNA")
@@ -57,8 +58,8 @@ class SotanoViewModel(
         // Actualizamos la pista y su visibilidad
         updateHint(isLinternaFound, isLightOn)
 
-        // Mostramos el botón de pista si hay luz O si hemos encontrado la linterna
-        _isHintVisible.value = (isLinternaFound || isLightOn)
+        // Mostramos el botón de pista si hay luz O si hemos encontrado la linterna, Y el puzle NO está resuelto
+        _isHintVisible.value = (isLinternaFound || isLightOn) && !isPuzzleSolved
 
         if (isLightOn) {
             _backgroundImage.value = R.drawable.sotano
@@ -80,6 +81,7 @@ class SotanoViewModel(
     fun refreshState() {
         val isLightOn = gameViewModel.isSotanoLightOn.value == true
         val isLanternEquipped = gameViewModel.isItemEquipped("LINTERNA")
+        val isPuzzleSolved = gameViewModel.isSotanoPuzzleSolved.value == true
 
         // CORRECCIÓN: Comprobamos inventario y consumidos
         val hasLinternaInventory = gameViewModel.hasItem("LINTERNA")
@@ -89,8 +91,8 @@ class SotanoViewModel(
         // Actualizamos la pista
         updateHint(isLinternaFound, isLightOn)
 
-        // Lógica de visibilidad de la pista
-        _isHintVisible.value = (isLinternaFound || isLightOn)
+        // Lógica de visibilidad de la pista: Ocultar si ya se resolvió el puzle
+        _isHintVisible.value = (isLinternaFound || isLightOn) && !isPuzzleSolved
 
         if (isLightOn) {
             // CASO 1: Luz encendida -> Vemos
@@ -135,9 +137,12 @@ class SotanoViewModel(
         _isInterruptorEnabled.value = false
         _isCofreEnabled.value = true
 
-        // Al encender la luz, aseguramos que la pista es visible y correcta
-        _isHintVisible.value = true
-        _hintText.value = "¿Habrá algo en los cofres?"
+        // Al encender la luz, aseguramos que la pista es visible (si no está resuelto el puzle)
+        val isPuzzleSolved = gameViewModel.isSotanoPuzzleSolved.value == true
+        _isHintVisible.value = !isPuzzleSolved
+        if (!isPuzzleSolved) {
+            _hintText.value = "¿Habrá algo en los cofres?"
+        }
     }
 
     fun onCofreClicked() {

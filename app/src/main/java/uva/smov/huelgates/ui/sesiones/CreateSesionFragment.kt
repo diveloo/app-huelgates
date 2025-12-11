@@ -1,10 +1,13 @@
 package uva.smov.huelgates.ui.sesiones
 
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.ktx.auth
@@ -32,6 +35,8 @@ class CreateSesionFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        setupErrorHandling()
+
         binding.btnCreateSesionConfirm.setOnClickListener {
             saveNewSesion()
         }
@@ -41,19 +46,55 @@ class CreateSesionFragment : Fragment() {
         }
     }
 
+    private fun setupErrorHandling() {
+        binding.editTextNombreSesionCreate.doOnTextChanged { _, _, _, _ ->
+            binding.inputLayoutNombreSesionCreate.error = null
+        }
+        binding.editTextTiempoCreate.doOnTextChanged { _, _, _, _ ->
+            binding.inputLayoutTiempoCreate.error = null
+        }
+        binding.editTextCodigoCreate.doOnTextChanged { _, _, _, _ ->
+            binding.inputLayoutCodigoCreate.error = null
+        }
+    }
+
     private fun saveNewSesion() {
         val nombre = binding.editTextNombreSesionCreate.text.toString().trim()
         val tiempoStr = binding.editTextTiempoCreate.text.toString().trim()
         val codigo = binding.editTextCodigoCreate.text.toString().trim()
+        
+        var hasError = false
 
-        if (nombre.isEmpty() || tiempoStr.isEmpty() || codigo.isEmpty()) {
-            Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
-            return
+        if (nombre.isEmpty()) {
+            binding.inputLayoutNombreSesionCreate.error = "Campo obligatorio"
+            setErrorTextColor(binding.inputLayoutNombreSesionCreate)
+            hasError = true
         }
+
+        if (tiempoStr.isEmpty()) {
+            binding.inputLayoutTiempoCreate.error = "Campo obligatorio"
+            setErrorTextColor(binding.inputLayoutTiempoCreate)
+            hasError = true
+        }
+        
+        if (codigo.isEmpty()) {
+            binding.inputLayoutCodigoCreate.error = "Campo obligatorio"
+            setErrorTextColor(binding.inputLayoutCodigoCreate)
+            hasError = true
+        }
+
+        if (hasError) return
 
         val tiempo = tiempoStr.toIntOrNull()
         if (tiempo == null || tiempo <= 0) {
-            Toast.makeText(context, "El tiempo debe ser un número positivo", Toast.LENGTH_SHORT).show()
+            binding.inputLayoutTiempoCreate.error = "Debe ser positivo"
+            setErrorTextColor(binding.inputLayoutTiempoCreate)
+            return
+        }
+
+        if (tiempo > 240) {
+            binding.inputLayoutTiempoCreate.error = "Máximo 240 min"
+            setErrorTextColor(binding.inputLayoutTiempoCreate)
             return
         }
 
@@ -88,9 +129,14 @@ class CreateSesionFragment : Fragment() {
                     }
                 }
             } else {
-                Toast.makeText(context, "El código de acceso '$codigo' ya está en uso. Por favor, elige otro.", Toast.LENGTH_LONG).show()
+                binding.inputLayoutCodigoCreate.error = "El código ya existe"
+                setErrorTextColor(binding.inputLayoutCodigoCreate)
             }
         }
+    }
+    
+    private fun setErrorTextColor(textInputLayout: com.google.android.material.textfield.TextInputLayout) {
+        textInputLayout.setErrorTextColor(ColorStateList.valueOf(Color.RED))
     }
 
     override fun onDestroyView() {
