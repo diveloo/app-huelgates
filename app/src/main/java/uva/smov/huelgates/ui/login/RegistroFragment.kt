@@ -86,6 +86,11 @@ class RegistroFragment : Fragment() {
             return
         }
 
+        if (contrasena.length < 6) {
+            Toast.makeText(requireContext(), "La contraseña debe tener al menos 6 caracteres.", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         val email = convertirUsuarioAEmail(usuarioUnico)
 
         auth.createUserWithEmailAndPassword(email, contrasena)
