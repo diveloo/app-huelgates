@@ -59,6 +59,7 @@
         app:endIconDrawable="@drawable/scaled_flecha_derecha"
         app:endIconTint="@color/dark2"
         app:endIconContentDescription="Comenzar"
+        app:errorIconDrawable="@null"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/text_title">
@@ -70,7 +71,8 @@
             android:fontFamily="@font/crimson_text_bold"
             android:inputType="textCapSentences"
             android:textColor="@color/dark2"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:maxLength="25" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
