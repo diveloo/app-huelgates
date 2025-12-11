@@ -203,6 +203,7 @@ class ArmarioIzqViewModel(
             if (correctAnswersCount >= TOTAL_QUESTIONS_TO_WIN) {
                 onVictory()
             } else {
+                _messageEvent.value = "¡Correcto!"
                 loadQuestion()
             }
         } else {
