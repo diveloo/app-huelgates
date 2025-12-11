@@ -36,7 +36,6 @@ class InicioSesionFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Usamos los IDs correctos del XML
         binding.buttonIniciarSesion.setOnClickListener {
             iniciarSesion()
         }
@@ -55,12 +54,26 @@ class InicioSesionFragment : Fragment() {
     }
 
     private fun iniciarSesion() {
-        // ViewBinding convierte snake_case (edittext_usuario) a camelCase (edittextUsuario)
+        binding.usuarioLayout.error = null
+        binding.passwordLayout.error = null
+
+        var hayErrores = false
+
         val usuarioUnico = binding.edittextUsuario.text.toString().trim()
         val contrasena = binding.edittextPassword.text.toString().trim()
 
-        if (usuarioUnico.isEmpty() || contrasena.isEmpty()) {
-            Toast.makeText(requireContext(), "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
+        if (usuarioUnico.isBlank()) {
+            binding.usuarioLayout.error = "El nombre de usuario es obligatorio"
+            hayErrores = true
+        }
+
+        if (contrasena.isBlank()) {
+            binding.passwordLayout.error = "La contraseña es obligatoria"
+            hayErrores = true
+        }
+
+        if (hayErrores) {
+            Toast.makeText(context, "Por favor, revisa los campos marcados", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -68,16 +81,14 @@ class InicioSesionFragment : Fragment() {
 
         auth.signInWithEmailAndPassword(email, contrasena)
             .addOnCompleteListener(requireActivity()) { task ->
-                // Añadimos esta comprobación para evitar el crash
                 if (!isAdded) return@addOnCompleteListener
 
                 if (task.isSuccessful) {
                     Toast.makeText(requireContext(), "Inicio de sesión exitoso.", Toast.LENGTH_SHORT).show()
-                    // Navegar a la pantalla de Sesiones
                     findNavController().navigate(R.id.action_login_to_sesiones)
                 } else {
                     Log.e("InicioSesion", "Error en el inicio de sesión", task.exception)
-                    Toast.makeText(requireContext(), "Fallo en el inicio de sesión: ${task.exception?.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(requireContext(), "Fallo en el inicio de sesión: credenciales inválidas", Toast.LENGTH_LONG).show()
                 }
             }
     }

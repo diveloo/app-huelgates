@@ -8,7 +8,7 @@
     android:background="#F5F0E6"
     tools:context=".ui.login.InicioSesionFragment">
 
-    <!-- LOGOTIPO (Subido: marginTop reducido de 60dp a 30dp) -->
+    <!-- LOGOTIPO -->
     <ImageView
         android:id="@+id/imageView_logo_login"
         android:layout_width="200dp"
@@ -33,56 +33,85 @@
         android:textAlignment="center"
         android:textColor="@color/dark1"
         android:textSize="48sp"
-        app:layout_constraintBottom_toTopOf="@+id/edittext_usuario"
+        app:layout_constraintBottom_toTopOf="@+id/usuario_layout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageView_logo_login" />
 
-    <!-- INPUT USUARIO (Subido: marginTop reducido de 50dp a 25dp) -->
-    <EditText
-        android:id="@+id/edittext_usuario"
+    <!-- INPUT USUARIO -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/usuario_layout"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="0dp"
-        android:layout_height="60dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
         android:layout_marginTop="25dp"
-        android:background="@drawable/bg_edittext_rounded"
-        android:fontFamily="@font/crimson_text_bold"
         android:hint="Usuario"
-        android:inputType="text"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:textColor="@color/dark2"
-        android:textColorHint="@color/dark2_transparente"
-        android:textSize="18sp"
-        app:layout_constraintBottom_toTopOf="@+id/edittext_password"
+        app:boxStrokeWidth="0dp"
+        app:boxStrokeWidthFocused="0dp"
+        app:boxBackgroundColor="@color/light2"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:errorIconDrawable="@null"
+        app:layout_constraintBottom_toTopOf="@+id/password_layout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/text_title_login" />
+        app:layout_constraintTop_toBottomOf="@+id/text_title_login">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edittext_usuario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/crimson_text_bold"
+            android:inputType="text"
+            android:maxLength="25"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textColor="@color/dark2"
+            android:textSize="18sp" />
+    </com.google.android.material.textfield.TextInputLayout>
 
     <!-- INPUT CONTRASEÑA -->
-    <EditText
-        android:id="@+id/edittext_password"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/password_layout"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="0dp"
-        android:layout_height="60dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
         android:layout_marginTop="20dp"
-        android:background="@drawable/bg_edittext_rounded"
-        android:fontFamily="@font/crimson_text_bold"
         android:hint="Contraseña"
-        android:inputType="textPassword"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:textColor="@color/dark2"
-        android:textColorHint="@color/dark2_transparente"
-        android:textSize="18sp"
+        app:passwordToggleEnabled="true"
+        app:boxStrokeWidth="0dp"
+        app:boxStrokeWidthFocused="0dp"
+        app:boxBackgroundColor="@color/light2"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:errorIconDrawable="@null"
         app:layout_constraintBottom_toTopOf="@+id/button_iniciar_sesion"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/edittext_usuario" />
+        app:layout_constraintTop_toBottomOf="@+id/usuario_layout">
 
-    <!-- BOTÓN INICIAR SESIÓN (Subido: marginTop reducido de 40dp a 30dp) -->
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edittext_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/crimson_text_bold"
+            android:inputType="textPassword"
+            android:maxLength="25"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textColor="@color/dark2"
+            android:textSize="18sp" />
+    </com.google.android.material.textfield.TextInputLayout>
+    
+    <!-- BOTÓN INICIAR SESIÓN -->
     <Button
         android:id="@+id/button_iniciar_sesion"
         android:layout_width="200dp"
@@ -97,7 +126,7 @@
         app:cornerRadius="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/edittext_password" />
+        app:layout_constraintTop_toBottomOf="@+id/password_layout" />
 
     <!-- TEXTO REGISTRARSE -->
     <TextView
@@ -115,7 +144,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/button_iniciar_sesion" />
 
-    <!-- BOTÓN ATRÁS (Fijo abajo a la izquierda, sin cambios) -->
+    <!-- BOTÓN ATRÁS -->
     <ImageButton
         android:id="@+id/button_back_login"
         android:layout_width="50dp"
@@ -124,7 +153,7 @@
         android:layout_marginBottom="20dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:src="@drawable/ic_arrow_back"
-        app:tint="@color/light4"
+        app:tint="@color/light4" 
         android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
