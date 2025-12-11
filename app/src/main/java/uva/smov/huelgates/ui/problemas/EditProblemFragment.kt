@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
+import androidx.core.widget.doOnTextChanged
 import androidx.exifinterface.media.ExifInterface
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -81,6 +82,7 @@ class EditProblemFragment : Fragment() {
             return
         }
 
+        setupErrorHandling()
         loadProblemData()
 
         binding.btnBackEditProblem.setOnClickListener {
@@ -105,6 +107,12 @@ class EditProblemFragment : Fragment() {
             binding.btnDeleteImageEdit.visibility = View.GONE
             selectedImageUri = null
         }
+    }
+
+    private fun setupErrorHandling() {
+        binding.editTextProblemIdEdit.doOnTextChanged { _, _, _, _ -> binding.inputLayoutProblemIdEdit.error = null }
+        binding.editTextEnunciadoEdit.doOnTextChanged { _, _, _, _ -> binding.inputLayoutEnunciadoEdit.error = null }
+        binding.editTextSolucionEdit.doOnTextChanged { _, _, _, _ -> binding.inputLayoutSolucionEdit.error = null }
     }
 
     private fun openGallery() {
@@ -180,10 +188,21 @@ class EditProblemFragment : Fragment() {
         val nuevaSolucion = binding.editTextSolucionEdit.text.toString().trim()
         val nuevaPista = binding.editTextPistaEdit.text.toString().trim()
 
-        if (nuevoProblemID.isEmpty() || nuevoEnunciado.isEmpty() || nuevaSolucion.isEmpty()) {
-            Toast.makeText(context, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
-            return
+        var hasError = false
+        if (nuevoProblemID.isEmpty()) {
+            binding.inputLayoutProblemIdEdit.error = "Campo obligatorio"
+            hasError = true
         }
+        if (nuevoEnunciado.isEmpty()) {
+            binding.inputLayoutEnunciadoEdit.error = "Campo obligatorio"
+            hasError = true
+        }
+        if (nuevaSolucion.isEmpty()) {
+            binding.inputLayoutSolucionEdit.error = "Campo obligatorio"
+            hasError = true
+        }
+        
+        if (hasError) return
 
         var nuevasOpciones: List<String>? = null
         val orden = currentProblem?.ordenInt ?: 0
@@ -202,11 +221,30 @@ class EditProblemFragment : Fragment() {
                     Toast.makeText(context, "Deben haber al menos 2 opciones.", Toast.LENGTH_SHORT).show()
                     return
                 }
+                val solInt = nuevaSolucion.toIntOrNull()
+                if (solInt == null || solInt !in 0 until nuevasOpciones.size) {
+                    binding.inputLayoutSolucionEdit.error = "Índice inválido (0-${nuevasOpciones.size - 1})"
+                    return
+                }
             } else { // V/F
                 if (nuevasOpciones.size != 2) {
                     Toast.makeText(context, "Debe haber exactamente 2 opciones.", Toast.LENGTH_SHORT).show()
                     return
                 }
+                val solInt = nuevaSolucion.toIntOrNull()
+                if (solInt == null || solInt !in 0..1) {
+                    binding.inputLayoutSolucionEdit.error = "Debe ser 0 o 1"
+                    return
+                }
+            }
+        } else if (orden in 1..3) {
+            if (!nuevaSolucion.all { it.isDigit() }) {
+                binding.inputLayoutSolucionEdit.error = "Debe ser un número"
+                return
+            }
+            if (orden == 3 && nuevaSolucion.length != 4) {
+                binding.inputLayoutSolucionEdit.error = "Debe tener 4 cifras"
+                return
             }
         }
 
