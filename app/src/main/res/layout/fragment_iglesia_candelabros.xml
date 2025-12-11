@@ -34,8 +34,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- ✅ 5. NUEVO: Botón Gema Naranja (Aparece al resolver Candelabros) -->
-    <!-- Ajustado para aparecer centrado sobre el botón del libro -->
+    <!-- Gema Naranja (Aparece al resolver Candelabros) -->
     <ImageButton
         android:id="@+id/button_gema_naranja_candelabros"
         android:layout_width="80dp"
@@ -52,7 +51,7 @@
         app:layout_constraintStart_toStartOf="@id/btn_libro_costes"
         app:layout_constraintEnd_toEndOf="@id/btn_libro_costes" />
 
-    <!-- 3. Botón Volver (Ajustado con padding y tint correcto) -->
+    <!-- Botón Volver -->
     <ImageButton
         android:id="@+id/button_back_to_altar"
         android:layout_width="64dp"
@@ -69,7 +68,7 @@
         app:layout_constraintStart_toStartOf="parent" />
 
     <!-- ============================================================ -->
-    <!-- 4. CONTENEDOR DEL QUIZ (Oculto inicialmente)                -->
+    <!-- CONTENEDOR DEL QUIZ (Oculto inicialmente)                -->
     <!-- ============================================================ -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layout_quiz_libro"
@@ -81,20 +80,55 @@
         android:visibility="gone"
         tools:visibility="visible">
 
+        <!-- Botón Mostrar Imagen (esquina superior derecha) -->
+        <ImageButton
+            android:id="@+id/btn_show_image_iglesia"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_boton_pista"
+            android:padding="10dp"
+            android:elevation="6dp"
+            android:src="@drawable/ic_menu_gallery"
+            android:scaleType="fitCenter"
+            android:contentDescription="Mostrar imagen adjunta"
+            app:tint="@android:color/black"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:visibility="gone"
+            tools:visibility="visible"/>
+
+        <!-- Botón de volver del Quiz (Abajo a la izquierda) -->
+        <ImageButton
+            android:id="@+id/btn_back_from_quiz_iglesia"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginBottom="24dp"
+            android:background="@android:color/transparent"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/light2"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
         <!-- Panel del Libro Abierto (Papel) -->
-        <!-- Le damos altura fija o match constraints para controlar el scroll -->
         <androidx.cardview.widget.CardView
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_margin="32dp"
+            android:layout_marginStart="32dp"
+            android:layout_marginTop="80dp" 
+            android:layout_marginEnd="32dp"
+            android:layout_marginBottom="16dp"
             app:cardBackgroundColor="#FFF8E1"
             app:cardCornerRadius="12dp"
             app:cardElevation="10dp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/btn_back_from_quiz_iglesia"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintDimensionRatio="3:4"> <!-- Mantiene proporción de hoja -->
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -102,34 +136,31 @@
                 android:orientation="vertical"
                 android:padding="24dp">
 
-                <!-- CABECERA FIJA -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Clasificación de Costes"
                     android:textAlignment="center"
+                    android:textColor="#3E2723"
                     android:textSize="22sp"
-                    android:textStyle="bold"
-                    android:textColor="#3E2723"/>
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/text_quiz_progress"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
                     android:text="Pregunta 1/6"
                     android:textAlignment="center"
-                    android:layout_marginTop="8dp"
-                    android:textColor="#5D4037"/>
+                    android:textColor="#5D4037" />
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="2dp"
-                    android:background="#3E2723"
                     android:layout_marginTop="16dp"
-                    android:layout_marginBottom="8dp"/>
+                    android:layout_marginBottom="8dp"
+                    android:background="#3E2723" />
 
-                <!-- ZONA DE SCROLL PARA EL ENUNCIADO -->
-                <!-- layout_weight="1" hace que ocupe todo el espacio vertical disponible -->
                 <ScrollView
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
@@ -146,107 +177,75 @@
                             android:id="@+id/text_quiz_question"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_marginVertical="16dp"
                             android:text="Alquiler mensual del local. Texto largo para probar el scroll..."
-                            android:textSize="20sp"
                             android:textAlignment="center"
                             android:textColor="#000000"
-                            android:layout_marginVertical="16dp"/>
+                            android:textSize="20sp"
+                            android:textAllCaps="false" />
                     </LinearLayout>
                 </ScrollView>
 
-                <!-- BOTONES FIJOS AL FINAL -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
                     android:gravity="center"
+                    android:orientation="horizontal"
                     android:paddingTop="16dp">
 
                     <Button
                         android:id="@+id/btn_fijo"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
                         android:layout_weight="1"
-                        android:text="COSTE FIJO"
                         android:backgroundTint="#5D4037"
-                        android:textColor="@color/white"
-                        android:layout_marginEnd="8dp"/>
+                        android:text="COSTE FIJO"
+                        android:textColor="@color/white" />
 
                     <Button
                         android:id="@+id/btn_variable"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:text="COSTE VARIABLE"
                         android:backgroundTint="#5D4037"
-                        android:textColor="@color/white"
-                        android:layout_marginStart="8dp"/>
+                        android:text="COSTE VARIABLE"
+                        android:textColor="@color/white" />
                 </LinearLayout>
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Botón Cerrar Quiz (X) -->
-        <ImageButton
-            android:id="@+id/btn_cerrar_quiz"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
-            android:background="@android:color/transparent"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
-            app:tint="@color/white"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <ImageButton
-            android:id="@+id/btn_show_image"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/bg_boton_pista"
-            android:padding="10dp"
-            android:elevation="6dp"
-            android:src="@drawable/ic_menu_gallery"
-            android:scaleType="fitCenter"
-            android:contentDescription="Mostrar imagen adjunta"
-            app:tint="@android:color/black"
-            app:layout_constraintTop_toTopOf="@+id/btn_cerrar_quiz"
-            app:layout_constraintEnd_toStartOf="@+id/btn_cerrar_quiz"
-            android:visibility="gone"
-            tools:visibility="visible"/>
+    <!-- Contenedor para la imagen a pantalla completa -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/fullscreen_image_container_iglesia"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC000000"
+        android:visibility="gone"
+        android:elevation="20dp">
 
-        <!-- 2. Imagen Adjunta (Overlay) -->
-        <ImageView
-            android:id="@+id/imagen_adjunta_problema"
+        <com.github.chrisbanes.photoview.PhotoView
+            android:id="@+id/fullscreen_image_iglesia"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_margin="24dp"
-            android:background="#EE000000"
-            android:elevation="20dp"
-            android:scaleType="fitCenter"
-            android:visibility="gone"
+            android:layout_margin="16dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:src="@drawable/ic_launcher_background"
-            tools:visibility="visible" />
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- 3. Botón Cerrar Imagen Overlay -->
         <ImageButton
-            android:id="@+id/btn_close_image_overlay"
+            android:id="@+id/btn_close_fullscreen_image_iglesia"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="@android:color/transparent"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
-            app:tint="@android:color/white"
-            android:visibility="gone"
-            android:elevation="21dp"
-            app:layout_constraintStart_toStartOf="@id/imagen_adjunta_problema"
-            app:layout_constraintTop_toTopOf="@id/imagen_adjunta_problema"
-            android:contentDescription="Cerrar imagen"
-            tools:visibility="visible" />
+            android:layout_margin="24dp"
+            android:background="@drawable/big_close_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

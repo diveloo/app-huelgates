@@ -37,7 +37,6 @@ class RegistroFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Usamos los IDs correctos del XML
         binding.buttonRegistrarseFinal.setOnClickListener {
             registrarUsuario()
         }
@@ -52,18 +51,43 @@ class RegistroFragment : Fragment() {
     }
 
     private fun registrarUsuario() {
-        // ViewBinding convierte snake_case a camelCase
+        binding.usuarioLayoutReg.error = null
+        binding.passwordLayoutReg.error = null
+        binding.passwordConfirmLayoutReg.error = null
+
+        var hayErrores = false
+
         val usuarioUnico = binding.edittextUsuarioReg.text.toString().trim()
         val contrasena = binding.edittextPasswordReg.text.toString().trim()
         val confirmarContrasena = binding.edittextPasswordConfirm.text.toString().trim()
 
-        if (usuarioUnico.isEmpty() || contrasena.isEmpty()) {
-            Toast.makeText(requireContext(), "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
+        if (usuarioUnico.isBlank()) {
+            binding.usuarioLayoutReg.error = "El nombre de usuario es obligatorio"
+            hayErrores = true
+        }
+
+        if (contrasena.isBlank()) {
+            binding.passwordLayoutReg.error = "La contraseña es obligatoria"
+            hayErrores = true
+        }
+
+        if (confirmarContrasena.isBlank()) {
+            binding.passwordConfirmLayoutReg.error = "Confirma la contraseña"
+            hayErrores = true
+        }
+
+        if (!hayErrores && contrasena != confirmarContrasena) {
+            binding.passwordConfirmLayoutReg.error = "Las contraseñas no coinciden"
+            hayErrores = true
+        }
+
+        if (hayErrores) {
+            Toast.makeText(context, "Por favor, revisa los campos marcados", Toast.LENGTH_SHORT).show()
             return
         }
 
-        if (contrasena != confirmarContrasena) {
-            Toast.makeText(requireContext(), "Las contraseñas no coinciden", Toast.LENGTH_SHORT).show()
+        if (contrasena.length < 6) {
+            Toast.makeText(requireContext(), "La contraseña debe tener al menos 6 caracteres.", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -79,7 +103,6 @@ class RegistroFragment : Fragment() {
                         firestoreRepository.createUser(userId, usuarioUnico,
                             onSuccess = {
                                 Toast.makeText(requireContext(), "Registro exitoso. Ahora puedes iniciar sesión.", Toast.LENGTH_LONG).show()
-                                // Volver a la pantalla de inicio de sesión
                                 findNavController().navigateUp()
                             },
                             onFailure = { e ->

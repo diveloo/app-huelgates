@@ -25,7 +25,6 @@ class CodigoJuegoFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        // Inflamos el layout usando ViewBinding
         _binding = FragmentCodigoJuegoBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -35,15 +34,19 @@ class CodigoJuegoFragment : Fragment() {
 
         setupObservers()
 
-        // Lógica del icono de la flecha
         binding.codigoJuegoLayout.setEndIconOnClickListener {
             val codigo = binding.edittextCodigo.text.toString().trim()
-            viewModel.verificarCodigo(codigo)
+            
+            if (codigo.isBlank()) {
+                binding.codigoJuegoLayout.error = "El código no puede estar vacío"
+                Toast.makeText(context, "Por favor, introduce un código", Toast.LENGTH_SHORT).show()
+            } else {
+                binding.codigoJuegoLayout.error = null
+                viewModel.verificarCodigo(codigo)
+            }
         }
 
-        // Lógica del botón "Atrás" (Flecha)
         binding.buttonBackCodigo.setOnClickListener {
-            // Vuelve a la pantalla anterior (Home)
             findNavController().navigateUp()
         }
     }
@@ -59,7 +62,8 @@ class CodigoJuegoFragment : Fragment() {
 
         viewModel.errorMessage.observe(viewLifecycleOwner) { error ->
             if (error != null) {
-                Toast.makeText(context, error, Toast.LENGTH_SHORT).show()
+                binding.codigoJuegoLayout.error = error // Poner el campo en rojo
+                Toast.makeText(context, "Por favor, introduce un código válido", Toast.LENGTH_SHORT).show()
                 viewModel.onErrorShown()
             }
         }

@@ -4,10 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import uva.smov.huelgates.R
 import uva.smov.huelgates.databinding.FragmentSettingsBinding
 
 class SettingsFragment : Fragment() {
@@ -30,54 +28,74 @@ class SettingsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        setupLanguageSpinner()
         setupObservers()
-        setupListeners()
+        // Los listeners se configuran dentro de los observadores para evitar conflictos de estado inicial
     }
 
     /**
      * Configura los observadores que reaccionan a los cambios en el ViewModel
-     * y actualizan la UI.
+     * y actualizan la UI. También configura los listeners para evitar bucles.
      */
     private fun setupObservers() {
-        // Observa el LiveData de la música
+        // Observa el LiveData de la música (switch)
         viewModel.musicEnabled.observe(viewLifecycleOwner) { isEnabled ->
-            // Actualiza el switch solo si su estado es diferente, para evitar bucles infinitos.
+            binding.switchMusic.setOnCheckedChangeListener(null)
+            
             if (binding.switchMusic.isChecked != isEnabled) {
                 binding.switchMusic.isChecked = isEnabled
             }
+            // Habilitar/Deshabilitar slider según el switch
+            binding.sliderMusicVolume.isEnabled = isEnabled
+            
+            binding.switchMusic.setOnCheckedChangeListener { _, isChecked ->
+                viewModel.onMusicSettingChanged(isChecked)
+            }
         }
 
-        // Observa el LiveData de los efectos de sonido
+        // Observa el LiveData del volumen de música (slider)
+        viewModel.musicVolume.observe(viewLifecycleOwner) { volume ->
+            binding.sliderMusicVolume.clearOnChangeListeners()
+            
+            if (binding.sliderMusicVolume.value.toInt() != volume) {
+                binding.sliderMusicVolume.value = volume.toFloat()
+            }
+            
+            binding.sliderMusicVolume.addOnChangeListener { _, value, fromUser ->
+                if (fromUser) {
+                    viewModel.onMusicVolumeChanged(value.toInt())
+                }
+            }
+        }
+
+        // Observa el LiveData de los efectos de sonido (switch)
         viewModel.sfxEnabled.observe(viewLifecycleOwner) { isEnabled ->
+            binding.switchSfx.setOnCheckedChangeListener(null)
+            
             if (binding.switchSfx.isChecked != isEnabled) {
                 binding.switchSfx.isChecked = isEnabled
             }
-        }
-    }
-
-    /**
-     * Configura los listeners que notifican al ViewModel sobre las interacciones del usuario.
-     */
-    private fun setupListeners() {
-        binding.switchMusic.setOnCheckedChangeListener { _, isChecked ->
-            viewModel.onMusicSettingChanged(isChecked)
+            // Habilitar/Deshabilitar slider según el switch
+            binding.sliderSfxVolume.isEnabled = isEnabled
+            
+            binding.switchSfx.setOnCheckedChangeListener { _, isChecked ->
+                viewModel.onSfxSettingChanged(isChecked)
+            }
         }
 
-        binding.switchSfx.setOnCheckedChangeListener { _, isChecked ->
-            viewModel.onSfxSettingChanged(isChecked)
-        }
-    }
+        // Observa el LiveData del volumen de efectos (slider)
+        viewModel.sfxVolume.observe(viewLifecycleOwner) { volume ->
+            binding.sliderSfxVolume.clearOnChangeListeners()
 
-    private fun setupLanguageSpinner() {
-        val languages = resources.getStringArray(R.array.languages)
-        val adapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            languages
-        )
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.languageSpinner.adapter = adapter
+            if (binding.sliderSfxVolume.value.toInt() != volume) {
+                binding.sliderSfxVolume.value = volume.toFloat()
+            }
+
+            binding.sliderSfxVolume.addOnChangeListener { _, value, fromUser ->
+                if (fromUser) {
+                    viewModel.onSfxVolumeChanged(value.toInt())
+                }
+            }
+        }
     }
 
     override fun onDestroyView() {

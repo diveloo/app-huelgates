@@ -270,11 +270,15 @@ class GameViewModel : ViewModel() {
         _millisRestantes = 0
         _tiempoRestante.value = ""
 
-        // 4. Reiniciar inventario
+        // 4. Reiniciar inventario y selección
         _inventoryItems.value = emptySet()
+        _consumedItems.value = emptySet()
+        _selectedItem.value = null
+        _toolsMenuVisible.value = true
 
         // 5. Reiniciar TODOS los estados de los puzzles
         _isClaustroChestDugUp.value = false
+        _isChurchDoorUnlocked.value = false
         _isPartituraPicked.value = false
         _isPartituraPlaced.value = false
         _isSotanoLightOn.value = false

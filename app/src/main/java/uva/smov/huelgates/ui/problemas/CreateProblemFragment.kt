@@ -1,7 +1,9 @@
 package uva.smov.huelgates.ui.problemas
 
+import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Color
 import android.graphics.Matrix
 import android.net.Uri
 import android.os.Bundle
@@ -14,6 +16,7 @@ import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
+import androidx.core.widget.doOnTextChanged
 import androidx.exifinterface.media.ExifInterface
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -77,6 +80,8 @@ class CreateProblemFragment : Fragment() {
             return
         }
 
+        setupErrorHandling()
+
         binding.btnBackCreateProblem.setOnClickListener {
             findNavController().navigateUp()
         }
@@ -92,6 +97,12 @@ class CreateProblemFragment : Fragment() {
         binding.btnAdjuntarImagenCreate.setOnClickListener {
             openGallery()
         }
+    }
+
+    private fun setupErrorHandling() {
+        binding.editTextProblemId.doOnTextChanged { _, _, _, _ -> binding.inputLayoutProblemId.error = null }
+        binding.editTextEnunciado.doOnTextChanged { _, _, _, _ -> binding.inputLayoutEnunciado.error = null }
+        binding.editTextSolucion.doOnTextChanged { _, _, _, _ -> binding.inputLayoutSolucion.error = null }
     }
 
     private fun openGallery() {
@@ -150,16 +161,30 @@ class CreateProblemFragment : Fragment() {
     }
 
     private fun saveNewProblem() {
-        val problemId = binding.editTextProblemId.text.toString().trim()
+        val problemID = binding.editTextProblemId.text.toString().trim()
         val enunciado = binding.editTextEnunciado.text.toString().trim()
         val solucion = binding.editTextSolucion.text.toString().trim()
         val pista = binding.editTextPista.text.toString().trim()
         val orden = binding.spinnerCategoria.selectedItemPosition + 1
 
-        if (problemId.isEmpty() || enunciado.isEmpty() || solucion.isEmpty()) {
-            Toast.makeText(context, "Por favor, completa los campos obligatorios", Toast.LENGTH_SHORT).show()
-            return
+        var hasError = false
+        if (problemID.isEmpty()) {
+            binding.inputLayoutProblemId.error = "Campo obligatorio"
+            setErrorTextColor(binding.inputLayoutProblemId)
+            hasError = true
         }
+        if (enunciado.isEmpty()) {
+            binding.inputLayoutEnunciado.error = "Campo obligatorio"
+            setErrorTextColor(binding.inputLayoutEnunciado)
+            hasError = true
+        }
+        if (solucion.isEmpty()) {
+            binding.inputLayoutSolucion.error = "Campo obligatorio"
+            setErrorTextColor(binding.inputLayoutSolucion)
+            hasError = true
+        }
+        
+        if (hasError) return
 
         var opciones: List<String> = emptyList()
         if (orden == 5 || orden == 4) {
@@ -179,7 +204,8 @@ class CreateProblemFragment : Fragment() {
                 }
                 val solInt = solucion.toIntOrNull()
                 if (solInt == null || solInt !in 0 until opciones.size) {
-                    Toast.makeText(context, "La solución debe ser un número entre 0 y ${opciones.size - 1}", Toast.LENGTH_SHORT).show()
+                    binding.inputLayoutSolucion.error = "La solución debe ser un índice válido (0-${opciones.size - 1})"
+                    setErrorTextColor(binding.inputLayoutSolucion)
                     return
                 }
             } else if (orden == 4) { // Validación para V/F
@@ -189,23 +215,39 @@ class CreateProblemFragment : Fragment() {
                 }
                 val solInt = solucion.toIntOrNull()
                 if (solInt == null || solInt !in 0..1) {
-                    Toast.makeText(context, "La solución debe ser 0 o 1", Toast.LENGTH_SHORT).show()
+                    binding.inputLayoutSolucion.error = "La solución debe ser 0 o 1"
+                    setErrorTextColor(binding.inputLayoutSolucion)
                     return
                 }
+            }
+        } else if (orden in 1..3) { // Validación para problemas numéricos
+            if (!solucion.all { it.isDigit() }) {
+                binding.inputLayoutSolucion.error = "La solución debe ser un número entero"
+                setErrorTextColor(binding.inputLayoutSolucion)
+                return
+            }
+            if (orden == 3 && solucion.length != 4) {
+                binding.inputLayoutSolucion.error = "La solución debe tener exactamente 4 cifras"
+                setErrorTextColor(binding.inputLayoutSolucion)
+                return
             }
         }
 
         binding.progressBarCreate.isVisible = true
 
         if (selectedImageUri != null) {
-            uploadImageAndSaveProblem(problemId, enunciado, solucion, pista, orden, opciones)
+            uploadImageAndSaveProblem(problemID, enunciado, solucion, pista, orden, opciones)
         } else {
-            saveProblemToFirestore(problemId, enunciado, solucion, pista, orden, opciones, "")
+            saveProblemToFirestore(problemID, enunciado, solucion, pista, orden, opciones, null)
         }
     }
+    
+    private fun setErrorTextColor(textInputLayout: TextInputLayout) {
+        textInputLayout.setErrorTextColor(ColorStateList.valueOf(Color.RED))
+    }
 
-    private fun uploadImageAndSaveProblem(problemId: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>) {
-        val imageRef = storage.reference.child("templates/$templateId/$problemId-${UUID.randomUUID()}.jpg")
+    private fun uploadImageAndSaveProblem(problemID: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>) {
+        val imageRef = storage.reference.child("templates/$templateId/$problemID-${UUID.randomUUID()}.jpg")
         selectedImageUri?.let { uri ->
             val compressedImageBytes = getCompressedImageBytes(uri)
 
@@ -213,7 +255,7 @@ class CreateProblemFragment : Fragment() {
                 .addOnSuccessListener { 
                     imageRef.downloadUrl.addOnSuccessListener { downloadUri ->
                         val imageUrl = downloadUri.toString()
-                        saveProblemToFirestore(problemId, enunciado, solucion, pista, orden, opciones, imageUrl)
+                        saveProblemToFirestore(problemID, enunciado, solucion, pista, orden, opciones, imageUrl)
                     }.addOnFailureListener {
                         binding.progressBarCreate.isVisible = false
                         Toast.makeText(context, "Error al obtener la URL de la imagen", Toast.LENGTH_SHORT).show()
@@ -261,9 +303,9 @@ class CreateProblemFragment : Fragment() {
         return outputStream.toByteArray()
     }
 
-    private fun saveProblemToFirestore(problemId: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>, imageUrl: String) {
+    private fun saveProblemToFirestore(problemID: String, enunciado: String, solucion: String, pista: String, orden: Int, opciones: List<String>, imageUrl: String?) {
         val nuevoProblema = Problem(
-            problemId = problemId,
+            problemID = problemID,
             enunciado = enunciado,
             solucion = solucion,
             pista = if (pista.isNotEmpty()) pista else null,
